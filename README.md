@@ -1,16 +1,61 @@
-# 🍲 Mutfak Çırağı
+<div align="center">
 
-**Canlı site:** https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/
+<img src="img/logo.svg" width="84" alt="Mutfak Çırağı logosu">
+
+# Mutfak Çırağı
+
+**Yemek yapmayı öğrenenler için 50 kolay tarif, adım adım pişirme modu ve haftalık menü planlayıcı**
+
+**Canlı site:** https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/<br>
 **GitHub deposu:** https://github.com/muhammedeminsekerr/yemekyapmayiogreniyorum
 
-> CEN303 Web Mobil Programlama – Final Projesi · **Muhammed Emin Şeker** · Öğrenci No: **0000000**
-> HTML, CSS ve JavaScript ile, hiçbir çerçeve veya kütüphane kullanılmadan hazırlanmıştır.
+[**🌐 Siteyi aç**](https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/) · [**📖 Tarifler**](https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/tarifler.html) · [**🍚 Örnek tarif: Pilav nasıl yapılır?**](https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/tarif.html?id=pirinc-pilavi) · [**📅 Haftalık menü**](https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/menu.html)
 
-![Ana sayfa – masaüstü](img/ekran/masaustu-index.jpg)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-1572B6?logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Kütüphane](https://img.shields.io/badge/k%C3%BCt%C3%BCphane-yok-3f7d4e)
+![Tarif](https://img.shields.io/badge/tarif-50-c2410c)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-yay%C4%B1nda-24292f?logo=github)
 
-## Sitenin amacı
+**CEN303 Web Mobil Programlama – Final Projesi**<br>
+Muhammed Emin Şeker · Recep Tayyip Erdoğan Üniversitesi, Bilgisayar Mühendisliği
 
-Mutfak Çırağı, yemek yapmayı yeni öğrenenler için hazırlanmış bir tarif ve menü planlama sitesidir. Sitede 50 kolay tarif var. Her tarifte adım adım anlatım, adımlara özel pişirme zamanlayıcısı, porsiyon hesaplayıcı, püf noktaları ve sık yapılan hatalar bulunur. Kullanıcı haftalık menüsünü planlayabilir; alışveriş listesi kişi sayısına göre otomatik hesaplanır. Favoriler, denenen tarifler, kişisel notlar ve menü tarayıcıda (localStorage) saklanır.
+</div>
+
+![Mutfak Çırağı ana sayfası](img/ekran/masaustu-index.jpg)
+
+## Bu projeyi neden yaptım?
+
+Yemek yapmayı yeni öğreniyorum. Final projesi için yalnızca ödevi karşılayan bir site değil, benim de mutfakta gerçekten kullanabileceğim bir site istedim. Mutfak Çırağı bu yüzden kolay tariflerle başlıyor ve her tarifte ne yapılacağını adım adım gösteriyor: malzemeleri kişi sayısına göre hesaplıyor, süreli adımlarda zamanlayıcı tutuyor, telefonu tezgâha koyup takip edilebilecek büyük yazılı bir pişirme modu sunuyor. Haftalık menüyü planlayınca alışveriş listesini de kendisi çıkarıyor.
+
+Site HTML, CSS ve JavaScript ile, hiçbir çerçeve veya kütüphane kullanılmadan yapıldı ve GitHub Pages'te yayında.
+
+## Öne çıkanlar
+
+- 🍳 **50 kolay tarif:** 33'ü "çok kolay", 17'si "kolay". Her yemeğin "… nasıl yapılır?" başlıklı kendi sayfası var.
+- ⚖️ **Porsiyon hesaplayıcı:** Kişi sayısı değişince bütün malzeme miktarları ½, ¼ gibi kesirlerle yeniden hesaplanıyor.
+- ⏱️ **Adım zamanlayıcıları:** Süreli her adımda zamanlayıcı var; süre dolunca bip sesi ve bildirim geliyor.
+- 👩‍🍳 **Pişirme modu:** Tam ekran, büyük yazılı, ← → tuşlarıyla gezilen adım adım görünüm; açıkken ekran kararmıyor.
+- 🧺 **Elimde ne var?:** Evdeki malzemeler seçilince en uygun tarifler ve eksik malzemeler çıkıyor.
+- 📅 **Haftalık menü ve alışveriş listesi:** Sürükle-bırak ile plan, kişi sayısına göre toplanan alışveriş listesi, kopyala ve yazdır.
+- 🌍 **Dünya mutfağı:** TheMealDB API'sinden canlı tarif arama; yükleniyor ve hata durumları ekranda.
+- 🎓 **Öğrenme odaklı:** Her tarifte "Bu tarifte öğreneceklerin", püf noktaları ve sık yapılan hatalar; ölçü çevirici ve mutfak sözlüğü.
+- 🌙 **Karanlık mod, telefon uyumu ve erişilebilirlik:** Mobil öncelikli tasarım, klavyeyle tam kullanım, ekran okuyucu desteği.
+- 🔒 **Güvenli kod:** Projede hiç `innerHTML` yok; bütün metinler `textContent` ile yazılıyor, her sayfada içerik güvenlik politikası var.
+
+## İçindekiler
+
+- [Sitede neler var?](#sitede-neler-var)
+- [Site nasıl oluşturuldu?](#site-nasıl-oluşturuldu)
+- [Gereksinimlerin karşılandığı yerler](#gereksinimlerin-karşılandığı-yerler)
+- [Fazladan eklenen özellikler](#fazladan-eklenen-özellikler)
+- [Kullanılan API ve veri kaynakları](#kullanılan-api-ve-veri-kaynakları)
+- [Klasör yapısı](#klasör-yapısı)
+- [Yerelde çalıştırma](#yerelde-çalıştırma)
+- [Ekran görüntüleri](#ekran-görüntüleri)
+- [Test](#test)
+- [Yapay zekâ kullanımı](#yapay-zekâ-kullanımı)
 
 ## Sitede neler var?
 
@@ -330,17 +375,17 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 | Gereksinim | Nerede |
 |---|---|
 | En az 3 ayrı sayfa | 8 sayfa: `index.html`, `tarifler.html`, `tarif.html`, `menu.html`, `kesfet.html`, `rehber.html`, `iletisim.html`, `404.html` |
-| Tüm sayfalarda ortak gezinme menüsü | Her sayfada aynı `<nav>`, ör. `index.html`, 32. satır |
-| Anlamsal etiketler | `<header>` `index.html`, 21. satır, `<nav>` `index.html`, 32. satır, `<main>` `index.html`, 46. satır, `<section>` `index.html`, 47. satır, `<article>` `index.html`, 71. satır, `<footer>` `index.html`, 120. satır; tarif sayfasında `<article>`, `<figure>`, `<figcaption>` `tarif.html`, 58. satır |
+| Tüm sayfalarda ortak gezinme menüsü | Her sayfada aynı `<nav>`, ör. `index.html`, 39. satır |
+| Anlamsal etiketler | `<header>` `index.html`, 28. satır, `<nav>` `index.html`, 39. satır, `<main>` `index.html`, 53. satır, `<section>` `index.html`, 54. satır, `<article>` `index.html`, 78. satır, `<footer>` `index.html`, 127. satır; tarif sayfasında `<article>`, `<figure>`, `<figcaption>` `tarif.html`, 65. satır |
 | meta viewport | `index.html`, 5. satır (her sayfada) |
-| Doğrulama nitelikleri olan form | `required minlength maxlength` `iletisim.html`, 65. satır, `type="email"` `iletisim.html`, 70. satır, `minlength="20"` `iletisim.html`, 97. satır |
-| Görsellerde anlamlı alt metni | `index.html`, 63. satır; dinamik kartlarda `js/ortak.js`, 270. satır; tarif sayfasında `js/tarif.js`, 62. satır |
+| Doğrulama nitelikleri olan form | `required minlength maxlength` `iletisim.html`, 72. satır, `type="email"` `iletisim.html`, 77. satır, `minlength="20"` `iletisim.html`, 104. satır |
+| Görsellerde anlamlı alt metni | `index.html`, 70. satır; dinamik kartlarda `js/ortak.js`, 270. satır; tarif sayfasında `js/tarif.js`, 62. satır |
 
 ### CSS
 
 | Gereksinim | Nerede |
 |---|---|
-| Tek bir harici stil dosyası | `css/style.css`, ör. `index.html`, 13. satır |
+| Tek bir harici stil dosyası | `css/style.css`, ör. `index.html`, 20. satır |
 | Flexbox | Üst menü `css/style.css`, 251. satır, düğme grupları `css/style.css`, 462. satır, kart içeriği `css/style.css`, 541. satır |
 | CSS Grid | Kart ızgarası `css/style.css`, 526. satır, menü planlayıcı `css/style.css`, 1378. satır, ana sayfa kolajı `css/style.css`, 693. satır |
 | En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 2095. satır, masaüstü `css/style.css`, 2147. satır (mobil öncelikli tasarım) |
@@ -353,7 +398,7 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 
 | Gereksinim | Nerede |
 |---|---|
-| Harici .js dosyası, satır içi olay yok | `js/` klasöründe 9 dosya, ör. `index.html`, 15. satır; HTML'de hiç `onclick` yoktur |
+| Harici .js dosyası, satır içi olay yok | `js/` klasöründe 9 dosya, ör. `index.html`, 22. satır; HTML'de hiç `onclick` yoktur |
 | addEventListener ile en az 3 farklı olay | `click` `js/tarifler.js`, 167. satır, `input` `js/tarifler.js`, 139. satır, `change` `js/tarifler.js`, 152. satır, `submit` `js/iletisim.js`, 89. satır, `reset` `js/tarifler.js`, 197. satır, `keydown` `js/ortak.js`, 402. satır, `focusout` `js/iletisim.js`, 81. satır, `dragstart`/`drop` `js/menu.js`, 269. satır |
 | JSON'dan createElement ile dinamik öğe | Yardımcı fonksiyon `js/ortak.js`, 114. satır, tarif kartı `js/ortak.js`, 267. satır, malzeme listesi `js/tarif.js`, 124. satır |
 | Arama veya filtreleme | `js/tarifler.js`, 223. satır; sözlük araması `js/rehber.js`, 91. satır |
@@ -372,7 +417,7 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 | Gereksinim | Nerede |
 |---|---|
 | Gönderimde JS ile doğrulama (preventDefault) | `js/iletisim.js`, 89. satır; kurallar `js/iletisim.js`, 18. satır |
-| Hata mesajlarının ilgili alanın yanında gösterilmesi | Her alanın altında `<p class="alan-hata">` `iletisim.html`, 66. satır, JS `js/iletisim.js`, 115. satır |
+| Hata mesajlarının ilgili alanın yanında gösterilmesi | Her alanın altında `<p class="alan-hata">` `iletisim.html`, 73. satır, JS `js/iletisim.js`, 115. satır |
 | Başarılı gönderimde geri bildirim | `js/iletisim.js`, 176. satır (teşekkür mesajı + bildirim + gönderilenler listesi) |
 
 ### Güvenli kodlama
@@ -467,18 +512,31 @@ yemekyapmayiogreniyorum/
 
 ## Test
 
-- W3C Nu HTML doğrulayıcısı: 8 sayfada hata yok.
-- Bütün sayfalar masaüstü (1366 px) ve telefon (390 px) genişliğinde konsol hatası olmadan açılır.
-- Arama, filtreler, porsiyon hesabı, zamanlayıcı, pişirme modu, menü planlayıcı, alışveriş listesi, form doğrulama, taslak, API araması ve hata durumları tarayıcıda tek tek denendi.
-- Güvenlik denemesi: Ad soyad ya da tarif adı alanına `<img src=x onerror=alert(1)>` yazıldığında kod çalışmaz, ekranda düz metin olarak görünür.
+- W3C Nu HTML doğrulayıcısında 8 sayfanın hiçbirinde hata yok.
+- Bütün sayfalar masaüstü (1366 px) ve telefon (390 px) genişliğinde konsol hatası olmadan açılıyor.
+- Arama, filtreler, "Elimde ne var?", porsiyon hesabı, zamanlayıcı, pişirme modu, favoriler, menü planlayıcı, sürükle-bırak, alışveriş listesi, form doğrulama, taslak kaydı, API araması, karanlık mod ve mobil menü tarayıcıda otomatik testlerle tek tek denendi (56 kontrolün tamamı geçti).
+- Hata durumları da denendi: API'ye ulaşılamadığında, veri dosyası okunamadığında ve site dosyadan açıldığında ekranda açıklayıcı mesaj ve "Tekrar dene" düğmesi çıkıyor.
+- Güvenlik denemesi: Ad soyad ya da tarif adı alanına `<img src=x onerror=alert(1)>` yazıldığında kod çalışmıyor, ekranda düz metin olarak görünüyor.
 
-## Yapay zekâ ve kaynak kullanımı beyanı
+## Yapay zekâ kullanımı
 
-> ⚠️ **Bu bölümü teslimden önce kendi çalışmana göre düzenle.** Ödev yönergesi, yapay zekânın nerede ve nasıl kullanıldığının açıkça yazılmasını istiyor.
+Ödev yönergesinin istediği şekilde açıkça belirtiyorum: Bu projeyi **Claude (Anthropic)** yapay zekâ asistanıyla birlikte hazırladım.
 
-Bu projede **Claude (Anthropic) yapay zekâ asistanı** kullanıldı:
+**Benim yaptıklarım ve kararlarım**
 
-- **Yapay zekânın yaptıkları:** Site yapısının ve sayfaların planlanması; HTML, CSS ve JavaScript kodunun ilk sürümünün yazılması; 50 tarifin metinlerinin (malzeme, adım, püf noktası) hazırlanması; tarif fotoğraflarının TheMealDB'den seçilip küçültülmesi; tarayıcıda otomatik testler ve ekran görüntülerinin alınması; bu README'nin taslağı.
-- **Benim yaptıklarım:** *(Buraya kendi yaptıklarını dürüstçe yaz. Örneğin: kodu satır satır inceleyip anlamak, şu değişiklikleri yapmak…, kendi tarifimi eklemek…, siteyi GitHub Pages'te yayınlamak, telefonumda test etmek…)*
+- Proje konusunu seçtim: yemek yapmayı öğrenmeye çalışan biri olarak kendim de kullanabileceğim bir tarif ve menü planlama sitesi.
+- Sitenin nasıl olacağını belirledim: kolay yemeklerden başlaması, temel alınabilecek 50 yemek içermesi, her yemeğin "Pilav nasıl yapılır?" gibi kendi sayfasının ve görselinin olması, ödevdeki bütün gereksinimleri karşılaması.
+- GitHub deposunu oluşturdum, adını ve açıklamasını belirledim, siteyi GitHub Pages'te yayına aldım.
 
-Kullanılan diğer kaynaklar: [MDN Web Docs](https://developer.mozilla.org/tr/), [TheMealDB API belgeleri](https://www.themealdb.com/api.php).
+**Yapay zekânın yaptıkları**
+
+- HTML, CSS ve JavaScript kodunun yazılması.
+- 50 tarifin metinleri: malzemeler, adımlar, püf noktaları, sık yapılan hatalar.
+- Tarif fotoğraflarının TheMealDB'den seçilmesi ve web için küçültülmesi.
+- Tarayıcıda otomatik testler, ekran görüntüleri, bu README ve commit'lerin depoya yüklenmesi.
+
+## Kaynaklar
+
+- [MDN Web Docs](https://developer.mozilla.org/tr/) – HTML, CSS ve JavaScript başvuru kaynağı
+- [TheMealDB API](https://www.themealdb.com/api.php) – Dünya Mutfağı sayfasındaki canlı veri ve tarif fotoğrafları
+- [Google Fonts](https://fonts.google.com) – Fraunces ve Nunito yazı tipleri
