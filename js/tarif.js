@@ -1,0 +1,440 @@
+/* =========================================================
+   tarif.js – Tek tarif sayfası (tarif.html?id=...)
+   Porsiyon hesaplayıcı, malzeme işaretleme, adım zamanlayıcıları,
+   pişirme modu, favori / yaptım / menüye ekle ve kişisel notlar
+   ========================================================= */
+'use strict';
+
+let tarif = null;            // Bu sayfada gösterilen tarif
+let porsiyon = 1;            // Kullanıcının seçtiği kişi sayısı
+let pmAdim = 0;              // Pişirme modunda gösterilen adım
+let ekranKilidi = null;      // Pişirme modunda ekranın kararmasını önler
+let sesBaglami = null;       // Zamanlayıcı bitince bip sesi için
+const zamanlayicilar = new Map(); // adım sırası → { toplam, kalan, bitis, aralik, durum }
+
+const PORSIYON_MIN = 1;
+const PORSIYON_MAX = 12;
+
+document.addEventListener('DOMContentLoaded', tarifSayfasiniBaslat);
+
+async function tarifSayfasiniBaslat() {
+  const durumAlani = document.getElementById('tarif-durum');
+  const id = new URLSearchParams(location.search).get('id');
+  const tariflereDon = ogeOlustur('a', { sinif: 'dugme dugme--kucuk', href: 'tarifler.html', metin: 'Tariflere göz at' });
+
+  if (!id) {
+    durumGoster(durumAlani, 'hata', 'Adreste bir tarif belirtilmemiş.', null, tariflereDon);
+    return;
+  }
+
+  durumGoster(durumAlani, 'yukleniyor', 'Tarif yükleniyor…');
+  try {
+    const veri = await tarifleriGetir();
+    tarif = veri.tarifler.find((t) => t.id === id);
+    if (!tarif) {
+      // Adresten gelen id kullanıcı girdisidir: textContent ile yazıldığı için güvenlidir
+      durumGoster(durumAlani, 'hata', `"${id.slice(0, 60)}" adında bir tarif bulunamadı.`, null, tariflereDon);
+      return;
+    }
+    porsiyon = tarif.porsiyon;
+    durumAlani.replaceChildren();
+    tarifiCiz(veri.tarifler);
+    olaylariBagla();
+    sonBakilanlaraEkle(tarif.id);
+    document.getElementById('tarif').classList.remove('gizli');
+  } catch (hata) {
+    durumGoster(durumAlani, 'hata', hataMesajiUret(hata), tarifSayfasiniBaslat);
+  }
+}
+
+/* ---------- Sayfayı doldurma ---------- */
+
+function tarifiCiz(tumTarifler) {
+  document.title = `${tarif.ad} Nasıl Yapılır? | Mutfak Çırağı`;
+  document.querySelector('meta[name="description"]').setAttribute('content', `${tarif.ad} tarifi: ${tarif.ozet}`);
+  document.getElementById('kirinti-ad').textContent = tarif.ad;
+
+  const gorsel = document.getElementById('tarif-gorseli');
+  gorselHatasiniYakala(gorsel);
+  gorsel.src = tarif.gorsel.buyuk;
+  gorsel.srcset = `${tarif.gorsel.kucuk} 400w, ${tarif.gorsel.buyuk} 700w`;
+  gorsel.sizes = '(min-width: 1024px) 420px, 100vw';
+  gorsel.alt = `${tarif.ad} – servis edilmiş hali`;
+
+  let kaynak = `Fotoğraf: ${tarif.gorsel.kaynak} (“${tarif.gorsel.orijinalAd}”)`;
+  if (tarif.gorselNotu) kaynak += ` · ${tarif.gorselNotu}`;
+  document.getElementById('gorsel-kaynak').textContent = kaynak;
+
+  document.getElementById('tarif-kategori').textContent = `${KATEGORI_SIMGELERI[tarif.kategori]} ${tarif.kategori}`;
+  document.getElementById('tarif-vejetaryen').classList.toggle('gizli', !tarif.vejetaryen);
+  document.getElementById('tarif-adi').textContent = tarif.ad;
+  document.getElementById('tarif-ozet').textContent = tarif.ozet;
+  document.getElementById('sure-hazirlik').textContent = sureYaz(tarif.hazirlik);
+  document.getElementById('sure-pisirme').textContent = tarif.pisirme ? sureYaz(tarif.pisirme) : 'Yok';
+  document.getElementById('sure-toplam').textContent = sureYaz(toplamSure(tarif));
+  document.getElementById('tarif-zorluk').textContent = ZORLUK_ADLARI[tarif.zorluk];
+
+  if (tarif.onemli) {
+    document.getElementById('onemli-metin').textContent = tarif.onemli;
+    document.getElementById('onemli-not').classList.remove('gizli');
+  }
+
+  durumDugmeleriniGuncelle();
+  menuFormunuDoldur();
+  malzemeleriCiz();
+  adimlariCiz();
+  listeyiDoldur('ipucu-listesi', tarif.ipuclari);
+  listeyiDoldur('hata-listesi', tarif.hatalar);
+  document.getElementById('ogren-metni').textContent = tarif.ogren;
+  document.getElementById('ekipman-listesi').replaceChildren(
+    ...tarif.ekipman.map((e) => ogeOlustur('li', { sinif: 'rozet rozet--sari', metin: e })));
+  document.getElementById('kisisel-not').value = depodanOku(DEPO.NOTLAR, {})[tarif.id] || '';
+  benzerTarifleriCiz(tumTarifler);
+}
+
+function listeyiDoldur(id, maddeler) {
+  document.getElementById(id).replaceChildren(...maddeler.map((m) => ogeOlustur('li', { metin: m })));
+}
+
+function durumDugmeleriniGuncelle() {
+  const favori = favoriMi(tarif.id);
+  const favoriDugmesi = document.getElementById('favori-dugmesi');
+  favoriDugmesi.setAttribute('aria-pressed', String(favori));
+  favoriDugmesi.textContent = favori ? '♥ Favorilerinde' : '♡ Favorilere ekle';
+
+  const yapildi = yapildiMi(tarif.id);
+  const yapildiDugmesi = document.getElementById('yapildi-dugmesi');
+  yapildiDugmesi.setAttribute('aria-pressed', String(yapildi));
+  yapildiDugmesi.textContent = yapildi ? '✓ Bunu yaptın' : '✓ Bu tarifi yaptım';
+}
+
+function menuFormunuDoldur() {
+  const gunSecimi = document.getElementById('menu-gun');
+  const ogunSecimi = document.getElementById('menu-ogun');
+  gunSecimi.replaceChildren(...GUNLER.map((g) => ogeOlustur('option', { value: g, metin: g })));
+  ogunSecimi.replaceChildren(...OGUNLER.map((o) => ogeOlustur('option', { value: o, metin: o })));
+
+  // Bugünün gününü ve kategoriye uygun öğünü önceden seç
+  const bugun = (new Date().getDay() + 6) % 7; // JS'te pazar 0'dır; listemiz pazartesiden başlar
+  gunSecimi.value = GUNLER[bugun];
+  ogunSecimi.value = tarif.kategori === 'Kahvaltı' ? 'Kahvaltı' : 'Akşam';
+}
+
+/** Malzemeleri seçilen porsiyona göre yeniden hesaplayarak çizer */
+function malzemeleriCiz() {
+  const oran = porsiyon / tarif.porsiyon;
+  const tikler = depodanOku(DEPO.MALZEME_TIKLERI, {})[tarif.id] || [];
+
+  const ogeler = tarif.malzemeler.map((malzeme, sira) => {
+    const kutu = ogeOlustur('input', { type: 'checkbox', id: `malzeme-${sira}`, veri: { sira: String(sira) } });
+    kutu.checked = tikler.includes(sira);
+    const metin = ogeOlustur('span');
+    if (malzeme.miktar !== null) {
+      const miktar = `${miktarYaz(malzeme.miktar * oran)} ${malzeme.birim}`.trim();
+      metin.append(ogeOlustur('span', { sinif: 'malzeme-miktar', metin: miktar }), ' ');
+    }
+    metin.append(malzeme.ad);
+    return ogeOlustur('li', {}, ogeOlustur('label', { for: `malzeme-${sira}` }, kutu, metin));
+  });
+  document.getElementById('malzeme-listesi').replaceChildren(...ogeler);
+
+  document.getElementById('porsiyon-degeri').textContent = `${porsiyon} kişilik`;
+  document.getElementById('porsiyon-azalt').disabled = porsiyon <= PORSIYON_MIN;
+  document.getElementById('porsiyon-artir').disabled = porsiyon >= PORSIYON_MAX;
+
+  let not = `Tarifin aslı ${tarif.porsiyon} kişilik`;
+  if (tarif.porsiyonNotu) not += ` (${tarif.porsiyonNotu})`;
+  not += porsiyon === tarif.porsiyon ? '.' : `; miktarlar ${porsiyon} kişiye göre hesaplandı.`;
+  document.getElementById('porsiyon-notu').textContent = not;
+}
+
+function adimlariCiz() {
+  const ogeler = tarif.adimlar.map((adim, sira) => {
+    const numara = ogeOlustur('button', {
+      type: 'button',
+      sinif: 'adim__numara',
+      'aria-pressed': 'false',
+      'aria-label': `${sira + 1}. adımı tamamlandı olarak işaretle`,
+      veri: { adim: String(sira) },
+      metin: String(sira + 1)
+    });
+    const metin = ogeOlustur('div', { sinif: 'adim__metin' }, ogeOlustur('p', { metin: adim.metin }));
+    if (adim.sure > 0) metin.append(zamanlayiciOlustur(sira, adim.sure));
+    return ogeOlustur('li', { sinif: 'adim', id: `adim-${sira + 1}` }, numara, metin);
+  });
+  document.getElementById('adim-listesi').replaceChildren(...ogeler);
+}
+
+function benzerTarifleriCiz(tumTarifler) {
+  const ayniKategori = tumTarifler.filter((t) => t.kategori === tarif.kategori && t.id !== tarif.id);
+  const digerleri = tumTarifler.filter((t) => t.kategori !== tarif.kategori);
+  const karistir = (dizi) => dizi
+    .map((oge) => ({ oge, sira: Math.random() }))
+    .sort((a, b) => a.sira - b.sira)
+    .map(({ oge }) => oge);
+  const secilenler = [...karistir(ayniKategori), ...karistir(digerleri)].slice(0, 4);
+  document.getElementById('benzer-listesi').replaceChildren(...secilenler.map((t) => tarifKartiOlustur(t)));
+}
+
+/* ---------- Zamanlayıcılar ---------- */
+
+function zamanlayiciOlustur(sira, dakika) {
+  if (!zamanlayicilar.has(sira)) {
+    zamanlayicilar.set(sira, { toplam: dakika * 60, kalan: dakika * 60, bitis: 0, aralik: null, durum: 'hazir' });
+  }
+  const kap = ogeOlustur('div', { sinif: 'zamanlayici', veri: { zamanlayici: String(sira) } },
+    ogeOlustur('span', { sinif: 'zamanlayici__ekran', role: 'timer', 'aria-label': 'Kalan süre' }),
+    ogeOlustur('button', { type: 'button', sinif: 'dugme dugme--sade dugme--kucuk', veri: { islem: 'baslat', sira: String(sira) } }),
+    ogeOlustur('button', { type: 'button', sinif: 'dugme dugme--sade dugme--kucuk', veri: { islem: 'sifirla', sira: String(sira) }, metin: 'Sıfırla' })
+  );
+  zamanlayiciArayuzunuGuncelle(sira, kap);
+  return kap;
+}
+
+function ikiHane(sayi) {
+  return String(sayi).padStart(2, '0');
+}
+
+/** Bir zamanlayıcının listede ve pişirme modundaki bütün görünümlerini günceller */
+function zamanlayiciArayuzunuGuncelle(sira, tekKap = null) {
+  const z = zamanlayicilar.get(sira);
+  if (!z) return;
+  const kaplar = tekKap ? [tekKap] : document.querySelectorAll(`[data-zamanlayici="${sira}"]`);
+  const dakika = Math.floor(z.kalan / 60);
+  const saniye = z.kalan % 60;
+  const etiketler = {
+    hazir: `⏱ ${Math.round(z.toplam / 60)} dk başlat`,
+    calisiyor: '⏸ Duraklat',
+    duraklatildi: '▶ Devam et',
+    bitti: '✓ Süre doldu'
+  };
+  kaplar.forEach((kap) => {
+    kap.querySelector('.zamanlayici__ekran').textContent = `${ikiHane(dakika)}:${ikiHane(saniye)}`;
+    kap.querySelector('[data-islem="baslat"]').textContent = etiketler[z.durum];
+    kap.classList.toggle('calisiyor', z.durum === 'calisiyor');
+    kap.classList.toggle('bitti', z.durum === 'bitti');
+  });
+}
+
+function zamanlayiciIslemi(sira, islem) {
+  const z = zamanlayicilar.get(sira);
+  if (!z) return;
+
+  if (islem === 'sifirla') {
+    clearInterval(z.aralik);
+    Object.assign(z, { kalan: z.toplam, durum: 'hazir', aralik: null });
+  } else if (z.durum === 'calisiyor') {
+    clearInterval(z.aralik);
+    z.durum = 'duraklatildi';
+  } else if (z.durum === 'bitti') {
+    return;
+  } else {
+    sesiHazirla();
+    z.durum = 'calisiyor';
+    // Bitiş anı saklanır; sekme arka plandayken bile süre doğru hesaplanır
+    z.bitis = Date.now() + z.kalan * 1000;
+    z.aralik = setInterval(() => {
+      z.kalan = Math.max(0, Math.ceil((z.bitis - Date.now()) / 1000));
+      if (z.kalan === 0) {
+        clearInterval(z.aralik);
+        z.durum = 'bitti';
+        sesliUyari();
+        bildirimGoster(`⏰ ${sira + 1}. adımın süresi doldu!`, 'basari');
+      }
+      zamanlayiciArayuzunuGuncelle(sira);
+    }, 250);
+  }
+  zamanlayiciArayuzunuGuncelle(sira);
+}
+
+/** Tarayıcılar sesi ancak kullanıcı bir şeye tıkladıktan sonra açmaya izin verir */
+function sesiHazirla() {
+  const SesSinifi = window.AudioContext || window.webkitAudioContext;
+  if (!SesSinifi) return;
+  if (!sesBaglami) sesBaglami = new SesSinifi();
+  if (sesBaglami.state === 'suspended') sesBaglami.resume();
+}
+
+/** Web Audio API ile üç kısa bip sesi (dosya gerekmez) */
+function sesliUyari() {
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  if (!sesBaglami) return;
+  const simdi = sesBaglami.currentTime;
+  [0, 0.35, 0.7].forEach((gecikme) => {
+    const osilator = sesBaglami.createOscillator();
+    const kazanc = sesBaglami.createGain();
+    osilator.frequency.value = 880;
+    osilator.connect(kazanc);
+    kazanc.connect(sesBaglami.destination);
+    kazanc.gain.setValueAtTime(0.0001, simdi + gecikme);
+    kazanc.gain.exponentialRampToValueAtTime(0.3, simdi + gecikme + 0.02);
+    kazanc.gain.exponentialRampToValueAtTime(0.0001, simdi + gecikme + 0.25);
+    osilator.start(simdi + gecikme);
+    osilator.stop(simdi + gecikme + 0.3);
+  });
+}
+
+/* ---------- Pişirme modu (<dialog>) ---------- */
+
+function pisirmeModunuAc() {
+  pmAdim = 0;
+  pisirmeModunuCiz();
+  document.getElementById('pisirme-modu').showModal();
+  ekraniAcikTut();
+}
+
+function pisirmeModunuCiz() {
+  const adim = tarif.adimlar[pmAdim];
+  const toplam = tarif.adimlar.length;
+  document.getElementById('pm-baslik').textContent = `Pişirme modu: ${tarif.ad}`;
+  document.getElementById('pm-numara').textContent = `Adım ${pmAdim + 1} / ${toplam}`;
+  document.getElementById('pm-metin').textContent = adim.metin;
+  document.getElementById('pm-ilerleme').style.setProperty('--ilerleme', `${((pmAdim + 1) / toplam) * 100}%`);
+  document.getElementById('pm-zamanlayici').replaceChildren(adim.sure > 0 ? zamanlayiciOlustur(pmAdim, adim.sure) : '');
+  document.getElementById('pm-onceki').disabled = pmAdim === 0;
+  document.getElementById('pm-sonraki').textContent = pmAdim === toplam - 1 ? 'Bitir ✓' : 'Sonraki →';
+}
+
+function pisirmeModundaGit(yon) {
+  const yeni = pmAdim + yon;
+  if (yeni < 0) return;
+  if (yeni >= tarif.adimlar.length) {
+    document.getElementById('pisirme-modu').close();
+    bildirimGoster('Afiyet olsun! "Bu tarifi yaptım" düğmesiyle ilerlemeni kaydetmeyi unutma.', 'basari');
+    return;
+  }
+  pmAdim = yeni;
+  pisirmeModunuCiz();
+}
+
+/** Screen Wake Lock API: destekleyen tarayıcılarda ekranın kararmasını önler */
+async function ekraniAcikTut() {
+  try {
+    if ('wakeLock' in navigator) ekranKilidi = await navigator.wakeLock.request('screen');
+  } catch (hata) {
+    ekranKilidi = null; // Desteklenmiyorsa ya da pil tasarrufu açıksa sessizce geç
+  }
+}
+
+/* ---------- Olaylar ---------- */
+
+function olaylariBagla() {
+  // Porsiyon artır / azalt
+  document.getElementById('porsiyon-azalt').addEventListener('click', () => {
+    porsiyon = Math.max(PORSIYON_MIN, porsiyon - 1);
+    malzemeleriCiz();
+  });
+  document.getElementById('porsiyon-artir').addEventListener('click', () => {
+    porsiyon = Math.min(PORSIYON_MAX, porsiyon + 1);
+    malzemeleriCiz();
+  });
+
+  // Malzeme tikleri (change olayı, delegasyon) localStorage'a kaydedilir
+  document.getElementById('malzeme-listesi').addEventListener('change', (olay) => {
+    if (olay.target.type !== 'checkbox') return;
+    const tumTikler = depodanOku(DEPO.MALZEME_TIKLERI, {});
+    tumTikler[tarif.id] = [...document.querySelectorAll('#malzeme-listesi input:checked')]
+      .map((kutu) => Number(kutu.dataset.sira));
+    depoyaYaz(DEPO.MALZEME_TIKLERI, tumTikler);
+  });
+
+  document.getElementById('tikleri-temizle').addEventListener('click', () => {
+    const tumTikler = depodanOku(DEPO.MALZEME_TIKLERI, {});
+    delete tumTikler[tarif.id];
+    depoyaYaz(DEPO.MALZEME_TIKLERI, tumTikler);
+    malzemeleriCiz();
+  });
+
+  // Adım numarasına tıklayınca adım tamamlandı olarak işaretlenir
+  document.getElementById('adim-listesi').addEventListener('click', (olay) => {
+    const dugme = olay.target.closest('[data-adim]');
+    if (!dugme) return;
+    const tamam = dugme.closest('.adim').classList.toggle('tamam');
+    dugme.setAttribute('aria-pressed', String(tamam));
+  });
+
+  // Zamanlayıcı düğmeleri hem listede hem pişirme modunda olduğu için belge düzeyinde dinlenir
+  document.addEventListener('click', (olay) => {
+    const dugme = olay.target.closest('[data-islem]');
+    if (!dugme) return;
+    zamanlayiciIslemi(Number(dugme.dataset.sira), dugme.dataset.islem);
+  });
+
+  document.getElementById('favori-dugmesi').addEventListener('click', () => {
+    const eklendi = listedeDegistir(DEPO.FAVORILER, tarif.id);
+    durumDugmeleriniGuncelle();
+    bildirimGoster(eklendi ? 'Favorilerine eklendi ♥' : 'Favorilerinden çıkarıldı');
+  });
+
+  document.getElementById('yapildi-dugmesi').addEventListener('click', () => {
+    const eklendi = listedeDegistir(DEPO.YAPILANLAR, tarif.id);
+    durumDugmeleriniGuncelle();
+    if (eklendi) {
+      const sayi = depodanOku(DEPO.YAPILANLAR, []).length;
+      bildirimGoster(`Tebrikler! Şimdiye kadar ${sayi} tarif denedin. Seviyen: ${seviyeBilgisi(sayi).ad}`, 'basari');
+    } else {
+      bildirimGoster('İşaret kaldırıldı');
+    }
+  });
+
+  // Menüye ekle: düğme formu açar/kapatır (aria-expanded), form submit ile kaydeder
+  const menuDugmesi = document.getElementById('menuye-ekle-ac');
+  const menuFormu = document.getElementById('menuye-ekle-formu');
+  menuDugmesi.addEventListener('click', () => {
+    const acik = menuFormu.classList.toggle('gizli') === false;
+    menuDugmesi.setAttribute('aria-expanded', String(acik));
+    if (acik) document.getElementById('menu-gun').focus();
+  });
+  menuFormu.addEventListener('submit', (olay) => {
+    olay.preventDefault();
+    const gun = document.getElementById('menu-gun').value;
+    const ogun = document.getElementById('menu-ogun').value;
+    if (!GUNLER.includes(gun) || !OGUNLER.includes(ogun)) return;
+    menuyeEkle(gun, ogun, tarif.id);
+    menuFormu.classList.add('gizli');
+    menuDugmesi.setAttribute('aria-expanded', 'false');
+    bildirimGoster(`${tarif.ad}, ${gun} ${ogun.toLocaleLowerCase('tr')} öğününe eklendi.`, 'basari');
+  });
+
+  document.getElementById('yazdir-dugmesi').addEventListener('click', () => window.print());
+
+  // Kişisel not: yazmayı bırakınca (geciktirilmiş) kaydedilir
+  const notKutusu = document.getElementById('kisisel-not');
+  const notDurumu = document.getElementById('not-durumu');
+  const notuKaydet = geciktir(() => {
+    const notlar = depodanOku(DEPO.NOTLAR, {});
+    const metin = notKutusu.value.trim();
+    if (metin) {
+      notlar[tarif.id] = metin;
+    } else {
+      delete notlar[tarif.id];
+    }
+    depoyaYaz(DEPO.NOTLAR, notlar);
+    const saat = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    notDurumu.textContent = `Kaydedildi ✓ (${saat})`;
+  }, 600);
+  notKutusu.addEventListener('input', () => {
+    notDurumu.textContent = 'Yazıyorsun…';
+    notuKaydet();
+  });
+
+  // Pişirme modu
+  const pisirmeModu = document.getElementById('pisirme-modu');
+  document.getElementById('pisirme-modu-ac').addEventListener('click', pisirmeModunuAc);
+  document.getElementById('pm-kapat').addEventListener('click', () => pisirmeModu.close());
+  document.getElementById('pm-onceki').addEventListener('click', () => pisirmeModundaGit(-1));
+  document.getElementById('pm-sonraki').addEventListener('click', () => pisirmeModundaGit(1));
+  pisirmeModu.addEventListener('keydown', (olay) => {
+    if (olay.key === 'ArrowRight') pisirmeModundaGit(1);
+    if (olay.key === 'ArrowLeft') pisirmeModundaGit(-1);
+  });
+  pisirmeModu.addEventListener('close', () => {
+    if (ekranKilidi) {
+      ekranKilidi.release();
+      ekranKilidi = null;
+    }
+  });
+
+  // Favori düğmeleri: "Bunları da sevebilirsin" kartları
+  favoriDugmeleriniDinle(document.getElementById('benzer-listesi'));
+}
