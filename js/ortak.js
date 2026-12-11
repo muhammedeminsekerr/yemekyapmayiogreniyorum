@@ -26,7 +26,8 @@ const DEPO = {
   ALISVERIS_TIKLERI: 'mc-alisveris-tikleri',
   FORM_TASLAGI: 'mc-iletisim-taslagi',
   GONDERILENLER: 'mc-gonderilenler',
-  KESFET_DILI: 'mc-kesfet-dili'
+  KESFET_DILI: 'mc-kesfet-dili',
+  KESFET_CEVIRILERI: 'mc-kesfet-cevirileri'
 };
 
 const GUNLER = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];

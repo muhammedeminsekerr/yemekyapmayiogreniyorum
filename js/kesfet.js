@@ -386,6 +386,177 @@ function talimatParagraflari(yemek) {
     .filter((satir) => satir && !/^step\s*\d+$/i.test(satir));
 }
 
+/* ---------- Otomatik çeviri (hazır çevirisi olmayan tarifler) ---------- */
+// 1) Chrome'un yerleşik çevirmeni (Translator API, Chrome 138+): cihazda çalışır, sınırsızdır.
+// 2) MyMemory: anahtarsız, ücretsiz çeviri API'si (IP başına günlük ~5000 karakter).
+// 3) İkisi de olmazsa İngilizce aslı gösterilir. Yapılan çeviriler localStorage'da saklanır.
+
+const MYMEMORY_ADRESI = 'https://api.mymemory.translated.net/get';
+const SAKLANAN_CEVIRI_SINIRI = 40;
+let ceviriDenetleyicisi = null;
+
+function kayitliCeviri(id) {
+  return depodanOku(DEPO.KESFET_CEVIRILERI, {})[id] || null;
+}
+
+function ceviriyiKaydet(id, sonuc) {
+  const kayitlar = depodanOku(DEPO.KESFET_CEVIRILERI, {});
+  kayitlar[id] = { ...sonuc, zaman: Date.now() };
+  // En eski kayıtlar silinerek depo küçük tutulur
+  const fazlalar = Object.entries(kayitlar)
+    .sort((a, b) => b[1].zaman - a[1].zaman)
+    .slice(SAKLANAN_CEVIRI_SINIRI);
+  fazlalar.forEach(([eskiId]) => delete kayitlar[eskiId]);
+  depoyaYaz(DEPO.KESFET_CEVIRILERI, kayitlar);
+}
+
+/** Bir işlem belirtilen sürede bitmezse hata verir (çeviri servisleri takılı kalmasın) */
+function zamanAsimi(soz, ms, mesaj) {
+  let zamanlayici;
+  const sure = new Promise((_, reddet) => {
+    zamanlayici = setTimeout(() => reddet(new Error(mesaj)), ms);
+  });
+  return Promise.race([soz, sure]).finally(() => clearTimeout(zamanlayici));
+}
+
+let chromeDurumSozu = null;
+
+/**
+ * Chrome'un yerleşik çevirmeninin durumu: 'available', 'downloadable', 'downloading', 'unavailable' ya da 'yok'.
+ * Bazı tarayıcılarda bu sorgu hiç yanıt vermeyebildiği için 3 saniye sınırı vardır; sonuç sayfa boyunca hatırlanır.
+ */
+function chromeCevirmeniDurumu() {
+  if (!chromeDurumSozu) {
+    chromeDurumSozu = !('Translator' in self)
+      ? Promise.resolve('yok')
+      : zamanAsimi(self.Translator.availability({ sourceLanguage: 'en', targetLanguage: 'tr' }), 3000, 'yanıt yok')
+        .catch(() => 'yok');
+  }
+  return chromeDurumSozu;
+}
+
+/** Chrome çevirmenini oluşturur; model iniyorsa ilerleme gösterilir, 15 sn ilerleme olmazsa vazgeçilir */
+function chromeCevirmeniOlustur(ilerlemeGoster) {
+  return new Promise((coz, reddet) => {
+    let zamanlayici;
+    const sureyiYenile = () => {
+      clearTimeout(zamanlayici);
+      zamanlayici = setTimeout(() => reddet(new Error('Çeviri modeli yüklenemedi.')), 15000);
+    };
+    sureyiYenile();
+    self.Translator.create({
+      sourceLanguage: 'en',
+      targetLanguage: 'tr',
+      monitor(izleyici) {
+        izleyici.addEventListener('downloadprogress', (olay) => {
+          sureyiYenile();
+          ilerlemeGoster(`Chrome çeviri modeli indiriliyor… %${Math.round(olay.loaded * 100)}`);
+        });
+      }
+    }).then(coz, reddet).finally(() => clearTimeout(zamanlayici));
+  });
+}
+
+/** MyMemory'nin döndürdüğü &#39; gibi HTML varlıklarını düz metne çevirir (innerHTML kullanmadan) */
+function varliklariCoz(metin) {
+  return metin
+    .replace(/&#(\d+);/g, (_, kod) => String.fromCharCode(Number(kod)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
+/** MyMemory istek başına en fazla 500 bayt kabul eder; metin cümle sınırlarından bölünür */
+function parcalaraBol(metin, sinir = 450) {
+  const parcalar = [];
+  let parca = '';
+  const ekle = (eklenecek) => {
+    if (parca && (parca + eklenecek).length > sinir) {
+      parcalar.push(parca.trim());
+      parca = '';
+    }
+    parca += eklenecek;
+  };
+  for (const cumle of metin.match(/[^.!?]+[.!?]*\s*/g) || [metin]) {
+    if (cumle.length <= sinir) ekle(cumle);
+    else cumle.split(/(?<=\s)/).forEach(ekle); // çok uzun cümle kelimelerden bölünür
+  }
+  if (parca.trim()) parcalar.push(parca.trim());
+  return parcalar;
+}
+
+async function mymemoryIleCevir(metin, sinyal) {
+  const adres = `${MYMEMORY_ADRESI}?q=${encodeURIComponent(metin)}&langpair=en|tr`;
+  const yanit = await zamanAsimi(fetch(adres, { signal: sinyal }), 15000, 'Çeviri servisi zamanında yanıt vermedi.');
+  if (yanit.status === 429) throw new Error('Ücretsiz çeviri servisinin günlük sınırı doldu, biraz sonra tekrar dene.');
+  if (!yanit.ok) throw new Error(`Çeviri servisi ${yanit.status} hatası döndürdü.`);
+  const veri = await yanit.json();
+  const sonuc = veri.responseData && veri.responseData.translatedText;
+  if (Number(veri.responseStatus) !== 200 || !sonuc || /MYMEMORY WARNING/i.test(sonuc)) {
+    throw new Error(veri.quotaFinished || /MYMEMORY WARNING/i.test(sonuc || '')
+      ? 'Ücretsiz çeviri servisinin günlük kotası doldu.'
+      : 'Çeviri servisi yanıt vermedi.');
+  }
+  return varliklariCoz(sonuc);
+}
+
+/** Paragrafları sırayla çevirir; her paragraf gerekirse parçalara bölünür */
+async function talimatiCevir(paragraflar, sinyal, ilerlemeGoster) {
+  const chromeDurumu = await chromeCevirmeniDurumu();
+  if (chromeDurumu !== 'yok' && chromeDurumu !== 'unavailable') {
+    try {
+      const cevirmen = await chromeCevirmeniOlustur(ilerlemeGoster);
+      chromeDurumSozu = Promise.resolve('available');
+      ilerlemeGoster('Chrome çevirmeniyle çevriliyor…');
+      const sonuc = [];
+      for (const paragraf of paragraflar) {
+        sonuc.push(await zamanAsimi(cevirmen.translate(paragraf), 20000, 'Chrome çevirmeni yanıt vermedi.'));
+      }
+      return { kaynak: 'Chrome çevirmeni', paragraflar: sonuc };
+    } catch (hata) {
+      // Bu oturumda Chrome çevirmeni tekrar denenmez; doğrudan MyMemory'ye geçilir
+      chromeDurumSozu = Promise.resolve('yok');
+      console.info('Chrome çevirmeni kullanılamadı, MyMemory deneniyor:', hata.message);
+    }
+  }
+  ilerlemeGoster('MyMemory çeviri servisiyle çevriliyor…');
+  const sonuc = [];
+  for (const paragraf of paragraflar) {
+    const parcalar = await Promise.all(parcalaraBol(paragraf).map((parca) => mymemoryIleCevir(parca, sinyal)));
+    sonuc.push(parcalar.join(' '));
+  }
+  return { kaynak: 'MyMemory', paragraflar: sonuc };
+}
+
+/** Açık tarifin yapılışını çevirir; bitince Türkçe sekme yeniden çizilir */
+async function talimatCevirisiniBaslat() {
+  const yemek = acikYemek;
+  const kap = document.querySelector('#api-detay-dil .api-detay__talimat');
+  const not = document.querySelector('#api-detay-dil [data-talimat-notu]');
+  if (!yemek || !kap || !not) return;
+
+  if (ceviriDenetleyicisi) ceviriDenetleyicisi.abort();
+  ceviriDenetleyicisi = new AbortController();
+  not.textContent = 'Otomatik çeviri yapılıyor…';
+  durumGoster(kap, 'yukleniyor', 'Yapılış Türkçeye çevriliyor…');
+
+  try {
+    const sonuc = await talimatiCevir(talimatParagraflari(yemek), ceviriDenetleyicisi.signal, (mesaj) => {
+      if (not.isConnected) not.textContent = mesaj;
+    });
+    ceviriyiKaydet(yemek.idMeal, sonuc);
+    if (acikYemek === yemek && detayDili === 'tr') dilIceriginiCiz();
+  } catch (hata) {
+    if (hata.name === 'AbortError' || !kap.isConnected) return; // pencere kapandı ya da başka tarif açıldı
+    kap.replaceChildren(...talimatParagraflari(yemek).map((satir) => ogeOlustur('p', { lang: 'en', metin: satir })));
+    not.replaceChildren(
+      `Otomatik çeviri yapılamadı: ${hata.message} Şimdilik İngilizce aslı gösteriliyor. `,
+      ogeOlustur('button', { type: 'button', sinif: 'dugme dugme--sade dugme--kucuk', veri: { cevir: 'evet' }, metin: 'Tekrar dene' }));
+  }
+}
+
 function ingilizceIcerik(yemek) {
   const liste = ogeOlustur('ul', { sinif: 'api-malzemeler' },
     malzemeleriAyikla(yemek).map(({ malzeme, olcu }) => ogeOlustur('li', { metin: `${olcu} ${malzeme}`.trim() })));
@@ -411,9 +582,16 @@ function turkceIcerik(yemek) {
   if (hazirCeviri) {
     hazirCeviri.forEach((satir) => talimat.append(ogeOlustur('p', { metin: satir })));
     not = 'Yapılış adımları Mutfak Çırağı için Türkçeye çevrildi. Aslını görmek için "English" sekmesine geç.';
+  } else if (kayitliCeviri(yemek.idMeal)) {
+    const kayit = kayitliCeviri(yemek.idMeal);
+    kayit.paragraflar.forEach((satir) => talimat.append(ogeOlustur('p', { metin: satir })));
+    not = `Bu metin ${kayit.kaynak} ile otomatik çevrildi; küçük hatalar olabilir. Aslı "English" sekmesinde.`;
   } else {
     talimatParagraflari(yemek).forEach((satir) => talimat.append(ogeOlustur('p', { lang: 'en', metin: satir })));
-    not = 'Bu tarifin yapılışı henüz Türkçeye çevrilmedi; şimdilik İngilizce aslı gösteriliyor.';
+    not = [
+      'Bu tarifin yapılışının hazır Türkçe çevirisi yok; aşağıda İngilizce aslı var. ',
+      ogeOlustur('button', { type: 'button', sinif: 'dugme dugme--kucuk', veri: { cevir: 'evet' }, metin: 'Türkçeye çevir (otomatik)' })
+    ];
   }
 
   return [
@@ -421,7 +599,7 @@ function turkceIcerik(yemek) {
     liste,
     ogeOlustur('p', { sinif: 'api-ceviri-notu', metin: 'Ölçüler: 1 cup ≈ 240 ml (bizim su bardağımız ≈ 200 ml), tbsp = yemek kaşığı, tsp = çay kaşığı.' }),
     ogeOlustur('h3', { metin: 'Yapılışı' }),
-    ogeOlustur('p', { sinif: 'api-ceviri-notu', metin: not }),
+    ogeOlustur('p', { sinif: 'api-ceviri-notu', veri: { talimatNotu: 'evet' } }, not),
     talimat
   ];
 }
@@ -435,6 +613,17 @@ function dilIceriginiCiz() {
   });
   kap.lang = detayDili;
   kap.replaceChildren(...(detayDili === 'en' ? ingilizceIcerik(acikYemek) : turkceIcerik(acikYemek)));
+  otomatikCeviriyiDene();
+}
+
+/** Chrome'un çevirmeni cihazda hazırsa (indirme gerekmiyorsa) çeviri kendiliğinden başlar */
+async function otomatikCeviriyiDene() {
+  if (!ceviriBekleniyorMu()) return;
+  if ((await chromeCevirmeniDurumu()) === 'available' && ceviriBekleniyorMu()) talimatCevirisiniBaslat();
+}
+
+function ceviriBekleniyorMu() {
+  return detayDili === 'tr' && Boolean(document.querySelector('#api-detay-dil [data-talimat-notu] [data-cevir]'));
 }
 
 /** API'den gelen tarif verisini güvenli şekilde (textContent) ekrana yazar */
@@ -524,6 +713,10 @@ function olaylariBagla() {
 
   // Türkçe / English sekmesi (olay delegasyonu; içerik her tarifte yeniden çizilir)
   document.getElementById('api-detay-icerik').addEventListener('click', (olay) => {
+    if (olay.target.closest('[data-cevir]')) {
+      talimatCevirisiniBaslat();
+      return;
+    }
     const dugme = olay.target.closest('[data-dil]');
     if (!dugme || dugme.dataset.dil === detayDili) return;
     detayDili = dugme.dataset.dil;
@@ -533,6 +726,10 @@ function olaylariBagla() {
 
   const pencere = document.getElementById('api-detay');
   document.getElementById('api-detay-kapat').addEventListener('click', () => pencere.close());
+  // Pencere kapanınca süren çeviri istekleri iptal edilir (kota boşa harcanmasın)
+  pencere.addEventListener('close', () => {
+    if (ceviriDenetleyicisi) ceviriDenetleyicisi.abort();
+  });
   // Pencerenin dışındaki karanlık alana tıklanınca kapanır
   pencere.addEventListener('click', (olay) => {
     if (olay.target === pencere) pencere.close();
