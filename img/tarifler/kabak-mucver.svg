@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" role="img" aria-label="Kabak Mücveri kapak görseli">
+<defs><linearGradient id="z" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f0e5"/><stop offset="1" stop-color="#bcdcc4"/></linearGradient>
+<pattern id="n" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#2f6b3d" opacity=".07"/></pattern></defs>
+<rect width="700" height="700" fill="url(#z)"/><rect width="700" height="700" fill="url(#n)"/>
+<g transform="translate(0 -20)"><ellipse cx="290" cy="240" rx="38" ry="18" fill="#5c9c6b" transform="rotate(-35 290 240)"/><ellipse cx="350" cy="222" rx="38" ry="18" fill="#3f7d4e" transform="rotate(0 350 222)"/><ellipse cx="410" cy="240" rx="38" ry="18" fill="#5c9c6b" transform="rotate(35 410 240)"/><ellipse cx="320" cy="262" rx="38" ry="18" fill="#7cb889" transform="rotate(-15 320 262)"/><ellipse cx="380" cy="262" rx="38" ry="18" fill="#7cb889" transform="rotate(15 380 262)"/><circle cx="300" cy="258" r="14" fill="#c2410c"/><circle cx="395" cy="250" r="12" fill="#c2410c"/>
+<path d="M200 275h300a150 125 0 0 1-300 0z" fill="#2f6b3d"/><rect x="185" y="262" width="330" height="22" rx="11" fill="#2f6b3d"/></g>
+<text x="350" y="500" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="700" fill="#2f6b3d">Kabak Mücveri</text>
+<text x="350" y="563" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="20" letter-spacing="3" fill="#2f6b3d" opacity=".7">SALATA &amp; MEZE</text>
+</svg>

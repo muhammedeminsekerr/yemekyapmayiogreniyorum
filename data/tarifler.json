@@ -7997,6 +7997,906 @@
    }
   },
   {
+   "id": "mercimek-koftesi",
+   "ad": "Mercimek Köftesi",
+   "kategori": "Salata & Meze",
+   "zorluk": 1,
+   "hazirlik": 30,
+   "pisirme": 20,
+   "porsiyon": 6,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "kırmızı mercimek"
+    },
+    {
+     "miktar": 2.5,
+     "birim": "su bardağı",
+     "ad": "su"
+    },
+    {
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad": "köftelik (ince) bulgur"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "biber salçası"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "kimyon"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "pul biber"
+    },
+    {
+     "miktar": 4,
+     "birim": "dal",
+     "ad": "yeşil soğan"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad": "maydanoz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad": "limon"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "marul (servis için)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Mercimeği yıka ve suyla birlikte tencereye al; suyunu çekip dağılana kadar 15 dakika pişir.",
+     "sure": 15
+    },
+    {
+     "metin": "Ocaktan al, bulguru ekle, karıştır ve kapağını kapat.",
+     "sure": 0
+    },
+    {
+     "metin": "20 dakika demlendir; bulgur mercimeğin sıcaklığı ve nemiyle yumuşar.",
+     "sure": 20
+    },
+    {
+     "metin": "Bu arada zeytinyağında ince doğranmış soğanı 3 dakika kavur, salçaları ekleyip 1 dakika çevir.",
+     "sure": 4
+    },
+    {
+     "metin": "Kavrulan soğanı, baharatları ve tuzu bulgurlu karışıma ekle; 5 dakika iyice yoğur.",
+     "sure": 0
+    },
+    {
+     "metin": "Kıyılmış yeşil soğan, maydanoz ve limon suyunu ekleyip karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Avucunda sıkarak parmak izli köfteler şekillendir ve marul yapraklarıyla servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Karışım ele yapışırsa ellerini ıslat."
+   ],
+   "hatalar": [
+    "Pilavlık (iri) bulgur kullanmak. Demlenmez ve köfteler dağılır; ince köftelik bulgur kullan."
+   ],
+   "ozet": "Kırmızı mercimek ve ince bulgurla, ocakta pişip elde şekillenen; marul yaprağında servis.",
+   "ogren": "Bulguru sıcak mercimekle demleme ve yoğurarak şekil verme.",
+   "ana": [
+    "mercimek",
+    "bulgur",
+    "soğan",
+    "salça",
+    "yeşil soğan",
+    "maydanoz"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Geniş kâse"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/mercimek-koftesi.svg",
+    "buyuk": "img/tarifler/mercimek-koftesi.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "kisir",
+   "ad": "Kısır",
+   "kategori": "Salata & Meze",
+   "zorluk": 1,
+   "hazirlik": 25,
+   "pisirme": 0,
+   "porsiyon": 6,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "köftelik (ince) bulgur"
+    },
+    {
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad": "kaynar su"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "biber salçası"
+    },
+    {
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "nar ekşisi"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad": "limon"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "pul biber"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "kuru nane"
+    },
+    {
+     "miktar": 5,
+     "birim": "dal",
+     "ad": "yeşil soğan"
+    },
+    {
+     "miktar": 1,
+     "birim": "demet",
+     "ad": "maydanoz"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "domates"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Bulguru geniş kâseye al, kaynar suyu dök ve üstünü kapatıp 15 dakika beklet.",
+     "sure": 15
+    },
+    {
+     "metin": "Salçaları ve zeytinyağını ekleyip ellerinle 3-4 dakika yoğur; bulgur salçanın rengini almalı.",
+     "sure": 0
+    },
+    {
+     "metin": "Nar ekşisi, limon suyu, tuz ve baharatları ekleyip karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Yeşil soğanı, maydanozu ve domatesleri çok ince doğrayıp ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Harmanla ve tatların oturması için 10 dakika beklet; marul yapraklarıyla servis et.",
+     "sure": 10
+    }
+   ],
+   "ipuclari": [
+    "Domatesin çekirdeklerini çıkarırsan kısır sulanmaz."
+   ],
+   "hatalar": [
+    "Bulgura çok su dökmek. Lapa olur; su bulgurun bir parmak altında kalmalı."
+   ],
+   "ozet": "Nar ekşili, bol yeşillikli bulgur salatası; günlerin ve misafir sofralarının vazgeçilmezi.",
+   "ogren": "Bulguru pişirmeden sıcak suyla şişirme ve salçayla yoğurma.",
+   "ana": [
+    "bulgur",
+    "salça",
+    "nar ekşisi",
+    "yeşil soğan",
+    "maydanoz",
+    "domates"
+   ],
+   "ekipman": [
+    "Geniş kâse"
+   ],
+   "gorselNotu": "Fotoğraf, kısıra benzeyen bir kuskus salatasına aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/kisir-k.webp",
+    "buyuk": "img/tarifler/kisir-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Aubergine couscous salad"
+   }
+  },
+  {
+   "id": "patlican-salatasi",
+   "ad": "Közlenmiş Patlıcan Salatası",
+   "kategori": "Salata & Meze",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 25,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "patlıcan"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "sivri biber"
+    },
+    {
+     "miktar": 2,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "limon suyu"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 3,
+     "birim": "dal",
+     "ad": "maydanoz"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Patlıcanları çatalla birkaç yerinden del; közlenirken patlamazlar.",
+     "sure": 0
+    },
+    {
+     "metin": "Ocağın teli veya doğrudan alevi üzerinde, maşayla çevirerek kabukları kararıp içleri yumuşayana kadar 15-20 dakika közle. Fırın kullanacaksan 220 °C'de 35-40 dakika pişir.",
+     "sure": 20
+    },
+    {
+     "metin": "Közlenen patlıcanları bir kaba alıp üstünü kapat; 5 dakika buharda kalan kabuklar kolay soyulur.",
+     "sure": 5
+    },
+    {
+     "metin": "Kabuklarını soy ve sap kısımlarını çıkar; patlıcanları bıçakla doğra.",
+     "sure": 0
+    },
+    {
+     "metin": "Ezilmiş sarımsak, zeytinyağı, limon suyu, tuz ve közlenmiş biberle karıştır; maydanozla süsle.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Limon suyu patlıcanın kararmasını önler."
+   ],
+   "hatalar": [
+    "Közlenmiş patlıcanı suyun altında soymak. İs kokusu gider; tahta kaşıkla kabuğundan ayır.",
+    "Ocakta közlerken başından ayrılmak. Açık alevle çalışırken tezgâhı boş tut ve ocağı gözetimsiz bırakma."
+   ],
+   "ozet": "Közlenmiş patlıcan, sarımsak ve zeytinyağı; is kokulu, hafif ve sade bir meze.",
+   "ogren": "Patlıcanı ocakta veya fırında közleme ve kabuğunu soyma.",
+   "ana": [
+    "patlıcan",
+    "sarımsak",
+    "zeytinyağı",
+    "limon",
+    "biber"
+   ],
+   "ekipman": [
+    "Ocak (veya fırın)",
+    "Maşa",
+    "Kâse"
+   ],
+   "gorselNotu": "Fotoğraf, benzer bir közlenmiş patlıcan ezmesine aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/patlican-salatasi-k.webp",
+    "buyuk": "img/tarifler/patlican-salatasi-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Smoked aubergine purée"
+   }
+  },
+  {
+   "id": "falafel",
+   "ad": "Falafel",
+   "kategori": "Salata & Meze",
+   "zorluk": 2,
+   "hazirlik": 20,
+   "pisirme": 15,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad": "kuru nohut"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 3,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 1,
+     "birim": "demet",
+     "ad": "maydanoz"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 2,
+     "birim": "çay kaşığı",
+     "ad": "kimyon"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "kişniş tohumu (toz)"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "kabartma tozu"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "un"
+    },
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "sıvı yağ (kızartmak için)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Nohutları bir gece önceden bol suda ıslat; ertesi gün süz. Haşlamadan, çiğ olarak kullanılacak.",
+     "sure": 0
+    },
+    {
+     "metin": "Nohut, soğan, sarımsak ve maydanozu mutfak robotunda iri kum kıvamına gelene kadar çek; püre olmamalı.",
+     "sure": 0
+    },
+    {
+     "metin": "Tuz, baharatlar, kabartma tozu ve unu ekleyip karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Karışımı 20 dakika buzdolabında dinlendir.",
+     "sure": 20
+    },
+    {
+     "metin": "Ceviz büyüklüğünde parçalar alıp hafifçe bastırarak şekil ver.",
+     "sure": 0
+    },
+    {
+     "metin": "Yağı 175 °C'ye ısıt (atılan küçük bir parça hemen yüzeye çıkmalı). Falafelleri parça parça, koyu altın rengi olana kadar 3-4 dakika kızart.",
+     "sure": 4
+    },
+    {
+     "metin": "Kâğıt havluda süzdürüp tahin soslu salata ya da lavaşla servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Fırında yapmak istersen yağlanmış tepside 200 °C'de, yarısında çevirerek 25 dakika pişir."
+   ],
+   "hatalar": [
+    "Haşlanmış veya konserve nohut kullanmak. Hamur yumuşar ve kızgın yağda dağılır.",
+    "Kızgın yağın başından ayrılmak. Yağ ısınırken ocağı asla gözetimsiz bırakma."
+   ],
+   "porsiyonNotu": "yaklaşık 20 adet",
+   "ozet": "Bir gece ıslatılmış nohut ve yeşilliklerle; dışı çıtır, içi yeşil Orta Doğu köftesi.",
+   "ogren": "Haşlanmamış nohutla hamur yapma ve derin yağda kızartma.",
+   "ana": [
+    "nohut",
+    "soğan",
+    "sarımsak",
+    "maydanoz",
+    "kimyon"
+   ],
+   "ekipman": [
+    "Mutfak robotu",
+    "Tencere veya derin tava",
+    "Kevgir"
+   ],
+   "onemli": "Kuru nohudu bir gece önceden suda ıslatman gerekir; konserve nohutla falafel dağılır.",
+   "gorsel": {
+    "kucuk": "img/tarifler/falafel-k.webp",
+    "buyuk": "img/tarifler/falafel-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Falafel"
+   }
+  },
+  {
+   "id": "makarna-salatasi",
+   "ad": "Makarna Salatası",
+   "kategori": "Salata & Meze",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 10,
+   "porsiyon": 6,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 250,
+     "birim": "gram",
+     "ad": "burgu makarna"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "konserve mısır"
+    },
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "kornişon turşu"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "havuç (rendelenmiş)"
+    },
+    {
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad": "yoğurt"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "mayonez"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 3,
+     "birim": "dal",
+     "ad": "dereotu"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Makarnayı bol tuzlu suda tam kıvamında haşla ve süz.",
+     "sure": 10
+    },
+    {
+     "metin": "Soğuk sudan geçirip iyice süzdür; makarna salata için soğuk olmalı.",
+     "sure": 0
+    },
+    {
+     "metin": "Turşuları küçük doğra, havucu rendele, dereotunu kıy.",
+     "sure": 0
+    },
+    {
+     "metin": "Yoğurt, mayonez ve tuzu karıştırıp sosu hazırla.",
+     "sure": 0
+    },
+    {
+     "metin": "Bütün malzemeleri sosla harmanla ve buzdolabında en az 30 dakika dinlendir.",
+     "sure": 30
+    }
+   ],
+   "ipuclari": [
+    "Yoğurtsuz, sadece zeytinyağı ve limonla daha hafif bir versiyon da yapabilirsin."
+   ],
+   "hatalar": [
+    "Makarnayı fazla haşlamak. Salatada ezilir; paketteki süreden 1 dakika az haşla."
+   ],
+   "ozet": "Burgu makarna, mısır, turşu ve yoğurtlu sosla; altın günlerinin ve piknik sepetlerinin yıldızı.",
+   "ogren": "Makarnayı salata için haşlayıp soğutma.",
+   "ana": [
+    "makarna",
+    "mısır",
+    "turşu",
+    "yoğurt",
+    "mayonez"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Süzgeç",
+    "Geniş kâse"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/makarna-salatasi-k.webp",
+    "buyuk": "img/tarifler/makarna-salatasi-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Mediterranean Pasta Salad"
+   }
+  },
+  {
+   "id": "ton-balikli-salata",
+   "ad": "Ton Balıklı Salata",
+   "kategori": "Salata & Meze",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 10,
+   "porsiyon": 2,
+   "vejetaryen": false,
+   "malzemeler": [
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "konserve ton balığı (160 g)"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "küçük patates"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad": "marul"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "domates"
+    },
+    {
+     "miktar": 8,
+     "birim": "adet",
+     "ad": "siyah zeytin"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad": "kırmızı soğan"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "limon suyu"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Patatesleri küp doğrayıp haşla; yumurtaları da 9-10 dakika haşlayıp soğuk suya al.",
+     "sure": 10
+    },
+    {
+     "metin": "Marulu yıka ve doğra; domatesi ve soğanı dilimle.",
+     "sure": 0
+    },
+    {
+     "metin": "Zeytinyağı, limon suyu ve tuzu çırparak sosu hazırla.",
+     "sure": 0
+    },
+    {
+     "metin": "Kâseye marul, patates, domates, soğan ve zeytinleri koy.",
+     "sure": 0
+    },
+    {
+     "metin": "Ton balığının yağını süz ve salatanın üstüne yerleştir; dörde böldüğün yumurtaları ekle ve sosu gezdir.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Haşlanmış yeşil fasulye eklersen salata daha da doyurucu olur."
+   ],
+   "hatalar": [
+    "Sosu çok erken eklemek. Marul solar; servis etmeden hemen önce sosla."
+   ],
+   "ozet": "Ton balığı, haşlanmış yumurta, patates ve yeşilliklerle tek başına doyurucu bir salata.",
+   "ogren": "Ana yemek yerine geçen dengeli salata kurma.",
+   "ana": [
+    "ton balığı",
+    "yumurta",
+    "patates",
+    "marul",
+    "domates",
+    "zeytin"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Geniş kâse"
+   ],
+   "gorselNotu": "Fotoğraf, benzer bir Fransız ton balıklı salatası olan Nicoise'a aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/ton-balikli-salata-k.webp",
+    "buyuk": "img/tarifler/ton-balikli-salata-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Tuna Nicoise"
+   }
+  },
+  {
+   "id": "yesil-salata",
+   "ad": "Yoğurt Soslu Yeşil Salata",
+   "kategori": "Salata & Meze",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 0,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "marul"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "salatalık"
+    },
+    {
+     "miktar": 4,
+     "birim": "dal",
+     "ad": "yeşil soğan"
+    },
+    {
+     "miktar": 4,
+     "birim": "dal",
+     "ad": "dereotu"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "yoğurt"
+    },
+    {
+     "miktar": 1,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Marulu yaprak yaprak yıka ve salata kurutucuda ya da temiz bezde iyice kurula.",
+     "sure": 0
+    },
+    {
+     "metin": "Marulu elinle ya da bıçakla doğra; salatalığı yarım ay, yeşil soğanı ve dereotunu ince doğra.",
+     "sure": 0
+    },
+    {
+     "metin": "Yoğurdu ezilmiş sarımsak, zeytinyağı ve tuzla çırp.",
+     "sure": 0
+    },
+    {
+     "metin": "Yeşillikleri sosla servis etmeden hemen önce harmanla.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Islak yeşillik sosu tutmaz ve salatayı sulandırır; kurulamak önemlidir."
+   ],
+   "hatalar": [
+    "Salatayı saatler önce soslamak. Yapraklar solar ve su salar."
+   ],
+   "ozet": "Marul, salatalık ve yeşilliklere sarımsaklı yoğurt sosu; her yemeğin yanına ferah bir eşlikçi.",
+   "ogren": "Yeşillikleri yıkayıp kurutma ve sos hazırlama.",
+   "ana": [
+    "marul",
+    "salatalık",
+    "yeşil soğan",
+    "dereotu",
+    "yoğurt"
+   ],
+   "ekipman": [
+    "Salata kurutucu veya temiz bez",
+    "Kâse"
+   ],
+   "gorselNotu": "Fotoğraf, benzer bir Bulgar usulü yeşil salataya aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/yesil-salata-k.webp",
+    "buyuk": "img/tarifler/yesil-salata-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Bulgarian Green Salad"
+   }
+  },
+  {
+   "id": "kabak-mucver",
+   "ad": "Kabak Mücveri",
+   "kategori": "Salata & Meze",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 15,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "kabak"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 5,
+     "birim": "yemek kaşığı",
+     "ad": "un"
+    },
+    {
+     "miktar": 100,
+     "birim": "gram",
+     "ad": "beyaz peynir"
+    },
+    {
+     "miktar": 3,
+     "birim": "dal",
+     "ad": "yeşil soğan"
+    },
+    {
+     "miktar": 4,
+     "birim": "dal",
+     "ad": "dereotu"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    },
+    {
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Kabakları rendele, biraz tuz serp ve 10 dakika beklet.",
+     "sure": 0
+    },
+    {
+     "metin": "Kabakları avucunla ya da bir tülbentle iyice sık; suyunu tamamen çıkar.",
+     "sure": 0
+    },
+    {
+     "metin": "Kabağa yumurta, un, ezilmiş peynir, kıyılmış yeşillikler ve karabiberi ekleyip karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Tavada yağı orta ateşte ısıt; harçtan birer yemek kaşığı alıp tavaya bırak ve hafifçe yassılt.",
+     "sure": 0
+    },
+    {
+     "metin": "Her yüzünü altın rengi olana kadar 2-3 dakika kızart; kâğıt havluda süzdür.",
+     "sure": 3
+    },
+    {
+     "metin": "Sarımsaklı yoğurtla servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Fırında da yapabilirsin: kalıba dök, 190 °C'de 30 dakika pişir."
+   ],
+   "hatalar": [
+    "Kabakların suyunu sıkmamak. Harç sulu olur ve mücverler tavada dağılır."
+   ],
+   "porsiyonNotu": "yaklaşık 12 adet",
+   "ozet": "Rendelenmiş kabak, peynir ve dereotuyla tavada kızaran yumuşacık mücver.",
+   "ogren": "Sebzenin suyunu sıkarak dağılmayan harç hazırlama.",
+   "ana": [
+    "kabak",
+    "yumurta",
+    "un",
+    "peynir",
+    "dereotu"
+   ],
+   "ekipman": [
+    "Rende",
+    "Tava",
+    "Kâse"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/kabak-mucver.svg",
+    "buyuk": "img/tarifler/kabak-mucver.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
    "id": "patates-puresi",
    "ad": "Patates Püresi",
    "kategori": "Garnitür",
