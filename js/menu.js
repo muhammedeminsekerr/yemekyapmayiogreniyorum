@@ -10,7 +10,7 @@ let tarifHaritasi = new Map();
 let olaylarBaglandi = false;
 
 // Alışveriş listesine yazılmayacak malzemeler
-const SU_DESENI = /^(sıcak |soğuk |buzlu )?su$/;
+const SU_DESENI = /^(sıcak |soğuk |buzlu |kaynar |ılık )?su$/;
 // Genelde evde bulunan baharatlar ayrı bir satırda gösterilir
 const DOLAP_MALZEMELERI = new Set([
   'tuz', 'karabiber', 'pul biber', 'kimyon', 'kekik', 'toz kırmızı biber', 'sumak',

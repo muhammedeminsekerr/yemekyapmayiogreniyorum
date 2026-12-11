@@ -134,6 +134,11 @@ function ogeOlustur(etiket, ozellikler = {}, ...cocuklar) {
   return oge;
 }
 
+/** Fotoğrafı olmayan tariflerde kapak görseli kullanılır; alt metin buna göre yazılır. */
+function gorselAltMetni(tarif) {
+  return tarif.gorsel.kapak ? `${tarif.ad} kapak görseli` : `${tarif.ad} fotoğrafı`;
+}
+
 /** Görsel yüklenemezse yer tutucu görsel gösterilir. */
 function gorselHatasiniYakala(gorsel) {
   gorsel.addEventListener('error', () => {
@@ -267,7 +272,7 @@ function bildirimGoster(mesaj, tur = 'bilgi') {
 function tarifKartiOlustur(tarif, eslesme = null) {
   const gorsel = ogeOlustur('img', {
     src: tarif.gorsel.kucuk,
-    alt: `${tarif.ad} fotoğrafı`,
+    alt: gorselAltMetni(tarif),
     width: 400,
     height: 400,
     loading: 'lazy',

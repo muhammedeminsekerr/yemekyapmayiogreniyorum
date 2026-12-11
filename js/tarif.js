@@ -59,9 +59,12 @@ function tarifiCiz(tumTarifler) {
   gorsel.src = tarif.gorsel.buyuk;
   gorsel.srcset = `${tarif.gorsel.kucuk} 400w, ${tarif.gorsel.buyuk} 700w`;
   gorsel.sizes = '(min-width: 1024px) 420px, 100vw';
-  gorsel.alt = `${tarif.ad} – servis edilmiş hali`;
+  gorsel.alt = tarif.gorsel.kapak ? `${tarif.ad} kapak görseli` : `${tarif.ad} – servis edilmiş hali`;
 
-  let kaynak = `Fotoğraf: ${tarif.gorsel.kaynak} (“${tarif.gorsel.orijinalAd}”)`;
+  // Fotoğrafı henüz olmayan tariflerde kapak görseli gösterilir
+  let kaynak = tarif.gorsel.kapak
+    ? 'Bu tarifin fotoğrafı henüz eklenmedi; görsel bir kapak çizimidir.'
+    : `Fotoğraf: ${tarif.gorsel.kaynak} (“${tarif.gorsel.orijinalAd}”)`;
   if (tarif.gorselNotu) kaynak += ` · ${tarif.gorselNotu}`;
   document.getElementById('gorsel-kaynak').textContent = kaynak;
 

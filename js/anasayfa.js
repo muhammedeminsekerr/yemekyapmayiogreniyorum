@@ -134,7 +134,7 @@ function oneriyiHazirla(tarifler) {
     const secilen = adaylar[Math.floor(Math.random() * adaylar.length)];
     sonOnerilenId = secilen.id;
 
-    const gorsel = ogeOlustur('img', { src: secilen.gorsel.kucuk, alt: `${secilen.ad} fotoğrafı`, width: 150, height: 150 });
+    const gorsel = ogeOlustur('img', { src: secilen.gorsel.kucuk, alt: gorselAltMetni(secilen), width: 150, height: 150 });
     gorselHatasiniYakala(gorsel);
     const kart = ogeOlustur('div', { sinif: 'oneri-karti' },
       gorsel,
