@@ -12,18 +12,314 @@
 
 Mutfak Çırağı, yemek yapmayı yeni öğrenenler için hazırlanmış bir tarif ve menü planlama sitesidir. Sitede 50 kolay tarif var. Her tarifte adım adım anlatım, adımlara özel pişirme zamanlayıcısı, porsiyon hesaplayıcı, püf noktaları ve sık yapılan hatalar bulunur. Kullanıcı haftalık menüsünü planlayabilir; alışveriş listesi kişi sayısına göre otomatik hesaplanır. Favoriler, denenen tarifler, kişisel notlar ve menü tarayıcıda (localStorage) saklanır.
 
-## Sayfalar
+## Sitede neler var?
 
-| Sayfa | Dosya | Açıklama |
-|---|---|---|
-| Ana Sayfa | `index.html` | Kategoriler, yeni başlayanlar için 8 tarif, "Bugün ne pişirsem?" rastgele öneri, ilerleme çubuğu (kaç tarif denendi), son bakılan tarifler |
-| Tarifler | `tarifler.html` | 50 tarifte arama, kategori/zorluk/süre filtresi, sıralama, favoriler, vejetaryen filtresi ve **"Elimde ne var?"** malzeme eşleştirme |
-| Tarif detayı | `tarif.html?id=...` | Her yemeğin kendi adresi vardır (ör. `tarif.html?id=pirinc-pilavi`). Porsiyon hesaplayıcı, işaretlenebilir malzeme listesi, adım zamanlayıcıları, tam ekran **pişirme modu**, favori / yaptım / menüye ekle, kişisel notlar, yazdırma |
-| Haftalık Menü | `menu.html` | 7 gün × 3 öğün plan, açılır liste ya da **sürükle-bırak** ile seçim, rastgele doldurma, otomatik **alışveriş listesi** (kopyala/yazdır) |
-| Dünya Mutfağı | `kesfet.html` | TheMealDB herkese açık API'sinden canlı tarif arama, kategori ve ülke filtresi, rastgele tarif, detay penceresi |
-| Mutfak Rehberi | `rehber.html` | Ölçü çevirici (su bardağı → gram), `data/sozluk.json`'dan aranabilir mutfak sözlüğü, fırın sıcaklıkları, mutfak güvenliği, sık sorulanlar |
-| İletişim | `iletisim.html` | JavaScript ile doğrulanan form, alan yanında hata mesajları, otomatik taslak kaydı, başarılı gönderim bildirimi |
-| 404 | `404.html` | GitHub Pages'in otomatik kullandığı "sayfa bulunamadı" sayfası |
+### Ana Sayfa (`index.html`)
+- **Giriş:** "Mutfakta yeni misin? 50 kolay tarifle başla." başlığı, tariflere ve menü planlayıcıya giden düğmeler, üç yemek fotoğrafından oluşan bir kolaj ve kısa bir özet (tarif sayısı, kategori sayısı, denenen tarif sayısı).
+- **Bugün ne pişirsem?:** Düğmeye basınca rastgele bir tarif önerilir. "Sadece çok kolay tarifler" ve "Henüz denemediklerim" seçenekleri vardır; aynı tarif art arda önerilmez.
+- **Mutfak yolculuğun:** Denenen tarif sayısına göre dolan bir ilerleme çubuğu ve seviye adı (Çırak adayı → Mutfak çırağı → Kalfa adayı → Mutfak kalfası → Usta yolunda → Mutfak ustası).
+- **Kategoriler:** 7 kategori ve her birindeki tarif sayısı. Tıklanınca tarifler sayfası o kategoriyle açılır.
+- **Buradan başla:** Her kategoriden en kısa sürede pişen "çok kolay" tariflerden seçilmiş 8 tarif.
+- **Son baktıkların:** En son açılan 3 tarif.
+
+### Tarifler (`tarifler.html`)
+- 50 tarifin kart listesi. Her kartta fotoğraf, kategori, kısa açıklama, toplam süre, zorluk, kişi sayısı ve favori düğmesi var; denenen tariflerde "✓ Yaptın" rozeti çıkar.
+- **Arama:** Tarif adında, açıklamasında ve malzemelerinde arar. Türkçe karakter yazmadan da bulur ("corba" → "Çorba").
+- **Filtreler:** Kategori, zorluk, en fazla süre (kaydırıcı), sadece favoriler, vejetaryen, henüz denenmemiş. Telefonda filtreler sonuçları aşağı itmesin diye katlanır bir panelin içindedir.
+- **Elimde ne var?:** Evdeki malzemeler seçilir; tarifler, malzemelerinin ne kadarının elde olduğuna göre sıralanır ve eksik malzemeler kartta yazar.
+- **Sıralama:** Önerilen (kolaydan zora), süre, ad, zorluk.
+- Sonuç sayısı canlı güncellenir; sonuç yoksa "Filtreleri temizle" düğmesi çıkar. Filtreler adres çubuğuna da yazılır (ör. `tarifler.html?kategori=Çorba`).
+
+### Tarif sayfası (`tarif.html?id=...`)
+- Her yemeğin kendi adresi vardır: `tarif.html?id=pirinc-pilavi` sayfası "Şehriyeli Pirinç Pilavı Nasıl Yapılır?" başlığıyla açılır. 50 tarifin hepsi aynı şablon sayfayı kullanır.
+- Fotoğraf ve kaynağı, kategori, vejetaryen rozeti, kısa açıklama; hazırlık, pişirme ve toplam süre ile zorluk.
+- Ön hazırlık gerektiren tariflerde uyarı kutusu (ör. "Fasulyeleri bir gece önceden ıslatman gerekir").
+- **Malzemeler:** Kişi sayısı 1 ile 12 arasında değiştirilebilir; bütün miktarlar yeniden hesaplanır ve ½, ¼, ¾ gibi kesirlerle yazılır. Hazırlanan malzemeler işaretlenir, işaretler sayfa kapansa da hatırlanır. Altında gerekli ekipman listesi var.
+- **Yapılışı:** Numaralı adımlar. Bitirilen adımın numarasına tıklanınca adım işaretlenir. Süreli adımlarda zamanlayıcı vardır (başlat / duraklat / sıfırla); süre dolunca bip sesi çalar, telefonda titreşir ve ekranda bildirim çıkar.
+- **Pişirme modu:** Tam ekran, büyük yazılı, adım adım görünüm. Klavyedeki ← → tuşlarıyla gezilir, Esc ile kapanır; açıkken ekran kararmaz.
+- **Bu tarifte öğreneceklerin**, **Püf noktaları** ve **Sık yapılan hatalar** kutuları.
+- **Düğmeler:** Favorilere ekle, Bu tarifi yaptım, Menüye ekle (gün ve öğün seçilerek), Yazdır.
+- **Notların:** Tarife özel not alanı; yazmayı bırakınca otomatik kaydedilir.
+- **Bunları da sevebilirsin:** Öncelikle aynı kategoriden seçilen 4 tarif.
+
+### Haftalık Menü (`menu.html`)
+- Pazartesi'den Pazar'a 7 gün, her gün kahvaltı, öğle ve akşam öğünü (21 öğün).
+- Öğün, açılır listeden seçilir ya da bilgisayarda sağdaki tarif listesinden sürüklenip öğünün üzerine bırakılır.
+- **Boşları rastgele doldur:** Boş öğünlere uygun kategoriden tarif seçer (kahvaltıya kahvaltılık, akşama ana yemek…) ve aynı gün aynı tarifi iki kez koymaz.
+- **Özet:** Planlanan öğün sayısı, farklı tarif sayısı, haftada mutfakta geçecek toplam süre.
+- **Alışveriş listesi:** Menüdeki bütün tariflerin malzemeleri, seçilen kişi sayısına göre ölçeklenip toplanır (ör. iki tarifte geçen soğanlar tek satırda). Alınanlar işaretlenir; liste panoya kopyalanabilir ya da yazdırılabilir. Tuz, karabiber gibi baharatlar "evde olduğundan emin ol" satırında ayrıca yazılır.
+
+### Dünya Mutfağı (`kesfet.html`)
+- TheMealDB API'sinden canlı tarifler. Açılışta Türk mutfağı listelenir.
+- İngilizce arama kutusu, kategori ve ülke mutfağı seçimi (seçenekler de API'den gelir), "Rastgele" düğmesi.
+- Bir karta tıklanınca açılan pencerede fotoğraf, kategori, ülke, malzemeler, yapılışı ve varsa tarif videosunun bağlantısı.
+- Yüklenirken dönen bir gösterge, bağlantı koparsa "Tekrar dene" düğmeli hata kutusu çıkar.
+
+### Mutfak Rehberi (`rehber.html`)
+- **Ölçü çevirici:** Miktar, ölçü (su bardağı, çay bardağı, yemek/tatlı/çay kaşığı) ve malzeme seçilince yaklaşık gram ve mililitre karşılığı yazar (ör. 1 su bardağı un ≈ 110 gram).
+- **Fırın sıcaklıkları** tablosu.
+- **Mutfak sözlüğü:** "Kavurmak", "demlendirmek", "benmari" gibi 25 terim; aranabilir.
+- **Mutfak güvenliği** kuralları ve açılıp kapanan **sık sorulanlar** ("Pilavım neden lapa oldu?" gibi).
+
+### İletişim (`iletisim.html`)
+- Ad soyad, e-posta, konu, tarif adı, mesaj, isteğe bağlı değerlendirme ve onay kutusundan oluşan form.
+- Hatalar ilgili alanın hemen altında yazar; konu "Tarif önerisi" seçilirse tarif adı zorunlu hale gelir. Mesaj alanında karakter sayacı var.
+- Yazılanlar taslak olarak saklanır, sayfa yenilense de geri gelir. Başarılı gönderimde teşekkür mesajı çıkar ve mesaj "Gönderdiklerin" listesine eklenir.
+
+### Tüm sayfalarda ortak
+- Üstte menü (Ana Sayfa, Tarifler, Haftalık Menü, Dünya Mutfağı, Mutfak Rehberi, İletişim); telefonda açılıp kapanan bir menüye dönüşür.
+- Karanlık / açık tema düğmesi; seçim hatırlanır, ilk açılışta cihazın tema tercihine uyulur.
+- Ekranın altında birkaç saniye görünen kısa bildirimler (ör. "Favorilerine eklendi ♥").
+- Klavye kullanıcıları için "İçeriğe geç" bağlantısı ve görünür odak çerçeveleri.
+- Altta sayfa bağlantıları ve kaynaklar.
+
+## Site nasıl oluşturuldu?
+
+### Genel yapı
+
+Site, sunucu tarafı kodu olmayan statik bir sitedir. HTML dosyaları sayfanın iskeletini (başlıklar, boş listeler, düğmeler) içerir; içerik JavaScript ile `data/tarifler.json` dosyasından okunup yerleştirilir. Bir tarif sayfası açıldığında olanlar:
+
+```
+tarif.html?id=menemen açılır
+ ├─ <head> içindeki js/tema.js hemen çalışır → kayıtlı tema "koyu" ise <html class="koyu">
+ ├─ HTML iskelet çizilir
+ ├─ "defer" ile yüklenen js/ortak.js ve js/tarif.js, HTML okunduktan sonra çalışır
+ └─ DOMContentLoaded
+      ├─ ortak.js → tema düğmesi ve mobil menü dinleyicileri
+      └─ tarif.js → tarifSayfasiniBaslat()
+           1. Adresteki id okunur (URLSearchParams)
+           2. "Tarif yükleniyor…" kutusu gösterilir
+           3. await fetch('data/tarifler.json')
+           4. id'ye uyan tarif bulunur; yoksa hata kutusu gösterilir
+           5. Malzemeler, adımlar ve kartlar createElement + textContent ile oluşturulur
+           6. Düğmelere addEventListener ile olaylar bağlanır
+           7. Favori, not, menü gibi bilgiler localStorage'a kaydedilir
+```
+
+### HTML
+
+- 8 sayfanın hepsi aynı üst bölüm (`<header>` + `<nav>`) ve alt bölümü (`<footer>`) paylaşır; içerik `<main>` içindedir. Bölümler `<section>`, kendi başına anlamlı içerikler (tarif kartı, tarifin kendisi) `<article>`, fotoğraf ve kaynağı `<figure>` / `<figcaption>` ile işaretlenmiştir.
+- JavaScript'in dolduracağı yerler HTML'de boş kaplar olarak durur, ör. `<ul class="kart-izgarasi" id="tarif-listesi"></ul>`. Böylece sayfanın yapısı HTML'den okunabilir.
+- Pişirme modu ve API detay penceresi tarayıcının yerleşik `<dialog>` öğesiyle yapıldı; arka planı karartma, odağı içeride tutma ve Esc ile kapanma hazır gelir.
+- Erişilebilirlik için `aria-expanded` (menü açık mı), `aria-pressed` (favori basılı mı), `aria-live` (değişen sonuç sayısı ekran okuyucuda okunsun), `aria-describedby` (form alanı ↔ hata mesajı) kullanıldı.
+- Her sayfanın başında bir İçerik Güvenlik Politikası (`Content-Security-Policy`) etiketi var; yalnızca sitenin kendi dosyalarından script çalışabilir.
+
+### CSS (`css/style.css`)
+
+Bütün stil tek dosyada, başta bir içindekiler listesiyle 18 bölüm halinde (değişkenler, temel stiller, üst bölüm, düğmeler, kartlar, her sayfanın kendi bölümü, durumlar, animasyonlar, medya sorguları, yazdırma).
+
+**Renkler ve ölçüler değişkenlerde.** Bütün renkler `:root` içinde tanımlı, bileşenler yalnızca bu değişkenleri kullanır. Karanlık tema için JS `<html>` etiketine `koyu` sınıfını ekler; bu sınıf aynı değişkenleri koyu renklerle değiştirir ve bütün site tek satırla renk değiştirir:
+
+```css
+:root {
+  --renk-zemin: #fbf7f1;
+  --renk-metin: #2a211b;
+  --renk-ana: #c2410c;      /* domates kırmızısı */
+  --renk-vurgu: #3f7d4e;    /* fesleğen yeşili */
+  --yaricap: 16px;
+  --gecis: 200ms ease;
+}
+
+.koyu {
+  --renk-zemin: #161210;
+  --renk-metin: #f4ece4;
+  --renk-ana: #f28a4b;
+}
+
+body {
+  background: var(--renk-zemin);
+  color: var(--renk-metin);
+}
+```
+
+**Yazı tipleri:** Başlıklarda Fraunces, metinde Nunito (Google Fonts). HTML'de yalnızca tek bir stil dosyası bağlı kalsın diye fontlar `style.css`'in başında `@import` ile alındı.
+
+**Mobil öncelikli tasarım.** Stiller önce telefon için yazıldı; ekran genişledikçe iki kırılma noktası devreye girer:
+
+```css
+/* Tablet: 600px ve üzeri */
+@media (min-width: 600px) {
+  .menu-izgara { grid-template-columns: repeat(2, 1fr); }
+  .alisveris-listesi { columns: 2; }
+}
+
+/* Masaüstü: 1024px ve üzeri */
+@media (min-width: 1024px) {
+  .menu-dugme { display: none; }          /* hamburger gizlenir */
+  .tarifler-duzeni { grid-template-columns: 290px 1fr; }  /* filtre paneli solda */
+  .menu-izgara { grid-template-columns: repeat(4, 1fr); }
+}
+```
+
+| Bölüm | Telefon | Tablet (600px+) | Masaüstü (1024px+) |
+|---|---|---|---|
+| Menü | Hamburger, açılır panel | Hamburger | Yatay menü |
+| Tarifler | Filtreler katlı, tek sütun kart | 2-3 sütun kart | Solda sabit filtre paneli |
+| Tarif sayfası | Alt alta | Alt alta | Fotoğraf + bilgiler yan yana, malzemeler solda sabit |
+| Haftalık menü | 1 sütun | 2 sütun | 4 sütun + sürükle-bırak listesi |
+
+**Grid ve Flexbox.** İki boyutlu yerleşimlerde (kart ızgarası, menü planlayıcı, fotoğraf kolajı, alt bölüm) Grid, tek yönlü hizalamalarda (üst menü, düğme grupları, kartın içi) Flexbox kullanıldı. Kart ızgarası, sığdığı kadar sütun açar:
+
+```css
+.kart-izgarasi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 1.25rem;
+}
+```
+
+**Mobil menü.** Menü gizliyken `opacity: 0; visibility: hidden; transform: translateY(-10px)` durumundadır; JS `acik` sınıfını ekleyince `transition` ile kayarak açılır. Hamburger simgesinin üç çizgisi, menü açıkken CSS ile X'e döner.
+
+**Durumlar ve geri bildirim.** Bütün düğme, bağlantı ve kartlarda `:hover`, klavye kullanıcıları için belirgin `:focus-visible` çerçevesi var. Basılı çip ve düğmeler `[aria-pressed="true"]` seçicisiyle renklenir; işaretlenen malzeme `input:checked + span` ile üstü çizili görünür.
+
+**Animasyonlar.** Kartlar üzerine gelince hafifçe yükselir (`transition`); kartlar ve pencereler belirerek gelir (`@keyframes belir`), yükleniyor göstergesi döner (`@keyframes don`), bildirimler aşağıdan kayar, biten zamanlayıcı nabız gibi atar. Hareket hassasiyeti olan kullanıcılarda (`prefers-reduced-motion`) animasyonlar kapanır.
+
+**Yazdırma.** `@media print` ile menü, düğmeler ve notlar gizlenir; tarif ya da alışveriş listesi kâğıda temiz çıkar.
+
+### JavaScript (`js/`)
+
+Hiçbir kütüphane kullanılmadı. Her sayfa iki dosya yükler: bütün sayfaların ortak fonksiyonlarını içeren `ortak.js` ve o sayfanın kendi dosyası.
+
+| Dosya | Görevi |
+|---|---|
+| `tema.js` | `<head>`'de `defer` olmadan yüklenir ve kayıtlı temayı sayfa çizilmeden uygular; karanlık temada beyaz parlama olmaz. |
+| `ortak.js` | localStorage yardımcıları, `ogeOlustur` (createElement kısayolu), `tarifleriGetir` (fetch), `durumGoster` (yükleniyor / hata / boş kutusu), `bildirimGoster`, `tarifKartiOlustur`, `miktarYaz`, tema ve mobil menü. |
+| `anasayfa.js` | Kategoriler, başlangıç tarifleri, rastgele öneri, ilerleme çubuğu, son bakılanlar. |
+| `tarifler.js` | Arama, filtreler, sıralama, "Elimde ne var?" eşleştirmesi. |
+| `tarif.js` | Porsiyon hesabı, malzeme işaretleri, zamanlayıcılar, pişirme modu, favori / yaptım / menüye ekle, notlar. |
+| `menu.js` | 21 öğünlük plan, sürükle-bırak, rastgele doldurma, alışveriş listesi. |
+| `kesfet.js` | TheMealDB API istekleri, sonuç kartları, detay penceresi. |
+| `rehber.js` | Ölçü çevirici ve sözlük. |
+| `iletisim.js` | Form doğrulama, taslak kaydı, gönderim. |
+
+**Öğeleri oluşturma.** Sayfadaki bütün dinamik içerik `document.createElement` ile oluşturulur. Kodu kısaltmak için küçük bir yardımcı yazıldı; metinler her zaman `textContent` ile atanır:
+
+```js
+function ogeOlustur(etiket, ozellikler = {}, ...cocuklar) {
+  const oge = document.createElement(etiket);
+  // 'sinif' → className, 'metin' → textContent, 'veri' → data-* , diğerleri → setAttribute
+  ...
+  return oge;
+}
+
+const kart = ogeOlustur('article', { sinif: 'tarif-karti' },
+  ogeOlustur('h3', { metin: tarif.ad }),
+  ogeOlustur('p', { sinif: 'tarif-karti__ozet', metin: tarif.ozet }));
+```
+
+**Veriyi çekme.** Tarifler `fetch` ve `async/await` ile okunur. `fetch` 404 gibi durumlarda kendiliğinden hata vermediği için `yanit.ok` ayrıca kontrol edilir. Veri bir kez çekilir, sonraki çağrılar önbellekten döner:
+
+```js
+async function tarifleriGetir() {
+  if (tarifOnbellegi) return tarifOnbellegi;
+  const yanit = await fetch('data/tarifler.json');
+  if (!yanit.ok) {
+    throw new Error(`Veri dosyası okunamadı (HTTP ${yanit.status}).`);
+  }
+  tarifOnbellegi = await yanit.json();
+  return tarifOnbellegi;
+}
+```
+
+Her sayfa veriyi beklerken ekranda "yükleniyor" kutusu gösterir, hata olursa "Tekrar dene" düğmeli bir hata kutusu çıkar. Site dosyadan (`file://`) açılmışsa ya da internet yoksa hata mesajı buna göre değişir:
+
+```js
+durumGoster(liste, 'yukleniyor', 'Tarifler yükleniyor…');
+try {
+  const veri = await tarifleriGetir();
+  // ... kartları çiz
+} catch (hata) {
+  durumGoster(liste, 'hata', hataMesajiUret(hata), tarifleriBaslat);
+}
+```
+
+**Olaylar ve olay delegasyonu.** Projede `click`, `input`, `change`, `submit`, `reset`, `keydown`, `focusout`, `dragstart`, `dragover`, `dragenter`, `dragleave`, `drop`, `dragend`, `close` ve `DOMContentLoaded` olayları kullanıldı. 50 kartın her birine ayrı dinleyici eklemek yerine listenin kendisine tek dinleyici eklenir; tıklanan düğme `closest()` ile bulunur. Liste yeniden çizilse bile dinleyici çalışmaya devam eder:
+
+```js
+kap.addEventListener('click', (olay) => {
+  const dugme = olay.target.closest('[data-favori]');
+  if (!dugme) return;
+  const eklendi = listedeDegistir(DEPO.FAVORILER, dugme.dataset.favori);
+  dugme.setAttribute('aria-pressed', String(eklendi));
+  dugme.textContent = eklendi ? '♥' : '♡';
+});
+```
+
+**Arama ve filtreleme.** Bütün filtreler tek bir `filtre` nesnesinde tutulur; herhangi bir filtre değişince `filtreleVeSirala()` 50 tarifi sırayla kontrol eder ve liste yeniden çizilir. Arama kutusunda her tuşa basışta değil, yazmayı bıraktıktan 250 ms sonra arama yapılır (`geciktir` fonksiyonu). Türkçe karakterler `normalize('NFD')` ile sadeleştirildiği için "corba" yazınca "Çorba" bulunur. "Elimde ne var?" seçiliyse her tarif için seçili malzemelerin tarifin ana malzemelerine oranı hesaplanır ve liste bu orana göre sıralanır.
+
+**Porsiyon hesabı.** JSON'da miktarlar sayı olarak saklanır (`"miktar": 1.5`). Seçilen kişi sayısı tarifin asıl kişi sayısına bölünür, her miktar bu oranla çarpılır ve `miktarYaz` fonksiyonu sonucu en yakın kesre yuvarlar (1.5 → "1½", 0.25 → "¼"; 20'nin üzerindeki gramlar 5'in katına yuvarlanır).
+
+**Zamanlayıcı.** Tarayıcılar arka plandaki sekmelerde `setInterval`'i yavaşlatabildiği için kalan süre her saniye bir azaltılmaz; bitiş anı saklanır ve kalan süre her seferinde bu andan hesaplanır. Süre dolunca Web Audio API ile ses dosyası olmadan üç kısa bip çalınır:
+
+```js
+z.bitis = Date.now() + z.kalan * 1000;
+z.aralik = setInterval(() => {
+  z.kalan = Math.max(0, Math.ceil((z.bitis - Date.now()) / 1000));
+  if (z.kalan === 0) { /* durdur, bip çal, bildirim göster */ }
+  zamanlayiciArayuzunuGuncelle(sira);
+}, 250);
+```
+
+Aynı zamanlayıcı hem adım listesinde hem pişirme modunda göründüğü için durumu bir `Map` içinde tutulur ve iki görünüm birlikte güncellenir. Pişirme modunda Screen Wake Lock API ile ekranın kararması engellenir.
+
+**Haftalık menü ve alışveriş listesi.** Menü, `{ "Pazartesi": { "Kahvaltı": "menemen", ... } }` biçiminde localStorage'da tutulur. Alışveriş listesi hesaplanırken menüdeki her tarifin malzemeleri kişi sayısına göre ölçeklenir; "ad + birim" anahtarıyla bir `Map` içinde toplanır, böylece farklı tariflerde geçen aynı malzeme tek satırda birleşir. Sürükle-bırakta bırakılan değer, yalnızca listede gerçekten var olan bir tarifin kimliğiyse kabul edilir.
+
+**API istekleri.** Dünya Mutfağı sayfasında aynı istek ikinci kez gönderilmesin diye yanıtlar bir `Map`'te saklanır. Kullanıcı hızlıca arka arkaya arama yaparsa eski istek `AbortController` ile iptal edilir; böylece geç gelen eski sonuç yenisinin üstüne yazılmaz:
+
+```js
+async function apiGetir(yol, kanal) {
+  if (yanitOnbellegi.has(yol)) return yanitOnbellegi.get(yol);
+  aktifIstekler.get(kanal)?.abort();
+  const denetleyici = new AbortController();
+  aktifIstekler.set(kanal, denetleyici);
+  const yanit = await fetch(API_KOKU + yol, { signal: denetleyici.signal });
+  if (!yanit.ok) throw new Error(`Tarif servisi ${yanit.status} hatası döndürdü.`);
+  ...
+}
+```
+
+**localStorage.** Bütün anahtarlar `ortak.js`'teki `DEPO` nesnesinde toplandı. Değerler `JSON.stringify` ile yazılıp `JSON.parse` ile okunur; gizli sekme veya dolu depo gibi durumlar `try/catch` ile yakalanır.
+
+| Anahtar | Saklanan bilgi |
+|---|---|
+| `mc-tema` | Açık / koyu tema |
+| `mc-favoriler`, `mc-yapilanlar`, `mc-son-bakilanlar` | Tarif kimliği listeleri |
+| `mc-malzeme-tikleri`, `mc-notlar` | Tarif başına işaretli malzemeler ve kişisel notlar |
+| `mc-haftalik-menu`, `mc-kisi-sayisi`, `mc-alisveris-tikleri` | Menü planı ve alışveriş listesi |
+| `mc-iletisim-taslagi`, `mc-gonderilenler` | Form taslağı ve gönderilen mesajlar |
+
+**Form doğrulama.** HTML'deki `required`, `type="email"`, `minlength` nitelikleri korundu; forma `novalidate` eklendiği için mesajları tarayıcı yerine JavaScript gösterir. `submit` olayında `preventDefault()` ile sayfa yenilenmesi durdurulur ve her alan `KURALLAR` nesnesindeki kendi fonksiyonuyla kontrol edilir. Kullanıcı bir alandan çıkınca (`focusout`) o alan doğrulanır, sonra yazdıkça (`input`) mesaj anlık güncellenir. Hata varsa ilk hatalı alana odaklanılır.
+
+**Güvenlik.** Projede `innerHTML` hiç kullanılmadı; kullanıcıdan, adres çubuğundan ya da API'den gelen her metin `textContent` ile yazılır. Böylece forma `<img src=x onerror=alert(1)>` yazılsa bile kod çalışmaz, düz metin olarak görünür. API'den gelen bağlantılarda yalnızca `http`/`https` adresleri, görsellerde yalnızca TheMealDB'nin kendi adresi kabul edilir.
+
+### Veri dosyası (`data/tarifler.json`)
+
+Her tarif aşağıdaki biçimdedir (kısaltılmış). Miktarların sayı olması porsiyon hesabını, `sure` alanı adımlara otomatik zamanlayıcı eklenmesini, `ana` alanı da "Elimde ne var?" eşleştirmesini sağlar.
+
+```json
+{
+  "id": "menemen",
+  "ad": "Menemen",
+  "kategori": "Kahvaltı",
+  "zorluk": 1,
+  "hazirlik": 10,
+  "pisirme": 15,
+  "porsiyon": 2,
+  "vejetaryen": true,
+  "ana": ["yumurta", "domates", "biber", "tereyağı"],
+  "malzemeler": [
+    { "miktar": 3, "birim": "adet", "ad": "yumurta" },
+    { "miktar": 0.5, "birim": "çay kaşığı", "ad": "tuz" }
+  ],
+  "adimlar": [
+    { "metin": "Biberleri ince halkalar halinde doğra...", "sure": 0 },
+    { "metin": "...Biberleri ekleyip yumuşayana kadar 4 dakika sotele.", "sure": 4 }
+  ],
+  "ipuclari": ["..."],
+  "hatalar": ["..."],
+  "gorsel": { "kucuk": "img/tarifler/menemen-k.webp", "buyuk": "img/tarifler/menemen-b.webp" }
+}
+```
 
 ## Gereksinimlerin karşılandığı yerler
 
