@@ -280,6 +280,7 @@ async function rastgeleTarifAc() {
     const yanit = await fetch(`${API_KOKU}random.php`);
     if (!yanit.ok) throw new Error(`Tarif servisi ${yanit.status} hatası döndürdü.`);
     const veri = await yanit.json();
+    await ceviriHazir;
     detayiCiz(veri.meals[0]);
   } catch (hata) {
     document.getElementById('api-detay-baslik').textContent = 'Hata';
