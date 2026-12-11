@@ -4,7 +4,7 @@
 
 # Mutfak Çırağı
 
-**Yemek yapmayı öğrenenler için 50 kolay tarif, adım adım pişirme modu ve haftalık menü planlayıcı**
+**Yemek yapmayı öğrenenler için 100 kolay tarif, adım adım pişirme modu, haftalık menü planlayıcı ve Türkçe + İngilizce dünya mutfağı**
 
 **Canlı site:** https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/<br>
 **GitHub deposu:** https://github.com/muhammedeminsekerr/yemekyapmayiogreniyorum
@@ -15,7 +15,7 @@
 ![CSS](https://img.shields.io/badge/CSS-1572B6?logo=css&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Kütüphane](https://img.shields.io/badge/k%C3%BCt%C3%BCphane-yok-3f7d4e)
-![Tarif](https://img.shields.io/badge/tarif-50-c2410c)
+![Tarif](https://img.shields.io/badge/tarif-100-c2410c)
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-yay%C4%B1nda-24292f?logo=github)
 
 **CEN303 Web Mobil Programlama – Final Projesi**<br>
@@ -33,13 +33,13 @@ Site HTML, CSS ve JavaScript ile, hiçbir çerçeve veya kütüphane kullanılma
 
 ## Öne çıkanlar
 
-- 🍳 **50 kolay tarif:** 33'ü "çok kolay", 17'si "kolay". Her yemeğin "… nasıl yapılır?" başlıklı kendi sayfası var.
+- 🍳 **100 kolay tarif:** 72'si "çok kolay", 28'i "kolay". Her yemeğin "… nasıl yapılır?" başlıklı kendi sayfası var; sade pirinç pilavından karnıyarığa, haşlanmış yumurtadan ev pizzasına.
 - ⚖️ **Porsiyon hesaplayıcı:** Kişi sayısı değişince bütün malzeme miktarları ½, ¼ gibi kesirlerle yeniden hesaplanıyor.
 - ⏱️ **Adım zamanlayıcıları:** Süreli her adımda zamanlayıcı var; süre dolunca bip sesi ve bildirim geliyor.
 - 👩‍🍳 **Pişirme modu:** Tam ekran, büyük yazılı, ← → tuşlarıyla gezilen adım adım görünüm; açıkken ekran kararmıyor.
 - 🧺 **Elimde ne var?:** Evdeki malzemeler seçilince en uygun tarifler ve eksik malzemeler çıkıyor.
 - 📅 **Haftalık menü ve alışveriş listesi:** Sürükle-bırak ile plan, kişi sayısına göre toplanan alışveriş listesi, kopyala ve yazdır.
-- 🌍 **Dünya mutfağı:** TheMealDB API'sinden canlı tarif arama; yükleniyor ve hata durumları ekranda.
+- 🌍 **Dünya mutfağı, iki dilde:** TheMealDB API'sinden canlı 790 tarif. Yemek adları, malzemeler ve ölçüler Türkçe, İngilizce asılları yanında; Türkçe arama ("pilav", "tavuk çorbası"); çevirisi olmayan tarifler tek tıkla otomatik çevriliyor.
 - 🎓 **Öğrenme odaklı:** Her tarifte "Bu tarifte öğreneceklerin", püf noktaları ve sık yapılan hatalar; ölçü çevirici ve mutfak sözlüğü.
 - 🌙 **Karanlık mod, telefon uyumu ve erişilebilirlik:** Mobil öncelikli tasarım, klavyeyle tam kullanım, ekran okuyucu desteği.
 - 🔒 **Güvenli kod:** Projede hiç `innerHTML` yok; bütün metinler `textContent` ile yazılıyor, her sayfada içerik güvenlik politikası var.
@@ -60,24 +60,24 @@ Site HTML, CSS ve JavaScript ile, hiçbir çerçeve veya kütüphane kullanılma
 ## Sitede neler var?
 
 ### Ana Sayfa (`index.html`)
-- **Giriş:** "Mutfakta yeni misin? 50 kolay tarifle başla." başlığı, tariflere ve menü planlayıcıya giden düğmeler, üç yemek fotoğrafından oluşan bir kolaj ve kısa bir özet (tarif sayısı, kategori sayısı, denenen tarif sayısı).
+- **Giriş:** "Mutfakta yeni misin? 100 kolay tarifle başla." başlığı, tariflere ve menü planlayıcıya giden düğmeler, üç yemek fotoğrafından oluşan bir kolaj ve kısa bir özet (tarif sayısı, kategori sayısı, denenen tarif sayısı).
 - **Bugün ne pişirsem?:** Düğmeye basınca rastgele bir tarif önerilir. "Sadece çok kolay tarifler" ve "Henüz denemediklerim" seçenekleri vardır; aynı tarif art arda önerilmez.
-- **Mutfak yolculuğun:** Denenen tarif sayısına göre dolan bir ilerleme çubuğu ve seviye adı (Çırak adayı → Mutfak çırağı → Kalfa adayı → Mutfak kalfası → Usta yolunda → Mutfak ustası).
+- **Mutfak yolculuğun:** Denenen tarif sayısına göre dolan bir ilerleme çubuğu ve seviye adı (Çırak adayı → Mutfak çırağı → Kalfa adayı → Mutfak kalfası → Kıdemli kalfa → Usta yolunda → Mutfak ustası; son basamak 100 tarifin hepsini denemek).
 - **Kategoriler:** 7 kategori ve her birindeki tarif sayısı. Tıklanınca tarifler sayfası o kategoriyle açılır.
 - **Buradan başla:** Her kategoriden en kısa sürede pişen "çok kolay" tariflerden seçilmiş 8 tarif.
 - **Son baktıkların:** En son açılan 3 tarif.
 
 ### Tarifler (`tarifler.html`)
-- 50 tarifin kart listesi. Her kartta fotoğraf, kategori, kısa açıklama, toplam süre, zorluk, kişi sayısı ve favori düğmesi var; denenen tariflerde "✓ Yaptın" rozeti çıkar.
-- **Arama:** Tarif adında, açıklamasında ve malzemelerinde arar. Türkçe karakter yazmadan da bulur ("corba" → "Çorba").
+- 100 tarifin kart listesi. Her kartta fotoğraf, kategori, kısa açıklama, toplam süre, zorluk, kişi sayısı ve favori düğmesi var; denenen tariflerde "✓ Yaptın" rozeti çıkar.
+- **Arama:** Tarif adında, ana malzemelerinde ve kategorisinde arar; adında geçen sonuçlar öne alınır (ör. "pilav" yazınca yalnızca pilavlar gelir). Türkçe karakter yazmadan da bulur ("corba" → "Çorba").
 - **Filtreler:** Kategori, zorluk, en fazla süre (kaydırıcı), sadece favoriler, vejetaryen, henüz denenmemiş. Telefonda filtreler sonuçları aşağı itmesin diye katlanır bir panelin içindedir.
-- **Elimde ne var?:** Evdeki malzemeler seçilir; tarifler, malzemelerinin ne kadarının elde olduğuna göre sıralanır ve eksik malzemeler kartta yazar.
+- **Elimde ne var?:** Evdeki malzemeler seçilir; tarifler, malzemelerinin ne kadarının elde olduğuna göre sıralanır ve eksik malzemeler kartta yazar. En sık kullanılan 20 malzeme görünür, kalanlar "+N malzeme daha" düğmesiyle açılır.
 - **Sıralama:** Önerilen (kolaydan zora), süre, ad, zorluk.
 - Sonuç sayısı canlı güncellenir; sonuç yoksa "Filtreleri temizle" düğmesi çıkar. Filtreler adres çubuğuna da yazılır (ör. `tarifler.html?kategori=Çorba`).
 
 ### Tarif sayfası (`tarif.html?id=...`)
-- Her yemeğin kendi adresi vardır: `tarif.html?id=pirinc-pilavi` sayfası "Şehriyeli Pirinç Pilavı Nasıl Yapılır?" başlığıyla açılır. 50 tarifin hepsi aynı şablon sayfayı kullanır.
-- Fotoğraf ve kaynağı, kategori, vejetaryen rozeti, kısa açıklama; hazırlık, pişirme ve toplam süre ile zorluk.
+- Her yemeğin kendi adresi vardır: `tarif.html?id=pirinc-pilavi` sayfası "Şehriyeli Pirinç Pilavı Nasıl Yapılır?" başlığıyla açılır. 100 tarifin hepsi aynı şablon sayfayı kullanır.
+- Fotoğraf ve kaynağı (fotoğrafı henüz olmayan 17 tarifte kategori renginde bir kapak çizimi), kategori, vejetaryen rozeti, kısa açıklama; hazırlık, pişirme ve toplam süre ile zorluk.
 - Ön hazırlık gerektiren tariflerde uyarı kutusu (ör. "Fasulyeleri bir gece önceden ıslatman gerekir").
 - **Malzemeler:** Kişi sayısı 1 ile 12 arasında değiştirilebilir; bütün miktarlar yeniden hesaplanır ve ½, ¼, ¾ gibi kesirlerle yazılır. Hazırlanan malzemeler işaretlenir, işaretler sayfa kapansa da hatırlanır. Altında gerekli ekipman listesi var.
 - **Yapılışı:** Numaralı adımlar. Bitirilen adımın numarasına tıklanınca adım işaretlenir. Süreli adımlarda zamanlayıcı vardır (başlat / duraklat / sıfırla); süre dolunca bip sesi çalar, telefonda titreşir ve ekranda bildirim çıkar.
@@ -96,9 +96,12 @@ Site HTML, CSS ve JavaScript ile, hiçbir çerçeve veya kütüphane kullanılma
 
 ### Dünya Mutfağı (`kesfet.html`)
 - TheMealDB API'sinden canlı tarifler. Açılışta Türk mutfağı listelenir.
-- İngilizce arama kutusu, kategori ve ülke mutfağı seçimi (seçenekler de API'den gelir), "Rastgele" düğmesi.
-- Bir karta tıklanınca açılan pencerede fotoğraf, kategori, ülke, malzemeler, yapılışı ve varsa tarif videosunun bağlantısı.
-- Yüklenirken dönen bir gösterge, bağlantı koparsa "Tekrar dene" düğmeli hata kutusu çıkar.
+- **İki dil:** API'nin içeriği İngilizce. Kartlarda yemeğin Türkçe adı büyük, İngilizce asıl adı altında küçük yazar ("Adana Kebap" / *Adana kebab*). Kategori ve mutfak listeleri de iki dillidir: "Tavuk (Chicken)", "Türk (Turkish)".
+- **Türkçe arama:** "pilav", "tavuk çorbası", "kek" gibi Türkçe kelimeler sitenin sözlüğündeki 790 yemek adında aranır; aynı anda kelimenin İngilizce karşılığı ("rice", "chicken soup") API'de de aranır. İngilizce yazmak da çalışır.
+- Kategori ve mutfak seçimi, "Rastgele" düğmesi. Mutfak listesinde yalnızca gerçekten tarifi olan 37 mutfak var (API'nin kendi listesindeki 195 ülkenin çoğunda tarif yok).
+- **Tarif penceresi:** Fotoğraf, Türkçe ve İngilizce ad, kategori, mutfak ve **Türkçe / English** sekmesi. Türkçe sekmede malzemeler ve ölçüler çevrilmiş olarak, her birinin altında İngilizce aslıyla yazar ("2 su bardağı (480 ml) pirinç" / *2 cups rice*). Seçilen dil hatırlanır.
+- **Yapılış çevirisi:** Türk mutfağındaki 30 tarifin yapılışı Türkçeye çevrilmiş olarak gelir. Diğer tariflerde "Türkçeye çevir" düğmesi vardır: önce Chrome'un cihazda çalışan çevirmeni, o yoksa ücretsiz MyMemory servisi kullanılır; yapılan çeviriler saklanır, aynı tarif tekrar açılınca beklemeden gelir.
+- Yüklenirken dönen bir gösterge, bağlantı koparsa "Tekrar dene" düğmeli hata kutusu çıkar. Tarif servisine ulaşılamasa bile Türkçe arama sözlükteki sonuçları göstermeye devam eder.
 
 ### Mutfak Rehberi (`rehber.html`)
 - **Ölçü çevirici:** Miktar, ölçü (su bardağı, çay bardağı, yemek/tatlı/çay kaşığı) ve malzeme seçilince yaklaşık gram ve mililitre karşılığı yazar (ör. 1 su bardağı un ≈ 110 gram).
@@ -122,7 +125,7 @@ Site HTML, CSS ve JavaScript ile, hiçbir çerçeve veya kütüphane kullanılma
 
 ### Genel yapı
 
-Site, sunucu tarafı kodu olmayan statik bir sitedir. HTML dosyaları sayfanın iskeletini (başlıklar, boş listeler, düğmeler) içerir; içerik JavaScript ile `data/tarifler.json` dosyasından okunup yerleştirilir. Bir tarif sayfası açıldığında olanlar:
+Site, sunucu tarafı kodu olmayan statik bir sitedir. HTML dosyaları sayfanın iskeletini (başlıklar, boş listeler, düğmeler) içerir; içerik JavaScript ile `data/tarifler.json` dosyasından okunup yerleştirilir. Dünya Mutfağı sayfası ise içeriği TheMealDB API'sinden, Türkçe karşılıkları `data/ceviri.json` sözlüğünden alır. Bir tarif sayfası açıldığında olanlar:
 
 ```
 tarif.html?id=menemen açılır
@@ -147,7 +150,7 @@ tarif.html?id=menemen açılır
 - JavaScript'in dolduracağı yerler HTML'de boş kaplar olarak durur, ör. `<ul class="kart-izgarasi" id="tarif-listesi"></ul>`. Böylece sayfanın yapısı HTML'den okunabilir.
 - Pişirme modu ve API detay penceresi tarayıcının yerleşik `<dialog>` öğesiyle yapıldı; arka planı karartma, odağı içeride tutma ve Esc ile kapanma hazır gelir.
 - Erişilebilirlik için `aria-expanded` (menü açık mı), `aria-pressed` (favori basılı mı), `aria-live` (değişen sonuç sayısı ekran okuyucuda okunsun), `aria-describedby` (form alanı ↔ hata mesajı) kullanıldı.
-- Her sayfanın başında bir İçerik Güvenlik Politikası (`Content-Security-Policy`) etiketi var; yalnızca sitenin kendi dosyalarından script çalışabilir.
+- Her sayfanın başında bir İçerik Güvenlik Politikası (`Content-Security-Policy`) etiketi var; yalnızca sitenin kendi dosyalarından script çalışabilir, veri isteği de yalnızca siteye, TheMealDB'ye ve MyMemory çeviri servisine gidebilir.
 
 ### CSS (`css/style.css`)
 
@@ -233,7 +236,7 @@ Hiçbir kütüphane kullanılmadı. Her sayfa iki dosya yükler: bütün sayfala
 | `tarifler.js` | Arama, filtreler, sıralama, "Elimde ne var?" eşleştirmesi. |
 | `tarif.js` | Porsiyon hesabı, malzeme işaretleri, zamanlayıcılar, pişirme modu, favori / yaptım / menüye ekle, notlar. |
 | `menu.js` | 21 öğünlük plan, sürükle-bırak, rastgele doldurma, alışveriş listesi. |
-| `kesfet.js` | TheMealDB API istekleri, sonuç kartları, detay penceresi. |
+| `kesfet.js` | TheMealDB API istekleri, sonuç kartları, detay penceresi; Türkçe sözlükle iki dilli gösterim, Türkçe arama, ölçü çevirisi ve otomatik çeviri. |
 | `rehber.js` | Ölçü çevirici ve sözlük. |
 | `iletisim.js` | Form doğrulama, taslak kaydı, gönderim. |
 
@@ -278,7 +281,7 @@ try {
 }
 ```
 
-**Olaylar ve olay delegasyonu.** Projede `click`, `input`, `change`, `submit`, `reset`, `keydown`, `focusout`, `dragstart`, `dragover`, `dragenter`, `dragleave`, `drop`, `dragend`, `close` ve `DOMContentLoaded` olayları kullanıldı. 50 kartın her birine ayrı dinleyici eklemek yerine listenin kendisine tek dinleyici eklenir; tıklanan düğme `closest()` ile bulunur. Liste yeniden çizilse bile dinleyici çalışmaya devam eder:
+**Olaylar ve olay delegasyonu.** Projede `click`, `input`, `change`, `submit`, `reset`, `keydown`, `focusout`, `dragstart`, `dragover`, `dragenter`, `dragleave`, `drop`, `dragend`, `close` ve `DOMContentLoaded` olayları kullanıldı. 100 kartın her birine ayrı dinleyici eklemek yerine listenin kendisine tek dinleyici eklenir; tıklanan düğme `closest()` ile bulunur. Liste yeniden çizilse bile dinleyici çalışmaya devam eder:
 
 ```js
 kap.addEventListener('click', (olay) => {
@@ -290,7 +293,7 @@ kap.addEventListener('click', (olay) => {
 });
 ```
 
-**Arama ve filtreleme.** Bütün filtreler tek bir `filtre` nesnesinde tutulur; herhangi bir filtre değişince `filtreleVeSirala()` 50 tarifi sırayla kontrol eder ve liste yeniden çizilir. Arama kutusunda her tuşa basışta değil, yazmayı bıraktıktan 250 ms sonra arama yapılır (`geciktir` fonksiyonu). Türkçe karakterler `normalize('NFD')` ile sadeleştirildiği için "corba" yazınca "Çorba" bulunur. "Elimde ne var?" seçiliyse her tarif için seçili malzemelerin tarifin ana malzemelerine oranı hesaplanır ve liste bu orana göre sıralanır.
+**Arama ve filtreleme.** Bütün filtreler tek bir `filtre` nesnesinde tutulur; herhangi bir filtre değişince `filtreleVeSirala()` 100 tarifi sırayla kontrol eder ve liste yeniden çizilir. Arama kutusunda her tuşa basışta değil, yazmayı bıraktıktan 250 ms sonra arama yapılır (`geciktir` fonksiyonu). Türkçe karakterler `normalize('NFD')` ile sadeleştirildiği için "corba" yazınca "Çorba" bulunur. Her sonuca puan verilir: kelime tarifin adında geçiyorsa yüksek, yalnızca malzemelerde geçiyorsa orta, yalnızca kategoride geçiyorsa düşük puan; adında geçen bir sonuç varsa düşük puanlılar listeden çıkarılır. "Elimde ne var?" seçiliyse her tarif için seçili malzemelerin tarifin ana malzemelerine oranı hesaplanır ve liste bu orana göre sıralanır.
 
 **Porsiyon hesabı.** JSON'da miktarlar sayı olarak saklanır (`"miktar": 1.5`). Seçilen kişi sayısı tarifin asıl kişi sayısına bölünür, her miktar bu oranla çarpılır ve `miktarYaz` fonksiyonu sonucu en yakın kesre yuvarlar (1.5 → "1½", 0.25 → "¼"; 20'nin üzerindeki gramlar 5'in katına yuvarlanır).
 
@@ -323,6 +326,23 @@ async function apiGetir(yol, kanal) {
 }
 ```
 
+**İki dilli Dünya Mutfağı.** API İngilizce olduğu için `data/ceviri.json` adlı bir sözlük hazırlandı: 14 kategori, 37 mutfak, en sık geçen 450 malzeme, API'deki 790 yemeğin hepsinin Türkçe adı ve Türk mutfağındaki 30 tarifin Türkçe yapılışı. Sözlük, API isteğiyle aynı anda yüklenir; yüklenemezse sayfa İngilizce çalışmaya devam eder. Ölçüler düzenli ifadelerle çevrilir; "cup" gibi bizdeki su bardağından farklı ölçülerin mililitre karşılığı da yazılır (`2 cups` → `2 su bardağı (480 ml)`). Türkçe aramada ekli kelimeler için en uzun eşleşen kök kullanılır: "balıklı" → balık → *fish*.
+
+Hazır çevirisi olmayan yapılış metinleri için sırayla üç yol denenir. Bazı tarayıcılarda çeviri sorgusu hiç yanıt vermeyebildiği için her adımın bir süre sınırı var (`zamanAsimi` fonksiyonu):
+
+```js
+// 1) Chrome'un yerleşik çevirmeni (Chrome 138+, masaüstü): cihazda çalışır, sınırsızdır
+if ((await chromeCevirmeniDurumu()) !== 'yok') {
+  const cevirmen = await chromeCevirmeniOlustur(ilerlemeGoster); // model iniyorsa yüzde gösterilir
+  ...
+}
+// 2) MyMemory: istek başına en fazla 500 bayt; metin cümlelerden parçalara bölünür
+const parcalar = await Promise.all(parcalaraBol(paragraf).map((p) => mymemoryIleCevir(p, sinyal)));
+// 3) İkisi de olmazsa İngilizce aslı ve "Tekrar dene" düğmesi gösterilir
+```
+
+Yapılan çeviriler localStorage'da saklanır (en yeni 40 tarif). Pencere kapanırsa süren istekler `AbortController` ile iptal edilir.
+
 **localStorage.** Bütün anahtarlar `ortak.js`'teki `DEPO` nesnesinde toplandı. Değerler `JSON.stringify` ile yazılıp `JSON.parse` ile okunur; gizli sekme veya dolu depo gibi durumlar `try/catch` ile yakalanır.
 
 | Anahtar | Saklanan bilgi |
@@ -332,10 +352,11 @@ async function apiGetir(yol, kanal) {
 | `mc-malzeme-tikleri`, `mc-notlar` | Tarif başına işaretli malzemeler ve kişisel notlar |
 | `mc-haftalik-menu`, `mc-kisi-sayisi`, `mc-alisveris-tikleri` | Menü planı ve alışveriş listesi |
 | `mc-iletisim-taslagi`, `mc-gonderilenler` | Form taslağı ve gönderilen mesajlar |
+| `mc-kesfet-dili`, `mc-kesfet-cevirileri` | Dünya Mutfağı'nda seçilen dil (Türkçe / English) ve otomatik çevrilen tarifler |
 
 **Form doğrulama.** HTML'deki `required`, `type="email"`, `minlength` nitelikleri korundu; forma `novalidate` eklendiği için mesajları tarayıcı yerine JavaScript gösterir. `submit` olayında `preventDefault()` ile sayfa yenilenmesi durdurulur ve her alan `KURALLAR` nesnesindeki kendi fonksiyonuyla kontrol edilir. Kullanıcı bir alandan çıkınca (`focusout`) o alan doğrulanır, sonra yazdıkça (`input`) mesaj anlık güncellenir. Hata varsa ilk hatalı alana odaklanılır.
 
-**Güvenlik.** Projede `innerHTML` hiç kullanılmadı; kullanıcıdan, adres çubuğundan ya da API'den gelen her metin `textContent` ile yazılır. Böylece forma `<img src=x onerror=alert(1)>` yazılsa bile kod çalışmaz, düz metin olarak görünür. API'den gelen bağlantılarda yalnızca `http`/`https` adresleri, görsellerde yalnızca TheMealDB'nin kendi adresi kabul edilir.
+**Güvenlik.** Projede `innerHTML` hiç kullanılmadı; kullanıcıdan, adres çubuğundan ya da API'den gelen her metin `textContent` ile yazılır. Böylece forma `<img src=x onerror=alert(1)>` yazılsa bile kod çalışmaz, düz metin olarak görünür. API'den gelen bağlantılarda yalnızca `http`/`https` adresleri, görsellerde yalnızca TheMealDB'nin kendi adresi kabul edilir. Çeviri servisinden gelen metinler de `textContent` ile yazılır; içindeki `&#39;` gibi HTML kodları `innerHTML` kullanılmadan, düzenli ifadeyle düz metne çevrilir.
 
 ### Veri dosyası (`data/tarifler.json`)
 
@@ -366,6 +387,19 @@ Her tarif aşağıdaki biçimdedir (kısaltılmış). Miktarların sayı olması
 }
 ```
 
+Dünya Mutfağı'nın Türkçe sözlüğü `data/ceviri.json` dosyasındadır:
+
+```json
+{
+  "kategoriler": { "Chicken": "Tavuk", "Dessert": "Tatlı" },
+  "mutfaklar": { "Turkish": "Türk", "France": "Fransız" },
+  "malzemeler": { "rice": "pirinç", "red pepper paste": "biber salçası" },
+  "aramaSozlugu": { "pilav": "rice", "tavuk": "chicken" },
+  "yemekler": { "53262": ["Adana Kebap", "Adana kebab", "....jpg"] },
+  "talimatlar": { "53262": ["Biberleri mutfak robotunda ince ince çek...", "..."] }
+}
+```
+
 ## Gereksinimlerin karşılandığı yerler
 
 Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
@@ -379,38 +413,38 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 | Anlamsal etiketler | `<header>` `index.html`, 28. satır, `<nav>` `index.html`, 39. satır, `<main>` `index.html`, 53. satır, `<section>` `index.html`, 54. satır, `<article>` `index.html`, 78. satır, `<footer>` `index.html`, 127. satır; tarif sayfasında `<article>`, `<figure>`, `<figcaption>` `tarif.html`, 65. satır |
 | meta viewport | `index.html`, 5. satır (her sayfada) |
 | Doğrulama nitelikleri olan form | `required minlength maxlength` `iletisim.html`, 72. satır, `type="email"` `iletisim.html`, 77. satır, `minlength="20"` `iletisim.html`, 104. satır |
-| Görsellerde anlamlı alt metni | `index.html`, 70. satır; dinamik kartlarda `js/ortak.js`, 270. satır; tarif sayfasında `js/tarif.js`, 62. satır |
+| Görsellerde anlamlı alt metni | `index.html`, 70. satır; dinamik kartlarda `js/ortak.js`, 140. satır; Dünya Mutfağı kartlarında `js/kesfet.js`, 228. satır; tarif sayfasında `js/tarif.js`, 62. satır |
 
 ### CSS
 
 | Gereksinim | Nerede |
 |---|---|
 | Tek bir harici stil dosyası | `css/style.css`, ör. `index.html`, 20. satır |
-| Flexbox | Üst menü `css/style.css`, 251. satır, düğme grupları `css/style.css`, 462. satır, kart içeriği `css/style.css`, 541. satır |
-| CSS Grid | Kart ızgarası `css/style.css`, 526. satır, menü planlayıcı `css/style.css`, 1378. satır, ana sayfa kolajı `css/style.css`, 693. satır |
-| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 2095. satır, masaüstü `css/style.css`, 2147. satır (mobil öncelikli tasarım) |
-| Mobilde açılıp kapanan menü | CSS `css/style.css`, 346. satır, JS `js/ortak.js`, 386. satır |
+| Flexbox | Üst menü `css/style.css`, 251. satır, düğme grupları `css/style.css`, 462. satır, kart içeriği `css/style.css`, 548. satır |
+| CSS Grid | Kart ızgarası `css/style.css`, 533. satır, menü planlayıcı `css/style.css`, 1385. satır, ana sayfa kolajı `css/style.css`, 700. satır |
+| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 2184. satır, masaüstü `css/style.css`, 2236. satır (mobil öncelikli tasarım) |
+| Mobilde açılıp kapanan menü | CSS `css/style.css`, 346. satır, JS `js/ortak.js`, 394. satır |
 | CSS değişkenleri (:root) | `css/style.css`, 29. satır, karanlık tema `css/style.css`, 63. satır |
-| Geçiş / animasyon | `transition` `css/style.css`, 551. satır, `@keyframes` `css/style.css`, 2051. satır ve sonrası |
-| :hover ve :focus durumları | `css/style.css`, 163. satır, `css/style.css`, 555. satır, `css/style.css`, 1816. satır |
+| Geçiş / animasyon | `transition` `css/style.css`, 558. satır, `@keyframes` `css/style.css`, 2140. satır ve sonrası |
+| :hover ve :focus durumları | `css/style.css`, 163. satır, `css/style.css`, 562. satır, `css/style.css`, 1905. satır |
 
 ### JavaScript: DOM ve olaylar
 
 | Gereksinim | Nerede |
 |---|---|
 | Harici .js dosyası, satır içi olay yok | `js/` klasöründe 9 dosya, ör. `index.html`, 22. satır; HTML'de hiç `onclick` yoktur |
-| addEventListener ile en az 3 farklı olay | `click` `js/tarifler.js`, 167. satır, `input` `js/tarifler.js`, 139. satır, `change` `js/tarifler.js`, 152. satır, `submit` `js/iletisim.js`, 89. satır, `reset` `js/tarifler.js`, 197. satır, `keydown` `js/ortak.js`, 402. satır, `focusout` `js/iletisim.js`, 81. satır, `dragstart`/`drop` `js/menu.js`, 269. satır |
-| JSON'dan createElement ile dinamik öğe | Yardımcı fonksiyon `js/ortak.js`, 114. satır, tarif kartı `js/ortak.js`, 267. satır, malzeme listesi `js/tarif.js`, 124. satır |
-| Arama veya filtreleme | `js/tarifler.js`, 223. satır; sözlük araması `js/rehber.js`, 91. satır |
-| classList ile görünüm değiştirme | Karanlık mod `js/ortak.js`, 380. satır, mobil menü `js/ortak.js`, 392. satır, tamamlanan adım `js/tarif.js`, 352. satır |
+| addEventListener ile en az 3 farklı olay | `click` `js/tarifler.js`, 188. satır, `input` `js/tarifler.js`, 160. satır, `change` `js/tarifler.js`, 173. satır, `submit` `js/iletisim.js`, 89. satır, `reset` `js/tarifler.js`, 224. satır, `keydown` `js/ortak.js`, 410. satır, `focusout` `js/iletisim.js`, 81. satır, `dragstart`/`drop` `js/menu.js`, 269. satır |
+| JSON'dan createElement ile dinamik öğe | Yardımcı fonksiyon `js/ortak.js`, 116. satır, tarif kartı `js/ortak.js`, 274. satır, malzeme listesi `js/tarif.js`, 127. satır |
+| Arama veya filtreleme | `js/tarifler.js`, 271. satır, puanlama `js/tarifler.js`, 255. satır; sözlük araması `js/rehber.js`, 91. satır; Dünya Mutfağı'nda Türkçe arama `js/kesfet.js`, 168. satır |
+| classList ile görünüm değiştirme | Karanlık mod `js/ortak.js`, 388. satır, mobil menü `js/ortak.js`, 400. satır, tamamlanan adım `js/tarif.js`, 355. satır |
 
 ### JavaScript: veri
 
 | Gereksinim | Nerede |
 |---|---|
-| fetch ve async/await ile veri çekme | Yerel `data/tarifler.json`: `js/ortak.js`, 197. satır; yerel `data/sozluk.json`: `js/rehber.js`, 74. satır; herkese açık API: `js/kesfet.js`, 22. satır |
-| Yükleniyor ve hata durumlarının ekranda gösterilmesi | `js/ortak.js`, 231. satır; kullanım: `js/tarifler.js`, 29. satır, `js/tarifler.js`, 44. satır; "Tekrar dene" düğmesi vardır. Ekran görüntüsü: `img/ekran/masaustu-api-hata.jpg` |
-| localStorage ile bilgi saklama | Okuma/yazma `js/ortak.js`, 59. satır. Saklananlar: tema, favoriler, denenen tarifler, son bakılanlar, malzeme tikleri, kişisel notlar, haftalık menü, kişi sayısı, alışveriş tikleri, form taslağı, gönderilen mesajlar (`js/ortak.js`, 17. satır) |
+| fetch ve async/await ile veri çekme | Yerel `data/tarifler.json`: `js/ortak.js`, 204. satır; yerel `data/sozluk.json`: `js/rehber.js`, 74. satır; herkese açık API: `js/kesfet.js`, 48. satır; Türkçe sözlük `data/ceviri.json`: `js/kesfet.js`, 24. satır; çeviri API'si: `js/kesfet.js`, 491. satır |
+| Yükleniyor ve hata durumlarının ekranda gösterilmesi | `js/ortak.js`, 238. satır; kullanım: `js/tarifler.js`, 31. satır, `js/tarifler.js`, 46. satır; "Tekrar dene" düğmesi vardır. Ekran görüntüsü: `img/ekran/masaustu-api-hata.jpg` |
+| localStorage ile bilgi saklama | Okuma/yazma `js/ortak.js`, 61. satır. Saklananlar: tema, favoriler, denenen tarifler, son bakılanlar, malzeme tikleri, kişisel notlar, haftalık menü, kişi sayısı, alışveriş tikleri, form taslağı, gönderilen mesajlar, Dünya Mutfağı dil seçimi ve otomatik çeviriler (`js/ortak.js`, 17. satır) |
 
 ### JavaScript: form
 
@@ -424,9 +458,9 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 
 | Gereksinim | Nerede |
 |---|---|
-| Kullanıcı girdisi textContent ile yazılır, innerHTML kullanılmaz | Projede **hiç** `innerHTML` yoktur. Bütün metinler `js/ortak.js`, 121. satır üzerinden yazılır. Form: `js/iletisim.js`, 194. satır; adresten gelen id: `js/tarif.js`, 36. satır |
-| API anahtarı | Anahtar gerektiren servis kullanılmadı. TheMealDB adresindeki `1`, sitenin eğitim amaçlı herkese açık yayımladığı test anahtarıdır, gizli değildir: `js/kesfet.js`, 10. satır |
-| Ek önlemler | İçerik Güvenlik Politikası (CSP) `index.html`, 6. satır; API'den gelen bağlantılarda yalnızca http/https kabul edilir `js/kesfet.js`, 48. satır; sürükle-bırakta yalnızca bilinen tarif kimlikleri kabul edilir `js/menu.js`, 300. satır; dış bağlantılarda `rel="noopener noreferrer"` |
+| Kullanıcı girdisi textContent ile yazılır, innerHTML kullanılmaz | Projede **hiç** `innerHTML` yoktur. Bütün metinler `js/ortak.js`, 123. satır üzerinden yazılır. Form: `js/iletisim.js`, 194. satır; adresten gelen id: `js/tarif.js`, 36. satır |
+| API anahtarı | Anahtar gerektiren servis kullanılmadı. TheMealDB adresindeki `1`, sitenin eğitim amaçlı herkese açık yayımladığı test anahtarıdır, gizli değildir: `js/kesfet.js`, 12. satır. MyMemory çeviri servisi de anahtarsız kullanılır: `js/kesfet.js`, 395. satır |
+| Ek önlemler | İçerik Güvenlik Politikası (CSP) `index.html`, 6. satır; API'den gelen bağlantılarda yalnızca http/https kabul edilir `js/kesfet.js`, 74. satır; sürükle-bırakta yalnızca bilinen tarif kimlikleri kabul edilir `js/menu.js`, 300. satır; dış bağlantılarda `rel="noopener noreferrer"` |
 
 ### Kod yönetimi
 
@@ -438,27 +472,33 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 
 ## Fazladan eklenen özellikler
 
-- **Porsiyon hesaplayıcı:** Malzeme miktarları kişi sayısına göre yeniden hesaplanır ve ½, ¼ gibi kesirlerle gösterilir (`js/ortak.js`, 166. satır).
-- **Adım zamanlayıcıları:** Bitiş anı saklandığı için sekme arka plandayken de doğru sayar; süre dolunca Web Audio API ile bip sesi çalar (`js/tarif.js`, 259. satır).
-- **Pişirme modu:** Native `<dialog>` ile tam ekran adım adım görünüm; ← → tuşlarıyla gezilir, Screen Wake Lock API ile ekran kararmaz (`js/tarif.js`, 311. satır).
+- **Porsiyon hesaplayıcı:** Malzeme miktarları kişi sayısına göre yeniden hesaplanır ve ½, ¼ gibi kesirlerle gösterilir (`js/ortak.js`, 173. satır).
+- **Adım zamanlayıcıları:** Bitiş anı saklandığı için sekme arka plandayken de doğru sayar; süre dolunca Web Audio API ile bip sesi çalar (`js/tarif.js`, 262. satır).
+- **Pişirme modu:** Native `<dialog>` ile tam ekran adım adım görünüm; ← → tuşlarıyla gezilir, Screen Wake Lock API ile ekran kararmaz (`js/tarif.js`, 314. satır).
 - **"Elimde ne var?":** Seçilen malzemelere göre tarifler eşleşme oranıyla sıralanır, eksik malzemeler gösterilir.
 - **Haftalık menü ve alışveriş listesi:** Sürükle-bırak, rastgele doldurma, kişi sayısına göre toplanan malzemeler, panoya kopyalama (Clipboard API).
-- **Olay delegasyonu:** Kart listelerinde her karta ayrı dinleyici yerine kapsayıcıya tek dinleyici eklenir (`js/ortak.js`, 326. satır).
-- **İstek iptali ve önbellek:** Hızlı arka arkaya yapılan aramalarda eski API isteği `AbortController` ile iptal edilir (`js/kesfet.js`, 26. satır).
+- **Olay delegasyonu:** Kart listelerinde her karta ayrı dinleyici yerine kapsayıcıya tek dinleyici eklenir (`js/ortak.js`, 333. satır).
+- **İki dilli Dünya Mutfağı:** 790 yemek adı, 450 malzeme, 37 mutfak ve 14 kategoriyi kapsayan Türkçe sözlük; Türkçe arama; ölçü çevirisi; Türkçe / English sekmesi (`js/kesfet.js`, 569. satır).
+- **Otomatik çeviri zinciri:** Chrome Translator API → MyMemory → İngilizce aslı; zaman sınırları, model indirme yüzdesi ve localStorage önbelleği (`js/kesfet.js`, 507. satır).
+- **Kapak çizimleri:** Fotoğrafı olmayan 17 tarif için kategori renginde, simgeli SVG kapaklar; tarif sayfasında bunun bir çizim olduğu yazar (`js/ortak.js`, 140. satır).
+- **İstek iptali ve önbellek:** Hızlı arka arkaya yapılan aramalarda eski API isteği `AbortController` ile iptal edilir (`js/kesfet.js`, 52. satır).
 - **Erişilebilirlik:** "İçeriğe geç" bağlantısı, `aria-expanded`, `aria-pressed`, `aria-live` bölgeleri, klavye ile tam kullanım, `prefers-reduced-motion` desteği.
-- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 2262. satır).
+- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 2351. satır).
 - **Adres çubuğuyla filtre paylaşımı:** `tarifler.html?kategori=Çorba` gibi adresler filtreyi açar.
-- **Türkçe karakterden bağımsız arama:** "corba" yazınca "Çorba" bulunur (`js/ortak.js`, 154. satır).
+- **Türkçe karakterden bağımsız arama:** "corba" yazınca "Çorba" bulunur (`js/ortak.js`, 161. satır).
 - **Karanlık mod:** Sistem tercihine uyar, seçim kaydedilir; sayfa açılırken beyaz parlama olmaz (`js/tema.js`).
 
 ## Kullanılan API ve veri kaynakları
 
 | Kaynak | Kullanım |
 |---|---|
-| `data/tarifler.json` | 50 tarifin tamamı (malzemeler, adımlar, süreler, püf noktaları). Proje içindeki yerel veri dosyasıdır. |
+| `data/tarifler.json` | 100 tarifin tamamı (malzemeler, adımlar, süreler, püf noktaları). Proje içindeki yerel veri dosyasıdır. |
+| `data/ceviri.json` | Dünya Mutfağı'nın Türkçe sözlüğü: kategori, mutfak, malzeme ve yemek adları, Türk mutfağındaki 30 tarifin Türkçe yapılışı |
 | `data/sozluk.json` | Mutfak sözlüğündeki 25 terim |
 | [TheMealDB API](https://www.themealdb.com/api.php) | Dünya Mutfağı sayfasında canlı arama (`search.php`), filtre (`filter.php`), detay (`lookup.php`), rastgele (`random.php`), listeler (`list.php`). Anahtar gerektirmez; eğitim amaçlı test anahtarı `1` kullanılır. |
-| TheMealDB görselleri | 50 tarifin fotoğrafları TheMealDB'den alınıp `img/tarifler/` klasörüne WebP olarak küçültülmüştür. Fotoğraflar temsilidir; fotoğraf başka bir ülkenin benzer yemeğine aitse (ör. menemen için shakshuka) bu durum tarif sayfasında fotoğrafın altında belirtilmiştir (10 tarif). |
+| TheMealDB görselleri | 83 tarifin fotoğrafı TheMealDB'den alınıp `img/tarifler/` klasörüne WebP olarak küçültülmüştür. Fotoğraflar temsilidir; fotoğraf başka bir ülkenin benzer yemeğine aitse (ör. menemen için shakshuka, karnıyarık için imam bayıldı) bu durum tarif sayfasında fotoğrafın altında belirtilmiştir (26 tarif). Fotoğrafı bulunamayan 17 tarifte kapak çizimi kullanılır. |
+| [Chrome Translator API](https://developer.chrome.com/docs/ai/translator-api) | Dünya Mutfağı'nda hazır çevirisi olmayan tariflerin yapılışını tarayıcının kendi modeliyle cihazda çevirir (masaüstü Chrome 138+). |
+| [MyMemory API](https://mymemory.translated.net/doc/spec.php) | Chrome çevirmeni yoksa kullanılan ücretsiz, anahtarsız çeviri servisi (`/get?q=...&langpair=en\|tr`). İstek başına 500 bayt sınırı ve günlük ücretsiz kullanım sınırı vardır. |
 | Google Fonts | Fraunces (başlıklar) ve Nunito (metin) yazı tipleri |
 
 ## Klasör yapısı
@@ -475,11 +515,12 @@ yemekyapmayiogreniyorum/
 │   ├── anasayfa.js, tarifler.js, tarif.js, menu.js,
 │   └── kesfet.js, rehber.js, iletisim.js
 ├── data/
-│   ├── tarifler.json      # 50 tarif
+│   ├── tarifler.json      # 100 tarif
+│   ├── ceviri.json        # Dünya Mutfağı Türkçe sözlüğü
 │   └── sozluk.json        # mutfak sözlüğü
 └── img/
     ├── logo.svg, favicon.svg, yer-tutucu.svg
-    ├── tarifler/          # 100 tarif görseli (küçük ve büyük WebP)
+    ├── tarifler/          # 83 fotoğraf (küçük ve büyük WebP) + 17 SVG kapak
     └── ekran/             # README ekran görüntüleri
 ```
 
@@ -506,16 +547,17 @@ yemekyapmayiogreniyorum/
 |---|---|---|
 | ![](img/ekran/masaustu-pisirme-modu.jpg) | ![](img/ekran/masaustu-form-hatalari.jpg) | ![](img/ekran/masaustu-karanlik-mod.jpg) |
 
-| API hata durumu | Mobil menü açık |
-|---|---|
-| ![](img/ekran/masaustu-api-hata.jpg) | ![](img/ekran/mobil-menu-acik.jpg) |
+| Dünya Mutfağı: iki dilli tarif | API hata durumu | Mobil menü açık |
+|---|---|---|
+| ![](img/ekran/masaustu-kesfet-detay.jpg) | ![](img/ekran/masaustu-api-hata.jpg) | ![](img/ekran/mobil-menu-acik.jpg) |
 
 ## Test
 
 - W3C Nu HTML doğrulayıcısında 8 sayfanın hiçbirinde hata yok.
 - Bütün sayfalar masaüstü (1366 px) ve telefon (390 px) genişliğinde konsol hatası olmadan açılıyor.
-- Arama, filtreler, "Elimde ne var?", porsiyon hesabı, zamanlayıcı, pişirme modu, favoriler, menü planlayıcı, sürükle-bırak, alışveriş listesi, form doğrulama, taslak kaydı, API araması, karanlık mod ve mobil menü tarayıcıda otomatik testlerle tek tek denendi (56 kontrolün tamamı geçti).
-- Hata durumları da denendi: API'ye ulaşılamadığında, veri dosyası okunamadığında ve site dosyadan açıldığında ekranda açıklayıcı mesaj ve "Tekrar dene" düğmesi çıkıyor.
+- Arama, filtreler, "Elimde ne var?", porsiyon hesabı, zamanlayıcı, pişirme modu, favoriler, menü planlayıcı, sürükle-bırak, alışveriş listesi, form doğrulama, taslak kaydı, API araması, Türkçe arama, Türkçe / English sekmesi, karanlık mod ve mobil menü tarayıcıda otomatik testlerle tek tek denendi (61 kontrolün tamamı geçti).
+- Hata durumları da denendi: API'ye ulaşılamadığında, veri dosyası okunamadığında ve site dosyadan açıldığında ekranda açıklayıcı mesaj ve "Tekrar dene" düğmesi çıkıyor. API'ye ulaşılamadığında Türkçe arama sözlükteki sonuçları göstermeye devam ediyor.
+- Otomatik çeviri üç durumda denendi: gerçek MyMemory servisiyle çeviri, servis sınırı dolduğunda (HTTP 429) İngilizce aslı ve "Tekrar dene" düğmesi, sahte bir yanıtla HTML kodlarının düz metne çevrilmesi ve çevirinin localStorage'dan geri gelmesi.
 - Güvenlik denemesi: Ad soyad ya da tarif adı alanına `<img src=x onerror=alert(1)>` yazıldığında kod çalışmıyor, ekranda düz metin olarak görünüyor.
 
 ## Yapay zekâ kullanımı
@@ -526,17 +568,21 @@ yemekyapmayiogreniyorum/
 
 - Proje konusunu seçtim: yemek yapmayı öğrenmeye çalışan biri olarak kendim de kullanabileceğim bir tarif ve menü planlama sitesi.
 - Sitenin nasıl olacağını belirledim: kolay yemeklerden başlaması, temel alınabilecek 50 yemek içermesi, her yemeğin "Pilav nasıl yapılır?" gibi kendi sayfasının ve görselinin olması, ödevdeki bütün gereksinimleri karşılaması.
+- Siteyi kullanırken eksikleri buldum: "pilav" aramasında ilgisiz tariflerin çıktığını ve sade pilavın olmadığını fark ettim, Dünya Mutfağı'nın tamamen İngilizce olmasını eksik buldum. Bunun üzerine tarif sayısını 100'e çıkarmaya ve Dünya Mutfağı'nın Türkçe + İngilizce olmasına karar verdim.
 - GitHub deposunu oluşturdum, adını ve açıklamasını belirledim, siteyi GitHub Pages'te yayına aldım.
 
 **Yapay zekânın yaptıkları**
 
 - HTML, CSS ve JavaScript kodunun yazılması.
-- 50 tarifin metinleri: malzemeler, adımlar, püf noktaları, sık yapılan hatalar.
-- Tarif fotoğraflarının TheMealDB'den seçilmesi ve web için küçültülmesi.
+- 100 tarifin metinleri: malzemeler, adımlar, püf noktaları, sık yapılan hatalar.
+- Tarif fotoğraflarının TheMealDB'den seçilmesi ve web için küçültülmesi; fotoğrafı olmayan tarifler için kapak çizimleri.
+- Dünya Mutfağı sözlüğü: 790 yemek adının, 450 malzemenin ve Türk mutfağındaki 30 tarifin yapılışının Türkçeye çevrilmesi.
 - Tarayıcıda otomatik testler, ekran görüntüleri, bu README ve commit'lerin depoya yüklenmesi.
 
 ## Kaynaklar
 
 - [MDN Web Docs](https://developer.mozilla.org/tr/) – HTML, CSS ve JavaScript başvuru kaynağı
 - [TheMealDB API](https://www.themealdb.com/api.php) – Dünya Mutfağı sayfasındaki canlı veri ve tarif fotoğrafları
+- [Chrome Translator API](https://developer.chrome.com/docs/ai/translator-api) ve [MDN: Translator and Language Detector APIs](https://developer.mozilla.org/en-US/docs/Web/API/Translator_and_Language_Detector_APIs) – tarayıcıda çeviri
+- [MyMemory API](https://mymemory.translated.net/doc/spec.php) – ücretsiz çeviri servisi
 - [Google Fonts](https://fonts.google.com) – Fraunces ve Nunito yazı tipleri
