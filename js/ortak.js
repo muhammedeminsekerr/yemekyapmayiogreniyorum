@@ -1,0 +1,426 @@
+/* =========================================================
+   ortak.js – Bütün sayfaların kullandığı yardımcı fonksiyonlar
+   ---------------------------------------------------------
+   - localStorage okuma/yazma
+   - DOM öğesi oluşturma (createElement + textContent)
+   - Tarif verisini fetch + async/await ile çekme
+   - Yükleniyor / hata / boş sonuç durumları
+   - Bildirim (toast), tema düğmesi ve mobil menü
+   Güvenlik kuralı: Bu projede innerHTML hiç kullanılmaz.
+   Ekrana yazılan her metin textContent ile yazılır.
+   ========================================================= */
+'use strict';
+
+/* ---------- Sabitler ---------- */
+
+// localStorage anahtarları tek yerde toplanır; yazım hatası riskini azaltır
+const DEPO = {
+  TEMA: 'mc-tema',
+  FAVORILER: 'mc-favoriler',
+  YAPILANLAR: 'mc-yapilanlar',
+  SON_BAKILANLAR: 'mc-son-bakilanlar',
+  NOTLAR: 'mc-notlar',
+  MALZEME_TIKLERI: 'mc-malzeme-tikleri',
+  MENU: 'mc-haftalik-menu',
+  KISI_SAYISI: 'mc-kisi-sayisi',
+  ALISVERIS_TIKLERI: 'mc-alisveris-tikleri',
+  FORM_TASLAGI: 'mc-iletisim-taslagi',
+  GONDERILENLER: 'mc-gonderilenler'
+};
+
+const GUNLER = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+const OGUNLER = ['Kahvaltı', 'Öğle', 'Akşam'];
+
+const KATEGORI_SIMGELERI = {
+  'Çorba': '🍲',
+  'Kahvaltı': '🍳',
+  'Pilav & Makarna': '🍝',
+  'Ana Yemek': '🍗',
+  'Salata & Meze': '🥗',
+  'Garnitür': '🥔',
+  'Tatlı': '🍰'
+};
+
+const ZORLUK_ADLARI = { 1: 'Çok kolay', 2: 'Kolay', 3: 'Orta' };
+
+/* ---------- localStorage yardımcıları ---------- */
+
+/** Kayıtlı değeri okur; kayıt yoksa ya da bozuksa varsayılanı döndürür. */
+function depodanOku(anahtar, varsayilan) {
+  try {
+    const ham = localStorage.getItem(anahtar);
+    return ham === null ? varsayilan : JSON.parse(ham);
+  } catch (hata) {
+    return varsayilan;
+  }
+}
+
+/** Değeri JSON olarak kaydeder. Gizli sekme gibi durumlarda hata yakalanır. */
+function depoyaYaz(anahtar, deger) {
+  try {
+    localStorage.setItem(anahtar, JSON.stringify(deger));
+    return true;
+  } catch (hata) {
+    console.warn('Kaydedilemedi:', hata);
+    return false;
+  }
+}
+
+/** Bir kimlik listesinde (favoriler, yapılanlar) öğe var mı? */
+function listedeVarMi(anahtar, id) {
+  return depodanOku(anahtar, []).includes(id);
+}
+
+/** Kimliği listeye ekler ya da listeden çıkarır. Yeni durumu döndürür. */
+function listedeDegistir(anahtar, id) {
+  const liste = depodanOku(anahtar, []);
+  const konum = liste.indexOf(id);
+  if (konum === -1) {
+    liste.push(id);
+  } else {
+    liste.splice(konum, 1);
+  }
+  depoyaYaz(anahtar, liste);
+  return konum === -1;
+}
+
+const favoriMi = (id) => listedeVarMi(DEPO.FAVORILER, id);
+const yapildiMi = (id) => listedeVarMi(DEPO.YAPILANLAR, id);
+
+function sonBakilanlaraEkle(id) {
+  const liste = depodanOku(DEPO.SON_BAKILANLAR, []).filter((x) => x !== id);
+  liste.unshift(id);
+  depoyaYaz(DEPO.SON_BAKILANLAR, liste.slice(0, 6));
+}
+
+function menuyuOku() {
+  return depodanOku(DEPO.MENU, {});
+}
+
+function menuyeEkle(gun, ogun, tarifId) {
+  const menu = menuyuOku();
+  menu[gun] = menu[gun] || {};
+  menu[gun][ogun] = tarifId;
+  depoyaYaz(DEPO.MENU, menu);
+}
+
+/* ---------- DOM yardımcıları ---------- */
+
+/**
+ * document.createElement için kısa yol.
+ * ozellikler: { sinif, metin, veri: {...}, diğer HTML nitelikleri }
+ * Metin her zaman textContent ile atanır; HTML olarak yorumlanmaz.
+ */
+function ogeOlustur(etiket, ozellikler = {}, ...cocuklar) {
+  const oge = document.createElement(etiket);
+  for (const [ad, deger] of Object.entries(ozellikler)) {
+    if (deger === null || deger === undefined || deger === false) continue;
+    if (ad === 'sinif') {
+      oge.className = deger;
+    } else if (ad === 'metin') {
+      oge.textContent = deger;
+    } else if (ad === 'veri') {
+      Object.assign(oge.dataset, deger);
+    } else if (deger === true) {
+      oge.setAttribute(ad, '');
+    } else {
+      oge.setAttribute(ad, deger);
+    }
+  }
+  for (const cocuk of cocuklar.flat()) {
+    if (cocuk === null || cocuk === undefined || cocuk === false) continue;
+    oge.append(cocuk instanceof Node ? cocuk : document.createTextNode(String(cocuk)));
+  }
+  return oge;
+}
+
+/** Görsel yüklenemezse yer tutucu görsel gösterilir. */
+function gorselHatasiniYakala(gorsel) {
+  gorsel.addEventListener('error', () => {
+    gorsel.src = 'img/yer-tutucu.svg';
+  }, { once: true });
+}
+
+/** Arka arkaya gelen olaylarda fonksiyonu son olaydan belli bir süre sonra çalıştırır. */
+function geciktir(fonksiyon, beklemeMs = 250) {
+  let zamanlayici;
+  return (...argumanlar) => {
+    clearTimeout(zamanlayici);
+    zamanlayici = setTimeout(() => fonksiyon(...argumanlar), beklemeMs);
+  };
+}
+
+/** Türkçe karakterleri sadeleştirir: "Çorba" ve "corba" aramada eşleşsin diye. */
+function aramaIcinSadelestir(metin) {
+  return String(metin)
+    .toLocaleLowerCase('tr')
+    .replace(/ı/g, 'i')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .trim();
+}
+
+/* ---------- Biçimlendirme ---------- */
+
+/** 1.5 → "1½", 0.25 → "¼", 312.5 → "315" */
+function miktarYaz(sayi) {
+  if (sayi === null || sayi === undefined) return '';
+  if (sayi >= 20) return String(Math.round(sayi / 5) * 5);
+  if (sayi >= 10) return String(Math.round(sayi));
+  const kesirler = [[0, ''], [0.25, '¼'], [1 / 3, '⅓'], [0.5, '½'], [2 / 3, '⅔'], [0.75, '¾'], [1, '']];
+  const tam = Math.floor(sayi);
+  const kalan = sayi - tam;
+  const [deger, simge] = kesirler.reduce((enYakin, aday) =>
+    Math.abs(aday[0] - kalan) < Math.abs(enYakin[0] - kalan) ? aday : enYakin);
+  const tamKisim = deger === 1 ? tam + 1 : tam;
+  if (tamKisim === 0) return simge || '¼';
+  return `${tamKisim}${simge}`;
+}
+
+function toplamSure(tarif) {
+  return tarif.hazirlik + tarif.pisirme;
+}
+
+/** 95 → "1 sa 35 dk" */
+function sureYaz(dakika) {
+  if (dakika < 60) return `${dakika} dk`;
+  const saat = Math.floor(dakika / 60);
+  const kalan = dakika % 60;
+  return kalan ? `${saat} sa ${kalan} dk` : `${saat} sa`;
+}
+
+/* ---------- Veri: fetch + async/await ---------- */
+
+let tarifOnbellegi = null;
+
+/** data/tarifler.json dosyasını bir kez çeker, sonraki çağrılarda önbellekten verir. */
+async function tarifleriGetir() {
+  if (tarifOnbellegi) return tarifOnbellegi;
+  const yanit = await fetch('data/tarifler.json');
+  if (!yanit.ok) {
+    throw new Error(`Veri dosyası okunamadı (HTTP ${yanit.status}).`);
+  }
+  tarifOnbellegi = await yanit.json();
+  return tarifOnbellegi;
+}
+
+/** Hataya göre kullanıcıya anlaşılır bir mesaj üretir. */
+function hataMesajiUret(hata) {
+  if (location.protocol === 'file:') {
+    return 'Site dosyadan (file://) açıldığı için veri okunamadı. Siteyi VS Code Live Server ile ya da yayındaki adresinden aç.';
+  }
+  if (!navigator.onLine) {
+    return 'İnternet bağlantın yok gibi görünüyor. Bağlantını kontrol edip tekrar dene.';
+  }
+  if (hata instanceof TypeError) {
+    // fetch, sunucuya hiç ulaşamazsa TypeError fırlatır
+    return 'Sunucuya ulaşılamadı. Bağlantını kontrol edip tekrar dene.';
+  }
+  if (hata instanceof SyntaxError) {
+    return 'Gelen veri okunamadı (JSON biçimi bozuk).';
+  }
+  return hata && hata.message ? hata.message : 'Bilinmeyen bir hata oluştu.';
+}
+
+/* ---------- Durum kutuları ---------- */
+
+/**
+ * Bir kabın içine yükleniyor / hata / boş durum kutusu yerleştirir.
+ * tur: 'yukleniyor' | 'hata' | 'bos'
+ */
+function durumGoster(kap, tur, mesaj, tekrarDene = null, ekOge = null) {
+  const etiket = kap.tagName === 'UL' || kap.tagName === 'OL' ? 'li' : 'div';
+  const kutu = ogeOlustur(etiket, {
+    sinif: `durum durum--${tur}`,
+    role: tur === 'hata' ? 'alert' : 'status'
+  });
+  if (tur === 'bos') kutu.append(ogeOlustur('span', { sinif: 'durum__simge', 'aria-hidden': 'true', metin: '🍽️' }));
+  if (tur === 'hata') kutu.append(ogeOlustur('strong', { metin: 'Bir sorun oluştu' }));
+  kutu.append(ogeOlustur('p', { metin: mesaj }));
+  if (tekrarDene) {
+    const dugme = ogeOlustur('button', { type: 'button', sinif: 'dugme dugme--kucuk', metin: 'Tekrar dene' });
+    dugme.addEventListener('click', tekrarDene);
+    kutu.append(dugme);
+  }
+  if (ekOge) kutu.append(ekOge);
+  kap.replaceChildren(kutu);
+}
+
+/** Ekranın altında birkaç saniye görünen bildirim. */
+function bildirimGoster(mesaj, tur = 'bilgi') {
+  let alan = document.querySelector('.bildirimler');
+  if (!alan) {
+    alan = ogeOlustur('div', { sinif: 'bildirimler', 'aria-live': 'polite' });
+    document.body.append(alan);
+  }
+  const bildirim = ogeOlustur('div', { sinif: `bildirim bildirim--${tur}`, metin: mesaj });
+  alan.append(bildirim);
+  setTimeout(() => {
+    bildirim.classList.add('kapaniyor');
+    bildirim.addEventListener('animationend', () => bildirim.remove(), { once: true });
+  }, 3200);
+}
+
+/* ---------- Tarif kartı ---------- */
+
+/** Bir tarif için <li><article class="tarif-karti">…</article></li> oluşturur. */
+function tarifKartiOlustur(tarif, eslesme = null) {
+  const gorsel = ogeOlustur('img', {
+    src: tarif.gorsel.kucuk,
+    alt: `${tarif.ad} fotoğrafı`,
+    width: 400,
+    height: 400,
+    loading: 'lazy',
+    decoding: 'async'
+  });
+  gorselHatasiniYakala(gorsel);
+
+  const bilgiler = ogeOlustur('ul', { sinif: 'tarif-karti__bilgi' },
+    ogeOlustur('li', { metin: `⏱ ${sureYaz(toplamSure(tarif))}` }),
+    ogeOlustur('li', { metin: `📊 ${ZORLUK_ADLARI[tarif.zorluk]}` }),
+    ogeOlustur('li', { metin: `👥 ${tarif.porsiyon} kişilik` })
+  );
+
+  let eslesmeOgesi = null;
+  if (eslesme) {
+    eslesmeOgesi = ogeOlustur('p', { sinif: 'tarif-karti__eslesme', metin: `${eslesme.olan}/${eslesme.toplam} ana malzeme sende ` });
+    if (eslesme.eksikler.length) {
+      eslesmeOgesi.append(ogeOlustur('span', { metin: `· Eksik: ${eslesme.eksikler.join(', ')}` }));
+    }
+  }
+
+  const icerik = ogeOlustur('div', { sinif: 'tarif-karti__icerik' },
+    ogeOlustur('span', { sinif: 'rozet', metin: `${KATEGORI_SIMGELERI[tarif.kategori] || ''} ${tarif.kategori}` }),
+    ogeOlustur('h3', { metin: tarif.ad }),
+    ogeOlustur('p', { sinif: 'tarif-karti__ozet', metin: tarif.ozet }),
+    eslesmeOgesi,
+    bilgiler
+  );
+
+  const baglanti = ogeOlustur('a', {
+    sinif: 'tarif-karti__baglanti',
+    href: `tarif.html?id=${encodeURIComponent(tarif.id)}`
+  }, ogeOlustur('div', { sinif: 'tarif-karti__gorsel' }, gorsel), icerik);
+
+  const favori = favoriMi(tarif.id);
+  const favoriDugmesi = ogeOlustur('button', {
+    type: 'button',
+    sinif: 'ikon-dugme favori-dugme',
+    'aria-pressed': String(favori),
+    'aria-label': favori ? `${tarif.ad}: favorilerden çıkar` : `${tarif.ad}: favorilere ekle`,
+    veri: { favori: tarif.id, ad: tarif.ad },
+    metin: favori ? '♥' : '♡'
+  });
+
+  const kart = ogeOlustur('article', { sinif: 'tarif-karti' }, baglanti, favoriDugmesi);
+  if (yapildiMi(tarif.id)) {
+    kart.append(ogeOlustur('span', { sinif: 'rozet yapildi-rozeti', metin: '✓ Yaptın' }));
+  }
+  return ogeOlustur('li', {}, kart);
+}
+
+/**
+ * Kart listelerindeki favori düğmelerini tek bir dinleyiciyle yönetir
+ * (olay delegasyonu). Her karta ayrı dinleyici eklemek gerekmez.
+ */
+function favoriDugmeleriniDinle(kap, degisince = null) {
+  kap.addEventListener('click', (olay) => {
+    const dugme = olay.target.closest('[data-favori]');
+    if (!dugme) return;
+    const id = dugme.dataset.favori;
+    const eklendi = listedeDegistir(DEPO.FAVORILER, id);
+    dugme.setAttribute('aria-pressed', String(eklendi));
+    dugme.setAttribute('aria-label', `${dugme.dataset.ad}: ${eklendi ? 'favorilerden çıkar' : 'favorilere ekle'}`);
+    dugme.textContent = eklendi ? '♥' : '♡';
+    bildirimGoster(eklendi ? `${dugme.dataset.ad} favorilerine eklendi ♥` : `${dugme.dataset.ad} favorilerinden çıkarıldı`);
+    if (degisince) degisince(id, eklendi);
+  });
+}
+
+/* ---------- İlerleme seviyesi ---------- */
+
+function seviyeBilgisi(yapilanSayisi) {
+  const seviyeler = [
+    { esik: 0, ad: 'Çırak adayı' },
+    { esik: 1, ad: 'Mutfak çırağı' },
+    { esik: 5, ad: 'Kalfa adayı' },
+    { esik: 10, ad: 'Mutfak kalfası' },
+    { esik: 25, ad: 'Usta yolunda' },
+    { esik: 50, ad: 'Mutfak ustası' }
+  ];
+  let simdiki = seviyeler[0];
+  let sonraki = null;
+  for (const seviye of seviyeler) {
+    if (yapilanSayisi >= seviye.esik) {
+      simdiki = seviye;
+    } else {
+      sonraki = seviye;
+      break;
+    }
+  }
+  return { ad: simdiki.ad, sonraki };
+}
+
+/* ---------- Tema ve mobil menü (her sayfada) ---------- */
+
+function temaDugmesiniHazirla() {
+  const dugme = document.querySelector('.tema-dugme');
+  if (!dugme) return;
+
+  const gorunumuGuncelle = () => {
+    const koyuMu = document.documentElement.classList.contains('koyu');
+    dugme.textContent = koyuMu ? '☀️' : '🌙';
+    dugme.setAttribute('aria-label', koyuMu ? 'Açık temaya geç' : 'Karanlık temaya geç');
+    dugme.setAttribute('aria-pressed', String(koyuMu));
+  };
+
+  gorunumuGuncelle();
+  dugme.addEventListener('click', () => {
+    // classList.toggle sınıf eklendiyse true, kaldırıldıysa false döndürür
+    const koyuMu = document.documentElement.classList.toggle('koyu');
+    depoyaYaz(DEPO.TEMA, koyuMu ? 'koyu' : 'acik');
+    gorunumuGuncelle();
+  });
+}
+
+function mobilMenuyuHazirla() {
+  const dugme = document.querySelector('.menu-dugme');
+  const menu = document.getElementById('ana-menu');
+  if (!dugme || !menu) return;
+
+  const menuyuAyarla = (acik) => {
+    menu.classList.toggle('acik', acik);
+    dugme.setAttribute('aria-expanded', String(acik));
+    dugme.setAttribute('aria-label', acik ? 'Menüyü kapat' : 'Menüyü aç');
+  };
+
+  dugme.addEventListener('click', () => {
+    menuyuAyarla(!menu.classList.contains('acik'));
+  });
+
+  // Esc tuşu menüyü kapatır ve odağı düğmeye geri verir
+  document.addEventListener('keydown', (olay) => {
+    if (olay.key === 'Escape' && menu.classList.contains('acik')) {
+      menuyuAyarla(false);
+      dugme.focus();
+    }
+  });
+
+  // Menünün dışına tıklanınca menü kapanır
+  document.addEventListener('click', (olay) => {
+    if (!menu.contains(olay.target) && !dugme.contains(olay.target)) {
+      menuyuAyarla(false);
+    }
+  });
+
+  // Ekran masaüstü genişliğine geçince açık kalan mobil menüyü sıfırla
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', () => menuyuAyarla(false));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  temaDugmesiniHazirla();
+  mobilMenuyuHazirla();
+  document.querySelectorAll('.yil').forEach((oge) => {
+    oge.textContent = String(new Date().getFullYear());
+  });
+});
