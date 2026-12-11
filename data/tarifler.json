@@ -6927,7 +6927,7 @@
     "Izgara tava",
     "Kâse"
    ],
-   "gorselNotu": "Fotoğraf, ekmek arası köfteye benzeyen bir köfteli sandviçe aittir.",
+   "gorselNotu": "Fotoğraf, ekmek arası köfteye benzeyen bir köfte burgerine aittir.",
    "gorsel": {
     "kucuk": "img/tarifler/kofte-ekmek-k.webp",
     "buyuk": "img/tarifler/kofte-ekmek-b.webp",
@@ -7048,7 +7048,6 @@
     "Kâse",
     "Rende"
    ],
-   "gorselNotu": "Fotoğraf, lahmacuna çok benzeyen ince hamurlu bir pideye aittir.",
    "gorsel": {
     "kucuk": "img/tarifler/lavas-lahmacun-k.webp",
     "buyuk": "img/tarifler/lavas-lahmacun-b.webp",
