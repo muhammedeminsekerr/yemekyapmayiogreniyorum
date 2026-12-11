@@ -119,26 +119,103 @@ async function secenekleriYukle() {
   }
 }
 
+const BOS_SONUC_MESAJI = 'Sonuç bulunamadı. Başka bir kelime dene (ör. "tavuk", "çorba", "kek" ya da "chicken").';
+
+/** Sonuç kartlarını çizer; en fazla 48 kart gösterilir */
+function sonuclariGoster(yemekler, aciklama, ekNot = '') {
+  const kap = document.getElementById('api-sonuclar');
+  if (!yemekler.length) {
+    durumGoster(kap, 'bos', BOS_SONUC_MESAJI);
+    return;
+  }
+  const gosterilen = yemekler.slice(0, 48);
+  document.getElementById('api-durum-metni').textContent =
+    `${aciklama}: ${yemekler.length} tarif${yemekler.length > gosterilen.length ? ` (ilk ${gosterilen.length} tanesi gösteriliyor)` : ''}${ekNot}`;
+  kap.replaceChildren(...gosterilen.map(apiKartiOlustur));
+}
+
 async function sonuclariGetir(yol, aciklama) {
   const kap = document.getElementById('api-sonuclar');
-  const durumMetni = document.getElementById('api-durum-metni');
-  durumMetni.textContent = '';
+  document.getElementById('api-durum-metni').textContent = '';
   durumGoster(kap, 'yukleniyor', `${aciklama} yükleniyor…`);
 
   try {
     const [veri] = await Promise.all([apiGetir(yol, 'liste'), ceviriHazir]);
-    const yemekler = veri.meals || [];
-    if (!yemekler.length) {
-      durumGoster(kap, 'bos', 'Sonuç bulunamadı. Başka bir İngilizce kelime dene (ör. "chicken", "soup", "cake").');
-      return;
-    }
-    const gosterilen = yemekler.slice(0, 48);
-    durumMetni.textContent = `${aciklama}: ${yemekler.length} tarif${yemekler.length > gosterilen.length ? ` (ilk ${gosterilen.length} tanesi gösteriliyor)` : ''}`;
-    kap.replaceChildren(...gosterilen.map(apiKartiOlustur));
+    sonuclariGoster(veri.meals || [], aciklama);
   } catch (hata) {
     if (hata.name === 'AbortError') return; // yerine yeni bir istek başladı
     durumGoster(kap, 'hata', `Tarifler alınamadı. ${hataMesajiUret(hata)}`, () => sonuclariGetir(yol, aciklama));
   }
+}
+
+/* ---------- Türkçe arama ---------- */
+
+/**
+ * Türkçe kelimeyi API'de aranabilecek İngilizce karşılığına çevirir.
+ * Ekli kelimeler için en uzun eşleşen kök kullanılır: "tavuklu" → tavuk → chicken, "balıklı" → balık → fish.
+ */
+function ingilizceKarsiligi(kelime) {
+  if (!ceviri) return kelime;
+  let enIyi = null;
+  for (const [turkce, ingilizce] of Object.entries(ceviri.aramaSozlugu)) {
+    const kok = aramaIcinSadelestir(turkce);
+    if (kelime.startsWith(kok) && (!enIyi || kok.length > enIyi.kok.length)) enIyi = { kok, ingilizce };
+  }
+  return enIyi ? enIyi.ingilizce : kelime;
+}
+
+/** Sözlükteki 790 yemeğin Türkçe ve İngilizce adlarında arar; bütün kelimeler geçmeli */
+function yereldeAra(kelimeler) {
+  if (!ceviri) return [];
+  const ilkKelime = kelimeler[0];
+  return Object.entries(ceviri.yemekler)
+    .map(([id, [turkce, ingilizce, dosya]]) => {
+      const tr = aramaIcinSadelestir(turkce);
+      const metin = `${tr} ${aramaIcinSadelestir(ingilizce)}`;
+      if (!kelimeler.every((k) => metin.includes(k))) return null;
+      // Türkçe adı aranan kelimeyle başlayanlar öne alınır
+      const puan = tr.startsWith(ilkKelime) ? 3 : (` ${tr}`).includes(` ${ilkKelime}`) ? 2 : 1;
+      return { puan, yemek: { idMeal: id, strMeal: ingilizce, strMealThumb: `https://${API_GORSEL_ALANI}/images/media/meals/${dosya}` } };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.puan - a.puan || turkceAd(a.yemek.idMeal).localeCompare(turkceAd(b.yemek.idMeal), 'tr'))
+    .map((sonuc) => sonuc.yemek);
+}
+
+/** Türkçe ya da İngilizce arama: önce yerel sözlük, aynı anda API'de İngilizce karşılığı */
+async function aramaYap(aranan) {
+  const kap = document.getElementById('api-sonuclar');
+  document.getElementById('api-durum-metni').textContent = '';
+  durumGoster(kap, 'yukleniyor', `"${aranan}" aranıyor…`);
+  await ceviriHazir;
+
+  const kelimeler = aramaIcinSadelestir(aranan).split(/\s+/).filter(Boolean);
+  const ingilizce = kelimeler.map(ingilizceKarsiligi).join(' ');
+  const yerel = yereldeAra(kelimeler);
+
+  let apiSonuclari = [];
+  let apiHatasi = null;
+  try {
+    const veri = await apiGetir(`search.php?s=${encodeURIComponent(ingilizce)}`, 'liste');
+    apiSonuclari = veri.meals || [];
+  } catch (hata) {
+    if (hata.name === 'AbortError') return;
+    apiHatasi = hata;
+  }
+
+  // API hata verdiyse ve yerelde de sonuç yoksa hata gösterilir
+  if (apiHatasi && !yerel.length) {
+    durumGoster(kap, 'hata', `Tarifler alınamadı. ${hataMesajiUret(apiHatasi)}`, () => aramaYap(aranan));
+    return;
+  }
+
+  // Yerel sonuçlar önce; API'den gelen ve sözlükte olmayan yeni tarifler sona eklenir
+  const gorulen = new Set(yerel.map((y) => y.idMeal));
+  const birlesik = [...yerel, ...apiSonuclari.filter((y) => !gorulen.has(y.idMeal))];
+  const ekNot = apiHatasi
+    ? ' · Tarif servisine ulaşılamadı; yalnızca sözlükteki sonuçlar gösteriliyor.'
+    : (ingilizce !== kelimeler.join(' ') ? ` · API'de "${ingilizce}" olarak da arandı` : '');
+  sonuclariGoster(birlesik, `"${aranan}" araması`, ekNot);
 }
 
 /** Kartta Türkçe ad büyük, İngilizce asıl adı altında küçük yazılır */
@@ -423,7 +500,7 @@ function olaylariBagla() {
     }
     kategoriSecimi.value = '';
     mutfakSecimi.value = '';
-    sonuclariGetir(`search.php?s=${encodeURIComponent(aranan)}`, `"${aranan}" araması`);
+    aramaYap(aranan);
   });
 
   kategoriSecimi.addEventListener('change', () => {
