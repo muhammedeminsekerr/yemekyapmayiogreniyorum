@@ -9080,6 +9080,284 @@
    }
   },
   {
+   "id": "patates-kizartmasi",
+   "ad": "Fırında Çıtır Patates",
+   "kategori": "Garnitür",
+   "zorluk": 1,
+   "hazirlik": 35,
+   "pisirme": 30,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "patates"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "mısır nişastası"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "toz kırmızı biber"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "kekik"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Fırını 220 °C'ye ısıt.",
+     "sure": 0
+    },
+    {
+     "metin": "Patatesleri parmak kalınlığında çubuklar halinde doğra.",
+     "sure": 0
+    },
+    {
+     "metin": "Soğuk suda 30 dakika beklet; fazla nişastası çıkar ve daha çıtır olur.",
+     "sure": 30
+    },
+    {
+     "metin": "Süz ve temiz bir bezle iyice kurula.",
+     "sure": 0
+    },
+    {
+     "metin": "Kâsede nişasta, zeytinyağı ve baharatlarla harmanla.",
+     "sure": 0
+    },
+    {
+     "metin": "Pişirme kâğıdı serili tepsiye, birbirine değmeyecek şekilde tek kat diz. 15 dakika sonra çevir ve toplam 25-30 dakika pişir.",
+     "sure": 30
+    }
+   ],
+   "ipuclari": [
+    "Tuzu fırından çıktıktan sonra serpersen daha çıtır kalır."
+   ],
+   "hatalar": [
+    "Patatesleri tepside üst üste yığmak. Buharda pişer ve çıtır olmaz."
+   ],
+   "ozet": "Derin yağ olmadan, fırında dışı çıtır içi yumuşak patates; köftenin ve burgerin yanına.",
+   "ogren": "Nişastasını alarak patatesi fırında çıtırlaştırma.",
+   "ana": [
+    "patates",
+    "zeytinyağı",
+    "mısır nişastası"
+   ],
+   "ekipman": [
+    "Fırın tepsisi",
+    "Pişirme kâğıdı",
+    "Kâse"
+   ],
+   "gorselNotu": "Fotoğraf, patatese benzeyen yuca köküyle yapılmış fırın kızartmasına aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/patates-kizartmasi-k.webp",
+    "buyuk": "img/tarifler/patates-kizartmasi-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Baked Yuca Fries"
+   }
+  },
+  {
+   "id": "firinda-peynirli-misir",
+   "ad": "Fırında Peynirli Mısır",
+   "kategori": "Garnitür",
+   "zorluk": 1,
+   "hazirlik": 5,
+   "pisirme": 25,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "koçanda mısır"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "mayonez"
+    },
+    {
+     "miktar": 1,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad": "rendelenmiş beyaz peynir veya parmesan"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Mısırları kaynar suda 10-15 dakika haşla ve süz.",
+     "sure": 15
+    },
+    {
+     "metin": "Tereyağı sürüp ızgara tavada ya da 220 °C fırında, çevirerek her yanı benek benek kızarana kadar 8-10 dakika pişir.",
+     "sure": 10
+    },
+    {
+     "metin": "Mayonezi ezilmiş sarımsakla karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Sıcak mısırlara fırçayla sarımsaklı mayonez sür, rendelenmiş peynire bula, pul biber serp ve limonla servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Mısır kurumuşsa haşlama suyuna bir kaşık şeker ekle."
+   ],
+   "hatalar": [
+    "Haşlamadan ızgaraya koymak. Dışı yanar, taneler sert kalır."
+   ],
+   "ozet": "Koçanda mısır, sarımsaklı mayonez ve rendelenmiş peynir; Meksika sokak lezzeti tadında.",
+   "ogren": "Koçanda mısırı fırında veya ızgarada közleme.",
+   "ana": [
+    "mısır",
+    "mayonez",
+    "peynir",
+    "sarımsak"
+   ],
+   "ekipman": [
+    "Fırın tepsisi veya ızgara tava",
+    "Fırça"
+   ],
+   "gorselNotu": "Fotoğraf, sarımsaklı mayonez ve peynirle ızgarada pişmiş mısıra aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/firinda-peynirli-misir-k.webp",
+    "buyuk": "img/tarifler/firinda-peynirli-misir-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Grilled corn with garlic mayo & grated cheese"
+   }
+  },
+  {
+   "id": "sebze-sote",
+   "ad": "Tereyağlı Sebze Sote",
+   "kategori": "Garnitür",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 10,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "küçük brokoli"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "havuç"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kabak"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.25,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Brokoliyi küçük çiçeklere ayır, havucu ve kabağı yarım ay doğra.",
+     "sure": 0
+    },
+    {
+     "metin": "Havuç ve brokoliyi kaynar tuzlu suda 3-4 dakika haşla.",
+     "sure": 4
+    },
+    {
+     "metin": "Kevgirle alıp buzlu suya at; sebzeler diri ve rengi canlı kalır. Süz.",
+     "sure": 0
+    },
+    {
+     "metin": "Tavada tereyağını erit, ezilmiş sarımsağı ekle; bütün sebzeleri 4-5 dakika çevir.",
+     "sure": 5
+    },
+    {
+     "metin": "Tuz ve karabiber serpip servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Somon, tavuk ya da köftenin yanında harika bir garnitür olur."
+   ],
+   "hatalar": [
+    "Sebzeleri uzun haşlamak. Brokoli sararır ve lapa olur."
+   ],
+   "ozet": "Brokoli, havuç ve kabak; diri kalacak şekilde haşlanıp tereyağında çevrilen renkli garnitür.",
+   "ogren": "Sebzeyi diri haşlayıp buzlu suyla rengini koruma.",
+   "ana": [
+    "brokoli",
+    "havuç",
+    "kabak",
+    "tereyağı"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Tava",
+    "Kevgir"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/sebze-sote.svg",
+    "buyuk": "img/tarifler/sebze-sote.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
    "id": "sutlac",
    "ad": "Sütlaç",
    "kategori": "Tatlı",
