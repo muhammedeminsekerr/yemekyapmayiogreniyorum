@@ -3516,6 +3516,621 @@
    }
   },
   {
+   "id": "bulgur-pilavi",
+   "ad": "Domatesli Bulgur Pilavı",
+   "kategori": "Pilav & Makarna",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 25,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "pilavlık (iri) bulgur"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "sivri biber"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "domates"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Soğanı ve biberleri küçük doğra, domatesi rendele.",
+     "sure": 0
+    },
+    {
+     "metin": "Tencerede tereyağı ve yağı ısıt, soğan ve biberleri 4 dakika kavur.",
+     "sure": 4
+    },
+    {
+     "metin": "Salçayı ve domatesi ekleyip 2 dakika pişir.",
+     "sure": 2
+    },
+    {
+     "metin": "Bulguru ekle ve yağa bulanana kadar 2 dakika karıştırarak kavur.",
+     "sure": 2
+    },
+    {
+     "metin": "Sıcak suyu, tuzu ve karabiberi ekleyip bir kez karıştır. Kaynayınca altını en kısık ateşe al ve kapağı kapat.",
+     "sure": 0
+    },
+    {
+     "metin": "Bulgur suyunu çekene kadar 15 dakika pişir.",
+     "sure": 15
+    },
+    {
+     "metin": "Ocaktan al, kapağın altına kâğıt havlu koyup 10 dakika demlendir; servis etmeden önce çatalla kabart.",
+     "sure": 10
+    }
+   ],
+   "ipuclari": [
+    "Bulgur pilavında su oranı 1'e 1,5'tir; pirinç gibi ıslatmaya gerek yoktur."
+   ],
+   "hatalar": [
+    "Köftelik (ince) bulgur kullanmak. Pilav lapa olur; pilavlık iri bulgur kullan."
+   ],
+   "ozet": "Pilavlık bulgur, domates ve biberle tane tane; köftenin ve kuru fasulyenin yanına.",
+   "ogren": "Bulgur pilavında su oranı ve demleme.",
+   "ana": [
+    "bulgur",
+    "soğan",
+    "biber",
+    "domates",
+    "salça",
+    "tereyağı"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Kâğıt havlu"
+   ],
+   "gorselNotu": "Fotoğraf, bulgur pilavına benzeyen etli bir pilava aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/bulgur-pilavi-k.webp",
+    "buyuk": "img/tarifler/bulgur-pilavi-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Turkish lamb pilau"
+   }
+  },
+  {
+   "id": "nohutlu-pilav",
+   "ad": "Nohutlu Pilav",
+   "kategori": "Pilav & Makarna",
+   "zorluk": 1,
+   "hazirlik": 25,
+   "pisirme": 25,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "baldo pirinç"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "haşlanmış nohut"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad": "sıcak su (veya tavuk suyu)"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Pirinci ılık tuzlu suda 20 dakika beklet, sonra su berraklaşana kadar yıka ve süz.",
+     "sure": 20
+    },
+    {
+     "metin": "Tencerede tereyağı ve yağı erit; pirinci ekleyip taneler şeffaflaşana kadar 3-4 dakika kavur.",
+     "sure": 4
+    },
+    {
+     "metin": "Süzülmüş nohudu ekleyip 1 dakika çevir.",
+     "sure": 1
+    },
+    {
+     "metin": "Sıcak suyu, tuzu ve karabiberi ekleyip bir kez karıştır. Kaynayınca en kısık ateşe al ve kapağı kapat.",
+     "sure": 0
+    },
+    {
+     "metin": "Su çekilene kadar 15 dakika pişir.",
+     "sure": 15
+    },
+    {
+     "metin": "Ocaktan alıp kapağın altına kâğıt havlu koy ve 10 dakika demlendir.",
+     "sure": 10
+    }
+   ],
+   "ipuclari": [
+    "Tavuk suyuyla yaparsan pilav çok daha lezzetli olur."
+   ],
+   "hatalar": [
+    "Nohudu suyuyla birlikte eklemek. Konserve nohudu mutlaka süz ve yıka; yoksa su oranı bozulur."
+   ],
+   "ozet": "Tereyağlı pirinç pilavına haşlanmış nohut; tek başına doyurucu bir öğün.",
+   "ogren": "Pilava ek malzeme katarken su oranını koruma.",
+   "ana": [
+    "pirinç",
+    "nohut",
+    "tereyağı"
+   ],
+   "ekipman": [
+    "Kalın tabanlı tencere",
+    "Süzgeç",
+    "Kâğıt havlu"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/nohutlu-pilav.svg",
+    "buyuk": "img/tarifler/nohutlu-pilav.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "spagetti-karbonara",
+   "ad": "Spagetti Karbonara",
+   "kategori": "Pilav & Makarna",
+   "zorluk": 2,
+   "hazirlik": 10,
+   "pisirme": 15,
+   "porsiyon": 2,
+   "vejetaryen": false,
+   "malzemeler": [
+    {
+     "miktar": 200,
+     "birim": "gram",
+     "ad": "spagetti"
+    },
+    {
+     "miktar": 100,
+     "birim": "gram",
+     "ad": "dana veya hindi füme (küp doğranmış)"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "yumurta sarısı"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "rendelenmiş parmesan veya eski kaşar"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "taze çekilmiş karabiber"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Yumurtaları, ekstra sarıyı, peynirin çoğunu ve karabiberi bir kâsede çırp.",
+     "sure": 0
+    },
+    {
+     "metin": "Spagettiyi bol tuzlu suda paketteki süreye göre haşla. Süzmeden önce 1 su bardağı haşlama suyunu ayır.",
+     "sure": 10
+    },
+    {
+     "metin": "Bu sırada geniş tavada zeytinyağını ısıt, füme eti 3-4 dakika hafif çıtırlaşana kadar kavur ve ocağı kapat.",
+     "sure": 4
+    },
+    {
+     "metin": "Süzülen spagettiyi tavaya al ve etle karıştır; tava artık ocaktan alınmış olmalı.",
+     "sure": 0
+    },
+    {
+     "metin": "Yumurtalı karışımı ve 3-4 yemek kaşığı haşlama suyunu ekleyip hızlıca karıştır. Makarnanın ısısı yumurtayı pişirip kremamsı bir sos yapar; gerekirse biraz daha su ekle.",
+     "sure": 1
+    },
+    {
+     "metin": "Kalan peynir ve karabiberle hemen servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Sos fazla koyulaşırsa haşlama suyuyla açabilirsin."
+   ],
+   "hatalar": [
+    "Yumurtayı ocağın üstündeki sıcak tavaya dökmek. Yumurta pişip omlete döner; tavayı mutlaka ocaktan al."
+   ],
+   "ozet": "Yumurta, peynir ve karabiberden oluşan kremamsı sos; içinde krema yok, sır kalan ısıda.",
+   "ogren": "Yumurtayı makarnanın kalan ısısıyla, pişirmeden sosa dönüştürme.",
+   "ana": [
+    "makarna",
+    "yumurta",
+    "peynir",
+    "füme et"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Geniş tava",
+    "Kâse"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/spagetti-karbonara-k.webp",
+    "buyuk": "img/tarifler/spagetti-karbonara-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Spaghetti alla Carbonara"
+   }
+  },
+  {
+   "id": "kremali-fettuccine",
+   "ad": "Kremalı Fettuccine (Alfredo)",
+   "kategori": "Pilav & Makarna",
+   "zorluk": 1,
+   "hazirlik": 5,
+   "pisirme": 15,
+   "porsiyon": 3,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 250,
+     "birim": "gram",
+     "ad": "fettuccine veya tagliatelle"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "krema"
+    },
+    {
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad": "rendelenmiş parmesan"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.25,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    },
+    {
+     "miktar": 2,
+     "birim": "dal",
+     "ad": "maydanoz"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Makarnayı bol tuzlu suda haşla, 1 su bardağı haşlama suyunu ayırıp süz.",
+     "sure": 10
+    },
+    {
+     "metin": "Geniş tavada tereyağını erit ve ezilmiş sarımsağı 1 dakika çevir.",
+     "sure": 1
+    },
+    {
+     "metin": "Kremayı ekle ve kısık ateşte, kaynatmadan 3 dakika ısıt.",
+     "sure": 3
+    },
+    {
+     "metin": "Peyniri azar azar ekleyerek eriyene kadar karıştır; tuz ve karabiberi ekle.",
+     "sure": 1
+    },
+    {
+     "metin": "Makarnayı sosa ekle; kıvam koyuysa birkaç kaşık haşlama suyuyla aç. Maydanozla servis et.",
+     "sure": 1
+    }
+   ],
+   "ipuclari": [
+    "Tavuk ya da mantar ekleyerek daha doyurucu hale getirebilirsin."
+   ],
+   "hatalar": [
+    "Kremayı harlı ateşte kaynatmak. Yağı ayrışır ve sos kesilir."
+   ],
+   "ozet": "Tereyağı, krema ve parmesanla yapılan en sade kremalı makarna; 20 dakikada hazır.",
+   "ogren": "Kremalı sosu kesmeden koyulaştırma.",
+   "ana": [
+    "makarna",
+    "krema",
+    "tereyağı",
+    "peynir",
+    "sarımsak"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Geniş tava"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/kremali-fettuccine-k.webp",
+    "buyuk": "img/tarifler/kremali-fettuccine-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Fettuccine Alfredo"
+   }
+  },
+  {
+   "id": "sebzeli-eriste",
+   "ad": "Sebzeli Erişte (Soya Soslu)",
+   "kategori": "Pilav & Makarna",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 10,
+   "porsiyon": 2,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 200,
+     "birim": "gram",
+     "ad": "erişte veya udon"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "havuç"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kapya biber"
+    },
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "ince doğranmış lahana"
+    },
+    {
+     "miktar": 3,
+     "birim": "dal",
+     "ad": "yeşil soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "soya sosu"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "bal veya şeker"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "susam"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Bütün sebzeleri ince şeritler halinde doğra; pişirme çok hızlı olacağı için her şey önceden hazır olmalı.",
+     "sure": 0
+    },
+    {
+     "metin": "Erişteyi paketteki süre kadar haşla, süz ve soğuk sudan geçir.",
+     "sure": 6
+    },
+    {
+     "metin": "Wok veya tavada yağı iyice ısıt; havuç ve biberi sürekli çevirerek 2-3 dakika sotele.",
+     "sure": 3
+    },
+    {
+     "metin": "Lahana, sarımsak ve yeşil soğanı ekleyip 2 dakika daha çevir.",
+     "sure": 2
+    },
+    {
+     "metin": "Erişteyi, soya sosunu ve balı ekle, 2 dakika karıştırarak pişir. Susam serperek servis et.",
+     "sure": 2
+    }
+   ],
+   "ipuclari": [
+    "Haşlanmış tavuk ya da yumurta ekleyerek protein katabilirsin."
+   ],
+   "hatalar": [
+    "Tavayı doldurmak. Sebzeler buharda pişer ve çıtırlığını kaybeder; gerekirse iki seferde pişir."
+   ],
+   "ozet": "Yüksek ateşte hızlıca sotelenmiş sebzeler ve soya soslu erişte; Uzak Doğu usulü.",
+   "ogren": "Wok usulü: malzemeleri önceden hazırlayıp yüksek ateşte hızlı pişirme.",
+   "ana": [
+    "erişte",
+    "havuç",
+    "biber",
+    "lahana",
+    "yeşil soğan",
+    "soya sosu"
+   ],
+   "ekipman": [
+    "Wok veya geniş tava",
+    "Tencere"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/sebzeli-eriste-k.webp",
+    "buyuk": "img/tarifler/sebzeli-eriste-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Yaki Udon"
+   }
+  },
+  {
+   "id": "yogurtlu-makarna",
+   "ad": "Yoğurtlu Makarna",
+   "kategori": "Pilav & Makarna",
+   "zorluk": 1,
+   "hazirlik": 5,
+   "pisirme": 12,
+   "porsiyon": 2,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 250,
+     "birim": "gram",
+     "ad": "burgu veya kelebek makarna"
+    },
+    {
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad": "yoğurt (oda sıcaklığında)"
+    },
+    {
+     "miktar": 1,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "kuru nane"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Yoğurdu ezilmiş sarımsak ve tuzla çırp.",
+     "sure": 0
+    },
+    {
+     "metin": "Makarnayı bol tuzlu suda paketteki süreye göre haşla ve süz.",
+     "sure": 10
+    },
+    {
+     "metin": "Sıcak makarnayı tabaklara al ve üzerine sarımsaklı yoğurdu dök.",
+     "sure": 0
+    },
+    {
+     "metin": "Tereyağını küçük tavada erit, pul biber ve naneyi ekleyip 10-15 saniye çevir ve makarnaya gezdir.",
+     "sure": 1
+    }
+   ],
+   "ipuclari": [
+    "Yoğurdu buzdolabından erken çıkar; soğuk yoğurt makarnayı hemen soğutur."
+   ],
+   "hatalar": [
+    "Tereyağındaki pul biberi uzun tutmak. Saniyeler içinde yanar ve acılaşır."
+   ],
+   "ozet": "Sarımsaklı yoğurt ve pul biberli tereyağıyla; mantı tadında, mantıdan çok daha kolay.",
+   "ogren": "Makarna haşlama ve tereyağında baharatı yakmadan kızdırma.",
+   "ana": [
+    "makarna",
+    "yoğurt",
+    "sarımsak",
+    "tereyağı"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Kevgir",
+    "Küçük tava"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/yogurtlu-makarna.svg",
+    "buyuk": "img/tarifler/yogurtlu-makarna.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
    "id": "ev-koftesi",
    "ad": "Tavada Ev Köftesi",
    "kategori": "Ana Yemek",
