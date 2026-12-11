@@ -5,6 +5,7 @@
 'use strict';
 
 const SURE_SINIRI_YOK = 90;
+const ILK_GOSTERILEN_MALZEME = 20; // "Elimde ne var?" panelinde ilk açılışta görünen çip sayısı
 
 // Filtrelerin anlık durumu tek bir nesnede tutulur
 const filtre = {
@@ -21,6 +22,7 @@ const filtre = {
 
 let tumTarifler = [];
 let olaylarBaglandi = false;
+let tumMalzemelerAcik = false;
 
 document.addEventListener('DOMContentLoaded', tarifleriBaslat);
 
@@ -79,7 +81,11 @@ function kategoriCipleriniCiz(kategoriler) {
   kap.replaceChildren(...cipler);
 }
 
-/** Tariflerdeki "ana" malzemeleri kullanım sıklığına göre sıralayıp çip olarak gösterir */
+/**
+ * Tariflerdeki "ana" malzemeleri kullanım sıklığına göre sıralayıp çip olarak gösterir.
+ * Çok sayıda malzeme olduğu için önce en sık kullanılan 20 tanesi görünür;
+ * seçilmiş malzemeler her zaman görünür kalır, gerisi "+N malzeme daha" ile açılır.
+ */
 function malzemeCipleriniCiz() {
   const sayac = new Map();
   for (const tarif of tumTarifler) {
@@ -89,7 +95,11 @@ function malzemeCipleriniCiz() {
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr'))
     .map(([malzeme]) => malzeme);
 
-  const cipler = siraliMalzemeler.map((malzeme) =>
+  const gorunenler = tumMalzemelerAcik
+    ? siraliMalzemeler
+    : siraliMalzemeler.filter((m, sira) => sira < ILK_GOSTERILEN_MALZEME || filtre.elimdekiler.has(m));
+
+  const cipler = gorunenler.map((malzeme) =>
     ogeOlustur('button', {
       type: 'button',
       sinif: 'cip',
@@ -97,6 +107,17 @@ function malzemeCipleriniCiz() {
       veri: { malzeme },
       metin: malzeme
     }));
+
+  if (siraliMalzemeler.length > ILK_GOSTERILEN_MALZEME) {
+    const gizliSayisi = siraliMalzemeler.length - gorunenler.length;
+    cipler.push(ogeOlustur('button', {
+      type: 'button',
+      sinif: 'cip cip--daha',
+      'aria-expanded': String(tumMalzemelerAcik),
+      veri: { daha: 'evet' },
+      metin: tumMalzemelerAcik ? 'Daha az göster' : `+${gizliSayisi} malzeme daha`
+    }));
+  }
   document.getElementById('malzeme-cipleri').replaceChildren(...cipler);
 }
 
@@ -175,6 +196,12 @@ function olaylariBagla() {
   });
 
   document.getElementById('malzeme-cipleri').addEventListener('click', (olay) => {
+    if (olay.target.closest('[data-daha]')) {
+      tumMalzemelerAcik = !tumMalzemelerAcik;
+      malzemeCipleriniCiz();
+      document.querySelector('#malzeme-cipleri [data-daha]').focus();
+      return;
+    }
     const cip = olay.target.closest('[data-malzeme]');
     if (!cip) return;
     const malzeme = cip.dataset.malzeme;
@@ -215,7 +242,8 @@ function filtreleriSifirla() {
   document.querySelectorAll('#kategori-cipleri .cip').forEach((c) => {
     c.setAttribute('aria-pressed', String(c.dataset.kategori === 'Tümü'));
   });
-  document.querySelectorAll('#malzeme-cipleri .cip').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+  tumMalzemelerAcik = false;
+  malzemeCipleriniCiz();
   listeyiGuncelle();
 }
 

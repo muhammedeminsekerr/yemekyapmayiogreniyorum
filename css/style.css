@@ -492,6 +492,13 @@ ol {
   color: var(--renk-ana-uzeri);
 }
 
+/* "+N malzeme daha" düğmesi diğer çiplerden ayırt edilsin */
+.cip--daha {
+  border-style: dashed;
+  background: transparent;
+  color: var(--renk-ana-koyu);
+}
+
 .cip-listesi {
   display: flex;
   flex-wrap: wrap;
