@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.themealdb.com; connect-src 'self' https://www.themealdb.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Aradığın sayfa bulunamadı.">
+  <meta name="theme-color" content="#c2410c">
+  <title>Sayfa bulunamadı | Mutfak Çırağı</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+</head>
+<body>
+  <a class="atla-link" href="#ana-icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="kapsayici ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>Mutfak Çırağı</span>
+      </a>
+      <button class="ikon-dugme menu-dugme" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="tarifler.html">Tarifler</a></li>
+          <li><a href="menu.html">Haftalık Menü</a></li>
+          <li><a href="kesfet.html">Dünya Mutfağı</a></li>
+          <li><a href="rehber.html">Mutfak Rehberi</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="ikon-dugme tema-dugme" type="button" aria-label="Karanlık temaya geç" aria-pressed="false">🌙</button>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <section class="kapsayici bulunamadi" aria-labelledby="bulunamadi-baslik">
+      <span class="bulunamadi__simge" aria-hidden="true">🍳</span>
+      <h1 id="bulunamadi-baslik">Bu sayfa yanmış galiba</h1>
+      <p class="soluk">Aradığın sayfa bulunamadı. Adres yanlış yazılmış ya da sayfa taşınmış olabilir.</p>
+      <div class="dugme-grubu">
+        <a class="dugme" href="index.html">Ana sayfaya dön</a>
+        <a class="dugme dugme--ikincil" href="tarifler.html">Tariflere göz at</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-alt">
+    <div class="kapsayici">
+      <div class="alt-izgara">
+        <section aria-labelledby="alt-hakkinda">
+          <h2 id="alt-hakkinda">Mutfak Çırağı</h2>
+          <p class="soluk">Yemek yapmayı yeni öğrenenler için 50 kolay tarif, haftalık menü planlayıcı ve mutfak rehberi. Favorilerin, notların ve menün yalnızca bu tarayıcıda saklanır.</p>
+        </section>
+        <nav aria-labelledby="alt-sayfalar">
+          <h2 id="alt-sayfalar">Sayfalar</h2>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="tarifler.html">Tarifler</a></li>
+            <li><a href="menu.html">Haftalık Menü</a></li>
+            <li><a href="kesfet.html">Dünya Mutfağı</a></li>
+            <li><a href="rehber.html">Mutfak Rehberi</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="alt-kaynaklar">
+          <h2 id="alt-kaynaklar">Kaynaklar</h2>
+          <ul>
+            <li><a href="https://www.themealdb.com" target="_blank" rel="noopener noreferrer">TheMealDB (fotoğraflar ve API)</a></li>
+            <li><a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">Google Fonts</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="alt-not">© <span class="yil">2026</span> Mutfak Çırağı · CEN303 Web Mobil Programlama final projesi · Hazırlayan: Muhammed Emin Şeker · HTML, CSS ve JavaScript ile, hiçbir kütüphane kullanılmadan hazırlandı.</p>
+    </div>
+  </footer>
+
+  <div class="bildirimler" aria-live="polite"></div>
+</body>
+</html>

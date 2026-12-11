@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.themealdb.com; connect-src 'self' https://www.themealdb.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="TheMealDB API ile dünyanın dört bir yanından tarifler.">
+  <meta name="theme-color" content="#c2410c">
+  <title>Dünya Mutfağı | Mutfak Çırağı</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/kesfet.js" defer></script>
+</head>
+<body>
+  <a class="atla-link" href="#ana-icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="kapsayici ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>Mutfak Çırağı</span>
+      </a>
+      <button class="ikon-dugme menu-dugme" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="tarifler.html">Tarifler</a></li>
+          <li><a href="menu.html">Haftalık Menü</a></li>
+          <li><a href="kesfet.html" aria-current="page">Dünya Mutfağı</a></li>
+          <li><a href="rehber.html">Mutfak Rehberi</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="ikon-dugme tema-dugme" type="button" aria-label="Karanlık temaya geç" aria-pressed="false">🌙</button>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <div class="kapsayici sayfa-ust">
+      <h1>Dünya Mutfağı</h1>
+      <p>Bu sayfadaki tarifler TheMealDB'nin ücretsiz API'sinden canlı olarak çekilir. İçerik İngilizcedir; arama yaparken İngilizce kelimeler kullan (ör. <em>soup</em>, <em>chicken</em>, <em>cake</em>).</p>
+    </div>
+
+    <section class="kapsayici bolum" aria-labelledby="api-baslik">
+      <h2 class="gorunmez" id="api-baslik">Tarif ara</h2>
+      <div class="api-araclari">
+        <form id="api-arama-formu" role="search" novalidate>
+          <label class="gorunmez" for="api-arama">İngilizce tarif adı</label>
+          <input type="search" id="api-arama" name="arama" placeholder="İngilizce ara: soup, pasta, cake…" required minlength="2" maxlength="40" autocomplete="off">
+          <button class="dugme" type="submit">Ara</button>
+        </form>
+        <label class="form-alan">Kategori
+          <select id="api-kategori">
+            <option value="">Kategori seç</option>
+          </select>
+        </label>
+        <label class="form-alan">Mutfak
+          <select id="api-mutfak">
+            <option value="">Ülke mutfağı seç</option>
+          </select>
+        </label>
+        <button class="dugme dugme--ikincil" type="button" id="api-rastgele">🎲 Rastgele</button>
+      </div>
+
+      <p class="soluk" id="api-durum-metni" aria-live="polite"></p>
+      <ul class="kart-izgarasi kart-izgarasi--kucuk" id="api-sonuclar"></ul>
+    </section>
+
+    <dialog class="api-detay" id="api-detay" aria-labelledby="api-detay-baslik">
+      <div class="api-detay__ic">
+        <div class="api-detay__ust">
+          <h2 id="api-detay-baslik">Tarif</h2>
+          <button class="ikon-dugme" type="button" id="api-detay-kapat" aria-label="Kapat">✕</button>
+        </div>
+        <div class="api-detay__icerik" id="api-detay-icerik"></div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-alt">
+    <div class="kapsayici">
+      <div class="alt-izgara">
+        <section aria-labelledby="alt-hakkinda">
+          <h2 id="alt-hakkinda">Mutfak Çırağı</h2>
+          <p class="soluk">Yemek yapmayı yeni öğrenenler için 50 kolay tarif, haftalık menü planlayıcı ve mutfak rehberi. Favorilerin, notların ve menün yalnızca bu tarayıcıda saklanır.</p>
+        </section>
+        <nav aria-labelledby="alt-sayfalar">
+          <h2 id="alt-sayfalar">Sayfalar</h2>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="tarifler.html">Tarifler</a></li>
+            <li><a href="menu.html">Haftalık Menü</a></li>
+            <li><a href="kesfet.html">Dünya Mutfağı</a></li>
+            <li><a href="rehber.html">Mutfak Rehberi</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="alt-kaynaklar">
+          <h2 id="alt-kaynaklar">Kaynaklar</h2>
+          <ul>
+            <li><a href="https://www.themealdb.com" target="_blank" rel="noopener noreferrer">TheMealDB (fotoğraflar ve API)</a></li>
+            <li><a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">Google Fonts</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="alt-not">© <span class="yil">2026</span> Mutfak Çırağı · CEN303 Web Mobil Programlama final projesi · Hazırlayan: Muhammed Emin Şeker · HTML, CSS ve JavaScript ile, hiçbir kütüphane kullanılmadan hazırlandı.</p>
+    </div>
+  </footer>
+
+  <div class="bildirimler" aria-live="polite"></div>
+</body>
+</html>

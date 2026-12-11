@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.themealdb.com; connect-src 'self' https://www.themealdb.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Yemek yapmayı yeni öğrenenler için 50 kolay tarif, adım adım anlatım, pişirme zamanlayıcısı ve haftalık menü planlayıcı.">
+  <meta name="theme-color" content="#c2410c">
+  <title>Mutfak Çırağı | Yeni başlayanlar için 50 kolay tarif</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/anasayfa.js" defer></script>
+</head>
+<body>
+  <a class="atla-link" href="#ana-icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="kapsayici ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>Mutfak Çırağı</span>
+      </a>
+      <button class="ikon-dugme menu-dugme" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html" aria-current="page">Ana Sayfa</a></li>
+          <li><a href="tarifler.html">Tarifler</a></li>
+          <li><a href="menu.html">Haftalık Menü</a></li>
+          <li><a href="kesfet.html">Dünya Mutfağı</a></li>
+          <li><a href="rehber.html">Mutfak Rehberi</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="ikon-dugme tema-dugme" type="button" aria-label="Karanlık temaya geç" aria-pressed="false">🌙</button>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <section class="kapsayici kahraman" aria-labelledby="kahraman-baslik">
+      <div class="kahraman__metin">
+        <span class="rozet rozet--yesil kahraman__ust-baslik">Yeni başlayanlar için</span>
+        <h1 id="kahraman-baslik">Mutfakta yeni misin? 50 kolay tarifle başla.</h1>
+        <p>Her tarifte adım adım anlatım, pişirme zamanlayıcısı, porsiyon hesaplayıcı ve sık yapılan hatalar var. Haftalık menünü planla, alışveriş listen kendiliğinden çıksın.</p>
+        <div class="dugme-grubu">
+          <a class="dugme" href="tarifler.html">Tariflere göz at</a>
+          <a class="dugme dugme--ikincil" href="menu.html">Haftamı planla</a>
+        </div>
+        <ul class="istatistik-listesi">
+          <li><strong id="ist-tarif">50</strong><span>kolay tarif</span></li>
+          <li><strong id="ist-kategori">7</strong><span>kategori</span></li>
+          <li><strong id="ist-yapilan">0</strong><span>denediğin tarif</span></li>
+        </ul>
+      </div>
+      <div class="kahraman__kolaj">
+        <img src="img/tarifler/mercimek-corbasi-b.webp" alt="Bir kase mercimek çorbası, üzerinde pul biberli tereyağı" width="700" height="700">
+        <img src="img/tarifler/menemen-k.webp" alt="Tavada pişmiş domatesli yumurta" width="400" height="400">
+        <img src="img/tarifler/kakaolu-kek-k.webp" alt="Çileklerle süslenmiş kakaolu kek" width="400" height="400">
+      </div>
+    </section>
+
+    <div class="kapsayici bolum">
+      <div class="oneri-paneli">
+        <article class="panel">
+          <h2 id="oneri-baslik">Bugün ne pişirsem?</h2>
+          <p class="soluk">Kararsız kaldıysan bırak senin yerine biz seçelim.</p>
+          <div class="dugme-grubu">
+            <label class="secenek"><input type="checkbox" id="sadece-kolay" checked> Sadece çok kolay tarifler</label>
+            <label class="secenek"><input type="checkbox" id="denemediklerim"> Henüz denemediklerim</label>
+          </div>
+          <p>
+            <button class="dugme" type="button" id="oneri-dugmesi">🎲 Bana bir tarif öner</button>
+          </p>
+          <div class="oneri-sonucu" id="oneri-sonucu" aria-live="polite">
+            <p class="oneri-ipucu">Düğmeye bas, sana uygun bir tarif seçelim.</p>
+          </div>
+        </article>
+
+        <article class="panel ilerleme" aria-labelledby="ilerleme-baslik">
+          <h2 id="ilerleme-baslik">Mutfak yolculuğun</h2>
+          <p class="ilerleme__seviye" id="seviye-adi">Çırak adayı</p>
+          <div class="ilerleme__cubuk" id="ilerleme-cubugu" role="progressbar" aria-labelledby="ilerleme-baslik" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0">
+            <div class="ilerleme__dolgu"></div>
+          </div>
+          <p class="soluk" id="ilerleme-metni">Henüz hiç tarif denemedin. Bir tarifi yaptıktan sonra tarif sayfasındaki "Bu tarifi yaptım" düğmesine bas.</p>
+        </article>
+      </div>
+    </div>
+
+    <section class="kapsayici bolum" aria-labelledby="kategori-baslik">
+      <div class="bolum-baslik">
+        <h2 id="kategori-baslik">Kategoriler</h2>
+      </div>
+      <ul class="kategori-izgarasi" id="kategori-listesi"></ul>
+    </section>
+
+    <section class="kapsayici bolum" aria-labelledby="baslangic-baslik">
+      <div class="bolum-baslik">
+        <h2 id="baslangic-baslik">İlk kez mi pişireceksin? Buradan başla</h2>
+        <a href="tarifler.html?zorluk=1">Tüm çok kolay tarifler →</a>
+      </div>
+      <ul class="kart-izgarasi" id="baslangic-tarifleri"></ul>
+    </section>
+
+    <section class="kapsayici bolum gizli" id="son-bakilanlar-bolumu" aria-labelledby="son-baslik">
+      <div class="bolum-baslik">
+        <h2 id="son-baslik">Son baktıkların</h2>
+      </div>
+      <ul class="kart-izgarasi" id="son-bakilanlar"></ul>
+    </section>
+  </main>
+
+  <footer class="site-alt">
+    <div class="kapsayici">
+      <div class="alt-izgara">
+        <section aria-labelledby="alt-hakkinda">
+          <h2 id="alt-hakkinda">Mutfak Çırağı</h2>
+          <p class="soluk">Yemek yapmayı yeni öğrenenler için 50 kolay tarif, haftalık menü planlayıcı ve mutfak rehberi. Favorilerin, notların ve menün yalnızca bu tarayıcıda saklanır.</p>
+        </section>
+        <nav aria-labelledby="alt-sayfalar">
+          <h2 id="alt-sayfalar">Sayfalar</h2>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="tarifler.html">Tarifler</a></li>
+            <li><a href="menu.html">Haftalık Menü</a></li>
+            <li><a href="kesfet.html">Dünya Mutfağı</a></li>
+            <li><a href="rehber.html">Mutfak Rehberi</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="alt-kaynaklar">
+          <h2 id="alt-kaynaklar">Kaynaklar</h2>
+          <ul>
+            <li><a href="https://www.themealdb.com" target="_blank" rel="noopener noreferrer">TheMealDB (fotoğraflar ve API)</a></li>
+            <li><a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">Google Fonts</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="alt-not">© <span class="yil">2026</span> Mutfak Çırağı · CEN303 Web Mobil Programlama final projesi · Hazırlayan: Muhammed Emin Şeker · HTML, CSS ve JavaScript ile, hiçbir kütüphane kullanılmadan hazırlandı.</p>
+    </div>
+  </footer>
+
+  <div class="bildirimler" aria-live="polite"></div>
+</body>
+</html>

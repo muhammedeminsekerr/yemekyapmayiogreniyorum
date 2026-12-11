@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.themealdb.com; connect-src 'self' https://www.themealdb.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Ölçü çevirici, mutfak sözlüğü, fırın sıcaklıkları ve mutfak güvenliği.">
+  <meta name="theme-color" content="#c2410c">
+  <title>Mutfak Rehberi | Mutfak Çırağı</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/rehber.js" defer></script>
+</head>
+<body>
+  <a class="atla-link" href="#ana-icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="kapsayici ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>Mutfak Çırağı</span>
+      </a>
+      <button class="ikon-dugme menu-dugme" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="tarifler.html">Tarifler</a></li>
+          <li><a href="menu.html">Haftalık Menü</a></li>
+          <li><a href="kesfet.html">Dünya Mutfağı</a></li>
+          <li><a href="rehber.html" aria-current="page">Mutfak Rehberi</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="ikon-dugme tema-dugme" type="button" aria-label="Karanlık temaya geç" aria-pressed="false">🌙</button>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <div class="kapsayici sayfa-ust">
+      <h1>Mutfak Rehberi</h1>
+      <p>Tariflerde geçen ölçüleri, terimleri ve mutfakta dikkat etmen gerekenleri burada bulabilirsin.</p>
+    </div>
+
+    <div class="kapsayici rehber-izgarasi">
+      <section class="panel" aria-labelledby="cevirici-baslik">
+        <h2 id="cevirici-baslik">⚖️ Ölçü çevirici</h2>
+        <p class="soluk">Su bardağı ve kaşık ölçülerinin gram karşılığını yaklaşık olarak hesapla.</p>
+        <form class="cevirici" id="cevirici">
+          <div class="form-iki-sutun">
+            <div class="form-alan">
+              <label for="cevir-miktar">Miktar</label>
+              <input type="number" id="cevir-miktar" name="miktar" min="0.25" max="50" step="0.25" value="1">
+            </div>
+            <div class="form-alan">
+              <label for="cevir-birim">Ölçü</label>
+              <select id="cevir-birim" name="birim"></select>
+            </div>
+          </div>
+          <div class="form-alan">
+            <label for="cevir-malzeme">Malzeme</label>
+            <select id="cevir-malzeme" name="malzeme"></select>
+          </div>
+          <p class="cevirici__sonuc" id="cevir-sonuc" aria-live="polite">—</p>
+          <p class="alan-ipucu">Not: Su bardağı 200 ml kabul edilmiştir. Kuru malzemelerde sonuç, malzemenin sıkıştırılmasına göre değişebilir.</p>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="firin-baslik">
+        <h2 id="firin-baslik">🔥 Fırın sıcaklıkları</h2>
+        <div class="tablo-sarici">
+          <table>
+            <caption class="gorunmez">Yemek türüne göre fırın sıcaklıkları</caption>
+            <thead>
+              <tr><th scope="col">Ne pişiriyorsun?</th><th scope="col">Sıcaklık</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Kurabiye</td><td>170°C</td></tr>
+              <tr><td>Kek</td><td>175-180°C</td></tr>
+              <tr><td>Fırın makarna, musakka</td><td>180-200°C</td></tr>
+              <tr><td>Milföy böreği, somon</td><td>200°C</td></tr>
+              <tr><td>Patates, tavuk şiş</td><td>200-220°C</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="alan-ipucu">Fanlı (turbo) fırında sıcaklığı 10-20°C düşür. Fırını her zaman önceden ısıt.</p>
+      </section>
+
+      <section class="panel genis" aria-labelledby="sozluk-baslik">
+        <div class="bolum-baslik">
+          <h2 id="sozluk-baslik">📖 Mutfak sözlüğü</h2>
+          <p class="soluk" id="sozluk-sayisi" aria-live="polite"></p>
+        </div>
+        <label class="gorunmez" for="sozluk-ara">Terim ara</label>
+        <input type="search" id="sozluk-ara" placeholder="Terim ara: kavurmak, demlemek…" autocomplete="off">
+        <dl class="sozluk-listesi" id="sozluk-listesi"></dl>
+      </section>
+
+      <section class="panel" aria-labelledby="guvenlik-baslik">
+        <h2 id="guvenlik-baslik">🦺 Mutfak güvenliği</h2>
+        <ul class="guvenlik-listesi">
+          <li>Çiğ tavuk ve etle çalıştıktan sonra elini, bıçağı ve kesme tahtasını sıcak sabunlu suyla yıka.</li>
+          <li>Kızgın yağ alev alırsa asla su dökme; ocağı kapat ve tencerenin kapağını kapat.</li>
+          <li>Tencere saplarını ocağın dışına taşacak şekilde bırakma.</li>
+          <li>Keskin bıçak kör bıçaktan daha güvenlidir; kaymaz.</li>
+          <li>Pişmiş yemeği oda sıcaklığında 2 saatten fazla bekletme, buzdolabına kaldır.</li>
+          <li>Metal ve alüminyum folyoyu mikrodalgaya koyma.</li>
+        </ul>
+      </section>
+
+      <section class="panel sss" aria-labelledby="sss-baslik">
+        <h2 id="sss-baslik">❓ Sık sorulanlar</h2>
+        <details>
+          <summary>Pilavım neden lapa oldu?</summary>
+          <p>Büyük olasılıkla pişerken karıştırdın, fazla su koydun ya da pirinci yıkamadın. Pirinci ıslat, yıka, su oranına dikkat et ve demlenirken kapağı açma.</p>
+        </details>
+        <details>
+          <summary>Kekim neden söndü?</summary>
+          <p>Fırın kapağı erken açılmış, kek tam pişmeden çıkarılmış ya da un fazla karıştırılmış olabilir. Kürdan testini yapmadan fırından çıkarma.</p>
+        </details>
+        <details>
+          <summary>Yemek çok tuzlu oldu, ne yapabilirim?</summary>
+          <p>Sulu yemeklerde tuzsuz su veya biraz daha sebze ekleyebilirsin. Bir sonraki sefere tuzu en sona bırak ve tadarak ekle.</p>
+        </details>
+        <details>
+          <summary>Su bardağı derken hangi bardak?</summary>
+          <p>Tariflerdeki su bardağı 200 ml'lik standart bardaktır. Çay bardağı yaklaşık 100 ml'dir.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-alt">
+    <div class="kapsayici">
+      <div class="alt-izgara">
+        <section aria-labelledby="alt-hakkinda">
+          <h2 id="alt-hakkinda">Mutfak Çırağı</h2>
+          <p class="soluk">Yemek yapmayı yeni öğrenenler için 50 kolay tarif, haftalık menü planlayıcı ve mutfak rehberi. Favorilerin, notların ve menün yalnızca bu tarayıcıda saklanır.</p>
+        </section>
+        <nav aria-labelledby="alt-sayfalar">
+          <h2 id="alt-sayfalar">Sayfalar</h2>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="tarifler.html">Tarifler</a></li>
+            <li><a href="menu.html">Haftalık Menü</a></li>
+            <li><a href="kesfet.html">Dünya Mutfağı</a></li>
+            <li><a href="rehber.html">Mutfak Rehberi</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="alt-kaynaklar">
+          <h2 id="alt-kaynaklar">Kaynaklar</h2>
+          <ul>
+            <li><a href="https://www.themealdb.com" target="_blank" rel="noopener noreferrer">TheMealDB (fotoğraflar ve API)</a></li>
+            <li><a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">Google Fonts</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="alt-not">© <span class="yil">2026</span> Mutfak Çırağı · CEN303 Web Mobil Programlama final projesi · Hazırlayan: Muhammed Emin Şeker · HTML, CSS ve JavaScript ile, hiçbir kütüphane kullanılmadan hazırlandı.</p>
+    </div>
+  </footer>
+
+  <div class="bildirimler" aria-live="polite"></div>
+</body>
+</html>

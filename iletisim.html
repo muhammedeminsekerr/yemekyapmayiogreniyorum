@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.themealdb.com; connect-src 'self' https://www.themealdb.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Bize yaz, tarif öner ya da bir hatayı bildir.">
+  <meta name="theme-color" content="#c2410c">
+  <title>İletişim ve Tarif Öner | Mutfak Çırağı</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/iletisim.js" defer></script>
+</head>
+<body>
+  <a class="atla-link" href="#ana-icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="kapsayici ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>Mutfak Çırağı</span>
+      </a>
+      <button class="ikon-dugme menu-dugme" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="tarifler.html">Tarifler</a></li>
+          <li><a href="menu.html">Haftalık Menü</a></li>
+          <li><a href="kesfet.html">Dünya Mutfağı</a></li>
+          <li><a href="rehber.html">Mutfak Rehberi</a></li>
+          <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="ikon-dugme tema-dugme" type="button" aria-label="Karanlık temaya geç" aria-pressed="false">🌙</button>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <div class="kapsayici sayfa-ust">
+      <h1>İletişim ve Tarif Öner</h1>
+      <p>Bir tarif mi önermek istiyorsun, bir hata mı buldun ya da bir sorun mu var? Formu doldur, yazdıkların taslak olarak otomatik saklanır.</p>
+    </div>
+
+    <div class="kapsayici iletisim-duzeni bolum">
+      <section class="panel" aria-labelledby="form-baslik">
+        <h2 id="form-baslik">Bize yaz</h2>
+        <div id="taslak-bilgisi" class="bilgi-notu gizli" role="status">
+          <span aria-hidden="true">📝</span>
+          <p>Yarım kalan taslağın geri yüklendi. <button class="dugme dugme--sade dugme--kucuk" type="button" id="taslagi-sil">Taslağı sil</button></p>
+        </div>
+        <div id="basari-alani" class="gizli" tabindex="-1"></div>
+
+        <form class="form-izgarasi" id="iletisim-formu" novalidate>
+          <div class="form-iki-sutun">
+            <div class="form-alan">
+              <label for="adSoyad">Ad soyad <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input type="text" id="adSoyad" name="adSoyad" required minlength="3" maxlength="50" autocomplete="name" aria-describedby="adSoyad-hata">
+              <p class="alan-hata" id="adSoyad-hata" aria-live="polite"></p>
+            </div>
+            <div class="form-alan">
+              <label for="eposta">E-posta <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input type="email" id="eposta" name="eposta" required maxlength="80" autocomplete="email" placeholder="ad@ornek.com" aria-describedby="eposta-hata">
+              <p class="alan-hata" id="eposta-hata" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-iki-sutun">
+            <div class="form-alan">
+              <label for="konu">Konu <span class="zorunlu" aria-hidden="true">*</span></label>
+              <select id="konu" name="konu" required aria-describedby="konu-hata">
+                <option value="">Seçiniz</option>
+                <option>Tarif önerisi</option>
+                <option>Tarifte hata</option>
+                <option>Soru</option>
+                <option>Diğer</option>
+              </select>
+              <p class="alan-hata" id="konu-hata" aria-live="polite"></p>
+            </div>
+            <div class="form-alan">
+              <label for="tarifAdi">Tarif adı <span class="zorunlu gizli" id="tarif-zorunlu" aria-hidden="true">*</span></label>
+              <input type="text" id="tarifAdi" name="tarifAdi" maxlength="60" aria-describedby="tarifAdi-ipucu tarifAdi-hata">
+              <p class="alan-ipucu" id="tarifAdi-ipucu">Konu "Tarif önerisi" ise zorunludur.</p>
+              <p class="alan-hata" id="tarifAdi-hata" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-alan">
+            <label for="mesaj">Mesajın <span class="zorunlu" aria-hidden="true">*</span></label>
+            <textarea id="mesaj" name="mesaj" rows="6" required minlength="20" maxlength="500" aria-describedby="mesaj-sayac mesaj-hata"></textarea>
+            <span class="karakter-sayaci" id="mesaj-sayac">0 / 500</span>
+            <p class="alan-hata" id="mesaj-hata" aria-live="polite"></p>
+          </div>
+
+          <div class="form-alan">
+            <fieldset>
+              <legend>Siteyi nasıl buldun? (isteğe bağlı)</legend>
+              <div class="dugme-grubu">
+                <label class="secenek"><input type="radio" name="puan" value="Çok faydalı"> Çok faydalı</label>
+                <label class="secenek"><input type="radio" name="puan" value="Faydalı"> Faydalı</label>
+                <label class="secenek"><input type="radio" name="puan" value="Geliştirilmeli"> Geliştirilmeli</label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="form-alan">
+            <label class="secenek">
+              <input type="checkbox" id="onay" name="onay" required aria-describedby="onay-hata">
+              Bilgilerimin yalnızca bu mesajı yanıtlamak için kullanılacağını kabul ediyorum. <span class="zorunlu" aria-hidden="true">*</span>
+            </label>
+            <p class="alan-hata" id="onay-hata" aria-live="polite"></p>
+          </div>
+
+          <div class="dugme-grubu">
+            <button class="dugme" type="submit">Gönder</button>
+            <button class="dugme dugme--sade" type="reset">Formu temizle</button>
+          </div>
+          <p class="alan-ipucu"><span class="zorunlu">*</span> işaretli alanlar zorunludur.</p>
+        </form>
+      </section>
+
+      <aside aria-label="İletişim bilgileri ve gönderdiklerin">
+        <section class="panel" aria-labelledby="bilgi-baslik">
+          <h2 id="bilgi-baslik">Bilmen gerekenler</h2>
+          <p class="soluk">Bu bir öğrenci projesidir; form bir sunucuya gönderilmez. Gönderdiğin mesajlar yalnızca senin tarayıcında saklanır ve aşağıda listelenir.</p>
+          <p class="soluk">Tarif önerirken malzemeleri ve kaç kişilik olduğunu yazarsan çok seviniriz.</p>
+        </section>
+        <section class="panel bolum" aria-labelledby="gonderilen-baslik">
+          <h2 id="gonderilen-baslik">Gönderdiklerin</h2>
+          <ul class="gonderilenler" id="gonderilenler"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-alt">
+    <div class="kapsayici">
+      <div class="alt-izgara">
+        <section aria-labelledby="alt-hakkinda">
+          <h2 id="alt-hakkinda">Mutfak Çırağı</h2>
+          <p class="soluk">Yemek yapmayı yeni öğrenenler için 50 kolay tarif, haftalık menü planlayıcı ve mutfak rehberi. Favorilerin, notların ve menün yalnızca bu tarayıcıda saklanır.</p>
+        </section>
+        <nav aria-labelledby="alt-sayfalar">
+          <h2 id="alt-sayfalar">Sayfalar</h2>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="tarifler.html">Tarifler</a></li>
+            <li><a href="menu.html">Haftalık Menü</a></li>
+            <li><a href="kesfet.html">Dünya Mutfağı</a></li>
+            <li><a href="rehber.html">Mutfak Rehberi</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="alt-kaynaklar">
+          <h2 id="alt-kaynaklar">Kaynaklar</h2>
+          <ul>
+            <li><a href="https://www.themealdb.com" target="_blank" rel="noopener noreferrer">TheMealDB (fotoğraflar ve API)</a></li>
+            <li><a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">Google Fonts</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="alt-not">© <span class="yil">2026</span> Mutfak Çırağı · CEN303 Web Mobil Programlama final projesi · Hazırlayan: Muhammed Emin Şeker · HTML, CSS ve JavaScript ile, hiçbir kütüphane kullanılmadan hazırlandı.</p>
+    </div>
+  </footer>
+
+  <div class="bildirimler" aria-live="polite"></div>
+</body>
+</html>

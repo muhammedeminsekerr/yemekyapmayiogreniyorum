@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.themealdb.com; connect-src 'self' https://www.themealdb.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Adım adım tarif, malzeme listesi, porsiyon hesaplayıcı ve pişirme zamanlayıcısı.">
+  <meta name="theme-color" content="#c2410c">
+  <title>Tarif | Mutfak Çırağı</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/tarif.js" defer></script>
+</head>
+<body>
+  <a class="atla-link" href="#ana-icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="kapsayici ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>Mutfak Çırağı</span>
+      </a>
+      <button class="ikon-dugme menu-dugme" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="tarifler.html" aria-current="page">Tarifler</a></li>
+          <li><a href="menu.html">Haftalık Menü</a></li>
+          <li><a href="kesfet.html">Dünya Mutfağı</a></li>
+          <li><a href="rehber.html">Mutfak Rehberi</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="ikon-dugme tema-dugme" type="button" aria-label="Karanlık temaya geç" aria-pressed="false">🌙</button>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <div class="kapsayici">
+      <nav class="ekmek-kirintisi" aria-label="Sayfa konumu">
+        <ol>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="tarifler.html">Tarifler</a></li>
+          <li aria-current="page" id="kirinti-ad">Tarif</li>
+        </ol>
+      </nav>
+
+      <div id="tarif-durum"></div>
+
+      <article class="gizli" id="tarif" aria-labelledby="tarif-adi">
+        <header class="tarif-ust">
+          <figure class="tarif-ust__gorsel">
+            <img id="tarif-gorseli" src="img/yer-tutucu.svg" alt="" width="700" height="700">
+            <figcaption id="gorsel-kaynak"></figcaption>
+          </figure>
+
+          <div class="tarif-ust__bilgi">
+            <span class="rozet" id="tarif-kategori"></span>
+            <span class="rozet rozet--yesil gizli" id="tarif-vejetaryen">Vejetaryen</span>
+            <h1 id="tarif-adi">Tarif</h1>
+            <p class="ozet-metni" id="tarif-ozet"></p>
+
+            <ul class="sure-listesi">
+              <li><span>Hazırlık</span><strong id="sure-hazirlik"></strong></li>
+              <li><span>Pişirme</span><strong id="sure-pisirme"></strong></li>
+              <li><span>Toplam</span><strong id="sure-toplam"></strong></li>
+              <li><span>Zorluk</span><strong id="tarif-zorluk"></strong></li>
+            </ul>
+
+            <div class="bilgi-notu gizli" id="onemli-not" role="note">
+              <span aria-hidden="true">⏰</span>
+              <p id="onemli-metin"></p>
+            </div>
+
+            <div class="dugme-grubu tarif-araclari">
+              <button class="dugme" type="button" id="pisirme-modu-ac">👩‍🍳 Pişirme modunu aç</button>
+              <button class="dugme dugme--sade" type="button" id="favori-dugmesi" aria-pressed="false">♡ Favorilere ekle</button>
+              <button class="dugme dugme--sade" type="button" id="yapildi-dugmesi" aria-pressed="false">✓ Bu tarifi yaptım</button>
+              <button class="dugme dugme--sade" type="button" id="menuye-ekle-ac" aria-expanded="false" aria-controls="menuye-ekle-formu">📅 Menüye ekle</button>
+              <button class="dugme dugme--sade" type="button" id="yazdir-dugmesi">🖨 Yazdır</button>
+            </div>
+
+            <form class="menuye-ekle-formu gizli" id="menuye-ekle-formu">
+              <label>Gün <select id="menu-gun" name="gun"></select></label>
+              <label>Öğün <select id="menu-ogun" name="ogun"></select></label>
+              <button class="dugme dugme--kucuk" type="submit">Menüye ekle</button>
+            </form>
+          </div>
+        </header>
+
+        <div class="tarif-govde">
+          <section class="panel malzeme-bolumu" aria-labelledby="malzeme-baslik">
+            <h2 id="malzeme-baslik">Malzemeler</h2>
+            <div class="porsiyon-ayari">
+              <button class="ikon-dugme" type="button" id="porsiyon-azalt" aria-label="Porsiyonu azalt">−</button>
+              <output id="porsiyon-degeri" aria-live="polite">4 kişilik</output>
+              <button class="ikon-dugme" type="button" id="porsiyon-artir" aria-label="Porsiyonu artır">+</button>
+            </div>
+            <p class="alan-ipucu" id="porsiyon-notu"></p>
+            <ul class="malzeme-listesi" id="malzeme-listesi"></ul>
+            <button class="dugme dugme--sade dugme--kucuk yazdirma-gizle" type="button" id="tikleri-temizle">Tikleri temizle</button>
+
+            <h3>Gerekli ekipman</h3>
+            <ul class="cip-listesi" id="ekipman-listesi"></ul>
+          </section>
+
+          <div>
+            <section aria-labelledby="adim-baslik">
+              <h2 id="adim-baslik">Yapılışı</h2>
+              <p class="alan-ipucu yazdirma-gizle">Bitirdiğin adımın numarasına dokunarak işaretleyebilirsin. Süreli adımlarda zamanlayıcıyı başlat; süre dolunca sesli uyarı alırsın.</p>
+              <ol class="adim-listesi" id="adim-listesi"></ol>
+            </section>
+
+            <div class="kutu-izgarasi bolum">
+              <section class="ogren-kutusu" aria-labelledby="ogren-baslik">
+                <h3 id="ogren-baslik">🎓 Bu tarifte öğreneceklerin</h3>
+                <p id="ogren-metni"></p>
+              </section>
+              <section class="ipucu-kutusu" aria-labelledby="ipucu-baslik">
+                <h3 id="ipucu-baslik">💡 Püf noktaları</h3>
+                <ul id="ipucu-listesi"></ul>
+              </section>
+              <section class="hata-ipucu-kutusu" aria-labelledby="hata-baslik">
+                <h3 id="hata-baslik">⚠️ Sık yapılan hatalar</h3>
+                <ul id="hata-listesi"></ul>
+              </section>
+            </div>
+
+            <section class="panel not-alani" aria-labelledby="not-baslik">
+              <h2 id="not-baslik">Notların</h2>
+              <label class="alan-ipucu" for="kisisel-not">Bu tarif için kendine not al. Notun yalnızca bu tarayıcıda saklanır.</label>
+              <textarea id="kisisel-not" maxlength="1000" placeholder="ör. Tuzu biraz az geldi, bir dahakine yarım kaşık fazla koy."></textarea>
+              <p class="kayit-durumu" id="not-durumu" aria-live="polite"></p>
+            </section>
+          </div>
+        </div>
+
+        <section class="benzer-tarifler bolum" aria-labelledby="benzer-baslik">
+          <h2 id="benzer-baslik">Bunları da sevebilirsin</h2>
+          <ul class="kart-izgarasi" id="benzer-listesi"></ul>
+        </section>
+      </article>
+    </div>
+
+    <dialog class="pisirme-modu" id="pisirme-modu" aria-labelledby="pm-baslik">
+      <div class="pisirme-modu__ic">
+        <div class="pisirme-modu__ust">
+          <h2 id="pm-baslik">Pişirme modu</h2>
+          <button class="ikon-dugme" type="button" id="pm-kapat" aria-label="Pişirme modunu kapat">✕</button>
+        </div>
+        <div class="ilerleme__cubuk">
+          <div class="ilerleme__dolgu" id="pm-ilerleme"></div>
+        </div>
+        <div class="pisirme-modu__adim" aria-live="polite">
+          <p class="pisirme-modu__numara" id="pm-numara"></p>
+          <p class="pisirme-modu__metin" id="pm-metin"></p>
+          <div id="pm-zamanlayici"></div>
+        </div>
+        <div class="pisirme-modu__alt">
+          <button class="dugme dugme--sade" type="button" id="pm-onceki">← Önceki</button>
+          <button class="dugme" type="button" id="pm-sonraki">Sonraki →</button>
+        </div>
+        <p class="pisirme-modu__ipucu">Klavyede ← ve → ile adımlar arasında geçebilir, Esc ile kapatabilirsin. Bu mod açıkken ekranın kararmaz.</p>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-alt">
+    <div class="kapsayici">
+      <div class="alt-izgara">
+        <section aria-labelledby="alt-hakkinda">
+          <h2 id="alt-hakkinda">Mutfak Çırağı</h2>
+          <p class="soluk">Yemek yapmayı yeni öğrenenler için 50 kolay tarif, haftalık menü planlayıcı ve mutfak rehberi. Favorilerin, notların ve menün yalnızca bu tarayıcıda saklanır.</p>
+        </section>
+        <nav aria-labelledby="alt-sayfalar">
+          <h2 id="alt-sayfalar">Sayfalar</h2>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="tarifler.html">Tarifler</a></li>
+            <li><a href="menu.html">Haftalık Menü</a></li>
+            <li><a href="kesfet.html">Dünya Mutfağı</a></li>
+            <li><a href="rehber.html">Mutfak Rehberi</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="alt-kaynaklar">
+          <h2 id="alt-kaynaklar">Kaynaklar</h2>
+          <ul>
+            <li><a href="https://www.themealdb.com" target="_blank" rel="noopener noreferrer">TheMealDB (fotoğraflar ve API)</a></li>
+            <li><a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">Google Fonts</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="alt-not">© <span class="yil">2026</span> Mutfak Çırağı · CEN303 Web Mobil Programlama final projesi · Hazırlayan: Muhammed Emin Şeker · HTML, CSS ve JavaScript ile, hiçbir kütüphane kullanılmadan hazırlandı.</p>
+    </div>
+  </footer>
+
+  <div class="bildirimler" aria-live="polite"></div>
+</body>
+</html>
