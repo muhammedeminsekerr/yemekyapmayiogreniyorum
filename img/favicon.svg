@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mutfak Çırağı logosu">
+  <path d="M22 14c-3 3 3 5 0 8M32 10c-3 3 3 5 0 8M42 14c-3 3 3 5 0 8" fill="none" stroke="#e9a23b" stroke-width="3" stroke-linecap="round"/>
+  <rect x="8" y="26" width="48" height="6" rx="3" fill="#9a3412"/>
+  <path d="M12 32h40v14a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10z" fill="#c2410c"/>
+  <path d="M4 36h8M52 36h8" stroke="#9a3412" stroke-width="4" stroke-linecap="round"/>
+  <path d="M20 40h24" stroke="#fde8dc" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+</svg>

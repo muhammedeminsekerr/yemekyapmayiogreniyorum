@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Görsel yüklenemedi">
+  <rect width="400" height="400" fill="#f3ece2"/>
+  <circle cx="200" cy="200" r="110" fill="#fff" stroke="#e5d8c8" stroke-width="10"/>
+  <circle cx="200" cy="200" r="70" fill="none" stroke="#efe5d8" stroke-width="6"/>
+  <path d="M70 120v80M60 120v40a10 10 0 0 0 20 0v-40M70 200v90" stroke="#c9b8a4" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M330 120c-18 0-24 30-24 60s10 30 24 30v80" stroke="#c9b8a4" stroke-width="8" stroke-linecap="round" fill="none"/>
+</svg>

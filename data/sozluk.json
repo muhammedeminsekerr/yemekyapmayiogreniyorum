@@ -1,0 +1,29 @@
+{
+  "terimler": [
+    { "terim": "Al dente", "aciklama": "Makarnanın tam yumuşamadan, ısırınca hafif diri kalacak şekilde haşlanması. Paketteki süreden 1 dakika önce kontrol et." },
+    { "terim": "Alacalı soymak", "aciklama": "Patlıcan veya salatalık gibi sebzelerin kabuğunu boyuna şeritler halinde, bir soyup bir bırakarak soymak." },
+    { "terim": "Benmari", "aciklama": "Bir kabı kaynayan su dolu tencerenin üstüne oturtarak içindekini dolaylı ısıyla eritmek. Çikolata bu yöntemle yanmadan erir." },
+    { "terim": "Bir taşım kaynatmak", "aciklama": "Karışımı kaynama noktasına getirip hemen ocaktan almak ya da altını kısmak." },
+    { "terim": "Demlendirmek", "aciklama": "Pişen yemeği (özellikle pilavı) ocaktan aldıktan sonra kapağı kapalı bekletmek. Kalan buhar taneleri olgunlaştırır." },
+    { "terim": "Dinlendirmek", "aciklama": "Hamuru, eti ya da yemeği bir süre beklemeye bırakmak. Hamur esner, et suyunu içine çeker, kıvam oturur." },
+    { "terim": "Gratine etmek", "aciklama": "Yemeğin üstüne peynir veya sos koyup fırında kızartarak altın rengi bir kabuk oluşturmak." },
+    { "terim": "Harlı ateş", "aciklama": "Ocağın en yüksek ayarı. Hızlı kızartma ve su kaynatma için kullanılır." },
+    { "terim": "Haşlamak", "aciklama": "Yiyeceği kaynar suda pişirmek. Patates ve yumurta gibi bazı malzemeler soğuk sudan başlatılır." },
+    { "terim": "Julyen doğramak", "aciklama": "Sebzeyi kibrit çöpü inceliğinde uzun şeritler halinde kesmek." },
+    { "terim": "Kavurmak", "aciklama": "Malzemeyi az yağda, karıştırarak rengi değişene ve kokusu çıkana kadar pişirmek." },
+    { "terim": "Kısık ateş", "aciklama": "Ocağın en düşük ayarlarından biri. Uzun süre pişen yemekler ve sütlü tatlılar için kullanılır." },
+    { "terim": "Kıvam", "aciklama": "Bir karışımın akışkanlık ya da yoğunluk derecesi. Tariflerde genellikle 'kaşığın arkasını kaplayan kıvam' gibi tarif edilir." },
+    { "terim": "Kürdan testi", "aciklama": "Kekin ortasına kürdan batırmak. Kürdan temiz ya da kuru kırıntılarla çıkıyorsa kek pişmiştir." },
+    { "terim": "Marine etmek", "aciklama": "Eti veya sebzeyi yağ, yoğurt, limon ve baharatlı bir karışımda bekletmek. Yumuşatır ve tat verir." },
+    { "terim": "Meyane", "aciklama": "Unu tereyağı veya yağda kavurarak çorba ve soslara kıvam veren karışım." },
+    { "terim": "Mühürlemek", "aciklama": "Eti çok sıcak tavada her yüzü kızarana kadar kısa süre pişirmek. Lezzetli bir kabuk oluşturur." },
+    { "terim": "Pembeleşmek", "aciklama": "Soğanın kavrulurken şeffaflaşıp hafif renk alması. Kahverengiye dönmeden önceki aşamadır." },
+    { "terim": "Rendelemek", "aciklama": "Malzemeyi rendeden geçirerek ince parçalara ayırmak. Domatesi kesik yüzünden rendelersen kabuğu elinde kalır." },
+    { "terim": "Sotelemek", "aciklama": "Malzemeyi yüksek ateşte, az yağda hızlıca çevirerek pişirmek." },
+    { "terim": "Süzmek", "aciklama": "Pişen ya da yıkanan malzemenin suyunu süzgeç veya kevgirle ayırmak." },
+    { "terim": "Tel tel olmak", "aciklama": "Peynirin eridiğinde uzayıp ip gibi çekilmesi. Kumpir ve tostta istenen durumdur." },
+    { "terim": "Topaklanmak", "aciklama": "Un veya nişastanın sıvıda erimeden küçük yumaklar oluşturması. Soğuk sıvıyla açmak ve çırpmak önler." },
+    { "terim": "Yedirmek", "aciklama": "Bir malzemeyi diğerine, nazikçe karıştırarak tamamen dağılacak şekilde katmak." },
+    { "terim": "Zar doğramak", "aciklama": "Malzemeyi küçük ve eşit boyutlu küpler halinde kesmek." }
+  ]
+}
