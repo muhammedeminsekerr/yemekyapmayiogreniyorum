@@ -601,6 +601,676 @@
    }
   },
   {
+   "id": "ezogelin-corbasi",
+   "ad": "Ezogelin Çorbası",
+   "kategori": "Çorba",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 35,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "kırmızı mercimek"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "ince bulgur"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "pirinç"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "biber salçası"
+    },
+    {
+     "miktar": 7,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "kuru nane"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad": "limon (servis için)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Mercimeği, bulguru ve pirinci birlikte süzgece al ve su berraklaşana kadar yıka.",
+     "sure": 0
+    },
+    {
+     "metin": "Tencerede tereyağını erit, ince doğranmış soğanı pembeleşene kadar 3-4 dakika kavur.",
+     "sure": 4
+    },
+    {
+     "metin": "Salçaları ekleyip kokusu çıkana kadar 1 dakika kavur.",
+     "sure": 1
+    },
+    {
+     "metin": "Yıkanmış mercimek, bulgur ve pirinci ekle, sıcak suyu dök ve karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Kaynayınca altını kısık ateşe al. Ara ara karıştırarak mercimekler dağılıp çorba koyulaşana kadar 30 dakika pişir.",
+     "sure": 30
+    },
+    {
+     "metin": "Tuzu, naneyi ve pul biberi ekle, 2 dakika daha kaynat. Koyu gelirse biraz sıcak su ekle ve limonla servis et.",
+     "sure": 2
+    }
+   ],
+   "ipuclari": [
+    "Ezogelin blenderdan geçirilmez; bulgur ve pirinç taneleri çorbada kalır.",
+    "Naneyi biraz tereyağında kızdırıp üstüne gezdirirsen kokusu daha belirgin olur."
+   ],
+   "hatalar": [
+    "Ara ara karıştırmamak. Mercimek ve pirinç dibe çöküp tutabilir."
+   ],
+   "ozet": "Kırmızı mercimek, bulgur ve pirinçle yapılan, naneli ve pul biberli geleneksel çorba.",
+   "ogren": "Bakliyat ve tahılı birlikte pişirme, salçayı yağda kavurma.",
+   "ana": [
+    "mercimek",
+    "bulgur",
+    "pirinç",
+    "soğan",
+    "salça",
+    "tereyağı",
+    "nane"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Kepçe",
+    "Süzgeç"
+   ],
+   "gorselNotu": "Fotoğraf, ezogelin çorbasına çok benzeyen Hint usulü mercimek yemeği dal'a aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/ezogelin-corbasi-k.webp",
+    "buyuk": "img/tarifler/ezogelin-corbasi-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Dal fry"
+   }
+  },
+  {
+   "id": "yayla-corbasi",
+   "ad": "Yayla Çorbası",
+   "kategori": "Çorba",
+   "zorluk": 2,
+   "hazirlik": 10,
+   "pisirme": 25,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "pirinç"
+    },
+    {
+     "miktar": 6,
+     "birim": "su bardağı",
+     "ad": "su"
+    },
+    {
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad": "yoğurt"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "yumurta sarısı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "un"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "kuru nane"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Pirinci yıka, tencereye al ve suyu ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Kaynayınca altını kıs ve pirinç iyice yumuşayana kadar 15 dakika pişir.",
+     "sure": 15
+    },
+    {
+     "metin": "Ayrı bir kapta yoğurt, yumurta sarısı ve unu çırpma teliyle pürüzsüz olana kadar çırp. Bu karışıma terbiye denir.",
+     "sure": 0
+    },
+    {
+     "metin": "Tenceredeki sıcak çorbadan bir kepçe alıp terbiyeye yavaşça ekle ve hızlıca çırp. Bunu 3-4 kez tekrarla; böylece terbiye ısınır ve kesilmez.",
+     "sure": 0
+    },
+    {
+     "metin": "Isınmış terbiyeyi sürekli karıştırarak tencereye yavaş yavaş dök.",
+     "sure": 0
+    },
+    {
+     "metin": "Orta ateşte, durmadan karıştırarak kaynayana kadar pişir. Kaynayınca tuzu ekle ve 2 dakika daha karıştır.",
+     "sure": 5
+    },
+    {
+     "metin": "Küçük tavada tereyağını erit, naneyi ekleyip 10 saniye çevir ve çorbanın üstüne gezdir.",
+     "sure": 1
+    }
+   ],
+   "ipuclari": [
+    "Terbiyeyi tencereye eklerken çorbanın altını kısık tut.",
+    "Pirinç yerine yarım su bardağı haşlanmış nohut da ekleyebilirsin."
+   ],
+   "hatalar": [
+    "Soğuk yoğurdu doğrudan kaynayan çorbaya dökmek. Yoğurt kesilir ve çorba taneli olur; önce mutlaka ılıştır.",
+    "Terbiye eklendikten sonra karıştırmayı bırakmak. Kaynayana kadar sürekli karıştır."
+   ],
+   "ozet": "Yoğurtlu, pirinçli ve naneli. Yoğurt terbiyesini öğreten klasik bir çorba.",
+   "ogren": "Terbiye yapma: yoğurdu kesmeden sıcak çorbaya ekleme (ılıştırma).",
+   "ana": [
+    "yoğurt",
+    "pirinç",
+    "yumurta",
+    "un",
+    "tereyağı",
+    "nane"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Çırpma teli",
+    "Kepçe"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/yayla-corbasi.svg",
+    "buyuk": "img/tarifler/yayla-corbasi.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "tarhana-corbasi",
+   "ad": "Tarhana Çorbası",
+   "kategori": "Çorba",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 15,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad": "tarhana"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "soğuk su"
+    },
+    {
+     "miktar": 5,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "kuru nane"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Tarhanayı bir kapta 1 su bardağı soğuk suyla karıştır ve 10 dakika beklet; bu sürede yumuşar ve topak yapmaz.",
+     "sure": 10
+    },
+    {
+     "metin": "Tencerede tereyağının yarısını erit, salçayı ekleyip 1 dakika kavur.",
+     "sure": 1
+    },
+    {
+     "metin": "Sıcak suyu ekle, ardından ıslattığın tarhanayı çırparak dök.",
+     "sure": 0
+    },
+    {
+     "metin": "Kaynayana kadar sürekli karıştır, sonra kısık ateşte ara ara karıştırarak 10-12 dakika pişir. Tuzunu tadarak ekle.",
+     "sure": 12
+    },
+    {
+     "metin": "Kalan tereyağını küçük tavada erit, nane ve pul biberi ekleyip çorbanın üstüne gezdir.",
+     "sure": 1
+    }
+   ],
+   "ipuclari": [
+    "Tarhananın kendisi tuzlu olabilir; tuzu en sonda tadarak ekle.",
+    "Üstüne kızarmış ekmek küpleri çok yakışır."
+   ],
+   "hatalar": [
+    "Tarhanayı doğrudan kaynar suya atmak. Topaklanır; önce soğuk suda aç."
+   ],
+   "ozet": "Hazır tarhanayla yarım saatte; kış sabahlarının ve hasta günlerin çorbası.",
+   "ogren": "Toz malzemeyi soğuk suda açarak topaksız çorba yapma.",
+   "ana": [
+    "tarhana",
+    "salça",
+    "tereyağı",
+    "nane"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Çırpma teli"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/tarhana-corbasi.svg",
+    "buyuk": "img/tarifler/tarhana-corbasi.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "havuc-corbasi",
+   "ad": "Havuç Çorbası",
+   "kategori": "Çorba",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 25,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 5,
+     "birim": "adet",
+     "ad": "havuç"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "patates"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 4,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "süt"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "kimyon"
+    },
+    {
+     "miktar": 0.25,
+     "birim": "çay kaşığı",
+     "ad": "toz zencefil (isteğe bağlı)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Havuçları ve patatesi soyup küçük küp doğra, soğanı ince doğra.",
+     "sure": 0
+    },
+    {
+     "metin": "Tencerede zeytinyağını ısıt, soğanı 3 dakika kavur.",
+     "sure": 3
+    },
+    {
+     "metin": "Havuç ve patatesi ekleyip 3 dakika çevir.",
+     "sure": 3
+    },
+    {
+     "metin": "Sıcak suyu ekle. Kaynayınca kısık ateşte havuçlar çatalla kolayca ezilene kadar 20 dakika pişir.",
+     "sure": 20
+    },
+    {
+     "metin": "Blenderla pürüzsüz hale getir. Süt, tuz, kimyon ve zencefili ekleyip 2 dakika ısıt.",
+     "sure": 2
+    }
+   ],
+   "ipuclari": [
+    "Üstüne bir kaşık yoğurt ve biraz kavrulmuş susam koyarak servis edebilirsin."
+   ],
+   "hatalar": [
+    "Havuçları iri doğramak. Geç pişer ve çorba lifli kalır."
+   ],
+   "ozet": "Turuncu, hafif tatlı ve kremamsı; kimyon ve zencefille içini ısıtan bir kış çorbası.",
+   "ogren": "Kök sebzeyi yumuşayana kadar pişirip püre çorba yapma.",
+   "ana": [
+    "havuç",
+    "patates",
+    "soğan",
+    "zeytinyağı",
+    "süt"
+   ],
+   "ekipman": [
+    "Tencere",
+    "El blenderı",
+    "Soyacak"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/havuc-corbasi-k.webp",
+    "buyuk": "img/tarifler/havuc-corbasi-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Moroccan Carrot Soup"
+   }
+  },
+  {
+   "id": "misir-corbasi",
+   "ad": "Mısır Çorbası",
+   "kategori": "Çorba",
+   "zorluk": 1,
+   "hazirlik": 5,
+   "pisirme": 20,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "konserve mısır (süzülmüş)"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "küçük kuru soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "un"
+    },
+    {
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad": "süt"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Mısırları süz ve 3 yemek kaşığını süslemek için ayır. Soğanı küçük doğra.",
+     "sure": 0
+    },
+    {
+     "metin": "Tencerede tereyağını erit, soğanı 3 dakika kavur.",
+     "sure": 3
+    },
+    {
+     "metin": "Unu ekle ve kısık ateşte sürekli karıştırarak 2 dakika kavur.",
+     "sure": 2
+    },
+    {
+     "metin": "Sıcak suyu yavaş yavaş, çırparak ekle; ardından mısırları ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Kaynayınca kısık ateşte 10 dakika pişir, sonra blenderla pürüzsüz hale getir.",
+     "sure": 10
+    },
+    {
+     "metin": "Sütü, tuzu, karabiberi ve ayırdığın mısırları ekleyip karıştırarak 3 dakika daha pişir.",
+     "sure": 3
+    }
+   ],
+   "ipuclari": [
+    "Daha yoğun bir tat için suyun yerine tavuk suyu kullanabilirsin."
+   ],
+   "hatalar": [
+    "Unu kavurmadan suyu eklemek. Çorbada çiğ un tadı kalır."
+   ],
+   "ozet": "Konserve mısırla hazırlanan, kremamsı ve hafif tatlı; çocukların da seveceği bir çorba.",
+   "ogren": "Meyane (unu tereyağında kavurma) ile sütlü çorba kıvamı.",
+   "ana": [
+    "mısır",
+    "süt",
+    "un",
+    "tereyağı",
+    "soğan"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Çırpma teli",
+    "El blenderı"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/misir-corbasi-k.webp",
+    "buyuk": "img/tarifler/misir-corbasi-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Creamy Corn Soup Recipe"
+   }
+  },
+  {
+   "id": "mantar-corbasi",
+   "ad": "Kremalı Mantar Çorbası",
+   "kategori": "Çorba",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 25,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 300,
+     "birim": "gram",
+     "ad": "kültür mantarı"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 1,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "un"
+    },
+    {
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "süt"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "krema"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "kekik"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Mantarları nemli kâğıt havluyla sil (suda bekletme) ve ince dilimle. Soğanı ve sarımsağı doğra.",
+     "sure": 0
+    },
+    {
+     "metin": "Tencerede tereyağını erit, soğan ve sarımsağı 3 dakika kavur.",
+     "sure": 3
+    },
+    {
+     "metin": "Mantarları ekle; önce suyunu salacak, sonra suyunu çekip hafif kızaracak. Bu yaklaşık 6 dakika sürer.",
+     "sure": 6
+    },
+    {
+     "metin": "Unu ekleyip 2 dakika karıştırarak kavur.",
+     "sure": 2
+    },
+    {
+     "metin": "Sıcak suyu çırparak ekle. Kaynayınca kısık ateşte 10 dakika pişir.",
+     "sure": 10
+    },
+    {
+     "metin": "Blenderla pürüzsüz hale getir. Süt, krema, tuz, karabiber ve kekiği ekleyip 3 dakika ısıt.",
+     "sure": 3
+    }
+   ],
+   "ipuclari": [
+    "Bir avuç mantarı blenderdan geçirmeden ayırıp sona eklersen çorbada lokmalık parçalar olur."
+   ],
+   "hatalar": [
+    "Mantarları yıkayıp suda bekletmek. Sünger gibi su çeker ve kavrulmaz."
+   ],
+   "ozet": "Kültür mantarıyla yapılan, restoran tadında yoğun ve kremalı çorba.",
+   "ogren": "Mantarı suyunu çektirerek kavurma ve kremalı çorba kıvamı.",
+   "ana": [
+    "mantar",
+    "soğan",
+    "un",
+    "süt",
+    "krema",
+    "tereyağı"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Çırpma teli",
+    "El blenderı"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/mantar-corbasi.svg",
+    "buyuk": "img/tarifler/mantar-corbasi.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
    "id": "menemen",
    "ad": "Menemen",
    "kategori": "Kahvaltı",
