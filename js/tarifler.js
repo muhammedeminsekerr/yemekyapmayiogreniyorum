@@ -219,12 +219,33 @@ function filtreleriSifirla() {
   listeyiGuncelle();
 }
 
+/**
+ * Arama uygunluk puanı: aranan kelime tarifin adında geçiyorsa yüksek,
+ * yalnızca ana malzemelerinde geçiyorsa orta, yalnızca kategori adında geçiyorsa düşük puan.
+ * Kelimelerden biri hiçbir yerde yoksa 0 döner (tarif elenir).
+ */
+function aramaPuani(tarif, kelimeler) {
+  const ad = ` ${aramaIcinSadelestir(tarif.ad)}`;
+  const malzemeler = aramaIcinSadelestir(tarif.ana.join(' '));
+  const kategori = aramaIcinSadelestir(tarif.kategori);
+  let puan = 0;
+  for (const kelime of kelimeler) {
+    if (ad.includes(` ${kelime}`)) puan += 100;      // bir kelimenin başında: "pilav" → "Pirinç Pilavı"
+    else if (ad.includes(kelime)) puan += 60;         // kelimenin içinde
+    else if (malzemeler.includes(kelime)) puan += 30; // ana malzemelerde
+    else if (kategori.includes(kelime)) puan += 10;   // yalnızca kategori adında
+    else return 0;
+  }
+  return puan;
+}
+
 /** Bütün filtreleri uygular, eşleşme oranlarını hesaplar ve sıralar */
 function filtreleVeSirala() {
   const kelimeler = aramaIcinSadelestir(filtre.arama).split(/\s+/).filter(Boolean);
   const favoriler = depodanOku(DEPO.FAVORILER, []);
   const yapilanlar = depodanOku(DEPO.YAPILANLAR, []);
   const eslesmeler = new Map();
+  const puanlar = new Map();
 
   let sonuc = tumTarifler.filter((tarif) => {
     if (filtre.kategori !== 'Tümü' && tarif.kategori !== filtre.kategori) return false;
@@ -234,11 +255,20 @@ function filtreleVeSirala() {
     if (filtre.vejetaryen && !tarif.vejetaryen) return false;
     if (filtre.denenmemis && yapilanlar.includes(tarif.id)) return false;
     if (kelimeler.length) {
-      const havuz = aramaIcinSadelestir([tarif.ad, tarif.kategori, tarif.ozet, ...tarif.ana].join(' '));
-      if (!kelimeler.every((kelime) => havuz.includes(kelime))) return false;
+      const puan = aramaPuani(tarif, kelimeler);
+      if (!puan) return false;
+      puanlar.set(tarif.id, puan);
     }
     return true;
   });
+
+  // Adında ya da malzemesinde eşleşen tarif varsa, yalnızca kategori adı tutan tarifler gösterilmez
+  // (ör. "pilav" araması "Pilav & Makarna" kategorisindeki makarnaları getirmez)
+  if (kelimeler.length) {
+    const enYuksek = Math.max(0, ...puanlar.values());
+    const esik = 30 * kelimeler.length;
+    if (enYuksek >= esik) sonuc = sonuc.filter((tarif) => puanlar.get(tarif.id) >= esik);
+  }
 
   // "Elimde ne var?" seçiliyse her tarif için eşleşme oranı hesaplanır
   if (filtre.elimdekiler.size) {
@@ -258,7 +288,9 @@ function filtreleVeSirala() {
   }
 
   const siralayicilar = {
-    onerilen: (a, b) => a.zorluk - b.zorluk || toplamSure(a) - toplamSure(b),
+    // Arama yapılıyorsa en uygun sonuç en üstte; değilse kolaydan zora, kısadan uzuna
+    onerilen: (a, b) => (puanlar.get(b.id) || 0) - (puanlar.get(a.id) || 0) ||
+      a.zorluk - b.zorluk || toplamSure(a) - toplamSure(b),
     sure: (a, b) => toplamSure(a) - toplamSure(b),
     ad: (a, b) => a.ad.localeCompare(b.ad, 'tr'),
     zorluk: (a, b) => b.zorluk - a.zorluk || a.ad.localeCompare(b.ad, 'tr')
