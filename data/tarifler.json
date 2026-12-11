@@ -5774,6 +5774,1415 @@
    }
   },
   {
+   "id": "izmir-kofte",
+   "ad": "İzmir Köfte",
+   "kategori": "Ana Yemek",
+   "zorluk": 2,
+   "hazirlik": 20,
+   "pisirme": 40,
+   "porsiyon": 4,
+   "vejetaryen": false,
+   "malzemeler": [
+    {
+     "miktar": 500,
+     "birim": "gram",
+     "ad": "dana kıyma"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan (rendelenmiş)"
+    },
+    {
+     "miktar": 2,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "galeta unu"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "kimyon"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    },
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "patates"
+    },
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "sivri biber"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "domates"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Fırını 200 °C'ye ısıtmaya başla.",
+     "sure": 0
+    },
+    {
+     "metin": "Kıyma, rendelenmiş soğan, ezilmiş sarımsak, galeta unu, yumurta ve baharatları 3-4 dakika yoğur; parmak boyunda köfteler yap.",
+     "sure": 0
+    },
+    {
+     "metin": "Patatesleri elma dilim doğra; tavada 2 yemek kaşığı yağda 5 dakika çevirip tepsiye diz.",
+     "sure": 5
+    },
+    {
+     "metin": "Aynı tavada köfteleri her yüzü kızarana kadar 3-4 dakika mühürle; tepsiye patateslerin arasına diz.",
+     "sure": 4
+    },
+    {
+     "metin": "Biberleri ve dilimlenmiş domatesleri köftelerin arasına yerleştir.",
+     "sure": 0
+    },
+    {
+     "metin": "Salçayı sıcak suda erit, biraz tuz ekle ve tepsiye dök.",
+     "sure": 0
+    },
+    {
+     "metin": "Fırında patatesler yumuşayana kadar 30-35 dakika pişir.",
+     "sure": 35
+    }
+   ],
+   "ipuclari": [
+    "Köfteleri mühürlemek fırında dağılmalarını önler ve lezzetlerini içinde tutar."
+   ],
+   "hatalar": [
+    "Sosu tepsiye çok az koymak. Patatesler kuru kalır; sos köftelerin yarısına kadar gelmeli."
+   ],
+   "ozet": "Fırında patates, biber ve domates soslu köfte; tek tepside akşam yemeği.",
+   "ogren": "Köfteyi önce mühürleyip sonra sosla fırında pişirme.",
+   "ana": [
+    "kıyma",
+    "patates",
+    "biber",
+    "domates",
+    "salça",
+    "soğan"
+   ],
+   "ekipman": [
+    "Fırın tepsisi",
+    "Tava",
+    "Kâse"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/izmir-kofte.svg",
+    "buyuk": "img/tarifler/izmir-kofte.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "tavuk-guvec",
+   "ad": "Fırında Tavuk Güveç",
+   "kategori": "Ana Yemek",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 45,
+   "porsiyon": 4,
+   "vejetaryen": false,
+   "malzemeler": [
+    {
+     "miktar": 500,
+     "birim": "gram",
+     "ad": "tavuk göğsü veya but (kuşbaşı)"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "patates"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "sivri biber"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kapya biber"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "domates"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "kekik"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Fırını 200 °C'ye ısıt.",
+     "sure": 0
+    },
+    {
+     "metin": "Tavuk, patates, soğan ve biberleri benzer büyüklükte küp doğra; domatesleri rendele.",
+     "sure": 0
+    },
+    {
+     "metin": "Rendelenmiş domates, salça, zeytinyağı, su ve baharatları bir kapta karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Bütün malzemeyi güveç kabına al, sosu üzerine dök ve harmanla.",
+     "sure": 0
+    },
+    {
+     "metin": "Kabın üstünü folyoyla kapat ve 30 dakika pişir.",
+     "sure": 30
+    },
+    {
+     "metin": "Folyoyu aç, üstü hafif kızarana kadar 15 dakika daha pişir.",
+     "sure": 15
+    }
+   ],
+   "ipuclari": [
+    "Folyo, ilk yarıda buharı içeride tutup sebzelerin yumuşamasını sağlar."
+   ],
+   "hatalar": [
+    "Patatesleri büyük doğramak. Tavuk kurur ama patates pişmez."
+   ],
+   "ozet": "Tavuk, patates ve sebzelerin tek kapta fırında kendi suyuyla piştiği kolay güveç.",
+   "ogren": "Tek kapta fırında yemek ve fırında güveç pişirme.",
+   "ana": [
+    "tavuk",
+    "patates",
+    "biber",
+    "soğan",
+    "domates",
+    "salça"
+   ],
+   "ekipman": [
+    "Güveç kabı veya derin fırın kabı",
+    "Alüminyum folyo"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/tavuk-guvec-k.webp",
+    "buyuk": "img/tarifler/tavuk-guvec-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Easy Spanish chicken"
+   }
+  },
+  {
+   "id": "firinda-tavuk-baget",
+   "ad": "Fırında Patatesli Tavuk Baget",
+   "kategori": "Ana Yemek",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 50,
+   "porsiyon": 4,
+   "vejetaryen": false,
+   "malzemeler": [
+    {
+     "miktar": 8,
+     "birim": "adet",
+     "ad": "tavuk baget"
+    },
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "patates"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "yoğurt"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "biber salçası"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 2,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "toz kırmızı biber"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "kekik"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Yoğurt, salça, zeytinyağı, ezilmiş sarımsak ve baharatları bir kâsede karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Bagetleri sosa bula; vaktin varsa buzdolabında en az 30 dakika beklet.",
+     "sure": 30
+    },
+    {
+     "metin": "Fırını 200 °C'ye ısıt. Patatesleri elma dilim doğra ve kalan sosla harmanla.",
+     "sure": 0
+    },
+    {
+     "metin": "Patatesleri ve bagetleri tepsiye tek kat halinde diz.",
+     "sure": 0
+    },
+    {
+     "metin": "45-50 dakika, yarısında bagetleri bir kez çevirerek pişir. Kemiğe yakın yerden kestiğinde pembe kalmamalı.",
+     "sure": 45
+    }
+   ],
+   "ipuclari": [
+    "Bagetlerin üzerine birkaç çizik atarsan sos içine daha iyi işler."
+   ],
+   "hatalar": [
+    "Tavuğun içini kontrol etmemek. Kemik yanında pembe kalan tavuk yeterince pişmemiştir; birkaç dakika daha fırında tut."
+   ],
+   "ozet": "Baharatlı sosa bulanmış tavuk bagetler ve patatesler; fırına at ve unut.",
+   "ogren": "Marine etme ve fırında tavuğun içinin piştiğini anlama.",
+   "ana": [
+    "tavuk",
+    "patates",
+    "yoğurt",
+    "salça"
+   ],
+   "ekipman": [
+    "Fırın tepsisi",
+    "Kâse"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/firinda-tavuk-baget-k.webp",
+    "buyuk": "img/tarifler/firinda-tavuk-baget-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Thai drumsticks"
+   }
+  },
+  {
+   "id": "kiymali-lahana",
+   "ad": "Kıymalı Lahana Yemeği",
+   "kategori": "Ana Yemek",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 35,
+   "porsiyon": 4,
+   "vejetaryen": false,
+   "malzemeler": [
+    {
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad": "orta boy beyaz lahana"
+    },
+    {
+     "miktar": 250,
+     "birim": "gram",
+     "ad": "kıyma"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "pirinç"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "biber salçası"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Lahananın sert sapını çıkar ve 2 cm'lik parçalar halinde doğra; soğanı küçük doğra.",
+     "sure": 0
+    },
+    {
+     "metin": "Tencerede yağı ısıt, kıymayı suyunu çekene kadar 5 dakika kavur.",
+     "sure": 5
+    },
+    {
+     "metin": "Soğanı ekleyip 3 dakika, ardından salçaları ekleyip 1 dakika kavur.",
+     "sure": 3
+    },
+    {
+     "metin": "Lahanayı ekleyip karıştır; 3 dakika içinde hacmi azalmaya başlar.",
+     "sure": 3
+    },
+    {
+     "metin": "Yıkanmış pirinci, sıcak suyu, tuzu ve pul biberi ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Kapağı kapat ve kısık ateşte lahana yumuşayıp pirinç pişene kadar 25 dakika pişir.",
+     "sure": 25
+    }
+   ],
+   "ipuclari": [
+    "Yanına yoğurt çok yakışır; üzerine bir kaşık sarımsaklı yoğurt koy."
+   ],
+   "hatalar": [
+    "Çok su eklemek. Lahana pişerken bol su salar; yemek çorba gibi olabilir."
+   ],
+   "ozet": "Kıyma ve pirinçle pişen beyaz lahana; sarma tadında, sarmasız ve zahmetsiz.",
+   "ogren": "Sulu sebze yemeği: lahanayı kendi suyunda pişirme.",
+   "ana": [
+    "lahana",
+    "kıyma",
+    "pirinç",
+    "soğan",
+    "salça"
+   ],
+   "ekipman": [
+    "Geniş tencere"
+   ],
+   "gorselNotu": "Fotoğraf, benzer bir lahanalı kıyma yemeğine aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/kiymali-lahana-k.webp",
+    "buyuk": "img/tarifler/kiymali-lahana-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Cabbage with Ground Beef"
+   }
+  },
+  {
+   "id": "tatli-eksi-soslu-tavuk",
+   "ad": "Tatlı Ekşi Soslu Tavuk",
+   "kategori": "Ana Yemek",
+   "zorluk": 2,
+   "hazirlik": 20,
+   "pisirme": 15,
+   "porsiyon": 3,
+   "vejetaryen": false,
+   "malzemeler": [
+    {
+     "miktar": 400,
+     "birim": "gram",
+     "ad": "tavuk göğsü (küp)"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "mısır nişastası"
+    },
+    {
+     "miktar": 0.25,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kapya biber"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "yeşil biber"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "konserve ananas (isteğe bağlı)"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "ketçap"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "sirke"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "şeker"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "soya sosu"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "su"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Sos için ketçap, sirke, şeker, soya sosu, su ve 1 yemek kaşığı nişastayı bir kâsede karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Tavukları tuzla ve kalan 2 yemek kaşığı nişastayla harmanla.",
+     "sure": 0
+    },
+    {
+     "metin": "Tavada yağı ısıt; tavukları her yanı altın rengi olana kadar 5-6 dakika kızartıp tabağa al.",
+     "sure": 6
+    },
+    {
+     "metin": "Aynı tavada iri doğranmış biber ve soğanı 3 dakika sotele.",
+     "sure": 3
+    },
+    {
+     "metin": "Sosu tekrar karıştırıp tavaya dök; 1-2 dakika içinde koyulaşıp parlayacak.",
+     "sure": 2
+    },
+    {
+     "metin": "Tavukları ve ananası ekle, sosa bulayıp hemen servis et.",
+     "sure": 1
+    }
+   ],
+   "ipuclari": [
+    "Pirinç pilavıyla servis et."
+   ],
+   "hatalar": [
+    "Sosu dökmeden karıştırmamak. Nişasta dibe çöker ve sos topaklanır."
+   ],
+   "ozet": "Unlanıp kızartılmış çıtır tavuk ve biberli tatlı-ekşi sos; Çin restoranı klasiği.",
+   "ogren": "Nişastayla sos bağlama ve tavuğu nişastaya bulayıp çıtır yapma.",
+   "ana": [
+    "tavuk",
+    "biber",
+    "ananas",
+    "soya sosu",
+    "nişasta"
+   ],
+   "ekipman": [
+    "Tava veya wok",
+    "Kâse"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/tatli-eksi-soslu-tavuk-k.webp",
+    "buyuk": "img/tarifler/tatli-eksi-soslu-tavuk-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Sweet and Sour Chicken"
+   }
+  },
+  {
+   "id": "tavada-balli-somon",
+   "ad": "Tavada Ballı Soya Soslu Somon",
+   "kategori": "Ana Yemek",
+   "zorluk": 1,
+   "hazirlik": 5,
+   "pisirme": 10,
+   "porsiyon": 2,
+   "vejetaryen": false,
+   "malzemeler": [
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "somon fileto (derili)"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "soya sosu"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "bal"
+    },
+    {
+     "miktar": 1,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad": "limon"
+    },
+    {
+     "miktar": 1,
+     "birim": "tutam",
+     "ad": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Somonları kâğıt havluyla kurula ve karabiber serp. Soya sosu, bal, ezilmiş sarımsak ve limon suyunu karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Tavada yağı orta-yüksek ateşte ısıt; somonları derili yüzü alta gelecek şekilde koy ve kıpırdatmadan 4 dakika pişir.",
+     "sure": 4
+    },
+    {
+     "metin": "Çevir ve diğer yüzünü 2 dakika pişir.",
+     "sure": 2
+    },
+    {
+     "metin": "Ateşi kıs, sosu tavaya dök ve somonların üzerine kaşıkla gezdirerek 1 dakika parlat.",
+     "sure": 1
+    }
+   ],
+   "ipuclari": [
+    "Pilav ya da sebze sote ile çok yakışır."
+   ],
+   "hatalar": [
+    "Somonu kurulamadan tavaya koymak. Nem cızırdar, deri çıtırlaşmaz ve yapışır.",
+    "Balı erken eklemek. Bal yüksek ateşte hemen yanar; sosu en sonda ekle."
+   ],
+   "ozet": "Derisi çıtır, içi sulu somon; ballı soya sosuyla parlatılmış 15 dakikalık akşam yemeği.",
+   "ogren": "Balığı derisi üzerinde pişirme ve sosu tavada karamelize etme.",
+   "ana": [
+    "somon",
+    "bal",
+    "soya sosu",
+    "sarımsak"
+   ],
+   "ekipman": [
+    "Yapışmaz tava",
+    "Spatula"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/tavada-balli-somon-k.webp",
+    "buyuk": "img/tarifler/tavada-balli-somon-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Honey Teriyaki Salmon"
+   }
+  },
+  {
+   "id": "patlican-musakka",
+   "ad": "Patlıcan Musakka",
+   "kategori": "Ana Yemek",
+   "zorluk": 2,
+   "hazirlik": 25,
+   "pisirme": 45,
+   "porsiyon": 4,
+   "vejetaryen": false,
+   "malzemeler": [
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "patlıcan"
+    },
+    {
+     "miktar": 300,
+     "birim": "gram",
+     "ad": "kıyma"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "sivri biber"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "domates"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "sıvı yağ (patlıcan için)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Patlıcanları alacalı soy, 1 cm kalınlığında halka doğra; tuzlu suda 20 dakika beklet, sonra sıkıp kâğıt havluyla kurula.",
+     "sure": 20
+    },
+    {
+     "metin": "Tavada yağı ısıt ve patlıcanları her iki yüzü altın rengi olana kadar kızart; kâğıt havluda süzdür.",
+     "sure": 8
+    },
+    {
+     "metin": "Başka bir tavada kıymayı kavur, soğan ve biberleri ekle; 5 dakika sonra salça ve rendelenmiş domatesi ekleyip 3 dakika pişir.",
+     "sure": 8
+    },
+    {
+     "metin": "Fırını 180 °C'ye ısıt. Fırın kabına patlıcanların yarısını diz, kıymalı harcı yay, kalan patlıcanları üstüne diz.",
+     "sure": 0
+    },
+    {
+     "metin": "Sıcak suya tuz ve karabiber ekleyip kabın kenarından dök.",
+     "sure": 0
+    },
+    {
+     "metin": "Fırında 30 dakika pişir; 10 dakika dinlendirip pilavla servis et.",
+     "sure": 30
+    }
+   ],
+   "ipuclari": [
+    "Daha hafif bir versiyon için patlıcanları kızartmak yerine fırçayla yağlayıp fırında da pişirebilirsin."
+   ],
+   "hatalar": [
+    "Patlıcanları kurulamadan kızartmak. Yağ sıçrar ve patlıcan çok fazla yağ çeker."
+   ],
+   "ozet": "Kızartılmış patlıcanlar ve kıymalı domates sos; fırında katmanlı, ev usulü musakka.",
+   "ogren": "Patlıcanın acısını çıkarma ve katmanlı fırın yemeği.",
+   "ana": [
+    "patlıcan",
+    "kıyma",
+    "soğan",
+    "domates",
+    "biber",
+    "salça"
+   ],
+   "ekipman": [
+    "Tava",
+    "Fırın kabı",
+    "Kâğıt havlu"
+   ],
+   "gorselNotu": "Fotoğraf, beşamel soslu Yunan musakkasına aittir; bu tarif beşamelsiz Türk usulüdür.",
+   "gorsel": {
+    "kucuk": "img/tarifler/patlican-musakka-k.webp",
+    "buyuk": "img/tarifler/patlican-musakka-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Moussaka"
+   }
+  },
+  {
+   "id": "karniyarik",
+   "ad": "Karnıyarık",
+   "kategori": "Ana Yemek",
+   "zorluk": 2,
+   "hazirlik": 20,
+   "pisirme": 40,
+   "porsiyon": 4,
+   "vejetaryen": false,
+   "malzemeler": [
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "orta boy patlıcan"
+    },
+    {
+     "miktar": 250,
+     "birim": "gram",
+     "ad": "kıyma"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "sivri biber"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "domates"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "sıvı yağ (patlıcan için)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Patlıcanları alacalı soy ve tuzlu suda 15 dakika beklet; çıkarıp iyice kurula.",
+     "sure": 15
+    },
+    {
+     "metin": "Tavada yağı ısıt ve patlıcanları bütün halde, her yanı yumuşayana kadar çevirerek 8-10 dakika kızart; kâğıt havluda süzdür.",
+     "sure": 10
+    },
+    {
+     "metin": "Kıymayı kavur; soğan ve biberi ekleyip 4 dakika, salça ve 1 rendelenmiş domatesi ekleyip 3 dakika daha pişir. Tuz ve karabiberi ekle.",
+     "sure": 8
+    },
+    {
+     "metin": "Fırını 180 °C'ye ısıt. Patlıcanları fırın kabına diz, ortalarından boylamasına yar ve kaşıkla açıp cep oluştur.",
+     "sure": 0
+    },
+    {
+     "metin": "Ceplere kıymalı harcı doldur; üstlerine birer domates dilimi ve biber koy.",
+     "sure": 0
+    },
+    {
+     "metin": "Sıcak suyu kabın kenarından dök ve fırında 25 dakika pişir.",
+     "sure": 25
+    }
+   ],
+   "ipuclari": [
+    "Yanına pirinç pilavı ve cacık klasik eşlikçidir."
+   ],
+   "hatalar": [
+    "Patlıcanı yeterince kızartmamak. İçi sert kalır ve yarıldığında açılmaz."
+   ],
+   "ozet": "Kızartılmış patlıcanların içine kıymalı harç; Türk mutfağının en sevilen yemeklerinden.",
+   "ogren": "Patlıcanı açıp doldurma ve fırında bitirme.",
+   "ana": [
+    "patlıcan",
+    "kıyma",
+    "soğan",
+    "domates",
+    "biber",
+    "salça"
+   ],
+   "ekipman": [
+    "Tava",
+    "Fırın kabı",
+    "Kâğıt havlu"
+   ],
+   "gorselNotu": "Fotoğraf, karnıyarığa çok benzeyen etsiz kardeşi imam bayıldıya aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/karniyarik-k.webp",
+    "buyuk": "img/tarifler/karniyarik-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Imam bayildi with BBQ lamb & tzatziki"
+   }
+  },
+  {
+   "id": "bezelye-yemegi",
+   "ad": "Etsiz Bezelye Yemeği",
+   "kategori": "Ana Yemek",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 25,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad": "dondurulmuş bezelye"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "havuç"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "patates"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "şeker"
+    },
+    {
+     "miktar": 3,
+     "birim": "dal",
+     "ad": "dereotu"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Soğanı küçük, havuç ve patatesi bezelye büyüklüğünde küp doğra.",
+     "sure": 0
+    },
+    {
+     "metin": "Tencerede zeytinyağını ısıt ve soğanı 3 dakika kavur.",
+     "sure": 3
+    },
+    {
+     "metin": "Havuç ve patatesi ekleyip 2 dakika, ardından salçayı ekleyip 1 dakika çevir.",
+     "sure": 3
+    },
+    {
+     "metin": "Bezelyeyi dondurulmuş haliyle ekle; su, tuz ve şekeri ilave et.",
+     "sure": 0
+    },
+    {
+     "metin": "Kaynayınca kapağı kapat ve kısık ateşte patatesler yumuşayana kadar 20 dakika pişir.",
+     "sure": 20
+    },
+    {
+     "metin": "Kıyılmış dereotunu ekleyip ocaktan al.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Bir tutam şeker, bezelyenin doğal tatlılığını öne çıkarır."
+   ],
+   "hatalar": [
+    "Bezelyeyi çözdürüp eklemek. Çözülen bezelye suyunu kaybeder ve yemekte ezilir."
+   ],
+   "ozet": "Dondurulmuş bezelye, havuç ve patatesle; hızlı, ucuz ve sağlıklı bir sulu yemek.",
+   "ogren": "Dondurulmuş sebzeyi çözdürmeden kullanma.",
+   "ana": [
+    "bezelye",
+    "havuç",
+    "patates",
+    "soğan",
+    "salça"
+   ],
+   "ekipman": [
+    "Tencere"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/bezelye-yemegi.svg",
+    "buyuk": "img/tarifler/bezelye-yemegi.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "kofte-ekmek",
+   "ad": "Köfte Ekmek",
+   "kategori": "Ana Yemek",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 10,
+   "porsiyon": 4,
+   "vejetaryen": false,
+   "malzemeler": [
+    {
+     "miktar": 500,
+     "birim": "gram",
+     "ad": "dana kıyma"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan (rendelenmiş)"
+    },
+    {
+     "miktar": 1,
+     "birim": "dilim",
+     "ad": "bayat ekmek içi"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "kimyon"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    },
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "sandviç ekmeği veya yarım ekmek"
+    },
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "sivri biber"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "domates"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad": "kırmızı soğan"
+    },
+    {
+     "miktar": 3,
+     "birim": "dal",
+     "ad": "maydanoz"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Kıyma, rendelenmiş ve suyu sıkılmış soğan, ıslatılıp sıkılmış ekmek içi ve baharatları 4-5 dakika yoğur.",
+     "sure": 0
+    },
+    {
+     "metin": "Harcı buzdolabında 15 dakika dinlendir; köfteler pişerken dağılmaz.",
+     "sure": 15
+    },
+    {
+     "metin": "Ceviz büyüklüğünde parçalar alıp yassı köfteler şekillendir.",
+     "sure": 0
+    },
+    {
+     "metin": "Izgara tavayı iyice ısıt; köfteleri her yüzü 3 dakika pişir. Biberleri de yanında közle.",
+     "sure": 6
+    },
+    {
+     "metin": "Ekmekleri ikiye ayırıp tavada 1 dakika ısıt.",
+     "sure": 1
+    },
+    {
+     "metin": "Ekmeğin arasına köfte, biber, domates dilimleri ve maydanozlu soğan koy.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Köfteyi tavaya koyduktan sonra 3 dakika hiç kıpırdatma; ızgara izleri böyle oluşur."
+   ],
+   "hatalar": [
+    "Köfteleri tavada bastırmak. Suyu akar ve köfte kurur."
+   ],
+   "ozet": "Izgara köfte, közlenmiş biber ve domatesle ekmek arası; stadyum köftesi tadında.",
+   "ogren": "Köfte harcı hazırlama ve döküm tavada ızgara.",
+   "ana": [
+    "kıyma",
+    "ekmek",
+    "soğan",
+    "domates",
+    "biber"
+   ],
+   "ekipman": [
+    "Izgara tava",
+    "Kâse"
+   ],
+   "gorselNotu": "Fotoğraf, ekmek arası köfteye benzeyen bir köfteli sandviçe aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/kofte-ekmek-k.webp",
+    "buyuk": "img/tarifler/kofte-ekmek-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "kofta burgers"
+   }
+  },
+  {
+   "id": "lavas-lahmacun",
+   "ad": "Lavaştan Kolay Lahmacun",
+   "kategori": "Ana Yemek",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 10,
+   "porsiyon": 4,
+   "vejetaryen": false,
+   "malzemeler": [
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "lavaş"
+    },
+    {
+     "miktar": 250,
+     "birim": "gram",
+     "ad": "kıyma"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "domates"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "sivri biber"
+    },
+    {
+     "miktar": 3,
+     "birim": "dal",
+     "ad": "maydanoz"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "biber salçası"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "limon (servis için)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Fırını en yüksek dereceye (240-250 °C) ısıt.",
+     "sure": 0
+    },
+    {
+     "metin": "Soğanı ve domatesi rendele; biber ve maydanozu çok ince kıy.",
+     "sure": 0
+    },
+    {
+     "metin": "Kıyma, sebzeler, salça, zeytinyağı ve baharatları macun kıvamına gelene kadar 3 dakika yoğur.",
+     "sure": 0
+    },
+    {
+     "metin": "Lavaşları tepsiye ser; harcı ıslak elle ya da kaşığın arkasıyla ince ve eşit şekilde yay.",
+     "sure": 0
+    },
+    {
+     "metin": "Fırında kenarları kızarıp kıyma pişene kadar 7-8 dakika pişir.",
+     "sure": 8
+    },
+    {
+     "metin": "Maydanoz, soğan ve limonla dürüm yaparak servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Harcı ne kadar ince sürersen o kadar çabuk ve eşit pişer."
+   ],
+   "hatalar": [
+    "Fırını iyice ısıtmamak. Düşük ısıda lavaş kurur ama harç pişmez."
+   ],
+   "ozet": "Hamur açmadan, hazır lavaşla; harcı sür ve fırına ver.",
+   "ogren": "İnce harç hazırlama ve yüksek ısıda kısa sürede fırınlama.",
+   "ana": [
+    "lavaş",
+    "kıyma",
+    "soğan",
+    "domates",
+    "biber",
+    "maydanoz"
+   ],
+   "ekipman": [
+    "Fırın tepsisi",
+    "Kâse",
+    "Rende"
+   ],
+   "gorselNotu": "Fotoğraf, lahmacuna çok benzeyen ince hamurlu bir pideye aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/lavas-lahmacun-k.webp",
+    "buyuk": "img/tarifler/lavas-lahmacun-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Turkish lahmacun"
+   }
+  },
+  {
+   "id": "ev-pizzasi",
+   "ad": "Ev Yapımı Pizza",
+   "kategori": "Ana Yemek",
+   "zorluk": 2,
+   "hazirlik": 75,
+   "pisirme": 15,
+   "porsiyon": 4,
+   "vejetaryen": false,
+   "malzemeler": [
+    {
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad": "un"
+    },
+    {
+     "miktar": 1,
+     "birim": "paket",
+     "ad": "instant kuru maya (10 g)"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "şeker"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "ılık su"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad": "domates sosu veya rendelenmiş domates"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "kekik"
+    },
+    {
+     "miktar": 200,
+     "birim": "gram",
+     "ad": "mozzarella veya kaşar (rendelenmiş)"
+    },
+    {
+     "miktar": 10,
+     "birim": "dilim",
+     "ad": "sucuk"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "yeşil biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Ilık suya maya ve şekeri ekleyip karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Un ve tuzu kâseye al; maya karışımını ve zeytinyağını ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Ele yapışmayan yumuşak bir hamur olana kadar 8 dakika yoğur.",
+     "sure": 8
+    },
+    {
+     "metin": "Kâsenin üstünü örtüp sıcak bir yerde hamur iki katına çıkana kadar yaklaşık 1 saat mayalandır.",
+     "sure": 60
+    },
+    {
+     "metin": "Fırını 230 °C'ye ısıt. Hamuru ikiye böl ve yağlanmış tepside ince aç.",
+     "sure": 0
+    },
+    {
+     "metin": "Domates sosunu sür, kekik serp; peyniri, sucuğu ve biberleri yerleştir.",
+     "sure": 0
+    },
+    {
+     "metin": "Kenarları kızarıp peynir eriyene kadar 10-12 dakika pişir.",
+     "sure": 12
+    }
+   ],
+   "ipuclari": [
+    "Ilık suyun sıcaklığı parmağını yakmamalı; çok sıcak su mayayı öldürür."
+   ],
+   "hatalar": [
+    "Hamura fazla un eklemek. Pizza sert ve kuru olur; hamur hafif yapışkan kalmalı."
+   ],
+   "ozet": "Mayalı hamurdan, domates soslu ve mozzarellalı; pizzacıdan daha lezzetli ev pizzası.",
+   "ogren": "Mayalı hamur yoğurma, mayalandırma ve hamur açma.",
+   "ana": [
+    "un",
+    "maya",
+    "mozzarella",
+    "domates",
+    "sucuk",
+    "biber"
+   ],
+   "ekipman": [
+    "Geniş kâse",
+    "Fırın tepsisi",
+    "Merdane"
+   ],
+   "onemli": "Hamurun mayalanması için yaklaşık 1 saat beklemen gerekir.",
+   "porsiyonNotu": "2 orta boy pizza",
+   "gorsel": {
+    "kucuk": "img/tarifler/ev-pizzasi-k.webp",
+    "buyuk": "img/tarifler/ev-pizzasi-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Pizza Express Margherita"
+   }
+  },
+  {
    "id": "firinda-peynirli-biber",
    "ad": "Fırında Peynirli Biber",
    "kategori": "Salata & Meze",
