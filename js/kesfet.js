@@ -1,7 +1,9 @@
 /* =========================================================
    kesfet.js – Dünya Mutfağı: TheMealDB herkese açık API'si
    fetch + async/await, yükleniyor/hata durumları,
-   AbortController ile eski isteği iptal etme ve önbellek
+   AbortController ile eski isteği iptal etme ve önbellek.
+   API İngilizce olduğu için içerik data/ceviri.json'daki
+   sözlükle Türkçe + İngilizce gösterilir.
    ========================================================= */
 'use strict';
 
@@ -13,7 +15,27 @@ const API_GORSEL_ALANI = 'www.themealdb.com';
 const yanitOnbellegi = new Map();         // aynı isteği tekrar tekrar göndermemek için
 const aktifIstekler = new Map();          // kanal → AbortController
 
+// Türkçe sözlük (kategori, mutfak, malzeme ve yemek adları). Yüklenemezse sayfa İngilizce çalışır.
+let ceviri = null;
+let ceviriHazir = Promise.resolve();
+
 document.addEventListener('DOMContentLoaded', kesfetSayfasiniBaslat);
+
+async function ceviriyiYukle() {
+  try {
+    const yanit = await fetch('data/ceviri.json');
+    if (!yanit.ok) throw new Error(`Çeviri dosyası okunamadı (HTTP ${yanit.status}).`);
+    ceviri = await yanit.json();
+  } catch (hata) {
+    ceviri = null;
+    console.warn('Türkçe çeviri verisi yüklenemedi; içerik İngilizce gösterilecek.', hata);
+  }
+}
+
+/** Yemeğin Türkçe adı; sözlükte yoksa null */
+const turkceAd = (id) => (ceviri && ceviri.yemekler[id] ? ceviri.yemekler[id][0] : null);
+const kategoriAdi = (ingilizce) => (ceviri && ceviri.kategoriler[ingilizce]) || ingilizce;
+const mutfakAdi = (ingilizce) => (ceviri && ceviri.mutfaklar[ingilizce] ? `${ceviri.mutfaklar[ingilizce]} mutfağı` : ingilizce);
 
 /**
  * API'den JSON çeker. Aynı "kanal"da yeni bir istek başlarsa eskisi iptal edilir;
@@ -56,25 +78,37 @@ function guvenliBaglanti(adres) {
 
 async function kesfetSayfasiniBaslat() {
   olaylariBagla();
+  ceviriHazir = ceviriyiYukle();          // API isteğiyle aynı anda yüklenir
   secenekleriYukle();
   sonuclariGetir('filter.php?a=Turkish', 'Türk mutfağı');
 }
 
-/** Kategori ve ülke listelerini API'den çekip açılır listelere ekler */
+/** Seçenek metni: "Tavuk (Chicken)" — çevirisi yoksa yalnızca İngilizcesi */
+function ikiDilliSecenek(deger, turkce) {
+  return ogeOlustur('option', { value: deger, metin: turkce && turkce !== deger ? `${turkce} (${deger})` : deger });
+}
+
+/** Kategori ve mutfak listelerini açılır listelere ekler */
 async function secenekleriYukle() {
   try {
-    const [kategoriler, mutfaklar] = await Promise.all([
-      apiGetir('list.php?c=list', 'kategori'),
-      apiGetir('list.php?a=list', 'mutfak')
-    ]);
+    const [kategoriler] = await Promise.all([apiGetir('list.php?c=list', 'kategori'), ceviriHazir]);
     const kategoriSecimi = document.getElementById('api-kategori');
-    (kategoriler.meals || []).forEach((k) => {
-      kategoriSecimi.append(ogeOlustur('option', { value: k.strCategory, metin: k.strCategory }));
-    });
+    (kategoriler.meals || [])
+      .map((k) => k.strCategory)
+      .sort((a, b) => kategoriAdi(a).localeCompare(kategoriAdi(b), 'tr'))
+      .forEach((k) => kategoriSecimi.append(ikiDilliSecenek(k, kategoriAdi(k))));
+
+    // API'nin mutfak listesinde (list.php?a=list) 195 ülke var ama çoğunda hiç tarif yok.
+    // Bu yüzden sözlükteki, gerçekten tarifi olan 37 mutfak gösterilir.
+    let mutfaklar = ceviri ? Object.keys(ceviri.mutfaklar) : null;
+    if (!mutfaklar) {
+      const veri = await apiGetir('list.php?a=list', 'mutfak');
+      mutfaklar = (veri.meals || []).map((m) => m.strArea);
+    }
     const mutfakSecimi = document.getElementById('api-mutfak');
-    (mutfaklar.meals || []).forEach((m) => {
-      mutfakSecimi.append(ogeOlustur('option', { value: m.strArea, metin: m.strArea }));
-    });
+    mutfaklar
+      .sort((a, b) => mutfakAdi(a).localeCompare(mutfakAdi(b), 'tr'))
+      .forEach((m) => mutfakSecimi.append(ikiDilliSecenek(m, ceviri ? ceviri.mutfaklar[m] : null)));
   } catch (hata) {
     // Listeler gelmese de arama çalışmaya devam eder
     console.warn('Seçenekler yüklenemedi:', hata);
@@ -88,7 +122,7 @@ async function sonuclariGetir(yol, aciklama) {
   durumGoster(kap, 'yukleniyor', `${aciklama} yükleniyor…`);
 
   try {
-    const veri = await apiGetir(yol, 'liste');
+    const [veri] = await Promise.all([apiGetir(yol, 'liste'), ceviriHazir]);
     const yemekler = veri.meals || [];
     if (!yemekler.length) {
       durumGoster(kap, 'bos', 'Sonuç bulunamadı. Başka bir İngilizce kelime dene (ör. "chicken", "soup", "cake").');
@@ -103,21 +137,28 @@ async function sonuclariGetir(yol, aciklama) {
   }
 }
 
+/** Kartta Türkçe ad büyük, İngilizce asıl adı altında küçük yazılır */
 function apiKartiOlustur(yemek) {
+  const turkce = turkceAd(yemek.idMeal);
+  // "Cacık" / "Cacik" gibi neredeyse aynı adlarda İngilizce satır tekrar edilmez
+  const ingilizceGoster = turkce && aramaIcinSadelestir(turkce) !== aramaIcinSadelestir(yemek.strMeal);
   const gorsel = ogeOlustur('img', {
     src: guvenliGorselAdresi(yemek.strMealThumb, '/medium'),
-    alt: `${yemek.strMeal} fotoğrafı`,
+    alt: `${turkce || yemek.strMeal} fotoğrafı`,
     width: 350,
     height: 350,
     loading: 'lazy'
   });
   gorselHatasiniYakala(gorsel);
+  const adlar = ogeOlustur('span', { sinif: 'api-karti__adlar' },
+    ogeOlustur('span', { sinif: 'api-karti__ad', lang: turkce ? 'tr' : 'en', metin: turkce || yemek.strMeal }),
+    ingilizceGoster ? ogeOlustur('span', { sinif: 'api-karti__ingilizce', lang: 'en', metin: yemek.strMeal }) : null);
   const dugme = ogeOlustur('button', {
     type: 'button',
     sinif: 'api-karti',
     veri: { id: yemek.idMeal },
     'aria-haspopup': 'dialog'
-  }, gorsel, ogeOlustur('span', { metin: yemek.strMeal }));
+  }, gorsel, adlar);
   return ogeOlustur('li', {}, dugme);
 }
 
@@ -237,13 +278,13 @@ function olaylariBagla() {
   kategoriSecimi.addEventListener('change', () => {
     if (!kategoriSecimi.value) return;
     mutfakSecimi.value = '';
-    sonuclariGetir(`filter.php?c=${encodeURIComponent(kategoriSecimi.value)}`, `${kategoriSecimi.value} kategorisi`);
+    sonuclariGetir(`filter.php?c=${encodeURIComponent(kategoriSecimi.value)}`, `${kategoriAdi(kategoriSecimi.value)} kategorisi`);
   });
 
   mutfakSecimi.addEventListener('change', () => {
     if (!mutfakSecimi.value) return;
     kategoriSecimi.value = '';
-    sonuclariGetir(`filter.php?a=${encodeURIComponent(mutfakSecimi.value)}`, `${mutfakSecimi.value} mutfağı`);
+    sonuclariGetir(`filter.php?a=${encodeURIComponent(mutfakSecimi.value)}`, mutfakAdi(mutfakSecimi.value));
   });
 
   document.getElementById('api-rastgele').addEventListener('click', rastgeleTarifAc);

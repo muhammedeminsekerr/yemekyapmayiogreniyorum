@@ -1597,11 +1597,23 @@ ol {
   object-fit: cover;
 }
 
-.api-karti span {
-  display: block;
-  padding: 0.6rem 0.75rem;
+.api-karti__adlar {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.6rem 0.75rem 0.75rem;
+}
+
+.api-karti__ad {
   font-weight: 800;
   font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+/* İngilizce asıl ad: küçük, soluk ve italik */
+.api-karti__ingilizce {
+  color: var(--renk-metin-soluk);
+  font-size: 0.78rem;
+  font-style: italic;
   line-height: 1.3;
 }
 
