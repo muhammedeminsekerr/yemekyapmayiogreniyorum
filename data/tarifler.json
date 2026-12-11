@@ -3635,8 +3635,8 @@
    }
   },
   {
-   "id": "nohutlu-pilav",
-   "ad": "Nohutlu Pilav",
+   "id": "sade-pirinc-pilavi",
+   "ad": "Tereyağlı Pirinç Pilavı",
    "kategori": "Pilav & Makarna",
    "zorluk": 1,
    "hazirlik": 25,
@@ -3648,11 +3648,6 @@
      "miktar": 2,
      "birim": "su bardağı",
      "ad": "baldo pirinç"
-    },
-    {
-     "miktar": 1,
-     "birim": "su bardağı",
-     "ad": "haşlanmış nohut"
     },
     {
      "miktar": 2,
@@ -3673,50 +3668,46 @@
      "miktar": 1,
      "birim": "tatlı kaşığı",
      "ad": "tuz"
-    },
-    {
-     "miktar": 0.5,
-     "birim": "çay kaşığı",
-     "ad": "karabiber"
     }
    ],
    "adimlar": [
     {
-     "metin": "Pirinci ılık tuzlu suda 20 dakika beklet, sonra su berraklaşana kadar yıka ve süz.",
+     "metin": "Pirinci ılık tuzlu suda 20 dakika beklet; fazla nişastası çıkar ve taneler kırılmaz.",
      "sure": 20
     },
     {
-     "metin": "Tencerede tereyağı ve yağı erit; pirinci ekleyip taneler şeffaflaşana kadar 3-4 dakika kavur.",
-     "sure": 4
-    },
-    {
-     "metin": "Süzülmüş nohudu ekleyip 1 dakika çevir.",
-     "sure": 1
-    },
-    {
-     "metin": "Sıcak suyu, tuzu ve karabiberi ekleyip bir kez karıştır. Kaynayınca en kısık ateşe al ve kapağı kapat.",
+     "metin": "Süzgeçte, akan suyun altında su berraklaşana kadar yıka ve iyice süz.",
      "sure": 0
     },
     {
-     "metin": "Su çekilene kadar 15 dakika pişir.",
+     "metin": "Tencerede tereyağı ve yağı erit; pirinci ekleyip taneler şeffaflaşana ve birbirine değince tıkırdayana kadar 3-4 dakika kavur.",
+     "sure": 4
+    },
+    {
+     "metin": "Sıcak suyu ve tuzu ekle, bir kez karıştır; bundan sonra pilavı karıştırma.",
+     "sure": 0
+    },
+    {
+     "metin": "Kaynayınca altını en kısık ateşe al, kapağı kapat ve suyunu çekene kadar 15 dakika pişir. Yüzeyde küçük delikler oluştuysa su çekilmiştir.",
      "sure": 15
     },
     {
-     "metin": "Ocaktan alıp kapağın altına kâğıt havlu koy ve 10 dakika demlendir.",
+     "metin": "Ocaktan al, kapağın altına kâğıt havlu koy ve 10 dakika demlendir. Servis etmeden önce kaşıkla alttan üste doğru kabart.",
      "sure": 10
     }
    ],
    "ipuclari": [
-    "Tavuk suyuyla yaparsan pilav çok daha lezzetli olur."
+    "Nohutlu pilav için kavurma aşamasında 1 su bardağı haşlanmış nohut ekle; su oranı değişmez.",
+    "Su oranı her zaman 1 ölçü pirince 1,5 ölçü sudur; ölçeği değiştirirken bu oranı koru."
    ],
    "hatalar": [
-    "Nohudu suyuyla birlikte eklemek. Konserve nohudu mutlaka süz ve yıka; yoksa su oranı bozulur."
+    "Pişerken kapağı açıp karıştırmak. Buhar kaçar, pirinç lapa olur ve dibi tutar.",
+    "Soğuk su eklemek. Pirincin pişmesi kesilir ve taneler sertleşir; su mutlaka sıcak olmalı."
    ],
-   "ozet": "Tereyağlı pirinç pilavına haşlanmış nohut; tek başına doyurucu bir öğün.",
-   "ogren": "Pilava ek malzeme katarken su oranını koruma.",
+   "ozet": "Şehriyesiz, sade ve tane tane; her yemeğin yanına giden en temel pilav.",
+   "ogren": "Pirinç pilavının temeli: ıslatma, kavurma, 1'e 1,5 su oranı ve demleme.",
    "ana": [
     "pirinç",
-    "nohut",
     "tereyağı"
    ],
    "ekipman": [
@@ -3724,9 +3715,10 @@
     "Süzgeç",
     "Kâğıt havlu"
    ],
+   "onemli": "Pirinci 20 dakika ılık tuzlu suda bekletmek, pilavın tane tane olmasının sırrıdır.",
    "gorsel": {
-    "kucuk": "img/tarifler/nohutlu-pilav.svg",
-    "buyuk": "img/tarifler/nohutlu-pilav.svg",
+    "kucuk": "img/tarifler/sade-pirinc-pilavi.svg",
+    "buyuk": "img/tarifler/sade-pirinc-pilavi.svg",
     "kaynak": "Mutfak Çırağı",
     "orijinalAd": null,
     "kapak": true
