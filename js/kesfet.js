@@ -33,6 +33,10 @@ async function ceviriyiYukle() {
 }
 
 /** Yemeğin Türkçe adı; sözlükte yoksa null */
+// Detay penceresinde hangi dil sekmesinin açık olduğu (son seçim hatırlanır)
+let detayDili = depodanOku(DEPO.KESFET_DILI, 'tr') === 'en' ? 'en' : 'tr';
+let acikYemek = null;
+
 const turkceAd = (id) => (ceviri && ceviri.yemekler[id] ? ceviri.yemekler[id][0] : null);
 const kategoriAdi = (ingilizce) => (ceviri && ceviri.kategoriler[ingilizce]) || ingilizce;
 const mutfakAdi = (ingilizce) => (ceviri && ceviri.mutfaklar[ingilizce] ? `${ceviri.mutfaklar[ingilizce]} mutfağı` : ingilizce);
@@ -177,7 +181,7 @@ async function detayiAc(id) {
     return;
   }
   try {
-    const veri = await apiGetir(`lookup.php?i=${encodeURIComponent(id)}`, 'detay');
+    const [veri] = await Promise.all([apiGetir(`lookup.php?i=${encodeURIComponent(id)}`, 'detay'), ceviriHazir]);
     const yemek = veri.meals && veri.meals[0];
     if (!yemek) throw new Error('Tarif bulunamadı.');
     detayiCiz(yemek);
@@ -206,36 +210,183 @@ async function rastgeleTarifAc() {
   }
 }
 
+/* ---------- İki dilli detay ---------- */
+
+// İngilizce ölçü kelimelerinin Türkçeleri. Sıra önemli: uzun ifadeler önce gelir.
+const OLCU_SOZLUGU = [
+  [/\bto taste\b/gi, 'göz kararı'],
+  [/\bto serve\b/gi, 'servis için'],
+  [/\bfor frying\b/gi, 'kızartmak için'],
+  [/\b(tablespoons?|tblsp|tbsp?s?)\b\.?/gi, 'yemek kaşığı'],
+  [/\b(teaspoons?|tsp)\b\.?/gi, 'çay kaşığı'],
+  [/\bcups?\b/gi, 'su bardağı'],
+  [/\bpinch(es)?\b/gi, 'tutam'],
+  [/\bcloves?\b/gi, 'diş'],
+  [/\bhandfuls?\b/gi, 'avuç'],
+  [/\bslices?\b/gi, 'dilim'],
+  [/\b(tins?|cans?)\b/gi, 'kutu'],
+  [/\bsprigs?\b/gi, 'dal'],
+  [/\bbunch(es)?\b/gi, 'demet'],
+  [/\bleaves\b/gi, 'yaprak'],
+  [/\b(packets?|packs?)\b/gi, 'paket'],
+  [/\bsticks?\b/gi, 'çubuk'],
+  [/\bpieces?\b/gi, 'parça'],
+  [/\bdash(es)?\b/gi, 'birkaç damla'],
+  [/\bheaped\b/gi, 'tepeleme'],
+  [/\blevel\b/gi, 'silme'],
+  [/\blarge\b/gi, 'büyük'],
+  [/\bmedium\b/gi, 'orta boy'],
+  [/\bsmall\b/gi, 'küçük'],
+  [/\bwhole\b/gi, 'bütün'],
+  [/\bfinely\b/gi, 'ince'],
+  [/\bthinly\b/gi, 'ince'],
+  [/\broughly\b/gi, 'kabaca'],
+  [/\bchopped\b/gi, 'doğranmış'],
+  [/\bsliced\b/gi, 'dilimlenmiş'],
+  [/\b(diced|cubed)\b/gi, 'küp doğranmış'],
+  [/\bgrated\b/gi, 'rendelenmiş'],
+  [/\bminced\b/gi, 'kıyılmış'],
+  [/\bcrushed\b/gi, 'ezilmiş'],
+  [/\bbeaten\b/gi, 'çırpılmış'],
+  [/\bmelted\b/gi, 'eritilmiş'],
+  [/\bpeeled\b/gi, 'soyulmuş'],
+  [/\bhalved\b/gi, 'ikiye bölünmüş'],
+  [/\bfresh\b/gi, 'taze'],
+  [/\bdried\b/gi, 'kuru'],
+  [/\band\b/gi, 've'],
+  [/\bor\b/gi, 'veya']
+];
+
+const KESIRLER = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 };
+
+/** "1 1/2", "1/2", "½", "2.5" gibi miktarları sayıya çevirir */
+function miktariOku(metin) {
+  const parcalar = metin.trim().split(/\s+/);
+  let toplam = 0;
+  for (const parca of parcalar) {
+    if (KESIRLER[parca] !== undefined) toplam += KESIRLER[parca];
+    else if (/^\d+\/\d+$/.test(parca)) {
+      const [pay, payda] = parca.split('/').map(Number);
+      toplam += payda ? pay / payda : 0;
+    } else toplam += Number(parca.replace(',', '.')) || 0;
+  }
+  return toplam;
+}
+
+const MIKTAR_DESENI = String.raw`(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?\s*[½¼¾⅓⅔]?|[½¼¾⅓⅔])`;
+
+/** "2 cups" → "2 su bardağı (480 ml)", "1 lb" → "1 libre (~450 g)" */
+function olcuyuCevir(olcu) {
+  let sonuc = olcu
+    .replace(new RegExp(`${MIKTAR_DESENI}\\s*cups?\\b`, 'gi'), (_, m) => `${m.trim()} cup (${Math.round(miktariOku(m) * 240)} ml)`)
+    .replace(new RegExp(`${MIKTAR_DESENI}\\s*(lbs?|pounds?)\\b`, 'gi'), (_, m) => `${m.trim()} libre (~${Math.round(miktariOku(m) * 454 / 10) * 10} g)`)
+    .replace(new RegExp(`${MIKTAR_DESENI}\\s*(oz|ounces?)\\b`, 'gi'), (_, m) => `${m.trim()} ons (~${Math.round(miktariOku(m) * 28.35)} g)`);
+  for (const [desen, turkce] of OLCU_SOZLUGU) sonuc = sonuc.replace(desen, turkce);
+  return sonuc;
+}
+
+/** Malzeme adı sözlükte varsa Türkçesi, yoksa İngilizcesi */
+function malzemeyiCevir(malzeme) {
+  return (ceviri && ceviri.malzemeler[malzeme.trim().toLowerCase()]) || malzeme;
+}
+
+/** API malzemeleri strIngredient1…20 ve strMeasure1…20 alanlarında ayrı ayrı verir */
+function malzemeleriAyikla(yemek) {
+  const liste = [];
+  for (let i = 1; i <= 20; i++) {
+    const malzeme = (yemek[`strIngredient${i}`] || '').trim();
+    const olcu = (yemek[`strMeasure${i}`] || '').trim();
+    if (malzeme) liste.push({ malzeme, olcu });
+  }
+  return liste;
+}
+
+/** Yapılış metnini paragraflara böler; "step 1" gibi başlık satırlarını atlar */
+function talimatParagraflari(yemek) {
+  return (yemek.strInstructions || '')
+    .split(/\r?\n/)
+    .map((satir) => satir.trim())
+    .filter((satir) => satir && !/^step\s*\d+$/i.test(satir));
+}
+
+function ingilizceIcerik(yemek) {
+  const liste = ogeOlustur('ul', { sinif: 'api-malzemeler' },
+    malzemeleriAyikla(yemek).map(({ malzeme, olcu }) => ogeOlustur('li', { metin: `${olcu} ${malzeme}`.trim() })));
+  const talimat = ogeOlustur('div', { sinif: 'api-detay__talimat' },
+    talimatParagraflari(yemek).map((satir) => ogeOlustur('p', { metin: satir })));
+  return [ogeOlustur('h3', { metin: 'Ingredients' }), liste, ogeOlustur('h3', { metin: 'Instructions' }), talimat];
+}
+
+function turkceIcerik(yemek) {
+  const liste = ogeOlustur('ul', { sinif: 'api-malzemeler' });
+  for (const { malzeme, olcu } of malzemeleriAyikla(yemek)) {
+    const turkce = `${olcuyuCevir(olcu)} ${malzemeyiCevir(malzeme)}`.trim();
+    const ingilizce = `${olcu} ${malzeme}`.trim();
+    liste.append(ogeOlustur('li', {}, turkce,
+      aramaIcinSadelestir(turkce) !== aramaIcinSadelestir(ingilizce)
+        ? ogeOlustur('span', { sinif: 'api-ingilizce', lang: 'en', metin: ingilizce })
+        : null));
+  }
+
+  const talimat = ogeOlustur('div', { sinif: 'api-detay__talimat' });
+  const hazirCeviri = ceviri && ceviri.talimatlar && ceviri.talimatlar[yemek.idMeal];
+  let not;
+  if (hazirCeviri) {
+    hazirCeviri.forEach((satir) => talimat.append(ogeOlustur('p', { metin: satir })));
+    not = 'Yapılış adımları Mutfak Çırağı için Türkçeye çevrildi. Aslını görmek için "English" sekmesine geç.';
+  } else {
+    talimatParagraflari(yemek).forEach((satir) => talimat.append(ogeOlustur('p', { lang: 'en', metin: satir })));
+    not = 'Bu tarifin yapılışı henüz Türkçeye çevrilmedi; şimdilik İngilizce aslı gösteriliyor.';
+  }
+
+  return [
+    ogeOlustur('h3', { metin: 'Malzemeler' }),
+    liste,
+    ogeOlustur('p', { sinif: 'api-ceviri-notu', metin: 'Ölçüler: 1 cup ≈ 240 ml (bizim su bardağımız ≈ 200 ml), tbsp = yemek kaşığı, tsp = çay kaşığı.' }),
+    ogeOlustur('h3', { metin: 'Yapılışı' }),
+    ogeOlustur('p', { sinif: 'api-ceviri-notu', metin: not }),
+    talimat
+  ];
+}
+
+/** Seçili dil sekmesine göre malzeme ve yapılış bölümünü yeniden çizer */
+function dilIceriginiCiz() {
+  const kap = document.getElementById('api-detay-dil');
+  if (!kap || !acikYemek) return;
+  document.querySelectorAll('#api-detay-icerik [data-dil]').forEach((dugme) => {
+    dugme.setAttribute('aria-pressed', String(dugme.dataset.dil === detayDili));
+  });
+  kap.lang = detayDili;
+  kap.replaceChildren(...(detayDili === 'en' ? ingilizceIcerik(acikYemek) : turkceIcerik(acikYemek)));
+}
+
 /** API'den gelen tarif verisini güvenli şekilde (textContent) ekrana yazar */
 function detayiCiz(yemek) {
-  document.getElementById('api-detay-baslik').textContent = yemek.strMeal;
+  acikYemek = yemek;
+  const turkce = turkceAd(yemek.idMeal);
+  document.getElementById('api-detay-baslik').textContent = turkce || yemek.strMeal;
 
   const gorsel = ogeOlustur('img', {
     src: guvenliGorselAdresi(yemek.strMealThumb, '/large'),
-    alt: `${yemek.strMeal} fotoğrafı`,
+    alt: `${turkce || yemek.strMeal} fotoğrafı`,
     width: 500,
     height: 500
   });
   gorselHatasiniYakala(gorsel);
 
+  const altBaslik = turkce && aramaIcinSadelestir(turkce) !== aramaIcinSadelestir(yemek.strMeal)
+    ? ogeOlustur('p', { sinif: 'api-detay__ingilizce', lang: 'en', metin: yemek.strMeal })
+    : null;
+
+  const ikiDilli = (turkceMetin, ingilizceMetin) =>
+    (turkceMetin && turkceMetin !== ingilizceMetin ? `${turkceMetin} · ${ingilizceMetin}` : ingilizceMetin);
   const rozetler = ogeOlustur('p', { sinif: 'dugme-grubu' },
-    yemek.strCategory ? ogeOlustur('span', { sinif: 'rozet', metin: yemek.strCategory }) : null,
-    yemek.strArea ? ogeOlustur('span', { sinif: 'rozet rozet--yesil', metin: yemek.strArea }) : null);
+    yemek.strCategory ? ogeOlustur('span', { sinif: 'rozet', metin: ikiDilli(kategoriAdi(yemek.strCategory), yemek.strCategory) }) : null,
+    yemek.strArea ? ogeOlustur('span', { sinif: 'rozet rozet--yesil', metin: ikiDilli(mutfakAdi(yemek.strArea), yemek.strArea) }) : null);
 
-  // API malzemeleri strIngredient1…strIngredient20 alanlarında ayrı ayrı verir
-  const malzemeler = ogeOlustur('ul');
-  for (let i = 1; i <= 20; i++) {
-    const malzeme = (yemek[`strIngredient${i}`] || '').trim();
-    const olcu = (yemek[`strMeasure${i}`] || '').trim();
-    if (malzeme) malzemeler.append(ogeOlustur('li', { metin: olcu ? `${olcu} ${malzeme}` : malzeme }));
-  }
-
-  const talimat = ogeOlustur('div', { sinif: 'api-detay__talimat' });
-  (yemek.strInstructions || '')
-    .split(/\r?\n/)
-    .map((satir) => satir.trim())
-    .filter((satir) => satir && !/^step\s*\d+$/i.test(satir))
-    .forEach((satir) => talimat.append(ogeOlustur('p', { metin: satir })));
+  const dilSecimi = ogeOlustur('div', { sinif: 'dil-secimi', role: 'group', 'aria-label': 'Tarifin dili' },
+    ogeOlustur('button', { type: 'button', veri: { dil: 'tr' }, 'aria-pressed': 'false', lang: 'tr', metin: 'Türkçe' }),
+    ogeOlustur('button', { type: 'button', veri: { dil: 'en' }, 'aria-pressed': 'false', lang: 'en', metin: 'English' }));
 
   const baglantilar = ogeOlustur('p', { sinif: 'dugme-grubu' });
   const video = guvenliBaglanti(yemek.strYoutube);
@@ -245,13 +396,13 @@ function detayiCiz(yemek) {
 
   document.getElementById('api-detay-icerik').replaceChildren(
     gorsel,
+    altBaslik,
     rozetler,
-    ogeOlustur('h3', { metin: 'Malzemeler (Ingredients)' }),
-    malzemeler,
-    ogeOlustur('h3', { metin: 'Yapılışı (Instructions)' }),
-    talimat,
+    dilSecimi,
+    ogeOlustur('div', { sinif: 'api-detay__dil', id: 'api-detay-dil' }),
     baglantilar
   );
+  dilIceriginiCiz();
 }
 
 /* ---------- Olaylar ---------- */
@@ -292,6 +443,15 @@ function olaylariBagla() {
   document.getElementById('api-sonuclar').addEventListener('click', (olay) => {
     const kart = olay.target.closest('[data-id]');
     if (kart) detayiAc(kart.dataset.id);
+  });
+
+  // Türkçe / English sekmesi (olay delegasyonu; içerik her tarifte yeniden çizilir)
+  document.getElementById('api-detay-icerik').addEventListener('click', (olay) => {
+    const dugme = olay.target.closest('[data-dil]');
+    if (!dugme || dugme.dataset.dil === detayDili) return;
+    detayDili = dugme.dataset.dil;
+    depoyaYaz(DEPO.KESFET_DILI, detayDili);
+    dilIceriginiCiz();
   });
 
   const pencere = document.getElementById('api-detay');

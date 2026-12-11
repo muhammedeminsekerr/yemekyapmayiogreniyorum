@@ -1678,6 +1678,76 @@ ol {
   margin-bottom: 0.75rem;
 }
 
+/* İki dilli detay: İngilizce asıl ad ve malzeme karşılıkları */
+.api-detay__ingilizce {
+  margin-top: -0.25rem;
+  color: var(--renk-metin-soluk);
+  font-style: italic;
+}
+
+.api-detay__dil {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.api-detay__dil h3 {
+  margin: 0.5rem 0 0;
+}
+
+.api-malzemeler {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.2rem;
+}
+
+.api-ingilizce {
+  display: block;
+  color: var(--renk-metin-soluk);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.api-ceviri-notu {
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--renk-vurgu);
+  border-radius: var(--yaricap-kucuk);
+  background: var(--renk-zemin);
+  color: var(--renk-metin-soluk);
+  font-size: 0.85rem;
+}
+
+/* Türkçe / English sekmesi */
+.dil-secimi {
+  display: inline-flex;
+  justify-self: start;
+  padding: 0.25rem;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 999px;
+  background: var(--renk-zemin);
+}
+
+.dil-secimi button {
+  min-height: 38px;
+  padding: 0.35rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--renk-metin);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color var(--gecis), color var(--gecis);
+}
+
+.dil-secimi button:hover {
+  color: var(--renk-ana-koyu);
+}
+
+.dil-secimi button[aria-pressed="true"] {
+  background: var(--renk-ana);
+  color: var(--renk-ana-uzeri);
+}
+
 /* ---------- 12. Mutfak rehberi ---------- */
 .rehber-izgarasi {
   display: grid;
