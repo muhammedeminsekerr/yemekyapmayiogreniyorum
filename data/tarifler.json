@@ -10085,6 +10085,602 @@
     "kaynak": "TheMealDB",
     "orijinalAd": "Chocolate Coconut Squares"
    }
+  },
+  {
+   "id": "irmik-helvasi",
+   "ad": "İrmik Helvası",
+   "kategori": "Tatlı",
+   "zorluk": 1,
+   "hazirlik": 5,
+   "pisirme": 25,
+   "porsiyon": 6,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "irmik"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "çam fıstığı"
+    },
+    {
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad": "süt"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "su"
+    },
+    {
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad": "şeker"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Ayrı küçük tencerede süt, su ve şekeri şeker eriyene kadar ısıt; kaynatmana gerek yok.",
+     "sure": 0
+    },
+    {
+     "metin": "Büyük tencerede tereyağını erit, çam fıstığını ve irmiği ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Kısık ateşte, tahta kaşıkla durmadan karıştırarak irmik açık kahverengi olup güzel kokana kadar 15 dakika kavur.",
+     "sure": 15
+    },
+    {
+     "metin": "Ocağı kapat ve sıcak sütü azar azar ekle; buhar çıkacağı için yüzünü ve elini uzak tut.",
+     "sure": 0
+    },
+    {
+     "metin": "Tekrar kısık ateşte, karışım sütü çekip tencerenin kenarlarından ayrılana kadar 3 dakika karıştır.",
+     "sure": 3
+    },
+    {
+     "metin": "Kapağın altına kâğıt havlu koy ve 10 dakika demlendir; kaşıkla şekil vererek tarçın ile servis et.",
+     "sure": 10
+    }
+   ],
+   "ipuclari": [
+    "Sütü sıcak eklemek helvanın tane tane olmasını sağlar."
+   ],
+   "hatalar": [
+    "Kavururken karıştırmayı bırakmak. İrmik dipte kolayca yanar ve acılaşır.",
+    "Sütü yüzünü tencerenin üstüne eğerek dökmek. Kızgın irmikten ani buhar yükselir; uzaktan ve azar azar dök."
+   ],
+   "ozet": "Tereyağında kavrulan irmik ve şerbet gibi sütle; fıstıklı, sıcak servis edilen geleneksel helva.",
+   "ogren": "İrmiği sabırla, sürekli karıştırarak kavurma.",
+   "ana": [
+    "irmik",
+    "tereyağı",
+    "süt",
+    "şeker"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Tahta kaşık",
+    "Küçük tencere"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/irmik-helvasi.svg",
+    "buyuk": "img/tarifler/irmik-helvasi.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "limonlu-kek",
+   "ad": "Limonlu Kek",
+   "kategori": "Tatlı",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 40,
+   "porsiyon": 8,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "toz şeker"
+    },
+    {
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad": "süt"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "limon (rendesi ve suyu)"
+    },
+    {
+     "miktar": 2.25,
+     "birim": "su bardağı",
+     "ad": "un"
+    },
+    {
+     "miktar": 1,
+     "birim": "paket",
+     "ad": "kabartma tozu"
+    },
+    {
+     "miktar": 1,
+     "birim": "paket",
+     "ad": "vanilin"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Fırını 170 °C'ye ısıt; kalıbı yağlayıp unla.",
+     "sure": 0
+    },
+    {
+     "metin": "Yumurta ve şekeri rengi açılıp köpük köpük olana kadar 4-5 dakika çırp.",
+     "sure": 5
+    },
+    {
+     "metin": "Süt, yağ, limon rendesi ve limon suyunu ekleyip karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Un, kabartma tozu ve vanilini eleyerek ekle; un görünmez olana kadar spatulayla karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Hamuru kalıba dök ve 35-40 dakika pişir. İlk 25 dakika fırın kapağını açma.",
+     "sure": 40
+    },
+    {
+     "metin": "Ortasına batırdığın kürdan temiz çıkıyorsa kek pişmiştir; 15 dakika kalıpta soğuttuktan sonra çıkar.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Limonun yalnızca sarı kısmını rendele; beyaz kısmı acıdır."
+   ],
+   "hatalar": [
+    "Pişmeden fırın kapağını açmak. Kek söner ve ortası çöker."
+   ],
+   "ozet": "Limon kabuğu rendesiyle mis kokulu, yumuşacık bir çay saati keki.",
+   "ogren": "Yumurta ve şekeri köpürtme ve kekin piştiğini kürdanla anlama.",
+   "ana": [
+    "un",
+    "yumurta",
+    "şeker",
+    "süt",
+    "limon",
+    "kabartma tozu"
+   ],
+   "ekipman": [
+    "Kek kalıbı",
+    "Mikser veya çırpma teli",
+    "Rende"
+   ],
+   "gorselNotu": "Fotoğraf, benzer bir İngiliz limonlu keki olan Madeira kekine aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/limonlu-kek-k.webp",
+    "buyuk": "img/tarifler/limonlu-kek-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Madeira Cake"
+   }
+  },
+  {
+   "id": "elmali-crumble",
+   "ad": "Elmalı Crumble",
+   "kategori": "Tatlı",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 30,
+   "porsiyon": 6,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "elma"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "toz şeker (elmalar için)"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tarçın"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "limon suyu"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "un"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "toz şeker (kırıntı için)"
+    },
+    {
+     "miktar": 100,
+     "birim": "gram",
+     "ad": "soğuk tereyağı"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "yulaf ezmesi (isteğe bağlı)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Fırını 180 °C'ye ısıt.",
+     "sure": 0
+    },
+    {
+     "metin": "Elmaları soyup küçük doğra; şeker, tarçın ve limon suyuyla karıştırıp fırın kabına yay.",
+     "sure": 0
+    },
+    {
+     "metin": "Un ve şekeri karıştır; küp doğranmış soğuk tereyağını ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Parmak uçlarınla ovalayarak iri kum gibi kırıntılar elde et; istersen yulafı ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Kırıntıları elmaların üstüne bastırmadan eşitçe serp.",
+     "sure": 0
+    },
+    {
+     "metin": "Üstü altın rengi olup elmaların suyu kenarlardan kabarana kadar 30 dakika pişir.",
+     "sure": 30
+    }
+   ],
+   "ipuclari": [
+    "Ilık crumble'ın üstüne bir top dondurma koy."
+   ],
+   "hatalar": [
+    "Tereyağını eritmek. Kırıntı yerine hamur olur ve üstü çıtırlaşmaz."
+   ],
+   "ozet": "Tarçınlı elmaların üstünde çıtır tereyağlı kırıntılar; hamur açmadan elmalı turta tadı.",
+   "ogren": "Soğuk tereyağıyla parmak uçlarında kırıntı hamuru yapma.",
+   "ana": [
+    "elma",
+    "un",
+    "tereyağı",
+    "şeker",
+    "tarçın"
+   ],
+   "ekipman": [
+    "Fırın kabı",
+    "Kâse"
+   ],
+   "gorselNotu": "Fotoğraf, elma ve böğürtlenle yapılmış bir crumble'a aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/elmali-crumble-k.webp",
+    "buyuk": "img/tarifler/elmali-crumble-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Apple & Blackberry Crumble"
+   }
+  },
+  {
+   "id": "fistik-ezmeli-kurabiye",
+   "ad": "Fıstık Ezmeli Kurabiye",
+   "kategori": "Tatlı",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 12,
+   "porsiyon": 6,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "fıstık ezmesi"
+    },
+    {
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad": "toz şeker"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "kabartma tozu"
+    },
+    {
+     "miktar": 1,
+     "birim": "tutam",
+     "ad": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Fırını 175 °C'ye ısıt; tepsiye pişirme kâğıdı ser.",
+     "sure": 0
+    },
+    {
+     "metin": "Bütün malzemeleri bir kâsede pürüzsüz bir hamur olana kadar karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Cevizden biraz küçük toplar yap ve aralarında boşluk bırakarak tepsiye diz.",
+     "sure": 0
+    },
+    {
+     "metin": "Her topun üzerine çatalla çapraz bastırarak izler yap.",
+     "sure": 0
+    },
+    {
+     "metin": "10-12 dakika, kenarları hafif kızarana kadar pişir.",
+     "sure": 12
+    },
+    {
+     "metin": "Tepside 10 dakika soğut; sıcakken yumuşaktırlar, soğudukça sertleşir.",
+     "sure": 10
+    }
+   ],
+   "ipuclari": [
+    "Yer fıstığı alerjisi olanlar için bu tarifi önermeden önce mutlaka sor."
+   ],
+   "hatalar": [
+    "Kurabiyeleri sertleşene kadar fırında tutmak. Soğuyunca taş gibi olur; yumuşakken çıkar."
+   ],
+   "porsiyonNotu": "yaklaşık 18 adet",
+   "ozet": "Sadece üç ana malzemeyle; çatal izli, ağızda dağılan fıstık ezmeli kurabiye.",
+   "ogren": "Kurabiye hamuru şekillendirme ve fırından yumuşak çıkarma.",
+   "ana": [
+    "fıstık ezmesi",
+    "şeker",
+    "yumurta"
+   ],
+   "ekipman": [
+    "Kâse",
+    "Fırın tepsisi",
+    "Pişirme kâğıdı",
+    "Çatal"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/fistik-ezmeli-kurabiye-k.webp",
+    "buyuk": "img/tarifler/fistik-ezmeli-kurabiye-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Peanut Butter Cookies"
+   }
+  },
+  {
+   "id": "havuclu-kek",
+   "ad": "Havuçlu Tarçınlı Kek",
+   "kategori": "Tatlı",
+   "zorluk": 1,
+   "hazirlik": 20,
+   "pisirme": 40,
+   "porsiyon": 8,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "havuç (rendelenmiş)"
+    },
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "esmer veya toz şeker"
+    },
+    {
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "un"
+    },
+    {
+     "miktar": 1,
+     "birim": "paket",
+     "ad": "kabartma tozu"
+    },
+    {
+     "miktar": 2,
+     "birim": "çay kaşığı",
+     "ad": "tarçın"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "ceviz içi"
+    },
+    {
+     "miktar": 1,
+     "birim": "tutam",
+     "ad": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Fırını 170 °C'ye ısıt; kalıbı yağlayıp unla.",
+     "sure": 0
+    },
+    {
+     "metin": "Bir kâsede un, kabartma tozu, tarçın ve tuzu karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Başka bir kâsede yumurta ve şekeri 3-4 dakika çırp; yağı ekle.",
+     "sure": 4
+    },
+    {
+     "metin": "Kuru malzemeyi yaş karışıma ekleyip karıştır; havuç ve iri kırılmış cevizi ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Kalıba dökerek 40 dakika pişir; kürdan temiz çıkmalı.",
+     "sure": 40
+    }
+   ],
+   "ipuclari": [
+    "Havucu ince rendelersen kek daha nemli olur."
+   ],
+   "hatalar": [
+    "Havucu rendeledikten sonra suyunu sıkmak. Kekin nemi havuçtan gelir; sıkma."
+   ],
+   "ozet": "Rendelenmiş havuç, ceviz ve tarçınla nemli kalan, kış akşamlarının keki.",
+   "ogren": "Sebzeyle kek yapma ve kuru-yaş malzemeyi ayrı karıştırma.",
+   "ana": [
+    "havuç",
+    "un",
+    "yumurta",
+    "şeker",
+    "ceviz",
+    "tarçın"
+   ],
+   "ekipman": [
+    "Kek kalıbı",
+    "Rende",
+    "İki kâse"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/havuclu-kek-k.webp",
+    "buyuk": "img/tarifler/havuclu-kek-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Carrot Cake"
+   }
+  },
+  {
+   "id": "cikolata-toplari",
+   "ad": "Hindistan Cevizli Çikolata Topları",
+   "kategori": "Tatlı",
+   "zorluk": 1,
+   "hazirlik": 20,
+   "pisirme": 0,
+   "porsiyon": 6,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 1,
+     "birim": "paket",
+     "ad": "sade bisküvi (yaklaşık 150 g)"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "kakao"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "süt"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "toz şeker"
+    },
+    {
+     "miktar": 50,
+     "birim": "gram",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "hindistan cevizi rendesi"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Bisküvileri poşete koy ve merdaneyle un gibi olana kadar ez.",
+     "sure": 0
+    },
+    {
+     "metin": "Süt, şeker, tereyağı ve kakaoyu küçük tencerede şeker eriyene kadar 2-3 dakika ısıt; kaynatma.",
+     "sure": 3
+    },
+    {
+     "metin": "Sıcak karışımı bisküvilerin üstüne dök ve ele yapışmayan bir hamur olana kadar karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Hamuru 15 dakika buzdolabında beklet.",
+     "sure": 15
+    },
+    {
+     "metin": "Cevizden küçük toplar yuvarla ve hindistan cevizine bula.",
+     "sure": 0
+    },
+    {
+     "metin": "Servis etmeden önce buzdolabında en az 30 dakika sertleşmeye bırak.",
+     "sure": 30
+    }
+   ],
+   "ipuclari": [
+    "Hindistan cevizi yerine kakao, toz fındık ya da renkli şeker de kullanabilirsin."
+   ],
+   "hatalar": [
+    "Hamuru dinlendirmeden yuvarlamak. Ele yapışır ve toplar şeklini tutmaz."
+   ],
+   "porsiyonNotu": "yaklaşık 20 adet",
+   "ozet": "Fırın gerektirmeyen; bisküvi, kakao ve sütle yapılıp hindistan cevizine bulanan toplar.",
+   "ogren": "Pişirmeden tatlı yapma ve buzdolabında sertleştirme.",
+   "ana": [
+    "bisküvi",
+    "kakao",
+    "süt",
+    "tereyağı",
+    "hindistan cevizi"
+   ],
+   "ekipman": [
+    "Kâse",
+    "Küçük tencere",
+    "Poşet ve merdane"
+   ],
+   "gorselNotu": "Fotoğraf, benzer bir Brezilya tatlısı olan brigadeiro'ya aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/cikolata-toplari-k.webp",
+    "buyuk": "img/tarifler/cikolata-toplari-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Brazilian chocolate truffles - brigadeiro"
+   }
   }
  ]
 }
