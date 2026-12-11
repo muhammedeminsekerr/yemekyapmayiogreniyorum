@@ -350,8 +350,9 @@ function seviyeBilgisi(yapilanSayisi) {
     { esik: 1, ad: 'Mutfak çırağı' },
     { esik: 5, ad: 'Kalfa adayı' },
     { esik: 10, ad: 'Mutfak kalfası' },
-    { esik: 25, ad: 'Usta yolunda' },
-    { esik: 50, ad: 'Mutfak ustası' }
+    { esik: 25, ad: 'Kıdemli kalfa' },
+    { esik: 50, ad: 'Usta yolunda' },
+    { esik: 100, ad: 'Mutfak ustası' }
   ];
   let simdiki = seviyeler[0];
   let sonraki = null;
