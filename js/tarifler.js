@@ -1,0 +1,287 @@
+/* =========================================================
+   tarifler.js – Tarif listesi: arama, kategori/zorluk/süre
+   filtreleri, sıralama ve "Elimde ne var?" malzeme eşleştirme
+   ========================================================= */
+'use strict';
+
+const SURE_SINIRI_YOK = 90;
+
+// Filtrelerin anlık durumu tek bir nesnede tutulur
+const filtre = {
+  arama: '',
+  kategori: 'Tümü',
+  zorluk: 'hepsi',
+  maxSure: SURE_SINIRI_YOK,
+  siralama: 'onerilen',
+  favori: false,
+  vejetaryen: false,
+  denenmemis: false,
+  elimdekiler: new Set()
+};
+
+let tumTarifler = [];
+let olaylarBaglandi = false;
+
+document.addEventListener('DOMContentLoaded', tarifleriBaslat);
+
+async function tarifleriBaslat() {
+  const liste = document.getElementById('tarif-listesi');
+  durumGoster(liste, 'yukleniyor', 'Tarifler yükleniyor…');
+  try {
+    const veri = await tarifleriGetir();
+    tumTarifler = veri.tarifler;
+    adrestenFiltreOku();
+    kategoriCipleriniCiz(veri.kategoriler);
+    malzemeCipleriniCiz();
+    formuFiltreyeGoreDoldur();
+    if (!olaylarBaglandi) {
+      olaylariBagla();
+      olaylarBaglandi = true;
+    }
+    listeyiGuncelle();
+  } catch (hata) {
+    document.getElementById('sonuc-sayisi').textContent = '';
+    durumGoster(liste, 'hata', hataMesajiUret(hata), tarifleriBaslat);
+  }
+}
+
+/** tarifler.html?kategori=Çorba&q=yumurta gibi adreslerden başlangıç filtresi okunur */
+function adrestenFiltreOku() {
+  const parametreler = new URLSearchParams(location.search);
+  if (parametreler.has('q')) filtre.arama = parametreler.get('q').slice(0, 50);
+  if (parametreler.has('kategori')) filtre.kategori = parametreler.get('kategori');
+  if (['1', '2'].includes(parametreler.get('zorluk'))) filtre.zorluk = parametreler.get('zorluk');
+  if (parametreler.get('favori') === '1') filtre.favori = true;
+}
+
+/** Filtre durumu adres çubuğuna yazılır; sayfa yenilenince ya da paylaşılınca korunur */
+function adresiGuncelle() {
+  const parametreler = new URLSearchParams();
+  if (filtre.arama) parametreler.set('q', filtre.arama);
+  if (filtre.kategori !== 'Tümü') parametreler.set('kategori', filtre.kategori);
+  if (filtre.zorluk !== 'hepsi') parametreler.set('zorluk', filtre.zorluk);
+  if (filtre.favori) parametreler.set('favori', '1');
+  const sorgu = parametreler.toString();
+  history.replaceState(null, '', sorgu ? `?${sorgu}` : location.pathname);
+}
+
+function kategoriCipleriniCiz(kategoriler) {
+  const kap = document.getElementById('kategori-cipleri');
+  if (!['Tümü', ...kategoriler].includes(filtre.kategori)) filtre.kategori = 'Tümü';
+  const cipler = ['Tümü', ...kategoriler].map((kategori) =>
+    ogeOlustur('button', {
+      type: 'button',
+      sinif: 'cip',
+      'aria-pressed': String(kategori === filtre.kategori),
+      veri: { kategori },
+      metin: kategori === 'Tümü' ? 'Tümü' : `${KATEGORI_SIMGELERI[kategori]} ${kategori}`
+    }));
+  kap.replaceChildren(...cipler);
+}
+
+/** Tariflerdeki "ana" malzemeleri kullanım sıklığına göre sıralayıp çip olarak gösterir */
+function malzemeCipleriniCiz() {
+  const sayac = new Map();
+  for (const tarif of tumTarifler) {
+    for (const malzeme of tarif.ana) sayac.set(malzeme, (sayac.get(malzeme) || 0) + 1);
+  }
+  const siraliMalzemeler = [...sayac.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr'))
+    .map(([malzeme]) => malzeme);
+
+  const cipler = siraliMalzemeler.map((malzeme) =>
+    ogeOlustur('button', {
+      type: 'button',
+      sinif: 'cip',
+      'aria-pressed': String(filtre.elimdekiler.has(malzeme)),
+      veri: { malzeme },
+      metin: malzeme
+    }));
+  document.getElementById('malzeme-cipleri').replaceChildren(...cipler);
+}
+
+function formuFiltreyeGoreDoldur() {
+  document.getElementById('arama').value = filtre.arama;
+  document.getElementById('zorluk').value = filtre.zorluk;
+  document.getElementById('sure').value = String(filtre.maxSure);
+  document.getElementById('siralama').value = filtre.siralama;
+  document.getElementById('sadece-favori').checked = filtre.favori;
+  document.getElementById('sadece-vejetaryen').checked = filtre.vejetaryen;
+  document.getElementById('denenmemis').checked = filtre.denenmemis;
+  sureEtiketiniGuncelle();
+}
+
+function sureEtiketiniGuncelle() {
+  document.getElementById('sure-degeri').textContent =
+    filtre.maxSure >= SURE_SINIRI_YOK ? 'Sınır yok' : `en fazla ${filtre.maxSure} dk`;
+}
+
+/**
+ * Filtre paneli masaüstünde hep açık, mobilde ise katlanmış başlar
+ * (sonuçlar ekranın altında kaybolmasın diye). Adresten bir filtre geldiyse açık kalır.
+ */
+function filtrePaneliniAyarla() {
+  const panel = document.getElementById('filtre-detay');
+  const masaustu = window.matchMedia('(min-width: 1024px)');
+  const filtreVarMi = filtre.kategori !== 'Tümü' || filtre.zorluk !== 'hepsi' || filtre.favori;
+  panel.open = masaustu.matches || filtreVarMi;
+  masaustu.addEventListener('change', (olay) => {
+    if (olay.matches) panel.open = true;
+  });
+}
+
+function olaylariBagla() {
+  const form = document.getElementById('filtre-formu');
+  const listeyiGecikmeliGuncelle = geciktir(listeyiGuncelle, 250);
+  filtrePaneliniAyarla();
+
+  // 1) input: arama kutusuna yazdıkça (250 ms gecikmeyle) liste güncellenir
+  document.getElementById('arama').addEventListener('input', (olay) => {
+    filtre.arama = olay.target.value.slice(0, 50);
+    listeyiGecikmeliGuncelle();
+  });
+
+  // 2) input: süre kaydırıcısı
+  document.getElementById('sure').addEventListener('input', (olay) => {
+    filtre.maxSure = Number(olay.target.value);
+    sureEtiketiniGuncelle();
+    listeyiGuncelle();
+  });
+
+  // 3) change: açılır listeler ve onay kutuları
+  form.addEventListener('change', (olay) => {
+    const hedef = olay.target;
+    if (hedef.id === 'zorluk') filtre.zorluk = hedef.value;
+    if (hedef.id === 'sadece-favori') filtre.favori = hedef.checked;
+    if (hedef.id === 'sadece-vejetaryen') filtre.vejetaryen = hedef.checked;
+    if (hedef.id === 'denenmemis') filtre.denenmemis = hedef.checked;
+    listeyiGuncelle();
+  });
+
+  document.getElementById('siralama').addEventListener('change', (olay) => {
+    filtre.siralama = olay.target.value;
+    listeyiGuncelle();
+  });
+
+  // 4) click: kategori ve malzeme çipleri (olay delegasyonu)
+  document.getElementById('kategori-cipleri').addEventListener('click', (olay) => {
+    const cip = olay.target.closest('[data-kategori]');
+    if (!cip) return;
+    filtre.kategori = cip.dataset.kategori;
+    document.querySelectorAll('#kategori-cipleri .cip').forEach((c) => {
+      c.setAttribute('aria-pressed', String(c === cip));
+    });
+    listeyiGuncelle();
+  });
+
+  document.getElementById('malzeme-cipleri').addEventListener('click', (olay) => {
+    const cip = olay.target.closest('[data-malzeme]');
+    if (!cip) return;
+    const malzeme = cip.dataset.malzeme;
+    if (filtre.elimdekiler.has(malzeme)) {
+      filtre.elimdekiler.delete(malzeme);
+    } else {
+      filtre.elimdekiler.add(malzeme);
+    }
+    cip.setAttribute('aria-pressed', String(filtre.elimdekiler.has(malzeme)));
+    listeyiGuncelle();
+  });
+
+  // 5) submit: Enter'a basılınca sayfa yenilenmesin
+  form.addEventListener('submit', (olay) => {
+    olay.preventDefault();
+    listeyiGuncelle();
+  });
+
+  // 6) reset: "Filtreleri temizle"
+  form.addEventListener('reset', (olay) => {
+    olay.preventDefault();
+    filtreleriSifirla();
+  });
+
+  // Favori düğmeleri: "Sadece favorilerim" açıksa liste yeniden çizilir
+  favoriDugmeleriniDinle(document.getElementById('tarif-listesi'), () => {
+    if (filtre.favori) listeyiGuncelle();
+  });
+}
+
+function filtreleriSifirla() {
+  Object.assign(filtre, {
+    arama: '', kategori: 'Tümü', zorluk: 'hepsi', maxSure: SURE_SINIRI_YOK,
+    favori: false, vejetaryen: false, denenmemis: false
+  });
+  filtre.elimdekiler.clear();
+  formuFiltreyeGoreDoldur();
+  document.querySelectorAll('#kategori-cipleri .cip').forEach((c) => {
+    c.setAttribute('aria-pressed', String(c.dataset.kategori === 'Tümü'));
+  });
+  document.querySelectorAll('#malzeme-cipleri .cip').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+  listeyiGuncelle();
+}
+
+/** Bütün filtreleri uygular, eşleşme oranlarını hesaplar ve sıralar */
+function filtreleVeSirala() {
+  const kelimeler = aramaIcinSadelestir(filtre.arama).split(/\s+/).filter(Boolean);
+  const favoriler = depodanOku(DEPO.FAVORILER, []);
+  const yapilanlar = depodanOku(DEPO.YAPILANLAR, []);
+  const eslesmeler = new Map();
+
+  let sonuc = tumTarifler.filter((tarif) => {
+    if (filtre.kategori !== 'Tümü' && tarif.kategori !== filtre.kategori) return false;
+    if (filtre.zorluk !== 'hepsi' && tarif.zorluk !== Number(filtre.zorluk)) return false;
+    if (filtre.maxSure < SURE_SINIRI_YOK && toplamSure(tarif) > filtre.maxSure) return false;
+    if (filtre.favori && !favoriler.includes(tarif.id)) return false;
+    if (filtre.vejetaryen && !tarif.vejetaryen) return false;
+    if (filtre.denenmemis && yapilanlar.includes(tarif.id)) return false;
+    if (kelimeler.length) {
+      const havuz = aramaIcinSadelestir([tarif.ad, tarif.kategori, tarif.ozet, ...tarif.ana].join(' '));
+      if (!kelimeler.every((kelime) => havuz.includes(kelime))) return false;
+    }
+    return true;
+  });
+
+  // "Elimde ne var?" seçiliyse her tarif için eşleşme oranı hesaplanır
+  if (filtre.elimdekiler.size) {
+    sonuc = sonuc.filter((tarif) => {
+      const olanlar = tarif.ana.filter((m) => filtre.elimdekiler.has(m));
+      if (!olanlar.length) return false;
+      eslesmeler.set(tarif.id, {
+        olan: olanlar.length,
+        toplam: tarif.ana.length,
+        oran: olanlar.length / tarif.ana.length,
+        eksikler: tarif.ana.filter((m) => !filtre.elimdekiler.has(m))
+      });
+      return true;
+    });
+    sonuc.sort((a, b) => eslesmeler.get(b.id).oran - eslesmeler.get(a.id).oran || toplamSure(a) - toplamSure(b));
+    return { sonuc, eslesmeler };
+  }
+
+  const siralayicilar = {
+    onerilen: (a, b) => a.zorluk - b.zorluk || toplamSure(a) - toplamSure(b),
+    sure: (a, b) => toplamSure(a) - toplamSure(b),
+    ad: (a, b) => a.ad.localeCompare(b.ad, 'tr'),
+    zorluk: (a, b) => b.zorluk - a.zorluk || a.ad.localeCompare(b.ad, 'tr')
+  };
+  sonuc.sort(siralayicilar[filtre.siralama] || siralayicilar.onerilen);
+  return { sonuc, eslesmeler };
+}
+
+function listeyiGuncelle() {
+  const liste = document.getElementById('tarif-listesi');
+  const sayacMetni = document.getElementById('sonuc-sayisi');
+  const { sonuc, eslesmeler } = filtreleVeSirala();
+
+  adresiGuncelle();
+
+  if (!sonuc.length) {
+    sayacMetni.textContent = 'Hiç tarif bulunamadı';
+    const temizle = ogeOlustur('button', { type: 'button', sinif: 'dugme dugme--sade dugme--kucuk', metin: 'Filtreleri temizle' });
+    temizle.addEventListener('click', filtreleriSifirla);
+    durumGoster(liste, 'bos', 'Aradığın ölçütlere uyan tarif yok. Filtreleri gevşetmeyi dene.', null, temizle);
+    return;
+  }
+
+  sayacMetni.textContent = `${sonuc.length} tarif bulundu`;
+  liste.replaceChildren(...sonuc.map((tarif) => tarifKartiOlustur(tarif, eslesmeler.get(tarif.id) || null)));
+}
