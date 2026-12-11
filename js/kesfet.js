@@ -661,14 +661,15 @@ function detayiCiz(yemek) {
   if (video) baglantilar.append(ogeOlustur('a', { sinif: 'dugme dugme--kucuk', href: video, target: '_blank', rel: 'noopener noreferrer', metin: '▶ Videosunu izle' }));
   if (kaynak) baglantilar.append(ogeOlustur('a', { sinif: 'dugme dugme--sade dugme--kucuk', href: kaynak, target: '_blank', rel: 'noopener noreferrer', metin: 'Orijinal kaynak' }));
 
-  document.getElementById('api-detay-icerik').replaceChildren(
+  // replaceChildren(null) ekrana "null" yazdığı için boş öğeler ayıklanır
+  document.getElementById('api-detay-icerik').replaceChildren(...[
     gorsel,
     altBaslik,
     rozetler,
     dilSecimi,
     ogeOlustur('div', { sinif: 'api-detay__dil', id: 'api-detay-dil' }),
     baglantilar
-  );
+  ].filter(Boolean));
   dilIceriginiCiz();
 }
 
