@@ -2042,6 +2042,803 @@
    }
   },
   {
+   "id": "haslanmis-yumurta",
+   "ad": "Haşlanmış Yumurta (Rafadan ve Katı)",
+   "kategori": "Kahvaltı",
+   "zorluk": 1,
+   "hazirlik": 2,
+   "pisirme": 10,
+   "porsiyon": 2,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": null,
+     "birim": "",
+     "ad": "su (yumurtaların üstünü geçecek kadar)"
+    },
+    {
+     "miktar": 1,
+     "birim": "tutam",
+     "ad": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Yumurtaları buzdolabından 10 dakika önce çıkar; çok soğuk yumurta kaynar suda çatlayabilir.",
+     "sure": 0
+    },
+    {
+     "metin": "Tencereye su koyup kaynat ve tuzu ekle; yumurta çatlarsa beyazının taşmasını azaltır.",
+     "sure": 0
+    },
+    {
+     "metin": "Yumurtaları kaşıkla tek tek, yavaşça kaynayan suya bırak.",
+     "sure": 0
+    },
+    {
+     "metin": "Rafadan (akışkan sarı) için 4 dakika pişir.",
+     "sure": 4
+    },
+    {
+     "metin": "Kayısı kıvamı (yarı akışkan sarı) için 6-7 dakika pişir.",
+     "sure": 7
+    },
+    {
+     "metin": "Katı yumurta için 9-10 dakika pişir.",
+     "sure": 10
+    },
+    {
+     "metin": "Süre dolunca yumurtaları hemen soğuk suya al; pişme durur ve kabuk kolay soyulur.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Kabuğu kolay soymak için yumurtayı tezgâha hafifçe vurup çatlat ve geniş ucundan soymaya başla.",
+    "Çok taze yumurtalar zor soyulur; birkaç günlük yumurtalar daha kolay soyulur."
+   ],
+   "hatalar": [
+    "Katı yumurtayı 12 dakikadan fazla pişirmek. Sarının etrafı yeşilimsi gri olur ve kükürt gibi kokar."
+   ],
+   "ozet": "Mutfağın ilk dersi: süreyi doğru tutarak rafadan, kayısı ya da katı yumurta.",
+   "ogren": "Süreyle kıvamı kontrol etme ve soğuk suyla pişmeyi durdurma.",
+   "ana": [
+    "yumurta"
+   ],
+   "ekipman": [
+    "Küçük tencere",
+    "Kaşık",
+    "Kâse"
+   ],
+   "onemli": "Kıvam süreye bağlıdır: su kaynadıktan sonra rafadan 4, kayısı 6-7, katı 9-10 dakika.",
+   "gorsel": {
+    "kucuk": "img/tarifler/haslanmis-yumurta.svg",
+    "buyuk": "img/tarifler/haslanmis-yumurta.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "sahanda-yumurta",
+   "ad": "Sahanda Yumurta",
+   "kategori": "Kahvaltı",
+   "zorluk": 1,
+   "hazirlik": 2,
+   "pisirme": 5,
+   "porsiyon": 1,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "tutam",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "tutam",
+     "ad": "pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Sahanı orta-kısık ateşte ısıt ve tereyağını erit; tereyağı köpürmeli ama kararmamalı.",
+     "sure": 1
+    },
+    {
+     "metin": "Yumurtaları önce bir kâseye kır (kabuk düşerse kolayca alırsın), sonra yavaşça sahana dök.",
+     "sure": 0
+    },
+    {
+     "metin": "Kısık ateşte beyazlar tamamen beyazlayana kadar 3-4 dakika pişir. Beyazın üstü pişmezse kapağı 30 saniye kapat.",
+     "sure": 3
+    },
+    {
+     "metin": "Tuz ve pul biberi sarılara değil beyazların üzerine serp ve hemen servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Sucuklu yapmak için önce sucukları sahanda 1 dakika çevir, sonra yumurtaları kır."
+   ],
+   "hatalar": [
+    "Tuzu sarının üstüne serpmek. Sarıda beyaz lekeler bırakır.",
+    "Ateşi yüksek tutmak. Beyazın altı yanar, üstü çiğ kalır."
+   ],
+   "ozet": "Tereyağında, sarısı akışkan kalan klasik yumurta. Beş dakikalık kahvaltı.",
+   "ogren": "Kısık ateşte yumurta pişirme ve sarıyı bozmadan beyazı pişirme.",
+   "ana": [
+    "yumurta",
+    "tereyağı"
+   ],
+   "ekipman": [
+    "Sahan veya küçük tava",
+    "Kapak"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/sahanda-yumurta.svg",
+    "buyuk": "img/tarifler/sahanda-yumurta.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "cilbir",
+   "ad": "Çılbır",
+   "kategori": "Kahvaltı",
+   "zorluk": 2,
+   "hazirlik": 10,
+   "pisirme": 10,
+   "porsiyon": 2,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad": "yoğurt (oda sıcaklığında)"
+    },
+    {
+     "miktar": 1,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 0.25,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "sirke"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Yoğurdu ezilmiş sarımsak ve tuzla çırp, iki servis tabağına yay.",
+     "sure": 0
+    },
+    {
+     "metin": "Geniş tencerede suyu kaynat, sirkeyi ekle ve altını kıs; su hafifçe titreşmeli, fokurdamamalı.",
+     "sure": 0
+    },
+    {
+     "metin": "Yumurtayı önce küçük bir kâseye kır. Suyu kaşıkla çevirip ortada küçük bir girdap oluştur ve yumurtayı girdabın ortasına yavaşça bırak.",
+     "sure": 0
+    },
+    {
+     "metin": "3 dakika pişir: beyaz pişmiş, sarı akışkan olmalı. Kevgirle alıp kâğıt havluda süzdür ve diğer yumurtalarla tekrarla.",
+     "sure": 3
+    },
+    {
+     "metin": "Tereyağını küçük tavada erit, pul biberi ekleyip 10 saniye çevir.",
+     "sure": 1
+    },
+    {
+     "metin": "Yumurtaları yoğurdun üstüne koy, pul biberli tereyağını gezdir ve ekmekle servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Sirke, yumurta beyazının dağılmadan toparlanmasını sağlar; tadı yumurtaya geçmez.",
+    "En taze yumurtalar en güzel poşe olur."
+   ],
+   "hatalar": [
+    "Suyu harlı kaynatmak. Yumurta beyazı dağılır ve iplik iplik olur."
+   ],
+   "ozet": "Sarımsaklı yoğurdun üstünde poşe yumurta ve pul biberli tereyağı; saray mutfağından bir kahvaltı.",
+   "ogren": "Poşe yumurta: kabuksuz yumurtayı fokurdamayan suda pişirme.",
+   "ana": [
+    "yumurta",
+    "yoğurt",
+    "sarımsak",
+    "tereyağı"
+   ],
+   "ekipman": [
+    "Geniş tencere",
+    "Kevgir",
+    "Küçük tava"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/cilbir.svg",
+    "buyuk": "img/tarifler/cilbir.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "patatesli-yumurta",
+   "ad": "Patatesli Yumurta",
+   "kategori": "Kahvaltı",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 20,
+   "porsiyon": 2,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "orta boy patates"
+    },
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad": "kuru soğan (isteğe bağlı)"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    },
+    {
+     "miktar": 0.25,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Patatesleri soyup 1 cm'lik küçük küpler halinde doğra, soğanı ince doğra.",
+     "sure": 0
+    },
+    {
+     "metin": "Tavada yağı ısıt ve patatesleri ekle. Kapağı kapatıp orta-kısık ateşte ara ara karıştırarak 10 dakika, içleri yumuşayana kadar pişir.",
+     "sure": 10
+    },
+    {
+     "metin": "Kapağı aç, soğanı ekle ve patatesler kızarana kadar 4-5 dakika daha çevir.",
+     "sure": 5
+    },
+    {
+     "metin": "Patatesleri tavaya yay, tuz ve baharatları serp.",
+     "sure": 0
+    },
+    {
+     "metin": "Yumurtaları üzerine kır; ister karıştır, ister sahanda gibi bütün bırak. Yumurtalar pişene kadar 2-3 dakika pişir.",
+     "sure": 3
+    }
+   ],
+   "ipuclari": [
+    "Önceden haşlanmış patates kullanırsan pişirme süresi yarıya iner."
+   ],
+   "hatalar": [
+    "Patatesleri iri doğramak. İçi çiğ kalırken dışı yanar."
+   ],
+   "ozet": "Küp patates ve yumurta. Az malzemeyle doyurucu, öğrenci evlerinin efsane kahvaltısı.",
+   "ogren": "Patatesi tavada önce yumuşatıp sonra kızartma.",
+   "ana": [
+    "patates",
+    "yumurta",
+    "soğan"
+   ],
+   "ekipman": [
+    "Kapaklı tava",
+    "Spatula"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/patatesli-yumurta.svg",
+    "buyuk": "img/tarifler/patatesli-yumurta.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "ispanyol-omleti",
+   "ad": "Patatesli Omlet (İspanyol Usulü)",
+   "kategori": "Kahvaltı",
+   "zorluk": 2,
+   "hazirlik": 10,
+   "pisirme": 25,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "orta boy patates"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 6,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Patatesleri soyup ince dilimle, soğanı ince doğra.",
+     "sure": 0
+    },
+    {
+     "metin": "Tavada zeytinyağını orta-kısık ateşte ısıt; patates ve soğanı ekle. Kızartmadan, ara ara karıştırarak patatesler yumuşayana kadar 15 dakika pişir.",
+     "sure": 15
+    },
+    {
+     "metin": "Patatesleri kevgirle tavadan al ve fazla yağı bir kaba süzdür.",
+     "sure": 0
+    },
+    {
+     "metin": "Yumurtaları tuzla çırp, patates ve soğanı ekleyip karıştır ve 5 dakika beklet.",
+     "sure": 0
+    },
+    {
+     "metin": "Tavada 1 yemek kaşığı süzülmüş yağı ısıt ve karışımı dök. Kısık ateşte kenarları pişene kadar 5-6 dakika pişir.",
+     "sure": 6
+    },
+    {
+     "metin": "Tavanın üstüne geniş bir tabak kapat, tutup tek hareketle ters çevir; omleti pişmemiş yüzü alta gelecek şekilde tavaya geri kaydır.",
+     "sure": 0
+    },
+    {
+     "metin": "Diğer yüzünü 3-4 dakika pişir. Ilıyınca dilimleyerek servis et.",
+     "sure": 4
+    }
+   ],
+   "ipuclari": [
+    "Süzdüğün zeytinyağını atma; başka yemeklerde kullanabilirsin."
+   ],
+   "hatalar": [
+    "Ters çevirirken tereddüt etmek. Tabağı tavaya sıkıca bastır ve tek, hızlı bir hareketle çevir."
+   ],
+   "ozet": "Yumuşacık patates ve soğanla yapılan, pasta gibi dilimlenen kalın İspanyol omleti (tortilla).",
+   "ogren": "Omleti tabak yardımıyla ters çevirme ve kısık ateşte yavaş pişirme.",
+   "ana": [
+    "patates",
+    "yumurta",
+    "soğan",
+    "zeytinyağı"
+   ],
+   "ekipman": [
+    "Yapışmaz tava (20-24 cm)",
+    "Geniş tabak",
+    "Spatula"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/ispanyol-omleti-k.webp",
+    "buyuk": "img/tarifler/ispanyol-omleti-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Spanish Tortilla"
+   }
+  },
+  {
+   "id": "muzlu-pankek",
+   "ad": "Muzlu Pankek",
+   "kategori": "Kahvaltı",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 15,
+   "porsiyon": 2,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "olgun muz"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad": "süt"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "un"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "kabartma tozu"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 1,
+     "birim": "tutam",
+     "ad": "tarçın"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Muzu bir kapta çatalla iyice ez.",
+     "sure": 0
+    },
+    {
+     "metin": "Yumurta, süt ve yağı ekleyip çırp.",
+     "sure": 0
+    },
+    {
+     "metin": "Unu, kabartma tozunu ve tarçını ekle; un görünmez olana kadar karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Yapışmaz tavayı orta-kısık ateşte ısıt ve küçük bir kepçe hamur dök. Üstünde baloncuklar oluşunca (1,5-2 dakika) çevir.",
+     "sure": 2
+    },
+    {
+     "metin": "Diğer yüzünü 1 dakika pişir ve kalan hamurla tekrarla.",
+     "sure": 1
+    }
+   ],
+   "ipuclari": [
+    "Kabuğunda kahverengi benekler olan iyice olgun muz en tatlı sonucu verir."
+   ],
+   "hatalar": [
+    "Muzlu pankeki yüksek ateşte pişirmek. Muzun şekeri çabuk yanar; kısık ateşte sabırla pişir."
+   ],
+   "porsiyonNotu": "yaklaşık 8 adet",
+   "ozet": "Olgun muzla tatlandırılmış, şeker eklemeden yapılan yumuşacık pankek.",
+   "ogren": "Meyveyi hamura yedirme ve kısık ateşte pankek pişirme.",
+   "ana": [
+    "muz",
+    "yumurta",
+    "un",
+    "süt",
+    "kabartma tozu"
+   ],
+   "ekipman": [
+    "Yapışmaz tava",
+    "Çatal",
+    "Kepçe"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/muzlu-pankek-k.webp",
+    "buyuk": "img/tarifler/muzlu-pankek-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Banana Pancakes"
+   }
+  },
+  {
+   "id": "karisik-tost",
+   "ad": "Karışık Tost",
+   "kategori": "Kahvaltı",
+   "zorluk": 1,
+   "hazirlik": 5,
+   "pisirme": 6,
+   "porsiyon": 1,
+   "vejetaryen": false,
+   "malzemeler": [
+    {
+     "miktar": 2,
+     "birim": "dilim",
+     "ad": "tost ekmeği"
+    },
+    {
+     "miktar": 3,
+     "birim": "dilim",
+     "ad": "kaşar peyniri"
+    },
+    {
+     "miktar": 6,
+     "birim": "dilim",
+     "ad": "sucuk"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tereyağı"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Sucuğun zarını soy ve ince dilimle. İstersen tavada 1 dakika çevirip yağını al.",
+     "sure": 0
+    },
+    {
+     "metin": "Bir ekmek dilimine kaşar, sucuk ve tekrar kaşar koy; diğer dilimi kapat.",
+     "sure": 0
+    },
+    {
+     "metin": "Ekmeğin dış yüzlerine çok ince tereyağı sür.",
+     "sure": 0
+    },
+    {
+     "metin": "Tost makinesinde 3-4 dakika, ya da tavada üstüne ağır bir kapak bastırarak her yüzü 2-3 dakika kızart.",
+     "sure": 4
+    },
+    {
+     "metin": "Çapraz kesip sıcak servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Kaşarı en alta ve en üste koymak, eridiğinde malzemeleri birbirine yapıştırır."
+   ],
+   "hatalar": [
+    "Ateşi yüksek tutmak. Ekmek yanar ama peynir erimez; orta ateş idealdir."
+   ],
+   "ozet": "Sucuklu ve kaşarlı; dışı çıtır, içi uzayan peynirli. Tost makinesinde ya da tavada.",
+   "ogren": "Peyniri eritirken ekmeği yakmadan kızartma.",
+   "ana": [
+    "ekmek",
+    "kaşar",
+    "sucuk",
+    "tereyağı"
+   ],
+   "ekipman": [
+    "Tost makinesi veya tava",
+    "Spatula"
+   ],
+   "gorselNotu": "Fotoğraf, karışık tosta benzeyen bir Küba sandviçine aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/karisik-tost-k.webp",
+    "buyuk": "img/tarifler/karisik-tost-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Cuban Sandwich"
+   }
+  },
+  {
+   "id": "sigara-boregi",
+   "ad": "Sigara Böreği",
+   "kategori": "Kahvaltı",
+   "zorluk": 2,
+   "hazirlik": 20,
+   "pisirme": 10,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "yufka"
+    },
+    {
+     "miktar": 200,
+     "birim": "gram",
+     "ad": "beyaz peynir"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad": "maydanoz"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "su"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "sıvı yağ (kızartmak için)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Peyniri çatalla ez ve kıyılmış maydanozla karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Yumurtayı 2 yemek kaşığı suyla çırp; bu karışım yufkanın uçlarını yapıştıracak.",
+     "sure": 0
+    },
+    {
+     "metin": "Her yufkayı önce dört çeyreğe, sonra her çeyreği ikiye keserek üçgen dilimler elde et (bir yufkadan 8 dilim).",
+     "sure": 0
+    },
+    {
+     "metin": "Üçgenin geniş kenarına bir tatlı kaşığı harç koy, yanlarını içe katla ve sivri uca doğru sıkıca rulo yap. Ucunu yumurtalı suyla yapıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Tavada 1 parmak yüksekliğinde yağı orta ateşte ısıt; ucunu batırdığın bir yufka parçası hemen cızırdamalı.",
+     "sure": 0
+    },
+    {
+     "metin": "Börekleri yapıştırılan uçları alta gelecek şekilde diz ve her yüzünü altın rengi olana kadar 2-3 dakika kızart.",
+     "sure": 3
+    },
+    {
+     "metin": "Kâğıt havlu serili tabakta yağını süzdür ve sıcak servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Sardığın börekleri dondurup daha sonra çözdürmeden doğrudan kızartabilirsin."
+   ],
+   "hatalar": [
+    "Yağ yeterince ısınmadan börekleri atmak. Yufka yağ çeker ve çıtır olmaz.",
+    "Kızgın yağın başından ayrılmak. Yağ ısınırken ocağı asla gözetimsiz bırakma."
+   ],
+   "porsiyonNotu": "yaklaşık 16 adet",
+   "ozet": "Hazır yufkayla peynirli, çıtır çıtır börek. Rulo sarmayı öğrenmek için ideal.",
+   "ogren": "Yufka kesme, harç koyup sıkı rulo sarma ve tavada kızartma.",
+   "ana": [
+    "yufka",
+    "peynir",
+    "maydanoz",
+    "yumurta"
+   ],
+   "ekipman": [
+    "Tava",
+    "Bıçak",
+    "Kâğıt havlu"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/sigara-boregi.svg",
+    "buyuk": "img/tarifler/sigara-boregi.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "peynirli-gozleme",
+   "ad": "Tavada Peynirli Gözleme",
+   "kategori": "Kahvaltı",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 10,
+   "porsiyon": 2,
+   "vejetaryen": true,
+   "malzemeler": [
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "yufka"
+    },
+    {
+     "miktar": 150,
+     "birim": "gram",
+     "ad": "beyaz peynir"
+    },
+    {
+     "miktar": 3,
+     "birim": "dal",
+     "ad": "maydanoz"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı (eritilmiş)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Peyniri ezip kıyılmış maydanozla karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Yufkayı ikiye kes. Her yarımın bir tarafına harcın yarısını yay, yufkayı üstüne katlayarak kapat ve kenarları içe katla.",
+     "sure": 0
+    },
+    {
+     "metin": "Gözlemelerin iki yüzüne de eritilmiş tereyağını fırçayla ince sür.",
+     "sure": 0
+    },
+    {
+     "metin": "Yağsız tavayı orta ateşte ısıt. Gözlemeyi koy; altı benek benek kızarana kadar 2 dakika pişir, çevir ve diğer yüzünü de 2 dakika pişir.",
+     "sure": 4
+    },
+    {
+     "metin": "Dilimleyip sıcak servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Peynire biraz rendelenmiş kaşar eklersen içi uzar.",
+    "Ispanaklı, patatesli veya kıymalı harçla da yapılabilir."
+   ],
+   "hatalar": [
+    "Ateşi yüksek tutmak. Yufka hemen yanar; orta ateş yeterli."
+   ],
+   "porsiyonNotu": "2 adet",
+   "ozet": "Hazır yufkayla, sacsız ve fırınsız; tavada 20 dakikada pazar kahvaltısı gözlemesi.",
+   "ogren": "Yufkayı katlayıp yağsız tavada pişirme.",
+   "ana": [
+    "yufka",
+    "peynir",
+    "maydanoz",
+    "tereyağı"
+   ],
+   "ekipman": [
+    "Geniş tava",
+    "Fırça"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/peynirli-gozleme.svg",
+    "buyuk": "img/tarifler/peynirli-gozleme.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
    "id": "pirinc-pilavi",
    "ad": "Şehriyeli Pirinç Pilavı",
    "kategori": "Pilav & Makarna",
