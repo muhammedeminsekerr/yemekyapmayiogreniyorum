@@ -9004,6 +9004,399 @@
    }
   },
   {
+   "id": "kiymali-dolma",
+   "ad": "Kıymalı Biber ve Domates Dolması",
+   "kategori": "Ana Yemek",
+   "zorluk": 2,
+   "hazirlik": 25,
+   "pisirme": 40,
+   "porsiyon": 4,
+   "vejetaryen": false,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 6,
+     "birim": "adet",
+     "ad": "dolmalık biber"
+    },
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "orta boy domates"
+    },
+    {
+     "miktar": 250,
+     "birim": "gram",
+     "ad": "kıyma"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "pirinç"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad": "maydanoz"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "kuru nane"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    },
+    {
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Biberlerin saplarını kapak gibi kesip ayır ve çekirdeklerini temizle. Domateslerin tepesini kesip kapak yap, içini çay kaşığıyla oy; oyduğun kısmı ince doğrayıp ayır.",
+     "sure": 0
+    },
+    {
+     "metin": "Kıyma, yıkanmış pirinç, rendelenmiş soğan, kıyılmış maydanoz, yağ, salçanın yarısı, domates içi, tuz, nane ve karabiberi bir kâsede yoğur.",
+     "sure": 0
+    },
+    {
+     "metin": "Harcı sebzelere yalnızca dörtte üçüne kadar doldur; pirinç pişerken şişeceği için boşluk kalmalı. Kapaklarını kapat.",
+     "sure": 0
+    },
+    {
+     "metin": "Dolmaları tencereye dik ve sıkıca diz. Kalan salçayı sıcak suda erit ve kenardan dök.",
+     "sure": 0
+    },
+    {
+     "metin": "Üzerine ters bir tabak koy, kapağı kapat ve kısık ateşte pirinç pişene kadar 35-40 dakika pişir.",
+     "sure": 40
+    },
+    {
+     "metin": "Ocaktan alıp 10 dakika dinlendir; sarımsaklı yoğurtla servis et.",
+     "sure": 10
+    }
+   ],
+   "ipuclari": [
+    "Tencereye dizerken sebzeler birbirine yaslanırsa pişerken devrilmez."
+   ],
+   "hatalar": [
+    "Sebzeleri ağzına kadar doldurmak. Pirinç şişince harç taşar ve kapaklar düşer."
+   ],
+   "ozet": "Kıymalı pirinçli harçla doldurulan biber ve domatesler; yoğurtla servis edilen sıcak dolma.",
+   "ogren": "Dolma harcı hazırlama, sebzeyi oyup doldurma ve tencerede kapakla pişirme.",
+   "ana": [
+    "biber",
+    "domates",
+    "kıyma",
+    "pirinç",
+    "soğan",
+    "salça"
+   ],
+   "ekipman": [
+    "Geniş tencere",
+    "Kâse",
+    "Çay kaşığı"
+   ],
+   "gorselNotu": "Fotoğraf, kıymalı domates dolmasının Yunan usulüne aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/kiymali-dolma-k.webp",
+    "buyuk": "img/tarifler/kiymali-dolma-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Stuffed Lamb Tomatoes"
+   }
+  },
+  {
+   "id": "tas-kebabi",
+   "ad": "Tas Kebabı",
+   "kategori": "Ana Yemek",
+   "zorluk": 2,
+   "hazirlik": 15,
+   "pisirme": 90,
+   "porsiyon": 4,
+   "vejetaryen": false,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 500,
+     "birim": "gram",
+     "ad": "kuşbaşı dana eti"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "domates"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "kekik"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Eti kâğıt havluyla kurula. Soğanları yarım ay doğra, domatesleri rendele.",
+     "sure": 0
+    },
+    {
+     "metin": "Tencerede yağı ve tereyağını iyice ısıt; eti ekle ve suyunu salıp sonra çekene, her yanı kızarana kadar 8 dakika kavur.",
+     "sure": 8
+    },
+    {
+     "metin": "Soğanları ekleyip yumuşayana kadar 5 dakika kavur.",
+     "sure": 5
+    },
+    {
+     "metin": "Salçayı ekleyip 1 dakika, rendelenmiş domatesi ekleyip 1 dakika daha pişir.",
+     "sure": 2
+    },
+    {
+     "metin": "Sıcak suyu ekle; kaynayınca altını en kısığa al ve kapağı kapat.",
+     "sure": 0
+    },
+    {
+     "metin": "Et lokum gibi yumuşayana kadar ara ara kontrol ederek 1-1,5 saat pişir; su azalırsa biraz sıcak su ekle.",
+     "sure": 75
+    },
+    {
+     "metin": "Tuz, karabiber ve kekiği son 10 dakikada ekle; pilavla servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Tuzu en sonda eklemek, etin suyunu tutmasını ve daha yumuşak olmasını sağlar."
+   ],
+   "hatalar": [
+    "Eti az ısınmış tencereye atmak. Et kızarmaz, haşlanır ve tadı sönük kalır."
+   ],
+   "ozet": "Kuşbaşı etin soğan ve salçayla ağır ateşte yumuşadığı sulu et yemeği; pilavla servis edilir.",
+   "ogren": "Eti mühürleyip kısık ateşte uzun süre pişirerek yumuşatma.",
+   "ana": [
+    "dana eti",
+    "soğan",
+    "salça",
+    "domates",
+    "tereyağı"
+   ],
+   "ekipman": [
+    "Kalın tabanlı tencere veya düdüklü tencere",
+    "Tahta kaşık"
+   ],
+   "gorselNotu": "Fotoğraf, tas kebabına benzeyen Fransız dana yahnisine (bourguignon) aittir.",
+   "onemli": "Etin yumuşaması için yaklaşık 1,5 saat pişmesi gerekir; düdüklü tencerede bu süre 35-40 dakikaya iner.",
+   "gorsel": {
+    "kucuk": "img/tarifler/tas-kebabi-k.webp",
+    "buyuk": "img/tarifler/tas-kebabi-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Beef Bourguignon"
+   }
+  },
+  {
+   "id": "hunkar-begendi",
+   "ad": "Hünkar Beğendi",
+   "kategori": "Ana Yemek",
+   "zorluk": 2,
+   "hazirlik": 20,
+   "pisirme": 60,
+   "porsiyon": 4,
+   "vejetaryen": false,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 400,
+     "birim": "gram",
+     "ad": "kuşbaşı dana eti"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "domates"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz (et için)"
+    },
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "patlıcan"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "un"
+    },
+    {
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad": "süt"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "rendelenmiş kaşar"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "tuz (beğendi için)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Eti yağda suyunu çekip kızarana kadar 8 dakika kavur; doğranmış soğanı ekleyip 4 dakika daha pişir.",
+     "sure": 8
+    },
+    {
+     "metin": "Salçayı ve rendelenmiş domatesi ekle, sıcak suyu dök. Kapağı kapat.",
+     "sure": 0
+    },
+    {
+     "metin": "Kısık ateşte et yumuşayana kadar yaklaşık 1 saat pişir; tuzu son 10 dakikada ekle.",
+     "sure": 60
+    },
+    {
+     "metin": "Bu sırada patlıcanları çatalla delip ocağın üstünde ya da 220 °C fırında çevirerek kabukları kararana kadar közle.",
+     "sure": 20
+    },
+    {
+     "metin": "Patlıcanları soy, saplarını ayır ve bıçakla ince ince doğra (limonlu suda bekletirsen kararmazlar).",
+     "sure": 0
+    },
+    {
+     "metin": "Başka bir tencerede tereyağını erit, unu ekleyip kokusu çıkana kadar 2 dakika kavur.",
+     "sure": 2
+    },
+    {
+     "metin": "Sütü azar azar, çırparak ekle; topaksız, koyu bir sos olsun.",
+     "sure": 0
+    },
+    {
+     "metin": "Patlıcanları ve tuzu ekle, çırparak 3 dakika pişir; kaşarı ekleyip eriyene kadar karıştır.",
+     "sure": 3
+    },
+    {
+     "metin": "Beğendiyi tabağa yay, ortasına etli sosu koyup sıcak servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Közlenmiş patlıcanı bıçakla doğramak, blenderdan geçirmekten daha güzel doku verir."
+   ],
+   "hatalar": [
+    "Sütü bir kerede dökmek. Un topaklanır; azar azar ekleyip sürekli çırp.",
+    "Ocakta közlerken başından ayrılmak. Açık alevle çalışırken ocağı gözetimsiz bırakma."
+   ],
+   "ozet": "Közlenmiş patlıcanlı, peynirli beğendinin üzerinde domatesli et; saray mutfağından gelen bir klasik.",
+   "ogren": "Patlıcanı közleyip unlu sütlü sosla (beğendi) pürüzsüz bir püre yapma.",
+   "ana": [
+    "patlıcan",
+    "dana eti",
+    "süt",
+    "un",
+    "tereyağı",
+    "kaşar"
+   ],
+   "ekipman": [
+    "İki tencere",
+    "Çırpma teli",
+    "Ocak veya fırın"
+   ],
+   "onemli": "Et yaklaşık 1 saat pişer; patlıcanları közlemeyi ve beğendiyi bu sürede yapabilirsin.",
+   "gorsel": {
+    "kucuk": "img/tarifler/hunkar-begendi.svg",
+    "buyuk": "img/tarifler/hunkar-begendi.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
    "id": "firinda-peynirli-biber",
    "ad": "Fırında Peynirli Biber",
    "kategori": "Salata & Meze",
