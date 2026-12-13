@@ -502,7 +502,4 @@ function mobilMenuyuHazirla() {
 document.addEventListener('DOMContentLoaded', () => {
   temaDugmesiniHazirla();
   mobilMenuyuHazirla();
-  document.querySelectorAll('.yil').forEach((oge) => {
-    oge.textContent = String(new Date().getFullYear());
-  });
 });
