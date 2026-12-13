@@ -239,6 +239,7 @@ function zamanlayiciIslemi(sira, islem) {
     return;
   } else {
     sesiHazirla();
+    bildirimIzniIste();
     z.durum = 'calisiyor';
     // Bitiş anı saklanır; sekme arka plandayken bile süre doğru hesaplanır
     z.bitis = Date.now() + z.kalan * 1000;
@@ -249,12 +250,54 @@ function zamanlayiciIslemi(sira, islem) {
         z.durum = 'bitti';
         sesliUyari();
         bildirimGoster(`⏰ ${sira + 1}. adımın süresi doldu!`, 'basari');
+        sistemBildirimiGonder(sira);
       }
       zamanlayiciArayuzunuGuncelle(sira);
     }, 250);
   }
   zamanlayiciArayuzunuGuncelle(sira);
 }
+
+/* ---------- Süre dolunca sistem bildirimi (Notification API) ---------- */
+
+let bildirimOncesiBaslik = '';
+
+/** İzin yalnızca bir kez, kullanıcı zamanlayıcıyı başlattığında (tıklama anında) sorulur */
+function bildirimIzniIste() {
+  if ('Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission().catch(() => {});
+  }
+}
+
+/** Sekme görünmüyorsa (başka sekmede ya da uygulamada) bildirim gönderir ve sekme başlığını değiştirir */
+function sistemBildirimiGonder(sira) {
+  if (!document.hidden) return;
+  if (!bildirimOncesiBaslik) bildirimOncesiBaslik = document.title;
+  document.title = `⏰ Süre doldu! – ${tarif.ad}`;
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  try {
+    const bildirim = new Notification('⏰ Süre doldu!', {
+      body: `${tarif.ad}: ${sira + 1}. adım bitti.`,
+      icon: 'img/favicon.svg',
+      tag: `zamanlayici-${sira}`
+    });
+    bildirim.addEventListener('click', () => {
+      window.focus();
+      bildirim.close();
+    });
+  } catch (hata) {
+    // Android Chrome bu şekilde bildirime izin vermez; sesli uyarı ve titreşim yine çalışır
+    console.info('Sistem bildirimi gösterilemedi:', hata.message);
+  }
+}
+
+/** Kullanıcı sekmeye dönünce başlık eski haline gelir */
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && bildirimOncesiBaslik) {
+    document.title = bildirimOncesiBaslik;
+    bildirimOncesiBaslik = '';
+  }
+});
 
 /** Tarayıcılar sesi ancak kullanıcı bir şeye tıkladıktan sonra açmaya izin verir */
 function sesiHazirla() {
