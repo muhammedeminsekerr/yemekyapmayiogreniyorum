@@ -1,10 +1,16 @@
 /* =========================================================
-   anasayfa.js – Ana sayfa: kategoriler, mutfaklar, başlangıç tarifleri,
+   anasayfa.js – Ana sayfa: geçişli tarif vitrini, kategoriler, mutfaklar, başlangıç tarifleri,
    "Bugün ne pişirsem?" önerisi, ilerleme ve son bakılanlar
    ========================================================= */
 'use strict';
 
 let sonOnerilenId = null;
+
+const VITRIN_SLAYT_SAYISI = 8;
+const VITRIN_SURESI = 5000;        // her tarif 5 saniye görünür
+let vitrinSlaytlari = [];
+let vitrinSirasi = 0;
+let vitrinZamanlayici = null;
 
 document.addEventListener('DOMContentLoaded', anaSayfayiBaslat);
 
@@ -17,6 +23,7 @@ async function anaSayfayiBaslat() {
 
   try {
     const veri = await tarifleriGetir();
+    vitriniHazirla(veri.tarifler);
     kategorileriCiz(veri, kategoriKabi);
     baslangicTarifleriniCiz(veri.tarifler, baslangicKabi);
     sonBakilanlariCiz(veri.tarifler);
@@ -32,6 +39,89 @@ async function anaSayfayiBaslat() {
     durumGoster(kategoriKabi, 'hata', mesaj, anaSayfayiBaslat);
     baslangicKabi.replaceChildren();
   }
+}
+
+/* ---------- Geçişli tarif vitrini ---------- */
+
+/** Dizinin karıştırılmış bir kopyası (Fisher–Yates) */
+function karistir(dizi) {
+  const kopya = [...dizi];
+  for (let i = kopya.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [kopya[i], kopya[j]] = [kopya[j], kopya[i]];
+  }
+  return kopya;
+}
+
+/** Slaytın alt yazısı: tarif adı, süre, zorluk ve dünya yemeklerinde ülke */
+function vitrinYazisi(tarif) {
+  const mutfak = tarif.mutfak && tarif.mutfak !== 'Türk' ? ` · 🌍 ${tarif.mutfak}` : '';
+  return [
+    ogeOlustur('strong', { metin: tarif.ad }),
+    ogeOlustur('span', { metin: `⏱ ${sureYaz(toplamSure(tarif))} · ${ZORLUK_ADLARI[tarif.zorluk]}${mutfak}` })
+  ];
+}
+
+/** Görsel, slayt gösterilmeden hemen önce yüklenir (data-src → src); hepsi birden indirilmez */
+function vitrinSlaytiOlustur(tarif) {
+  const gorsel = ogeOlustur('img', { alt: gorselAltMetni(tarif), width: 700, height: 700, veri: { src: tarif.gorsel.buyuk } });
+  gorselHatasiniYakala(gorsel);
+  return ogeOlustur('a', { sinif: 'vitrin__slayt', href: `tarif.html?id=${encodeURIComponent(tarif.id)}` },
+    gorsel, ogeOlustur('span', { sinif: 'vitrin__yazi' }, vitrinYazisi(tarif)));
+}
+
+function vitrinGorseliniYukle(slayt) {
+  const gorsel = slayt.querySelector('img');
+  if (gorsel.dataset.src) {
+    gorsel.src = gorsel.dataset.src;
+    delete gorsel.dataset.src;
+  }
+}
+
+function vitriniHazirla(tarifler) {
+  const sahne = document.getElementById('vitrin-sahne');
+  const ilkSlayt = sahne.querySelector('.vitrin__slayt');
+  // İlk slayt HTML'de hazır (sayfa açılır açılmaz görünsün diye); diğerleri fotoğraflı tariflerden rastgele seçilir
+  const ilkId = new URL(ilkSlayt.href).searchParams.get('id');
+  const ilkTarif = tarifler.find((t) => t.id === ilkId);
+  if (ilkTarif) ilkSlayt.querySelector('.vitrin__yazi').replaceChildren(...vitrinYazisi(ilkTarif));
+  const adaylar = tarifler.filter((t) => !t.gorsel.kapak && t.id !== ilkId);
+  vitrinSlaytlari = [ilkSlayt, ...karistir(adaylar).slice(0, VITRIN_SLAYT_SAYISI - 1).map(vitrinSlaytiOlustur)];
+  sahne.append(...vitrinSlaytlari.slice(1));
+
+  const noktalar = document.getElementById('vitrin-noktalar');
+  noktalar.replaceChildren(...vitrinSlaytlari.map((slayt, sira) => ogeOlustur('button', {
+    type: 'button',
+    sinif: 'vitrin__nokta',
+    veri: { sira: String(sira) },
+    'aria-label': `${sira + 1}. tarif: ${slayt.querySelector('strong').textContent}`
+  })));
+
+  noktalar.addEventListener('click', (olay) => {
+    const nokta = olay.target.closest('[data-sira]');
+    if (nokta) vitrineGit(Number(nokta.dataset.sira));
+  });
+  document.getElementById('vitrin-onceki').addEventListener('click', () => vitrineGit(vitrinSirasi - 1));
+  document.getElementById('vitrin-sonraki').addEventListener('click', () => vitrineGit(vitrinSirasi + 1));
+
+  vitrineGit(0);
+  vitrinZamanlayici = setInterval(() => vitrineGit(vitrinSirasi + 1), VITRIN_SURESI);
+}
+
+/** İstenen slaytı gösterir; görünmeyen slaytlar inert olduğu için klavyeyle odaklanılamaz */
+function vitrineGit(sira) {
+  const adet = vitrinSlaytlari.length;
+  vitrinSirasi = (sira + adet) % adet;
+  vitrinSlaytlari.forEach((slayt, i) => {
+    const aktif = i === vitrinSirasi;
+    slayt.classList.toggle('vitrin__slayt--aktif', aktif);
+    slayt.inert = !aktif;
+  });
+  vitrinGorseliniYukle(vitrinSlaytlari[vitrinSirasi]);
+  vitrinGorseliniYukle(vitrinSlaytlari[(vitrinSirasi + 1) % adet]); // sıradakini önceden indir
+  document.querySelectorAll('#vitrin-noktalar [data-sira]').forEach((nokta) => {
+    nokta.setAttribute('aria-current', String(Number(nokta.dataset.sira) === vitrinSirasi));
+  });
 }
 
 function kategorileriCiz(veri, kap) {

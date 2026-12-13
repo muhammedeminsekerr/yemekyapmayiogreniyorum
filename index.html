@@ -66,10 +66,18 @@
           <li><strong id="ist-yapilan">0</strong><span>denediğin tarif</span></li>
         </ul>
       </div>
-      <div class="kahraman__kolaj">
-        <img src="img/tarifler/mercimek-corbasi-b.webp" alt="Bir kase mercimek çorbası, üzerinde pul biberli tereyağı" width="700" height="700">
-        <img src="img/tarifler/menemen-k.webp" alt="Tavada pişmiş domatesli yumurta" width="400" height="400">
-        <img src="img/tarifler/kakaolu-kek-k.webp" alt="Çileklerle süslenmiş kakaolu kek" width="400" height="400">
+      <div class="vitrin" id="vitrin" role="region" aria-roledescription="slayt gösterisi" aria-label="Öne çıkan tarifler">
+        <div class="vitrin__sahne" id="vitrin-sahne">
+          <a class="vitrin__slayt vitrin__slayt--aktif" href="tarif.html?id=mercimek-corbasi">
+            <img src="img/tarifler/mercimek-corbasi-b.webp" alt="Bir kase mercimek çorbası, üzerinde pul biberli tereyağı" width="700" height="700">
+            <span class="vitrin__yazi"><strong>Mercimek Çorbası</strong><span>⏱ 40 dk · Çok kolay</span></span>
+          </a>
+        </div>
+        <div class="vitrin__kontroller">
+          <button class="ikon-dugme" type="button" id="vitrin-onceki" aria-label="Önceki tarif">‹</button>
+          <div class="vitrin__noktalar" id="vitrin-noktalar"></div>
+          <button class="ikon-dugme" type="button" id="vitrin-sonraki" aria-label="Sonraki tarif">›</button>
+        </div>
       </div>
     </section>
 

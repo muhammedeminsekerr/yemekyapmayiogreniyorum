@@ -731,24 +731,124 @@ a.rozet:focus-visible {
   margin-bottom: 0.75rem;
 }
 
-.kahraman__kolaj {
+/* Geçişli tarif vitrini: slaytlar üst üste durur, yalnızca aktif olan görünür (opacity geçişi) */
+.vitrin {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 0.75rem;
-  aspect-ratio: 5 / 4;
+  gap: 0.6rem;
 }
 
-.kahraman__kolaj img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.vitrin__sahne {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
   border-radius: var(--yaricap);
+  background: var(--renk-yuzey-2);
   box-shadow: var(--golge-2);
 }
 
-.kahraman__kolaj img:first-child {
-  grid-row: span 2;
+.vitrin__slayt {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  color: #fff;
+  text-decoration: none;
+  transition: opacity 900ms ease;
+}
+
+.vitrin__slayt--aktif {
+  z-index: 1;
+  opacity: 1;
+}
+
+/* Aktif fotoğraf yavaşça yaklaşır (hafif hareket hissi) */
+.vitrin__slayt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 6s ease-out;
+}
+
+.vitrin__slayt--aktif img {
+  transform: scale(1);
+}
+
+.vitrin__yazi {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 0.15rem;
+  padding: 3rem 1.25rem 1rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+}
+
+.vitrin__yazi strong {
+  font-family: var(--font-baslik);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.vitrin__yazi span {
+  font-size: 0.9rem;
+}
+
+.vitrin__slayt:hover strong {
+  text-decoration: underline;
+}
+
+.vitrin__slayt:focus-visible {
+  outline: 3px solid var(--renk-sari);
+  outline-offset: -3px;
+}
+
+.vitrin__kontroller {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* ‹ › işaretleri metin karakteri; 44 px düğmede okunsun diye büyütüldü */
+.vitrin__kontroller .ikon-dugme {
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--renk-metin);
+}
+
+.vitrin__noktalar {
+  display: flex;
+  gap: 0.1rem;
+}
+
+/* Nokta düğmesi parmakla kolay basılsın diye 24 px; görünen nokta içindeki küçük daire */
+.vitrin__nokta {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.vitrin__nokta::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--renk-cizgi);
+  transition: width var(--gecis), background-color var(--gecis);
+}
+
+.vitrin__nokta:hover::before {
+  background: var(--renk-metin-soluk);
+}
+
+.vitrin__nokta[aria-current="true"]::before {
+  width: 20px;
+  background: var(--renk-ana);
 }
 
 .istatistik-listesi {
