@@ -111,6 +111,8 @@ body {
 
 main {
   flex: 1;
+  /* İçerik JavaScript ile yüklenirken alt bilgi ilk ekranda görünüp sonra aşağı kaymasın (CLS) */
+  min-height: calc(100vh - var(--ust-yukseklik));
 }
 
 h1,
