@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "guncelleme": "2026-12-11",
+ "guncelleme": "2026-12-13",
  "kategoriler": [
   "Çorba",
   "Kahvaltı",
@@ -20,6 +20,7 @@
    "pisirme": 30,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 1,
@@ -151,6 +152,7 @@
    "pisirme": 20,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -272,6 +274,7 @@
    "pisirme": 40,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 300,
@@ -383,6 +386,7 @@
    "pisirme": 22,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Avrupa",
    "malzemeler": [
     {
      "miktar": 500,
@@ -494,6 +498,7 @@
    "pisirme": 30,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 500,
@@ -609,6 +614,7 @@
    "pisirme": 35,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 1,
@@ -737,6 +743,7 @@
    "pisirme": 25,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 0.5,
@@ -849,6 +856,7 @@
    "pisirme": 15,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 4,
@@ -949,6 +957,7 @@
    "pisirme": 25,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 5,
@@ -1054,6 +1063,7 @@
    "pisirme": 20,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Amerikan",
    "malzemeler": [
     {
      "miktar": 2,
@@ -1158,6 +1168,7 @@
    "pisirme": 25,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Fransız",
    "malzemeler": [
     {
      "miktar": 300,
@@ -1279,6 +1290,7 @@
    "pisirme": 15,
    "porsiyon": 2,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -1378,6 +1390,7 @@
    "pisirme": 5,
    "porsiyon": 1,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 3,
@@ -1473,6 +1486,7 @@
    "pisirme": 20,
    "porsiyon": 3,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -1571,6 +1585,7 @@
    "pisirme": 15,
    "porsiyon": 3,
    "vejetaryen": true,
+   "mutfak": "Amerikan",
    "malzemeler": [
     {
      "miktar": 1,
@@ -1683,6 +1698,7 @@
    "pisirme": 10,
    "porsiyon": 2,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 4,
@@ -1768,6 +1784,7 @@
    "pisirme": 15,
    "porsiyon": 3,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2.5,
@@ -1863,6 +1880,7 @@
    "pisirme": 20,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Fransız",
    "malzemeler": [
     {
      "miktar": 2,
@@ -1959,6 +1977,7 @@
    "pisirme": 22,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 8,
@@ -2050,6 +2069,7 @@
    "pisirme": 10,
    "porsiyon": 2,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 4,
@@ -2132,6 +2152,7 @@
    "pisirme": 5,
    "porsiyon": 1,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -2206,6 +2227,7 @@
    "pisirme": 10,
    "porsiyon": 2,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 4,
@@ -2306,6 +2328,7 @@
    "pisirme": 20,
    "porsiyon": 2,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -2399,6 +2422,7 @@
    "pisirme": 25,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "İspanyol",
    "malzemeler": [
     {
      "miktar": 3,
@@ -2491,6 +2515,7 @@
    "pisirme": 15,
    "porsiyon": 2,
    "vejetaryen": true,
+   "mutfak": "Amerikan",
    "malzemeler": [
     {
      "miktar": 1,
@@ -2587,6 +2612,7 @@
    "pisirme": 6,
    "porsiyon": 1,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -2666,6 +2692,7 @@
    "pisirme": 10,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -2766,6 +2793,7 @@
    "pisirme": 10,
    "porsiyon": 2,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 1,
@@ -2847,6 +2875,7 @@
    "pisirme": 30,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -2941,6 +2970,7 @@
    "pisirme": 20,
    "porsiyon": 3,
    "vejetaryen": true,
+   "mutfak": "İtalyan",
    "malzemeler": [
     {
      "miktar": 250,
@@ -3046,6 +3076,7 @@
    "pisirme": 35,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "İtalyan",
    "malzemeler": [
     {
      "miktar": 250,
@@ -3183,6 +3214,7 @@
    "pisirme": 25,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "İtalyan",
    "malzemeler": [
     {
      "miktar": 300,
@@ -3305,6 +3337,7 @@
    "pisirme": 40,
    "porsiyon": 6,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 500,
@@ -3407,6 +3440,7 @@
    "pisirme": 15,
    "porsiyon": 3,
    "vejetaryen": false,
+   "mutfak": "Çin",
    "malzemeler": [
     {
      "miktar": 3,
@@ -3524,6 +3558,7 @@
    "pisirme": 25,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -3643,6 +3678,7 @@
    "pisirme": 25,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -3733,6 +3769,7 @@
    "pisirme": 15,
    "porsiyon": 2,
    "vejetaryen": false,
+   "mutfak": "İtalyan",
    "malzemeler": [
     {
      "miktar": 200,
@@ -3831,6 +3868,7 @@
    "pisirme": 15,
    "porsiyon": 3,
    "vejetaryen": true,
+   "mutfak": "İtalyan",
    "malzemeler": [
     {
      "miktar": 250,
@@ -3930,6 +3968,7 @@
    "pisirme": 10,
    "porsiyon": 2,
    "vejetaryen": true,
+   "mutfak": "Japon",
    "malzemeler": [
     {
      "miktar": 200,
@@ -4040,6 +4079,7 @@
    "pisirme": 12,
    "porsiyon": 2,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 250,
@@ -4131,6 +4171,7 @@
    "pisirme": 10,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 500,
@@ -4254,6 +4295,7 @@
    "pisirme": 10,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Amerikan",
    "malzemeler": [
     {
      "miktar": 500,
@@ -4374,6 +4416,7 @@
    "pisirme": 20,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 600,
@@ -4503,6 +4546,7 @@
    "pisirme": 40,
    "porsiyon": 3,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 1,
@@ -4602,6 +4646,7 @@
    "pisirme": 20,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 500,
@@ -4718,6 +4763,7 @@
    "pisirme": 15,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 600,
@@ -4861,6 +4907,7 @@
    "pisirme": 15,
    "porsiyon": 2,
    "vejetaryen": false,
+   "mutfak": "Avrupa",
    "malzemeler": [
     {
      "miktar": 2,
@@ -4961,6 +5008,7 @@
    "pisirme": 45,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 4,
@@ -5083,6 +5131,7 @@
    "pisirme": 60,
    "porsiyon": 2,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -5201,6 +5250,7 @@
    "pisirme": 70,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -5316,6 +5366,7 @@
    "pisirme": 45,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 500,
@@ -5421,6 +5472,7 @@
    "pisirme": 50,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 1,
@@ -5551,6 +5603,7 @@
    "pisirme": 25,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 1,
@@ -5662,6 +5715,7 @@
    "pisirme": 25,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -5774,6 +5828,7 @@
    "pisirme": 40,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 500,
@@ -5914,6 +5969,7 @@
    "pisirme": 45,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 500,
@@ -6038,6 +6094,7 @@
    "pisirme": 50,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 8,
@@ -6141,6 +6198,7 @@
    "pisirme": 35,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 0.5,
@@ -6254,6 +6312,7 @@
    "pisirme": 15,
    "porsiyon": 3,
    "vejetaryen": false,
+   "mutfak": "Çin",
    "malzemeler": [
     {
      "miktar": 400,
@@ -6382,6 +6441,7 @@
    "pisirme": 10,
    "porsiyon": 2,
    "vejetaryen": false,
+   "mutfak": "Japon",
    "malzemeler": [
     {
      "miktar": 2,
@@ -6472,6 +6532,7 @@
    "pisirme": 45,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 4,
@@ -6588,6 +6649,7 @@
    "pisirme": 40,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 4,
@@ -6704,6 +6766,7 @@
    "pisirme": 25,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 3,
@@ -6817,6 +6880,7 @@
    "pisirme": 10,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 500,
@@ -6936,6 +7000,7 @@
    "pisirme": 10,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 4,
@@ -7056,6 +7121,7 @@
    "pisirme": 15,
    "porsiyon": 4,
    "vejetaryen": false,
+   "mutfak": "İtalyan",
    "malzemeler": [
     {
      "miktar": 3,
@@ -7182,6 +7248,7 @@
    "pisirme": 20,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 8,
@@ -7283,6 +7350,7 @@
    "pisirme": 0,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -7373,6 +7441,7 @@
    "pisirme": 0,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -7489,6 +7558,7 @@
    "pisirme": 0,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -7593,6 +7663,7 @@
    "pisirme": 0,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 3,
@@ -7701,6 +7772,7 @@
    "pisirme": 20,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 5,
@@ -7808,6 +7880,7 @@
    "pisirme": 12,
    "porsiyon": 6,
    "vejetaryen": true,
+   "mutfak": "Rus",
    "malzemeler": [
     {
      "miktar": 2,
@@ -7912,6 +7985,7 @@
    "pisirme": 0,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 400,
@@ -7997,6 +8071,7 @@
    "pisirme": 20,
    "porsiyon": 6,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 1,
@@ -8136,6 +8211,7 @@
    "pisirme": 0,
    "porsiyon": 6,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -8261,6 +8337,7 @@
    "pisirme": 25,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 3,
@@ -8358,6 +8435,7 @@
    "pisirme": 15,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Orta Doğu",
    "malzemeler": [
     {
      "miktar": 1.5,
@@ -8479,6 +8557,7 @@
    "pisirme": 10,
    "porsiyon": 6,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 250,
@@ -8579,6 +8658,7 @@
    "pisirme": 10,
    "porsiyon": 2,
    "vejetaryen": false,
+   "mutfak": "Fransız",
    "malzemeler": [
     {
      "miktar": 1,
@@ -8690,6 +8770,7 @@
    "pisirme": 0,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 1,
@@ -8786,6 +8867,7 @@
    "pisirme": 15,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 3,
@@ -8897,6 +8979,7 @@
    "pisirme": 20,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Fransız",
    "malzemeler": [
     {
      "miktar": 6,
@@ -8986,6 +9069,7 @@
    "pisirme": 35,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Amerikan",
    "malzemeler": [
     {
      "miktar": 5,
@@ -9080,6 +9164,7 @@
    "pisirme": 30,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Belçika",
    "malzemeler": [
     {
      "miktar": 4,
@@ -9173,6 +9258,7 @@
    "pisirme": 25,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Meksika",
    "malzemeler": [
     {
      "miktar": 4,
@@ -9263,6 +9349,7 @@
    "pisirme": 10,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Fransız",
    "malzemeler": [
     {
      "miktar": 1,
@@ -9358,6 +9445,7 @@
    "pisirme": 40,
    "porsiyon": 6,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 0.5,
@@ -9464,6 +9552,7 @@
    "pisirme": 15,
    "porsiyon": 4,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 4,
@@ -9562,6 +9651,7 @@
    "pisirme": 40,
    "porsiyon": 8,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 3,
@@ -9675,6 +9765,7 @@
    "pisirme": 45,
    "porsiyon": 8,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 3,
@@ -9789,6 +9880,7 @@
    "pisirme": 25,
    "porsiyon": 9,
    "vejetaryen": true,
+   "mutfak": "Amerikan",
    "malzemeler": [
     {
      "miktar": 150,
@@ -9897,6 +9989,7 @@
    "pisirme": 16,
    "porsiyon": 8,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 125,
@@ -9989,6 +10082,7 @@
    "pisirme": 5,
    "porsiyon": 8,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 300,
@@ -10087,6 +10181,7 @@
    "pisirme": 25,
    "porsiyon": 6,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 1,
@@ -10182,6 +10277,7 @@
    "pisirme": 40,
    "porsiyon": 8,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 3,
@@ -10288,6 +10384,7 @@
    "pisirme": 30,
    "porsiyon": 6,
    "vejetaryen": true,
+   "mutfak": "İngiliz",
    "malzemeler": [
     {
      "miktar": 4,
@@ -10392,6 +10489,7 @@
    "pisirme": 12,
    "porsiyon": 6,
    "vejetaryen": true,
+   "mutfak": "Amerikan",
    "malzemeler": [
     {
      "miktar": 1,
@@ -10481,6 +10579,7 @@
    "pisirme": 40,
    "porsiyon": 8,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 2,
@@ -10587,6 +10686,7 @@
    "pisirme": 0,
    "porsiyon": 6,
    "vejetaryen": true,
+   "mutfak": "Türk",
    "malzemeler": [
     {
      "miktar": 1,
