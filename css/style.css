@@ -1549,6 +1549,12 @@ a.rozet:focus-visible {
   display: none;
 }
 
+/* Menü yüklenirken altındaki bölümler ilk ekranda görünüp sonra aşağı kaymasın (CLS) */
+.menu-izgara:empty,
+.menu-izgara > .durum-satiri {
+  min-height: 70vh;
+}
+
 .menu-izgara {
   display: grid;
   grid-template-columns: 1fr;
@@ -1937,6 +1943,12 @@ a.rozet:focus-visible {
   color: var(--renk-ana-koyu);
 }
 
+/* Sözlük yüklenene kadar yer ayrılır; altındaki paneller ilk ekranda görünüp sonra kaymaz (CLS) */
+.sozluk-listesi:empty,
+.sozluk-listesi > .durum {
+  min-height: 50vh;
+}
+
 .sozluk-listesi {
   display: grid;
   gap: 0.75rem;
@@ -2176,6 +2188,11 @@ input[type="range"] {
   text-align: center;
   color: var(--renk-metin-soluk);
   grid-column: 1 / -1;
+}
+
+/* Sonuç sayısını yazan satır boşken de bir satır yer kaplar; metin gelince liste aşağı kaymaz */
+.sonuc-satiri {
+  min-height: 1.6em;
 }
 
 /* Liste içindeki durum kutusu: satır bütün sütunlara yayılır */
