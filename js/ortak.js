@@ -137,7 +137,7 @@ function ogeOlustur(etiket, ozellikler = {}, ...cocuklar) {
 }
 
 /** "Türk mutfağı", "İtalyan mutfağı" gibi okunur mutfak adı */
-function mutfakAdi(tarif) {
+function tarifMutfakAdi(tarif) {
   return `${tarif.mutfak || 'Türk'} mutfağı`;
 }
 

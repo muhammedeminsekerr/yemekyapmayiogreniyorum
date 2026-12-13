@@ -72,7 +72,7 @@ function tarifiCiz(tumTarifler) {
   // Mutfak rozeti, aynı mutfaktaki diğer tarifleri listeleyen sayfaya bağlanır
   const mutfakRozeti = document.getElementById('tarif-mutfak');
   const turkMutfagi = (tarif.mutfak || 'Türk') === 'Türk';
-  mutfakRozeti.textContent = turkMutfagi ? mutfakAdi(tarif) : `🌍 ${mutfakAdi(tarif)}`;
+  mutfakRozeti.textContent = turkMutfagi ? tarifMutfakAdi(tarif) : `🌍 ${tarifMutfakAdi(tarif)}`;
   mutfakRozeti.href = `tarifler.html?mutfak=${turkMutfagi ? 'turk' : 'dunya'}`;
   document.getElementById('tarif-vejetaryen').classList.toggle('gizli', !tarif.vejetaryen);
   document.getElementById('tarif-adi').textContent = tarif.ad;
