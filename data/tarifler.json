@@ -8428,6 +8428,582 @@
    }
   },
   {
+   "id": "kiymali-patates-yemegi",
+   "ad": "Kıymalı Patates Yemeği",
+   "kategori": "Ana Yemek",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 30,
+   "porsiyon": 4,
+   "vejetaryen": false,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "orta boy patates"
+    },
+    {
+     "miktar": 200,
+     "birim": "gram",
+     "ad": "kıyma"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "sivri biber"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "biber salçası"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Patatesleri soyup 2 cm'lik küpler halinde doğra ve kararmasınlar diye suda beklet. Soğanı ve biberleri küçük doğra.",
+     "sure": 0
+    },
+    {
+     "metin": "Tencerede yağı ısıt; kıymayı ekle ve önce suyunu salıp sonra çekene kadar 5 dakika kavur.",
+     "sure": 5
+    },
+    {
+     "metin": "Soğan ve biberleri ekleyip 3 dakika, ardından salçaları ekleyip 1 dakika kavur.",
+     "sure": 4
+    },
+    {
+     "metin": "Süzülmüş patatesleri, sıcak suyu ve baharatları ekle; su patateslerin üstünü az geçmeli.",
+     "sure": 0
+    },
+    {
+     "metin": "Kaynayınca kapağı kapat ve kısık ateşte patatesler çatalla kolayca ezilene kadar 20-25 dakika pişir.",
+     "sure": 25
+    }
+   ],
+   "ipuclari": [
+    "Kıymasız yaparsan etsiz patates yemeği olur; bu durumda salçayı biraz artır."
+   ],
+   "hatalar": [
+    "Patatesleri karıştırırken ezmek. Pişerken tencereyi sallamak yeterli; kaşıkla karıştırırsan dağılırlar."
+   ],
+   "ozet": "Ucuz, doyurucu ve tek tencerede; pilav ve yoğurtla hafta içinin kurtarıcısı.",
+   "ogren": "Kıymayı suyunu çekene kadar kavurup sulu sebze yemeği pişirme.",
+   "ana": [
+    "patates",
+    "kıyma",
+    "soğan",
+    "biber",
+    "salça"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Kesme tahtası"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/kiymali-patates-yemegi.svg",
+    "buyuk": "img/tarifler/kiymali-patates-yemegi.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "kiymali-kabak-yemegi",
+   "ad": "Kıymalı Kabak Yemeği",
+   "kategori": "Ana Yemek",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 25,
+   "porsiyon": 4,
+   "vejetaryen": false,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "kabak"
+    },
+    {
+     "miktar": 150,
+     "birim": "gram",
+     "ad": "kıyma"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "domates"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "pirinç"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    },
+    {
+     "miktar": 3,
+     "birim": "dal",
+     "ad": "dereotu"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Kabakları alacalı soy, boylamasına dörde bölüp 1 cm kalınlığında dilimle. Soğanı küçük doğra, domatesleri rendele.",
+     "sure": 0
+    },
+    {
+     "metin": "Tencerede yağı ısıt; kıymayı suyunu çekene kadar 5 dakika kavur.",
+     "sure": 5
+    },
+    {
+     "metin": "Soğanı ekleyip 3 dakika, salçayı ekleyip 1 dakika kavur.",
+     "sure": 4
+    },
+    {
+     "metin": "Rendelenmiş domatesi, kabakları, yıkanmış pirinci ve baharatları ekle; sıcak suyu dök.",
+     "sure": 0
+    },
+    {
+     "metin": "Kapağı kapat ve kısık ateşte kabaklar yumuşayana kadar 20 dakika pişir.",
+     "sure": 20
+    },
+    {
+     "metin": "Kıyılmış dereotunu ekle; yanında yoğurtla servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Kabak çok su saldığı için az suyla başla; gerekirse sonradan ekle."
+   ],
+   "hatalar": [
+    "Kabakları çok ince doğramak. Pişince lapa olur ve şeklini kaybeder."
+   ],
+   "ozet": "Yaz kabaklarıyla, az kıyma ve domatesle; hafif ve sulu bir ev yemeği.",
+   "ogren": "Su salan sebzeyi az suyla, kendi suyunda pişirme.",
+   "ana": [
+    "kabak",
+    "kıyma",
+    "soğan",
+    "domates",
+    "pirinç"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Kesme tahtası"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/kiymali-kabak-yemegi.svg",
+    "buyuk": "img/tarifler/kiymali-kabak-yemegi.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "zeytinyagli-pirasa",
+   "ad": "Zeytinyağlı Pırasa",
+   "kategori": "Ana Yemek",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 35,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "pırasa (yaklaşık 750 g)"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "havuç"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "pirinç"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "şeker"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad": "limon (suyu)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Pırasaların koyu yeşil yapraklarını ve köklerini kes. Boylamasına ikiye ayırıp katlarının arasındaki toprağı akan suyun altında iyice yıka.",
+     "sure": 0
+    },
+    {
+     "metin": "Pırasaları 2 cm'lik parçalar halinde doğra; havuçları halka, soğanı yarım ay doğra.",
+     "sure": 0
+    },
+    {
+     "metin": "Geniş tencerede zeytinyağını ısıt ve soğanı 4 dakika kavur.",
+     "sure": 4
+    },
+    {
+     "metin": "Havuçları ekleyip 3 dakika çevir, ardından pırasaları ekleyip karıştır.",
+     "sure": 3
+    },
+    {
+     "metin": "Yıkanmış pirinci, tuzu, şekeri ve sıcak suyu ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Kapağı kapat ve kısık ateşte pırasalar yumuşayıp pirinç pişene kadar 25-30 dakika pişir.",
+     "sure": 30
+    },
+    {
+     "metin": "Limon suyunu ekle ve tencerede soğumaya bırak; ılık ya da soğuk servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Zeytinyağlılar tencerede soğurken lezzetlenir; bir gün bekleyince daha da güzel olur."
+   ],
+   "hatalar": [
+    "Pırasaları iyi yıkamamak. Katların arasında kalan toprak yemeği kumlu yapar."
+   ],
+   "ozet": "Havuçlu, pirinçli ve limonlu; soğuk servis edilen klasik bir zeytinyağlı.",
+   "ogren": "Zeytinyağlı pişirme: sebzeyi az suyla, kısık ateşte ve kendi suyunda yumuşatma.",
+   "ana": [
+    "pırasa",
+    "havuç",
+    "pirinç",
+    "soğan",
+    "zeytinyağı",
+    "limon"
+   ],
+   "ekipman": [
+    "Geniş tencere",
+    "Kesme tahtası"
+   ],
+   "gorselNotu": "Fotoğraf, pırasalı pirinç fırınına aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/zeytinyagli-pirasa-k.webp",
+    "buyuk": "img/tarifler/zeytinyagli-pirasa-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Presh me Oriz Leek and Rice Bake"
+   }
+  },
+  {
+   "id": "yesil-mercimek-yemegi",
+   "ad": "Yeşil Mercimek Yemeği",
+   "kategori": "Ana Yemek",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 40,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "yeşil mercimek"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "pilavlık bulgur"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "biber salçası"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 4,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "kimyon"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Mercimeği yıka, kaynar suda 15 dakika haşla ve süz. Bu ön haşlama yemeğin köpürmesini ve gaz yapmasını azaltır.",
+     "sure": 15
+    },
+    {
+     "metin": "Tencerede yağı ısıt; doğranmış soğanı 3 dakika kavur, sarımsağı ekleyip 1 dakika çevir.",
+     "sure": 4
+    },
+    {
+     "metin": "Salçaları ekleyip 1 dakika kavur.",
+     "sure": 1
+    },
+    {
+     "metin": "Haşlanmış mercimeği, yıkanmış bulguru, sıcak suyu ve baharatları ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Kaynayınca kısık ateşte mercimekler yumuşayıp bulgur pişene kadar 25 dakika pişir.",
+     "sure": 25
+    }
+   ],
+   "ipuclari": [
+    "Yanında turşu ve soğan salatası çok yakışır."
+   ],
+   "hatalar": [
+    "Mercimeği soğuk suyla pişirmeye başlamak. Daha geç yumuşar ve kabukları ayrılır."
+   ],
+   "ozet": "Bulgurlu, salçalı ve doyurucu; ıslatma gerektirmeyen en kolay bakliyat yemeği.",
+   "ogren": "Bakliyatı ıslatmadan, kaynar suyla tane tane pişirme.",
+   "ana": [
+    "yeşil mercimek",
+    "bulgur",
+    "soğan",
+    "salça"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Süzgeç"
+   ],
+   "gorselNotu": "Fotoğraf, yeşil mercimek yemeğine benzeyen sarımsaklı Fransız mercimeğine aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/yesil-mercimek-yemegi-k.webp",
+    "buyuk": "img/tarifler/yesil-mercimek-yemegi-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "French Lentils With Garlic and Thyme"
+   }
+  },
+  {
+   "id": "nohut-yemegi",
+   "ad": "Etsiz Nohut Yemeği",
+   "kategori": "Ana Yemek",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 25,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad": "haşlanmış nohut"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "sivri biber"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "biber salçası"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Konserve nohut kullanıyorsan süzgeçte yıka. Kuru nohut kullanacaksan bir gece önceden ıslatıp yumuşayana kadar haşla.",
+     "sure": 0
+    },
+    {
+     "metin": "Tencerede yağı ısıt; doğranmış soğan ve biberleri 4 dakika kavur.",
+     "sure": 4
+    },
+    {
+     "metin": "Salçaları ekleyip 1 dakika kavur.",
+     "sure": 1
+    },
+    {
+     "metin": "Nohutları, sıcak suyu ve baharatları ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Kaynayınca kısık ateşte suyu biraz azalıp koyulaşana kadar 20 dakika pişir.",
+     "sure": 20
+    }
+   ],
+   "ipuclari": [
+    "Nohutların birkaç tanesini kaşıkla ezersen suyu daha kıvamlı olur."
+   ],
+   "hatalar": [
+    "Kuru nohudu ıslatmadan pişirmeye çalışmak. Saatlerce pişse de sert kalır."
+   ],
+   "ozet": "Haşlanmış nohut, soğan ve salçayla; pilavın yanına en klasik ikili.",
+   "ogren": "Haşlanmış bakliyatla hızlı sulu yemek yapma.",
+   "ana": [
+    "nohut",
+    "soğan",
+    "biber",
+    "salça"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Süzgeç"
+   ],
+   "gorselNotu": "Fotoğraf, nohutlu ve sebzeli Tunus usulü leblebi çorbasına aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/nohut-yemegi-k.webp",
+    "buyuk": "img/tarifler/nohut-yemegi-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Leblebi Soup"
+   }
+  },
+  {
    "id": "firinda-peynirli-biber",
    "ad": "Fırında Peynirli Biber",
    "kategori": "Salata & Meze",
