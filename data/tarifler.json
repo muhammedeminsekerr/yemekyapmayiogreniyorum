@@ -4926,6 +4926,431 @@
    }
   },
   {
+   "id": "arpa-sehriye-pilavi",
+   "ad": "Arpa Şehriye Pilavı",
+   "kategori": "Pilav & Makarna",
+   "zorluk": 1,
+   "hazirlik": 5,
+   "pisirme": 20,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad": "arpa şehriye"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 2.5,
+     "birim": "su bardağı",
+     "ad": "sıcak su veya tavuk suyu"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Tencerede tereyağı ve yağı erit; ince doğranmış soğanı 3 dakika kavur.",
+     "sure": 3
+    },
+    {
+     "metin": "Arpa şehriyeyi ekle ve açık kahverengi olana kadar sürekli karıştırarak 3-4 dakika kavur.",
+     "sure": 4
+    },
+    {
+     "metin": "Salçayı ekleyip 1 dakika çevir.",
+     "sure": 1
+    },
+    {
+     "metin": "Sıcak suyu, tuzu ve karabiberi ekle, bir kez karıştır. Kaynayınca altını en kısık ateşe al ve kapağı kapat.",
+     "sure": 0
+    },
+    {
+     "metin": "Şehriye suyunu çekene kadar 10-12 dakika pişir.",
+     "sure": 12
+    },
+    {
+     "metin": "Kapağın altına kâğıt havlu koyup 10 dakika demlendir; kaşıkla kabartarak servis et.",
+     "sure": 10
+    }
+   ],
+   "ipuclari": [
+    "Salçasız, sadece tereyağıyla yaparsan beyaz arpa şehriye pilavı olur."
+   ],
+   "hatalar": [
+    "Pişerken sık sık karıştırmak. Şehriye nişasta salar ve pilav yapışır."
+   ],
+   "ozet": "Pirinç yerine arpa şehriyeyle, domatesli ve tereyağlı; tavuğun ve köftenin yanına çabucak hazır.",
+   "ogren": "Arpa şehriyeyi kavurup pilav gibi suyunu çektirerek pişirme.",
+   "ana": [
+    "arpa şehriye",
+    "tereyağı",
+    "salça",
+    "soğan"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Kâğıt havlu"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/arpa-sehriye-pilavi.svg",
+    "buyuk": "img/tarifler/arpa-sehriye-pilavi.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "ic-pilav",
+   "ad": "İç Pilav",
+   "kategori": "Pilav & Makarna",
+   "zorluk": 2,
+   "hazirlik": 25,
+   "pisirme": 25,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "baldo pirinç"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "çam fıstığı"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "kuş üzümü"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "tarçın"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "yenibahar"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "şeker"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad": "sıcak su veya tavuk suyu"
+    },
+    {
+     "miktar": 4,
+     "birim": "dal",
+     "ad": "dereotu"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Pirinci ılık tuzlu suda 20 dakika beklet, sonra su berraklaşana kadar yıka ve süz. Kuş üzümlerini de ayrı bir kapta ılık suda beklet.",
+     "sure": 20
+    },
+    {
+     "metin": "Tencerede tereyağını erit ve çam fıstıklarını açık kahverengi olana kadar 2-3 dakika kavur.",
+     "sure": 3
+    },
+    {
+     "metin": "Çok ince doğranmış soğanı ekleyip pembeleşene kadar 4 dakika kavur.",
+     "sure": 4
+    },
+    {
+     "metin": "Pirinci ekle ve taneler şeffaflaşana kadar 3 dakika kavur.",
+     "sure": 3
+    },
+    {
+     "metin": "Süzülmüş kuş üzümünü, baharatları, şekeri, tuzu ve sıcak suyu ekle; bir kez karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Kaynayınca en kısık ateşe al, kapağı kapat ve su çekilene kadar 15 dakika pişir.",
+     "sure": 15
+    },
+    {
+     "metin": "Kapağın altına kâğıt havlu koyup 10 dakika demlendir; kıyılmış dereotunu ekleyip kaşıkla kabart.",
+     "sure": 10
+    }
+   ],
+   "ipuclari": [
+    "Geleneksel iç pilava minik doğranmış tavuk ciğeri de eklenir; ciğeri soğandan sonra 2 dakika kavurman yeterli."
+   ],
+   "hatalar": [
+    "Çam fıstığını yüksek ateşte kavurmak. Çok çabuk yanar; kısık ateşte ve gözünü ayırmadan kavur."
+   ],
+   "ozet": "Çam fıstığı, kuş üzümü, tarçın ve yenibaharla; bayram sofralarının ve dolmaların meşhur pilavı.",
+   "ogren": "Pirinci kuruyemiş ve baharatlarla kavurup aromalı pilav yapma.",
+   "ana": [
+    "pirinç",
+    "çam fıstığı",
+    "kuş üzümü",
+    "soğan",
+    "tereyağı"
+   ],
+   "ekipman": [
+    "Kalın tabanlı tencere",
+    "Süzgeç",
+    "Kâğıt havlu"
+   ],
+   "gorselNotu": "Fotoğraf, iç pilava benzeyen çam fıstıklı Suriye usulü etli pilava aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/ic-pilav-k.webp",
+    "buyuk": "img/tarifler/ic-pilav-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Syrian Rice with Meat"
+   }
+  },
+  {
+   "id": "cevizli-eriste",
+   "ad": "Tereyağlı Cevizli Erişte",
+   "kategori": "Pilav & Makarna",
+   "zorluk": 1,
+   "hazirlik": 5,
+   "pisirme": 15,
+   "porsiyon": 3,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 250,
+     "birim": "gram",
+     "ad": "erişte"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "ceviz içi"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "ufalanmış beyaz peynir veya lor"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz (haşlama suyu için)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Erişteyi bol tuzlu kaynar suda paketteki süreye göre, yaklaşık 8-10 dakika haşla ve süz.",
+     "sure": 10
+    },
+    {
+     "metin": "Bu sırada tavada tereyağını erit; iri kırılmış cevizleri kokusu çıkana kadar 2 dakika kavur.",
+     "sure": 2
+    },
+    {
+     "metin": "Süzülen erişteyi tavaya ekle ve tereyağına bulanana kadar 2 dakika karıştır.",
+     "sure": 2
+    },
+    {
+     "metin": "Tabağa al; üzerine ufalanmış peynir ve pul biber serperek sıcak servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Hazır erişte yerine köy eriştesi kullanırsan haşlama süresi uzayabilir; tadarak kontrol et."
+   ],
+   "hatalar": [
+    "Erişteyi haşladıktan sonra soğuk sudan geçirmek. Tereyağı tutunmaz ve yemek soğur."
+   ],
+   "ozet": "Ev eriştesi, tereyağı ve kavrulmuş cevizle; üzerine peynir serpilen sade ve doyurucu bir Anadolu yemeği.",
+   "ogren": "Erişteyi haşlayıp tereyağında cevizle harmanlama.",
+   "ana": [
+    "erişte",
+    "tereyağı",
+    "ceviz",
+    "peynir"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Kevgir",
+    "Tava"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/cevizli-eriste.svg",
+    "buyuk": "img/tarifler/cevizli-eriste.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "kuskus-pilavi",
+   "ad": "Kuskus Pilavı",
+   "kategori": "Pilav & Makarna",
+   "zorluk": 1,
+   "hazirlik": 5,
+   "pisirme": 20,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad": "iri kuskus"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "biber salçası"
+    },
+    {
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad": "sıcak su veya tavuk suyu"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "kuru nane"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Tencerede tereyağı ve yağı erit; ince doğranmış soğanı 3 dakika kavur.",
+     "sure": 3
+    },
+    {
+     "metin": "Kuskusu ekle ve hafif renk alana kadar sürekli karıştırarak 3-4 dakika kavur.",
+     "sure": 4
+    },
+    {
+     "metin": "Salçayı ekleyip 1 dakika çevir.",
+     "sure": 1
+    },
+    {
+     "metin": "Sıcak suyu ve tuzu ekle, bir kez karıştır. Kaynayınca en kısık ateşe al ve kapağı kapat.",
+     "sure": 0
+    },
+    {
+     "metin": "Kuskus suyunu çekene kadar 12 dakika pişir.",
+     "sure": 12
+    },
+    {
+     "metin": "Naneyi serp, kapağın altına kâğıt havlu koyup 10 dakika demlendir ve kabartarak servis et.",
+     "sure": 10
+    }
+   ],
+   "ipuclari": [
+    "Türk kuskusu (iri, makarna gibi) ile Fas kuskusu (ince, irmik gibi) farklıdır; bu tarif iri kuskus içindir."
+   ],
+   "hatalar": [
+    "Kuskusa az su koymak. Taneler sert kalır; 1 ölçü kuskusa 2 ölçü su gerekir."
+   ],
+   "ozet": "Türk usulü iri kuskusla, salçalı ve tereyağlı; pirinç pilavına kolay bir alternatif.",
+   "ogren": "Makarna gibi kuskusu kavurup suyunu çektirerek pilav yapma.",
+   "ana": [
+    "kuskus",
+    "tereyağı",
+    "salça",
+    "soğan"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Kâğıt havlu"
+   ],
+   "gorselNotu": "Fotoğraf, iri kuskusla yapılmış tavuklu Fas usulü kuskusa aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/kuskus-pilavi-k.webp",
+    "buyuk": "img/tarifler/kuskus-pilavi-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Chicken Couscous"
+   }
+  },
+  {
    "id": "ev-koftesi",
    "ad": "Tavada Ev Köftesi",
    "kategori": "Ana Yemek",
