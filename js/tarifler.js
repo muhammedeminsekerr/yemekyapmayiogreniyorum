@@ -1,5 +1,5 @@
 /* =========================================================
-   tarifler.js – Tarif listesi: arama, kategori/zorluk/süre
+   tarifler.js – Tarif listesi: arama, mutfak/kategori/zorluk/süre
    filtreleri, sıralama ve "Elimde ne var?" malzeme eşleştirme
    ========================================================= */
 'use strict';
@@ -10,6 +10,7 @@ const ILK_GOSTERILEN_MALZEME = 20; // "Elimde ne var?" panelinde ilk açılışt
 // Filtrelerin anlık durumu tek bir nesnede tutulur
 const filtre = {
   arama: '',
+  mutfak: 'hepsi',      // 'hepsi' | 'turk' | 'dunya'
   kategori: 'Tümü',
   zorluk: 'hepsi',
   maxSure: SURE_SINIRI_YOK,
@@ -33,6 +34,7 @@ async function tarifleriBaslat() {
     const veri = await tarifleriGetir();
     tumTarifler = veri.tarifler;
     adrestenFiltreOku();
+    mutfakCipleriniGuncelle();
     kategoriCipleriniCiz(veri.kategoriler);
     malzemeCipleriniCiz();
     formuFiltreyeGoreDoldur();
@@ -52,6 +54,7 @@ function adrestenFiltreOku() {
   const parametreler = new URLSearchParams(location.search);
   if (parametreler.has('q')) filtre.arama = parametreler.get('q').slice(0, 50);
   if (parametreler.has('kategori')) filtre.kategori = parametreler.get('kategori');
+  if (['turk', 'dunya'].includes(parametreler.get('mutfak'))) filtre.mutfak = parametreler.get('mutfak');
   if (['1', '2'].includes(parametreler.get('zorluk'))) filtre.zorluk = parametreler.get('zorluk');
   if (parametreler.get('favori') === '1') filtre.favori = true;
 }
@@ -60,11 +63,26 @@ function adrestenFiltreOku() {
 function adresiGuncelle() {
   const parametreler = new URLSearchParams();
   if (filtre.arama) parametreler.set('q', filtre.arama);
+  if (filtre.mutfak !== 'hepsi') parametreler.set('mutfak', filtre.mutfak);
   if (filtre.kategori !== 'Tümü') parametreler.set('kategori', filtre.kategori);
   if (filtre.zorluk !== 'hepsi') parametreler.set('zorluk', filtre.zorluk);
   if (filtre.favori) parametreler.set('favori', '1');
   const sorgu = parametreler.toString();
   history.replaceState(null, '', sorgu ? `?${sorgu}` : location.pathname);
+}
+
+const turkMu = (tarif) => tarif.mutfak === 'Türk';
+
+/** Mutfak düğmelerine tarif sayılarını yazar ve seçili olanı işaretler */
+function mutfakCipleriniGuncelle() {
+  const turkSayisi = tumTarifler.filter(turkMu).length;
+  const sayilar = { hepsi: tumTarifler.length, turk: turkSayisi, dunya: tumTarifler.length - turkSayisi };
+  const adlar = { hepsi: 'Hepsi', turk: 'Türk mutfağı', dunya: 'Dünya mutfağı' };
+  document.querySelectorAll('#mutfak-cipleri [data-mutfak]').forEach((cip) => {
+    const anahtar = cip.dataset.mutfak;
+    cip.textContent = `${adlar[anahtar]} (${sayilar[anahtar]})`;
+    cip.setAttribute('aria-pressed', String(anahtar === filtre.mutfak));
+  });
 }
 
 function kategoriCipleriniCiz(kategoriler) {
@@ -184,7 +202,15 @@ function olaylariBagla() {
     listeyiGuncelle();
   });
 
-  // 4) click: kategori ve malzeme çipleri (olay delegasyonu)
+  // 4) click: mutfak, kategori ve malzeme çipleri (olay delegasyonu)
+  document.getElementById('mutfak-cipleri').addEventListener('click', (olay) => {
+    const cip = olay.target.closest('[data-mutfak]');
+    if (!cip) return;
+    filtre.mutfak = cip.dataset.mutfak;
+    mutfakCipleriniGuncelle();
+    listeyiGuncelle();
+  });
+
   document.getElementById('kategori-cipleri').addEventListener('click', (olay) => {
     const cip = olay.target.closest('[data-kategori]');
     if (!cip) return;
@@ -234,11 +260,12 @@ function olaylariBagla() {
 
 function filtreleriSifirla() {
   Object.assign(filtre, {
-    arama: '', kategori: 'Tümü', zorluk: 'hepsi', maxSure: SURE_SINIRI_YOK,
+    arama: '', mutfak: 'hepsi', kategori: 'Tümü', zorluk: 'hepsi', maxSure: SURE_SINIRI_YOK,
     favori: false, vejetaryen: false, denenmemis: false
   });
   filtre.elimdekiler.clear();
   formuFiltreyeGoreDoldur();
+  mutfakCipleriniGuncelle();
   document.querySelectorAll('#kategori-cipleri .cip').forEach((c) => {
     c.setAttribute('aria-pressed', String(c.dataset.kategori === 'Tümü'));
   });
@@ -249,19 +276,19 @@ function filtreleriSifirla() {
 
 /**
  * Arama uygunluk puanı: aranan kelime tarifin adında geçiyorsa yüksek,
- * yalnızca ana malzemelerinde geçiyorsa orta, yalnızca kategori adında geçiyorsa düşük puan.
+ * yalnızca ana malzemelerinde geçiyorsa orta, yalnızca kategori ya da mutfak adında ("italyan") geçiyorsa düşük puan.
  * Kelimelerden biri hiçbir yerde yoksa 0 döner (tarif elenir).
  */
 function aramaPuani(tarif, kelimeler) {
   const ad = ` ${aramaIcinSadelestir(tarif.ad)}`;
   const malzemeler = aramaIcinSadelestir(tarif.ana.join(' '));
-  const kategori = aramaIcinSadelestir(tarif.kategori);
+  const kategori = aramaIcinSadelestir(`${tarif.kategori} ${tarif.mutfak}`);
   let puan = 0;
   for (const kelime of kelimeler) {
     if (ad.includes(` ${kelime}`)) puan += 100;      // bir kelimenin başında: "pilav" → "Pirinç Pilavı"
     else if (ad.includes(kelime)) puan += 60;         // kelimenin içinde
     else if (malzemeler.includes(kelime)) puan += 30; // ana malzemelerde
-    else if (kategori.includes(kelime)) puan += 10;   // yalnızca kategori adında
+    else if (kategori.includes(kelime)) puan += 10;   // yalnızca kategori ya da mutfak adında
     else return 0;
   }
   return puan;
@@ -276,6 +303,8 @@ function filtreleVeSirala() {
   const puanlar = new Map();
 
   let sonuc = tumTarifler.filter((tarif) => {
+    if (filtre.mutfak === 'turk' && !turkMu(tarif)) return false;
+    if (filtre.mutfak === 'dunya' && turkMu(tarif)) return false;
     if (filtre.kategori !== 'Tümü' && tarif.kategori !== filtre.kategori) return false;
     if (filtre.zorluk !== 'hepsi' && tarif.zorluk !== Number(filtre.zorluk)) return false;
     if (filtre.maxSure < SURE_SINIRI_YOK && toplamSure(tarif) > filtre.maxSure) return false;

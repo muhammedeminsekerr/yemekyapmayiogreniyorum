@@ -493,6 +493,17 @@ ol {
 }
 
 /* "+N malzeme daha" düğmesi diğer çiplerden ayırt edilsin */
+/* Mutfak seçimi filtre panelinin üstünde, mobilde de hep görünür */
+.mutfak-secimi {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mutfak-secimi legend {
+  padding: 0;
+}
+
 .cip--daha {
   border-style: dashed;
   background: transparent;
