@@ -13594,6 +13594,549 @@
     "kaynak": "TheMealDB",
     "orijinalAd": "Brazilian chocolate truffles - brigadeiro"
    }
+  },
+  {
+   "id": "revani",
+   "ad": "Revani",
+   "kategori": "Tatlı",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 35,
+   "porsiyon": 8,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "şeker (şerbet için)"
+    },
+    {
+     "miktar": 2.5,
+     "birim": "su bardağı",
+     "ad": "su (şerbet için)"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "adet",
+     "ad": "limon (şerbet için suyu)"
+    },
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "toz şeker"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "yoğurt"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "irmik"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "un"
+    },
+    {
+     "miktar": 1,
+     "birim": "paket",
+     "ad": "kabartma tozu"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "limon (kabuğu rendesi)"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "hindistan cevizi veya toz fıstık (süs için)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Şerbet için şeker ve suyu kaynat, 10 dakika kaynadıktan sonra limon suyunu ekle ve tamamen soğumaya bırak.",
+     "sure": 10
+    },
+    {
+     "metin": "Fırını 180 °C'ye ısıt ve kabı yağla.",
+     "sure": 0
+    },
+    {
+     "metin": "Yumurta ve şekeri köpük köpük olana kadar 3-4 dakika çırp; yoğurt ve yağı ekleyip karıştır.",
+     "sure": 4
+    },
+    {
+     "metin": "İrmik, un, kabartma tozu ve limon kabuğu rendesini ekleyip spatulayla karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Hamuru kaba dökerek üzeri kızarana ve kürdan temiz çıkana kadar 30 dakika pişir.",
+     "sure": 30
+    },
+    {
+     "metin": "Fırından çıkar çıkmaz dilimle ve soğuk şerbeti kaşık kaşık üzerine dök.",
+     "sure": 0
+    },
+    {
+     "metin": "Şerbeti çekmesi için en az 1 saat beklet; hindistan cevizi serperek servis et.",
+     "sure": 60
+    }
+   ],
+   "ipuclari": [
+    "Şerbet tamamen soğuk, revani sıcak olmalı; ikisi de sıcak olursa tatlı hamurlaşır."
+   ],
+   "hatalar": [
+    "Şerbeti bir anda dökmek. Kaşıkla, her yere eşit gelecek şekilde yavaş yavaş ver."
+   ],
+   "ozet": "İrmikli, limon kabuklu yumuşak kek; soğuk şerbetle ıslatılan şerbetli tatlıların en kolayı.",
+   "ogren": "Şerbetli tatlı kuralı: sıcak tatlıya soğuk şerbet, ya da soğuk tatlıya sıcak şerbet.",
+   "ana": [
+    "irmik",
+    "un",
+    "yumurta",
+    "şeker",
+    "yoğurt",
+    "limon"
+   ],
+   "ekipman": [
+    "Fırın kabı (yaklaşık 20x30 cm)",
+    "Mikser veya çırpma teli",
+    "Küçük tencere"
+   ],
+   "gorselNotu": "Fotoğraf, revaniye çok benzeyen Tunus usulü portakallı irmik kekine aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/revani-k.webp",
+    "buyuk": "img/tarifler/revani-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Tunisian Orange Cake"
+   }
+  },
+  {
+   "id": "islak-kek",
+   "ad": "Islak Kek",
+   "kategori": "Tatlı",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 30,
+   "porsiyon": 8,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 1.5,
+     "birim": "su bardağı",
+     "ad": "toz şeker"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "süt"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad": "kakao"
+    },
+    {
+     "miktar": 1,
+     "birim": "paket",
+     "ad": "vanilin"
+    },
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "un"
+    },
+    {
+     "miktar": 1,
+     "birim": "paket",
+     "ad": "kabartma tozu"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "hindistan cevizi (süs için)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Fırını 170 °C'ye ısıt ve kabı yağla.",
+     "sure": 0
+    },
+    {
+     "metin": "Yumurta ve şekeri 3-4 dakika çırp; süt, yağ, kakao ve vanilini ekleyip karıştır.",
+     "sure": 4
+    },
+    {
+     "metin": "Bu karışımdan 1 su bardağı ayır; ayırdığın kısım sos olacak.",
+     "sure": 0
+    },
+    {
+     "metin": "Kalan karışıma unu ve kabartma tozunu eleyerek ekle ve karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Hamuru kaba dök ve kürdan temiz çıkana kadar 30 dakika pişir.",
+     "sure": 30
+    },
+    {
+     "metin": "Kek sıcakken kürdanla her yerini del ve ayırdığın sosu üzerine dök.",
+     "sure": 0
+    },
+    {
+     "metin": "Hindistan cevizi serp ve sosu çekmesi için en az 1 saat beklet; buzdolabında daha da güzel olur.",
+     "sure": 60
+    }
+   ],
+   "ipuclari": [
+    "Sosu ayırırken iyice karıştır; kakao dibe çökmüş olabilir."
+   ],
+   "hatalar": [
+    "Sosu kek soğuduktan sonra dökmek. Soğuk kek sosu çekmez ve üstte kalır."
+   ],
+   "ozet": "Kakaolu kekin üzerine sıcak çikolata sosu dökülen, nemli ve yoğun bir kek; Türk evlerinin brownie'si.",
+   "ogren": "Kekin bir kısım sosunu ayırıp pişmiş keke yedirme.",
+   "ana": [
+    "un",
+    "kakao",
+    "yumurta",
+    "şeker",
+    "süt",
+    "kabartma tozu"
+   ],
+   "ekipman": [
+    "Kare fırın kabı",
+    "Çırpma teli",
+    "Kâse"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/islak-kek.svg",
+    "buyuk": "img/tarifler/islak-kek.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "supangle",
+   "ad": "Supangle",
+   "kategori": "Tatlı",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 15,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 4,
+     "birim": "su bardağı",
+     "ad": "süt"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "toz şeker"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "kakao"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "un"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "mısır nişastası"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "yumurta sarısı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 50,
+     "birim": "gram",
+     "ad": "bitter çikolata"
+    },
+    {
+     "miktar": 4,
+     "birim": "adet",
+     "ad": "yulaflı bisküvi"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Süt, şeker, kakao, un, nişasta ve yumurta sarısını soğukken tencerede çırparak karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Orta ateşte, durmadan çırparak koyulaşana ve göz göz kaynayana kadar 10-12 dakika pişir.",
+     "sure": 12
+    },
+    {
+     "metin": "Ocaktan al; tereyağı ve çikolatayı ekleyip eriyene kadar çırp.",
+     "sure": 1
+    },
+    {
+     "metin": "Kâselerin dibine birer bisküvi koy, tatlıyı üzerine paylaştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Oda sıcaklığına gelince buzdolabında en az 2 saat soğut; ufalanmış bisküvi ya da hindistan ceviziyle süsle.",
+     "sure": 120
+    }
+   ],
+   "ipuclari": [
+    "Üzeri kabuk bağlamasın istiyorsan sıcakken yüzeyine streç film değdir."
+   ],
+   "hatalar": [
+    "Malzemeleri sıcak süte eklemek. Un ve nişasta topaklanır; hepsini soğukken karıştır."
+   ],
+   "ozet": "Yoğun kakaolu, kaşıkta duran çikolatalı puding; üzerine bisküvi ve hindistan cevizi.",
+   "ogren": "Nişasta ve unla koyulaşan sütlü tatlıyı topaklamadan pişirme.",
+   "ana": [
+    "süt",
+    "kakao",
+    "şeker",
+    "un",
+    "nişasta",
+    "tereyağı"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Çırpma teli",
+    "Servis kâseleri"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/supangle.svg",
+    "buyuk": "img/tarifler/supangle.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "kabak-tatlisi",
+   "ad": "Kabak Tatlısı",
+   "kategori": "Tatlı",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 45,
+   "porsiyon": 6,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 1,
+     "birim": "kilogram",
+     "ad": "bal kabağı (soyulmuş)"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "toz şeker"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "ceviz içi"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "tahin (servis için)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Kabağı soyup çekirdeklerini temizle ve 2 cm kalınlığında, avuç içi büyüklüğünde dilimler kes.",
+     "sure": 0
+    },
+    {
+     "metin": "Dilimleri geniş tencereye diz, üzerine şekeri serp ve kapağı kapalı en az 2 saat ya da bir gece beklet; kabak suyunu salar.",
+     "sure": 120
+    },
+    {
+     "metin": "Tencereyi ocağa al; su eklemeden, kapak kapalı ve kısık ateşte kabaklar yumuşayıp parlak bir renk alana kadar 40-45 dakika pişir.",
+     "sure": 45
+    },
+    {
+     "metin": "Tencerede soğumaya bırak ve servis tabağına al.",
+     "sure": 0
+    },
+    {
+     "metin": "Üzerine tahin gezdir ve iri kırılmış ceviz serperek servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Kabaklar pişerken tencereyi karıştırma, sadece tutup hafifçe salla; dilimler dağılmaz."
+   ],
+   "hatalar": [
+    "Kabağa su eklemek. Kabak kendi suyunu salar; su eklersen tatlı sulanır ve şekeri tutmaz."
+   ],
+   "ozet": "Şekerle kendi suyunu salan bal kabağı, tahin ve cevizle; sonbaharın en kolay tatlısı.",
+   "ogren": "Meyve ya da sebzeyi şekerle bekletip kendi suyunda pişirme.",
+   "ana": [
+    "bal kabağı",
+    "şeker",
+    "ceviz",
+    "tahin"
+   ],
+   "ekipman": [
+    "Geniş tencere",
+    "Bıçak"
+   ],
+   "onemli": "Kabak dilimlerinin şekerle bekleyip su salması için en az 2 saat, mümkünse bir gece gerekir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/kabak-tatlisi.svg",
+    "buyuk": "img/tarifler/kabak-tatlisi.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "keskul",
+   "ad": "Keşkül",
+   "kategori": "Tatlı",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 20,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 4,
+     "birim": "su bardağı",
+     "ad": "süt"
+    },
+    {
+     "miktar": 0.75,
+     "birim": "su bardağı",
+     "ad": "toz şeker"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "toz badem"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "pirinç unu"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "mısır nişastası"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "yumurta sarısı"
+    },
+    {
+     "miktar": 1,
+     "birim": "paket",
+     "ad": "vanilin"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "hindistan cevizi (süs için)"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "toz antep fıstığı (süs için)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Süt, şeker, pirinç unu, nişasta ve yumurta sarısını soğukken tencerede çırp.",
+     "sure": 0
+    },
+    {
+     "metin": "Orta ateşte, sürekli karıştırarak kaynayıp koyulaşana kadar 12-15 dakika pişir.",
+     "sure": 15
+    },
+    {
+     "metin": "Toz bademi ekle ve 3 dakika daha karıştırarak pişir; ocaktan alıp vanilini ekle.",
+     "sure": 3
+    },
+    {
+     "metin": "Kâselere paylaştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Oda sıcaklığına gelince buzdolabında en az 2 saat soğut; hindistan cevizi ve fıstıkla süsle.",
+     "sure": 120
+    }
+   ],
+   "ipuclari": [
+    "Pirinç unu yoksa yerine 2 yemek kaşığı un kullanabilirsin."
+   ],
+   "hatalar": [
+    "Tatlıyı kaynamadan ocaktan almak. Nişasta tam pişmezse tatlı soğuyunca da cıvık kalır."
+   ],
+   "ozet": "Bademli sütle pişen, hindistan cevizi ve fıstıkla süslenen saray tatlısı.",
+   "ogren": "Toz badem ve nişastayla sütlü tatlı koyulaştırma.",
+   "ana": [
+    "süt",
+    "badem",
+    "şeker",
+    "nişasta",
+    "hindistan cevizi"
+   ],
+   "ekipman": [
+    "Tencere",
+    "Çırpma teli",
+    "Servis kâseleri"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/keskul.svg",
+    "buyuk": "img/tarifler/keskul.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
   }
  ]
 }
