@@ -345,9 +345,11 @@ function filtreleVeSirala() {
   }
 
   const siralayicilar = {
-    // Arama yapılıyorsa en uygun sonuç en üstte; değilse kolaydan zora, kısadan uzuna
+    // Arama yapılıyorsa en uygun sonuç en üstte; değilse kolaydan zora,
+    // aynı zorlukta fotoğraflı tarifler önce (kapak çizimliler sonra), sonra kısadan uzuna
     onerilen: (a, b) => (puanlar.get(b.id) || 0) - (puanlar.get(a.id) || 0) ||
-      a.zorluk - b.zorluk || toplamSure(a) - toplamSure(b),
+      a.zorluk - b.zorluk || Number(Boolean(a.gorsel.kapak)) - Number(Boolean(b.gorsel.kapak)) ||
+      toplamSure(a) - toplamSure(b),
     sure: (a, b) => toplamSure(a) - toplamSure(b),
     ad: (a, b) => a.ad.localeCompare(b.ad, 'tr'),
     zorluk: (a, b) => b.zorluk - a.zorluk || a.ad.localeCompare(b.ad, 'tr')
