@@ -909,6 +909,70 @@ a.rozet:focus-visible {
   }
 }
 
+/* Ana sayfadaki başarım rozetleri */
+.basarim-izgarasi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.basarim-karti {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 1rem 0.75rem;
+  border: 1px dashed var(--renk-cizgi);
+  border-radius: var(--yaricap);
+  background: var(--renk-zemin);
+  text-align: center;
+  color: var(--renk-metin-soluk);
+  transition: transform var(--gecis), box-shadow var(--gecis);
+}
+
+.basarim-karti__simge {
+  font-size: 2rem;
+  line-height: 1;
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.basarim-karti__aciklama {
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.basarim-karti__durum {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* Kazanılan rozet: renkli simge, düz çerçeve, hafif gölge */
+.basarim-karti--kazanildi {
+  border-style: solid;
+  border-color: var(--renk-sari);
+  background: var(--renk-yuzey);
+  color: var(--renk-metin);
+  box-shadow: var(--golge-1);
+}
+
+.basarim-karti--kazanildi .basarim-karti__simge {
+  filter: none;
+  opacity: 1;
+}
+
+.basarim-karti--kazanildi .basarim-karti__durum {
+  color: var(--renk-basari);
+}
+
+.basarim-karti--kazanildi:hover {
+  transform: translateY(-2px);
+}
+
 /* ---------- 8. Tarifler sayfası ---------- */
 .tarifler-duzeni {
   display: grid;

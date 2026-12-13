@@ -21,6 +21,7 @@ async function anaSayfayiBaslat() {
     baslangicTarifleriniCiz(veri.tarifler, baslangicKabi);
     sonBakilanlariCiz(veri.tarifler);
     ilerlemeyiGuncelle(veri.tarifler.length);
+    basarimlariCiz(veri.tarifler);
     istatistikleriYaz(veri);
     oneriyiHazirla(veri.tarifler);
     favoriDugmeleriniDinle(baslangicKabi);
@@ -79,6 +80,23 @@ function sonBakilanlariCiz(tarifler) {
   if (!bulunanlar.length) return;
   document.getElementById('son-bakilanlar').replaceChildren(...bulunanlar.map((t) => tarifKartiOlustur(t)));
   document.getElementById('son-bakilanlar-bolumu').classList.remove('gizli');
+}
+
+/** Rozetleri ilerlemeleriyle çizer; kazanılmayanlar soluk görünür */
+function basarimlariCiz(tarifler) {
+  const durumlar = basarimDurumu(tarifler);
+  const kazanilan = durumlar.filter((r) => r.kazanildi).length;
+  document.getElementById('basarim-ozet').textContent =
+    `${durumlar.length} rozetten ${kazanilan} tanesini kazandın. Tarif yaptıkça, puan verip not aldıkça yenileri açılır.`;
+  document.getElementById('basarim-listesi').replaceChildren(...durumlar.map((rozet) =>
+    ogeOlustur('li', { sinif: `basarim-karti${rozet.kazanildi ? ' basarim-karti--kazanildi' : ''}` },
+      ogeOlustur('span', { sinif: 'basarim-karti__simge', 'aria-hidden': 'true', metin: rozet.simge }),
+      ogeOlustur('strong', { metin: rozet.ad }),
+      ogeOlustur('span', { sinif: 'basarim-karti__aciklama', metin: rozet.aciklama }),
+      ogeOlustur('span', {
+        sinif: 'basarim-karti__durum',
+        metin: rozet.kazanildi ? '✓ Kazandın' : `${rozet.mevcut}/${rozet.hedef}`
+      }))));
 }
 
 function ilerlemeyiGuncelle(toplam) {

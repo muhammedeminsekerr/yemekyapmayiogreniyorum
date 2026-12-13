@@ -21,6 +21,7 @@ const DEPO = {
   SON_BAKILANLAR: 'mc-son-bakilanlar',
   NOTLAR: 'mc-notlar',
   PUANLAR: 'mc-puanlar',
+  BASARIMLAR: 'mc-basarimlar',
   MALZEME_TIKLERI: 'mc-malzeme-tikleri',
   MENU: 'mc-haftalik-menu',
   KISI_SAYISI: 'mc-kisi-sayisi',
@@ -389,6 +390,42 @@ function seviyeBilgisi(yapilanSayisi) {
     }
   }
   return { ad: simdiki.ad, sonraki };
+}
+
+/* ---------- Başarım rozetleri ---------- */
+
+// Her rozetin bir hedefi ve ilerlemeyi ölçen bir fonksiyonu var; ölçüm localStorage'daki verilerden yapılır
+const BASARIMLAR = [
+  { id: 'ilk-adim', simge: '🥄', ad: 'İlk adım', aciklama: 'İlk tarifini yap', hedef: 1, olc: (v) => v.yapilanlar.length },
+  { id: 'corbaci', simge: '🍲', ad: 'Çorbacı', aciklama: '3 çorba yap', hedef: 3, olc: (v) => v.kategoridenYapilan('Çorba') },
+  { id: 'kahvalti-sever', simge: '🍳', ad: 'Kahvaltı sever', aciklama: '3 kahvaltılık yap', hedef: 3, olc: (v) => v.kategoridenYapilan('Kahvaltı') },
+  { id: 'pilav-ustasi', simge: '🍚', ad: 'Pilav ustası', aciklama: '3 pilav ya da makarna yap', hedef: 3, olc: (v) => v.kategoridenYapilan('Pilav & Makarna') },
+  { id: 'meze-sofrasi', simge: '🥗', ad: 'Meze sofrası', aciklama: '3 salata ya da meze yap', hedef: 3, olc: (v) => v.kategoridenYapilan('Salata & Meze') },
+  { id: 'tatli-disi', simge: '🍰', ad: 'Tatlı dişi', aciklama: '3 tatlı yap', hedef: 3, olc: (v) => v.kategoridenYapilan('Tatlı') },
+  { id: 'her-telden', simge: '🧺', ad: 'Her telden', aciklama: '7 kategorinin her birinden bir tarif yap', hedef: 7, olc: (v) => new Set(v.yapilanlar.map((t) => t.kategori)).size },
+  { id: 'ev-yemekleri', simge: '🫖', ad: 'Ev yemekleri', aciklama: '10 Türk yemeği yap', hedef: 10, olc: (v) => v.yapilanlar.filter((t) => t.mutfak === 'Türk').length },
+  { id: 'dunya-turu', simge: '🌍', ad: 'Dünya turu', aciklama: 'Dünya mutfağından 5 farklı ülkenin yemeğini yap', hedef: 5, olc: (v) => new Set(v.yapilanlar.filter((t) => t.mutfak !== 'Türk').map((t) => t.mutfak)).size },
+  { id: 'elestirmen', simge: '⭐', ad: 'Eleştirmen', aciklama: '5 tarife puan ver', hedef: 5, olc: (v) => v.puanSayisi },
+  { id: 'not-defteri', simge: '📝', ad: 'Not defteri', aciklama: '3 tarife not al', hedef: 3, olc: (v) => v.notSayisi },
+  { id: 'planli-sef', simge: '📅', ad: 'Planlı şef', aciklama: 'Haftalık menüde 7 öğün planla', hedef: 7, olc: (v) => v.menudekiOgunSayisi }
+];
+
+/** Bütün rozetlerin güncel durumu: { ...rozet, mevcut, kazanildi } */
+function basarimDurumu(tarifler) {
+  const harita = new Map(tarifler.map((t) => [t.id, t]));
+  const yapilanlar = depodanOku(DEPO.YAPILANLAR, []).map((id) => harita.get(id)).filter(Boolean);
+  const veri = {
+    yapilanlar,
+    kategoridenYapilan: (kategori) => yapilanlar.filter((t) => t.kategori === kategori).length,
+    puanSayisi: Object.keys(depodanOku(DEPO.PUANLAR, {})).length,
+    notSayisi: Object.keys(depodanOku(DEPO.NOTLAR, {})).length,
+    menudekiOgunSayisi: Object.values(menuyuOku())
+      .reduce((toplam, gun) => toplam + Object.values(gun || {}).filter(Boolean).length, 0)
+  };
+  return BASARIMLAR.map((rozet) => {
+    const mevcut = Math.min(rozet.olc(veri), rozet.hedef);
+    return { ...rozet, mevcut, kazanildi: mevcut >= rozet.hedef };
+  });
 }
 
 /* ---------- Tema ve mobil menü (her sayfada) ---------- */
