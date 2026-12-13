@@ -1,7 +1,7 @@
 /* =========================================================
    menu.js – Haftalık menü planlayıcı
    7 gün × 3 öğün, açılır listeyle ya da sürükle-bırak ile seçim,
-   otomatik alışveriş listesi, kopyalama ve yazdırma
+   otomatik alışveriş listesi, kopyalama, paylaşma ve yazdırma
    ========================================================= */
 'use strict';
 
@@ -359,6 +359,19 @@ function olaylariBagla() {
     depoyaYaz(DEPO.ALISVERIS_TIKLERI, []);
     alisverisListesiniCiz();
   });
+
+  // Paylaş düğmesi yalnızca paylaşım menüsü olan cihazlarda (çoğunlukla telefonlarda) görünür
+  const paylasDugmesi = document.getElementById('listeyi-paylas');
+  if (navigator.share) {
+    paylasDugmesi.classList.remove('gizli');
+    paylasDugmesi.addEventListener('click', async () => {
+      try {
+        await navigator.share({ title: 'Alışveriş listesi', text: alisverisMetni() });
+      } catch (hata) {
+        if (hata.name !== 'AbortError') bildirimGoster('Liste paylaşılamadı; "Kopyala" düğmesini kullanabilirsin.', 'hata');
+      }
+    });
+  }
 
   document.getElementById('listeyi-kopyala').addEventListener('click', async () => {
     try {
