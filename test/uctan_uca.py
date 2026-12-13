@@ -1,0 +1,269 @@
+# Uçtan uca testler: siteyi gerçek bir tarayıcıda (Playwright + Chromium) açıp kullanıcı gibi dener.
+# Kullanım:  python -m http.server 8765 &   sonra   python test/uctan_uca.py
+# Canlı siteyi denemek için:  SITE_ADRESI=https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/ python test/uctan_uca.py
+import os
+import sys
+import asyncio
+from playwright.async_api import async_playwright
+
+T = os.environ.get('SITE_ADRESI', 'http://127.0.0.1:8765/')
+VEKIL = os.environ.get('HTTPS_PROXY')  # varsa internet erişimi bu vekil sunucu üzerinden
+sonuclar = []
+def kontrol(ad, kosul, ek=''):
+    sonuclar.append((ad, bool(kosul), ek)); print(('✓' if kosul else '✗'), ad, ek)
+
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(proxy={'server': VEKIL, 'bypass': '127.0.0.1,localhost'} if VEKIL else None)
+        ctx = await b.new_context(viewport={'width': 1366, 'height': 900})
+        hatalar = []
+        async def yeni_sayfa():
+            s = await ctx.new_page()
+            s.on('console', lambda m: hatalar.append(f'{m.type}: {m.text}') if m.type == 'error' else None)
+            s.on('pageerror', lambda e: hatalar.append(f'PAGEERROR {e}'))
+            return s
+        s = await yeni_sayfa()
+
+        # ---- Tarifler sayfası ----
+        await s.goto(T + 'tarifler.html', wait_until='networkidle')
+        n = await s.locator('#tarif-listesi .tarif-karti').count()
+        kontrol('130 kart çizildi', n == 130, str(n))
+        await s.fill('#arama', 'corba')  # Türkçe karakter olmadan
+        await s.wait_for_timeout(400)
+        n = await s.locator('#tarif-listesi .tarif-karti').count()
+        kontrol('"corba" araması çorbaları buluyor', n >= 5, f'{n} sonuç')
+        kontrol('adres çubuğu güncellendi', 'q=corba' in s.url, s.url)
+        await s.fill('#arama', '')
+        await s.click('#kategori-cipleri [data-kategori="Tatlı"]')
+        n = await s.locator('#tarif-listesi .tarif-karti').count()
+        kontrol('Tatlı kategorisi 18 tarif', n == 18, str(n))
+        await s.click('button[type=reset]')
+        await s.wait_for_timeout(100)
+        kontrol('Filtreleri temizle → 130', await s.locator('#tarif-listesi .tarif-karti').count() == 130)
+        # Mutfak filtresi: Türk 100, dünya 30, adres çubuğuna yazılır
+        await s.click('#mutfak-cipleri [data-mutfak="dunya"]')
+        n = await s.locator('#tarif-listesi .tarif-karti').count()
+        kontrol('Dünya mutfağı filtresi (30)', n == 30 and 'mutfak=dunya' in s.url, f'{n} {s.url}')
+        await s.click('#mutfak-cipleri [data-mutfak="turk"]')
+        n = await s.locator('#tarif-listesi .tarif-karti').count()
+        kontrol('Türk mutfağı filtresi (100)', n == 100, str(n))
+        await s.click('#mutfak-cipleri [data-mutfak="hepsi"]')
+        await s.click('#elimdekiler summary')
+        await s.click('#malzeme-cipleri [data-malzeme="yumurta"]')
+        await s.click('#malzeme-cipleri [data-malzeme="domates"]')
+        ilk = await s.locator('#tarif-listesi .tarif-karti h3').first.text_content()
+        es = await s.locator('.tarif-karti__eslesme').first.text_content()
+        kontrol('Elimdekiler: yumurta+domates', ilk is not None, f'ilk: {ilk} / {es}')
+        await s.click('button[type=reset]')
+        await s.fill('#arama', 'zzzzqqq')
+        await s.wait_for_timeout(400)
+        kontrol('boş sonuç durumu', await s.locator('#tarif-listesi .durum--bos').count() == 1)
+        await s.fill('#arama', '')
+        await s.wait_for_timeout(400)
+        # favori
+        await s.locator('#tarif-listesi [data-favori]').first.click()
+        await s.check('#sadece-favori')
+        kontrol('favori filtresi', await s.locator('#tarif-listesi .tarif-karti').count() == 1)
+        await s.uncheck('#sadece-favori')
+        # adresten filtre
+        await s.goto(T + 'tarifler.html?kategori=%C3%87orba', wait_until='networkidle')
+        n = await s.locator('#tarif-listesi .tarif-karti').count()
+        kontrol('adresten kategori okundu (14 çorba)', n == 14, str(n))
+
+        # ---- Tarif sayfası ----
+        await s.goto(T + 'tarif.html?id=mercimek-corbasi', wait_until='networkidle')
+        kontrol('başlık', 'Mercimek Çorbası Nasıl Yapılır?' in await s.title(), await s.title())
+        ilk_malzeme = await s.locator('#malzeme-listesi li').first.text_content()
+        await s.click('#porsiyon-artir'); await s.click('#porsiyon-artir')
+        yeni_malzeme = await s.locator('#malzeme-listesi li').first.text_content()
+        kontrol('porsiyon 4→6 ölçekleme', '1½ su bardağı' in yeni_malzeme, f'{ilk_malzeme.strip()} → {yeni_malzeme.strip()}')
+        await s.locator('#malzeme-listesi input').nth(1).check()
+        await s.reload(wait_until='networkidle')
+        kontrol('malzeme tiki kalıcı', await s.locator('#malzeme-listesi input').nth(1).is_checked())
+        # zamanlayıcı
+        await s.locator('[data-islem="baslat"]').first.click()
+        await s.wait_for_timeout(2300)
+        ekran = await s.locator('.zamanlayici__ekran').first.text_content()
+        kontrol('zamanlayıcı geri sayıyor', ekran in ('03:58', '03:57', '03:59'), ekran)
+        await s.locator('[data-islem="baslat"]').first.click()  # duraklat
+        etiket = await s.locator('[data-islem="baslat"]').first.text_content()
+        kontrol('duraklat → devam et', 'Devam' in etiket, etiket)
+        # pişirme modu
+        await s.click('#pisirme-modu-ac')
+        kontrol('pişirme modu açıldı', await s.locator('#pisirme-modu').evaluate('d => d.open'))
+        await s.keyboard.press('ArrowRight'); await s.keyboard.press('ArrowRight')
+        kontrol('ok tuşu ile ilerleme', (await s.text_content('#pm-numara')).startswith('Adım 3'), await s.text_content('#pm-numara'))
+        pm_zaman = await s.locator('#pm-zamanlayici .zamanlayici__ekran').count()
+        await s.keyboard.press('ArrowRight')
+        pm_ekran = await s.locator('#pm-zamanlayici .zamanlayici__ekran').text_content()
+        kontrol('pişirme modunda zamanlayıcı (adım 4 = 2 dk)', pm_ekran == '02:00', pm_ekran)
+        await s.keyboard.press('Escape')
+        kontrol('Esc kapatır', not await s.locator('#pisirme-modu').evaluate('d => d.open'))
+        # favori / yaptım / menüye ekle / not
+        await s.click('#favori-dugmesi')
+        kontrol('favori düğmesi', await s.get_attribute('#favori-dugmesi', 'aria-pressed') == 'true')
+        await s.click('#yapildi-dugmesi')
+        kontrol('yaptım düğmesi', await s.get_attribute('#yapildi-dugmesi', 'aria-pressed') == 'true')
+        await s.click('#menuye-ekle-ac')
+        await s.select_option('#menu-gun', 'Salı'); await s.select_option('#menu-ogun', 'Öğle')
+        await s.click('#menuye-ekle-formu button[type=submit]')
+        menu = await s.evaluate("JSON.parse(localStorage.getItem('mc-haftalik-menu'))")
+        kontrol('menüye eklendi', menu.get('Salı', {}).get('Öğle') == 'mercimek-corbasi', str(menu))
+        await s.fill('#kisisel-not', 'Tuzu az koy <b>deneme</b>')
+        await s.wait_for_timeout(900)
+        notlar = await s.evaluate("JSON.parse(localStorage.getItem('mc-notlar'))")
+        kontrol('not kaydedildi', notlar.get('mercimek-corbasi', '').startswith('Tuzu az'), str(notlar))
+        # yıldız puanı ve paylaş düğmesi
+        await s.click('label[for="puan-4"]')
+        puanlar = await s.evaluate("JSON.parse(localStorage.getItem('mc-puanlar'))")
+        kontrol('yıldız puanı kaydedildi', puanlar.get('mercimek-corbasi') == 4 and await s.locator('#yildizlar label.dolu').count() == 4, str(puanlar))
+        kontrol('paylaş düğmesi var', await s.locator('#paylas-dugmesi').is_visible())
+        # olmayan tarif
+        await s.goto(T + 'tarif.html?id=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E', wait_until='networkidle')
+        metin = await s.text_content('#tarif-durum')
+        kontrol('olmayan tarif güvenli hata', '<img' in metin and await s.locator('#tarif-durum img').count() == 0, metin.strip()[:80])
+
+        # ---- Ana sayfa ----
+        await s.goto(T + 'index.html', wait_until='networkidle')
+        kontrol('ilerleme 1/130', '1/130' in await s.text_content('#seviye-adi'), await s.text_content('#seviye-adi'))
+        kontrol('son bakılanlar görünür', not await s.locator('#son-bakilanlar-bolumu').evaluate("e => e.classList.contains('gizli')"))
+        rozetler = await s.locator('#basarim-listesi .basarim-karti').count()
+        kazanilan = await s.locator('#basarim-listesi .basarim-karti--kazanildi').count()
+        kontrol('12 rozet, "İlk adım" kazanıldı', rozetler == 12 and kazanilan >= 1, f'{kazanilan}/{rozetler}')
+        kontrol('başlangıç 8 tarif', await s.locator('#baslangic-tarifleri .tarif-karti').count() == 8)
+        await s.click('#oneri-dugmesi')
+        kontrol('öneri kartı', await s.locator('.oneri-karti h3').count() == 1, await s.locator('.oneri-karti h3').text_content())
+        # tema
+        await s.click('.tema-dugme')
+        kontrol('karanlık tema sınıfı', await s.evaluate("document.documentElement.classList.contains('koyu')"))
+        await s.reload(wait_until='networkidle')
+        kontrol('tema kalıcı', await s.evaluate("document.documentElement.classList.contains('koyu')"))
+        await s.click('.tema-dugme')
+
+        # ---- Menü ----
+        await s.goto(T + 'menu.html', wait_until='networkidle')
+        kontrol('menü: Salı öğle seçili', await s.input_value('#secim-1-1') == 'mercimek-corbasi')
+        await s.click('#rastgele-doldur')
+        kontrol('21 öğün doldu', await s.text_content('#ozet-ogun') == '21')
+        n1 = await s.locator('#alisveris-listesi li').count()
+        satir = await s.locator('#alisveris-listesi li').first.text_content()
+        await s.fill('#kisi-sayisi', '4')
+        satir4 = await s.locator('#alisveris-listesi li').first.text_content()
+        kontrol('alışveriş listesi + kişi ölçekleme', n1 > 10 and satir != satir4, f'{n1} kalem | {satir.strip()[:50]} → {satir4.strip()[:50]}')
+        # sürükle-bırak
+        await s.click('#menuyu-temizle'); await s.click('#menuyu-temizle')
+        kontrol('menü temizlendi', await s.text_content('#ozet-ogun') == '0')
+        await s.drag_and_drop('#surukle-listesi [data-id="menemen"]', '.ogun[data-gun="Pazartesi"][data-ogun="Kahvaltı"]')
+        kontrol('sürükle-bırak', await s.input_value('#secim-0-0') == 'menemen')
+
+        # ---- Rehber ----
+        await s.goto(T + 'rehber.html', wait_until='networkidle')
+        kontrol('çevirici', '110 gram' in await s.text_content('#cevir-sonuc'), await s.text_content('#cevir-sonuc'))
+        await s.fill('#sozluk-ara', 'demle')
+        await s.wait_for_timeout(350)
+        kontrol('sözlük arama', await s.locator('.sozluk-ogesi').count() >= 1, await s.text_content('#sozluk-sayisi'))
+
+        # ---- İletişim ----
+        await s.goto(T + 'iletisim.html', wait_until='networkidle')
+        await s.click('#iletisim-formu button[type=submit]')
+        kontrol('boş gönderimde 5 hata', await s.locator('.form-alan.gecersiz').count() == 5, str(await s.locator('.form-alan.gecersiz').count()))
+        kontrol('odak ilk hatalı alanda', await s.evaluate('document.activeElement.id') == 'adSoyad')
+        await s.fill('#adSoyad', 'Ayşe Yılmaz')
+        await s.fill('#eposta', 'ayse@')
+        await s.locator('#eposta').blur()
+        kontrol('e-posta hata mesajı alan yanında', 'Geçerli' in await s.text_content('#eposta-hata'))
+        await s.fill('#eposta', 'ayse@ornek.com')
+        await s.select_option('#konu', 'Tarif önerisi')
+        await s.click('#iletisim-formu button[type=submit]')
+        kontrol('tarif önerisinde tarif adı zorunlu', 'tarifin adını' in await s.text_content('#tarifAdi-hata'))
+        await s.fill('#tarifAdi', '<img src=x onerror=alert(1)>')
+        await s.fill('#mesaj', 'Fırında karnabahar tarifi eklenirse çok sevinirim, teşekkürler.')
+        await s.wait_for_timeout(500)
+        taslak = await s.evaluate("localStorage.getItem('mc-iletisim-taslagi')")
+        kontrol('taslak kaydedildi', taslak and 'Ayşe' in taslak)
+        await s.reload(wait_until='networkidle')
+        kontrol('taslak geri yüklendi', await s.input_value('#adSoyad') == 'Ayşe Yılmaz')
+        await s.check('#onay')
+        await s.click('#iletisim-formu button[type=submit]')
+        await s.wait_for_timeout(200)
+        kontrol('başarı mesajı', 'Teşekkürler, Ayşe Yılmaz' in await s.text_content('#basari-alani'))
+        kontrol('kullanıcı girdisi düz metin (img yok)', await s.locator('#gonderilenler img').count() == 0 and '<img' in await s.text_content('#gonderilenler'))
+        kontrol('form sıfırlandı + taslak silindi', await s.input_value('#adSoyad') == '' and await s.evaluate("localStorage.getItem('mc-iletisim-taslagi')") is None)
+
+        # ---- Keşfet (API) ----
+        await s.goto(T + 'kesfet.html', wait_until='networkidle')
+        kontrol('API ilk liste', await s.locator('#api-sonuclar .api-karti').count() > 10, await s.text_content('#api-durum-metni'))
+        kontrol('kategori seçenekleri', await s.locator('#api-kategori option').count() > 5)
+        await s.fill('#api-arama', 'soup'); await s.press('#api-arama', 'Enter')
+        await s.wait_for_timeout(2500)
+        kontrol('soup araması', await s.locator('#api-sonuclar .api-karti').count() > 0, await s.text_content('#api-durum-metni'))
+        await s.locator('#api-sonuclar .api-karti').first.click()
+        await s.wait_for_timeout(2500)
+        kontrol('detay penceresi', await s.locator('#api-detay-icerik li').count() > 2, await s.text_content('#api-detay-baslik'))
+        # İki dilli içerik: Türkçe / English sekmesi
+        await s.click('#api-detay-icerik [data-dil="en"]')
+        kontrol('English sekmesi', await s.locator('#api-detay-dil h3').first.text_content() == 'Ingredients')
+        await s.click('#api-detay-icerik [data-dil="tr"]')
+        kontrol('Türkçe sekmesi', await s.locator('#api-detay-dil h3').first.text_content() == 'Malzemeler')
+        await s.click('#api-detay-kapat')
+        # Türkçe arama ve kartlarda iki dil
+        await s.fill('#api-arama', 'pilav'); await s.press('#api-arama', 'Enter')
+        await s.wait_for_timeout(2500)
+        adlar = await s.locator('#api-sonuclar .api-karti__ad').all_text_contents()
+        kontrol('Türkçe arama (pilav)', len(adlar) > 5 and all('pilav' in a.lower() or 'pilaf' in a.lower() or 'rice' in a.lower() for a in adlar[:5]), f'{len(adlar)} sonuç')
+        kontrol('kartta İngilizce asıl ad', await s.locator('#api-sonuclar .api-karti__ingilizce').count() > 0)
+        # hata durumu: API'yi engelle
+        await s.route('https://www.themealdb.com/**', lambda r: r.abort())
+        # Arama API'ye ulaşamazsa yerel Türkçe sözlükteki sonuçlar gösterilir
+        await s.fill('#api-arama', 'kuzu'); await s.press('#api-arama', 'Enter')
+        await s.wait_for_timeout(1200)
+        durum = await s.text_content('#api-durum-metni')
+        kontrol('API yokken yerel arama sonuçları', await s.locator('#api-sonuclar .api-karti').count() > 0 and 'ulaşılamadı' in durum, durum)
+        # Kategori listesi yalnızca API'den gelir: hata kutusu ve "Tekrar dene" görünmeli
+        await s.select_option('#api-kategori', 'Goat')
+        await s.wait_for_timeout(1200)
+        kontrol('API hata durumu + tekrar dene', await s.locator('#api-sonuclar .durum--hata button').count() == 1, (await s.text_content('#api-sonuclar')).strip()[:90])
+        await s.unroute('https://www.themealdb.com/**')
+
+        # ---- Veri dosyası hatası ----
+        s2 = await yeni_sayfa()
+        await s2.route('**/data/tarifler.json', lambda r: r.fulfill(status=500, body='x'))
+        await s2.goto(T + 'tarifler.html', wait_until='networkidle')
+        kontrol('JSON hata durumu', await s2.locator('#tarif-listesi .durum--hata').count() == 1, (await s2.text_content('#tarif-listesi')).strip()[:80])
+        # yükleniyor durumu: yanıtı geciktir
+        s3 = await yeni_sayfa()
+        async def yavas(r):
+            await asyncio.sleep(1.5); await r.continue_()
+        await s3.route('**/data/tarifler.json', yavas)
+        await s3.goto(T + 'tarifler.html', wait_until='domcontentloaded')
+        await s3.wait_for_timeout(300)
+        kontrol('yükleniyor durumu görünüyor', await s3.locator('#tarif-listesi .durum--yukleniyor').count() == 1)
+
+        await ctx.close()
+        # ---- Mobil menü ----
+        mctx = await b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
+        m = await mctx.new_page()
+        await m.goto(T + 'index.html', wait_until='networkidle')
+        kontrol('mobil menü başta gizli', not await m.locator('#ana-menu a').first.is_visible())
+        await m.click('.menu-dugme')
+        await m.wait_for_timeout(300)
+        kontrol('mobil menü açıldı', await m.locator('#ana-menu a').first.is_visible() and await m.get_attribute('.menu-dugme', 'aria-expanded') == 'true')
+        await m.keyboard.press('Escape'); await m.wait_for_timeout(300)
+        kontrol('Esc ile kapandı', await m.get_attribute('.menu-dugme', 'aria-expanded') == 'false')
+        await m.goto(T + 'tarifler.html', wait_until='networkidle')
+        kontrol('mobilde filtreler katlı', not await m.locator('#filtre-detay').evaluate('d => d.open'))
+        await m.goto(T + 'kesfet.html', wait_until='networkidle')
+        await mctx.close()
+        await b.close()
+    print('\nKonsol hataları:', hatalar if hatalar else 'yok')
+    basarisiz = [x for x in sonuclar if not x[1]]
+    print(f'\n{len(sonuclar) - len(basarisiz)}/{len(sonuclar)} kontrol geçti')
+    if basarisiz or hatalar_var(hatalar):
+        sys.exit(1)
+
+def hatalar_var(hatalar):
+    # API ve veri dosyası hata testleri bilerek istek engeller; o kasıtlı hatalar sayılmaz
+    beklenen = ('Failed to load resource', 'net::ERR_FAILED', 'status of 500')
+    return any(not any(b in h for b in beklenen) for h in hatalar)
+
+asyncio.run(main())
