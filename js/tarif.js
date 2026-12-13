@@ -368,6 +368,30 @@ async function ekraniAcikTut() {
   }
 }
 
+/* ---------- Paylaşma ---------- */
+
+async function tarifiPaylas() {
+  const paylasim = {
+    title: `${tarif.ad} Nasıl Yapılır?`,
+    text: `${tarif.ad}: ${tarif.ozet}`,
+    url: location.href
+  };
+  if (navigator.share) {
+    try {
+      await navigator.share(paylasim);
+      return;
+    } catch (hata) {
+      if (hata.name === 'AbortError') return; // kullanıcı paylaşım menüsünü kapattı
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(location.href);
+    bildirimGoster('🔗 Tarifin bağlantısı kopyalandı, istediğin yere yapıştırabilirsin.', 'basari');
+  } catch (hata) {
+    bildirimGoster('Bağlantı kopyalanamadı; adres çubuğundaki adresi kopyalayabilirsin.', 'hata');
+  }
+}
+
 /* ---------- Yıldız puanı ---------- */
 
 function puaniKaydet(puan) {
@@ -468,6 +492,9 @@ function olaylariBagla() {
   });
 
   document.getElementById('yazdir-dugmesi').addEventListener('click', () => window.print());
+
+  // Paylaş: telefonda paylaşım menüsü (Web Share API), desteklenmiyorsa bağlantı panoya kopyalanır
+  document.getElementById('paylas-dugmesi').addEventListener('click', tarifiPaylas);
 
   // Yıldız puanı: radyo düğmeleri değişince (change) kaydedilir
   document.getElementById('yildizlar').addEventListener('change', (olay) => {
