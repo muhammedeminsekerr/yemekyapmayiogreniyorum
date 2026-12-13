@@ -3217,6 +3217,419 @@
    }
   },
   {
+   "id": "mihlama",
+   "ad": "Mıhlama (Kuymak)",
+   "kategori": "Kahvaltı",
+   "zorluk": 1,
+   "hazirlik": 5,
+   "pisirme": 15,
+   "porsiyon": 2,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "mısır unu"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "su"
+    },
+    {
+     "miktar": 150,
+     "birim": "gram",
+     "ad": "uzayan peynir (kolot, çeçil ya da kaşar)"
+    },
+    {
+     "miktar": 1,
+     "birim": "tutam",
+     "ad": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Tavada tereyağını orta ateşte erit.",
+     "sure": 1
+    },
+    {
+     "metin": "Mısır ununu ekle ve kokusu çıkana kadar, sürekli karıştırarak 2-3 dakika kavur.",
+     "sure": 3
+    },
+    {
+     "metin": "Suyu yavaş yavaş, karıştırarak ekle; topak kalmamalı. Tuzu ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Kısık ateşte, karıştırarak koyulaşana kadar 3-4 dakika pişir.",
+     "sure": 4
+    },
+    {
+     "metin": "Rendelenmiş peyniri ekle ve karıştırma. Peynir eriyip uzamaya ve kenarlardan tereyağı ayrılmaya başlayana kadar kısık ateşte 4-5 dakika bekle.",
+     "sure": 5
+    },
+    {
+     "metin": "Tavayla birlikte sofraya getir ve sıcakken ekmeğe banarak ye.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Peynir eridikten sonra fazla karıştırırsan sertleşir; yağ ayrılınca hazırdır.",
+    "Kolot peyniri bulamazsan kaşar ile tulum peynirini yarı yarıya karıştırabilirsin."
+   ],
+   "hatalar": [
+    "Mısır ununu kavurmadan suyu eklemek. Çiğ un tadı kalır."
+   ],
+   "ozet": "Karadeniz'in uzayan peynirli mısır unu yemeği. Tereyağı, mısır unu ve peynir; ekmeğe banarak yenir.",
+   "ogren": "Mısır ununu tereyağında kavurup peyniri yağı ayrılana kadar eritme.",
+   "ana": [
+    "mısır unu",
+    "tereyağı",
+    "peynir",
+    "su"
+   ],
+   "ekipman": [
+    "Küçük tava veya sahan",
+    "Tahta kaşık"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/mihlama.svg",
+    "buyuk": "img/tarifler/mihlama.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "pisi",
+   "ad": "Pişi",
+   "kategori": "Kahvaltı",
+   "zorluk": 2,
+   "hazirlik": 70,
+   "pisirme": 15,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 3,
+     "birim": "su bardağı",
+     "ad": "un"
+    },
+    {
+     "miktar": 1,
+     "birim": "paket",
+     "ad": "instant kuru maya (10 g)"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "şeker"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "ılık süt"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "ılık su"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "yoğurt"
+    },
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "sıvı yağ (kızartmak için)"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Ilık süt ve suya maya ile şekeri ekleyip karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Unu ve tuzu kâseye al; maya karışımını ve yoğurdu ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Ele hafif yapışan yumuşak bir hamur olana kadar 5 dakika yoğur.",
+     "sure": 5
+    },
+    {
+     "metin": "Kâsenin üstünü örtüp sıcak bir yerde hamur iki katına çıkana kadar yaklaşık 1 saat mayalandır.",
+     "sure": 60
+    },
+    {
+     "metin": "Ellerini yağlayıp hamurdan ceviz büyüklüğünde parçalar kopar, avucunda yassılt ve ortasını parmağınla hafifçe incelt.",
+     "sure": 0
+    },
+    {
+     "metin": "Tavada 2 parmak yüksekliğinde yağı orta ateşte ısıt; ucuna batırdığın küçük bir hamur parçası hemen yüzeye çıkmalı.",
+     "sure": 0
+    },
+    {
+     "metin": "Pişileri birkaç tane birlikte at; altı kızarıp kabarınca çevir. Her yüzü yaklaşık 1 dakika sürer.",
+     "sure": 2
+    },
+    {
+     "metin": "Kâğıt havluya alıp yağını süzdür; sıcakken peynir ya da reçelle servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Hamuru açarken ellerini yağlamak, hamurun yapışmasını önler ve pişileri daha yumuşak yapar."
+   ],
+   "hatalar": [
+    "Yağın çok kızgın olması. Dışı hemen kararır, içi çiğ kalır; orta ateş yeterli.",
+    "Kızgın yağın başından ayrılmak. Yağ ısınırken ocağı asla gözetimsiz bırakma."
+   ],
+   "porsiyonNotu": "yaklaşık 12 adet",
+   "ozet": "Mayalı hamurdan, tavada kızaran puf puf pişiler; peynir ve reçelle kahvaltı sofrasının yıldızı.",
+   "ogren": "Yumuşak mayalı hamur yapma ve hamuru yağda kabartarak kızartma.",
+   "ana": [
+    "un",
+    "maya",
+    "süt",
+    "yoğurt"
+   ],
+   "ekipman": [
+    "Geniş kâse",
+    "Derin tava",
+    "Kevgir",
+    "Kâğıt havlu"
+   ],
+   "onemli": "Hamurun mayalanması için yaklaşık 1 saat beklemen gerekir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/pisi.svg",
+    "buyuk": "img/tarifler/pisi.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "sucuklu-yumurta",
+   "ad": "Sucuklu Yumurta",
+   "kategori": "Kahvaltı",
+   "zorluk": 1,
+   "hazirlik": 3,
+   "pisirme": 7,
+   "porsiyon": 2,
+   "vejetaryen": false,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 10,
+     "birim": "dilim",
+     "ad": "sucuk (yaklaşık 80 g)"
+    },
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tereyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "tutam",
+     "ad": "pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Sucuğun zarını soy ve 0,5 cm kalınlığında halkalar halinde dilimle.",
+     "sure": 0
+    },
+    {
+     "metin": "Sahanda tereyağını orta-kısık ateşte erit; sucukları dizip yağını salana ve kenarları hafif kızarana kadar her yüzü yaklaşık 1 dakika pişir.",
+     "sure": 2
+    },
+    {
+     "metin": "Yumurtaları önce bir kâseye kır, sonra sucukların arasına yavaşça dök.",
+     "sure": 0
+    },
+    {
+     "metin": "Kısık ateşte beyazlar pişene kadar 3 dakika pişir; beyazın üstü pişmezse kapağı 30 saniye kapat.",
+     "sure": 3
+    },
+    {
+     "metin": "Pul biber serp ve sahanla birlikte sıcak servis et. Tuz ekleme; sucuk zaten tuzludur.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Sucuklar çok yağlıysa tereyağını hiç kullanmayabilirsin."
+   ],
+   "hatalar": [
+    "Sucuğu yüksek ateşte pişirmek. Dışı yanar, sertleşir ve acılaşır."
+   ],
+   "ozet": "Pazar kahvaltılarının vazgeçilmezi. Sucuğun kendi yağında pişen, sarısı akışkan yumurtalar.",
+   "ogren": "Sucuğu yakmadan yağını çıkarma ve yumurtayı sucuk yağında pişirme.",
+   "ana": [
+    "sucuk",
+    "yumurta",
+    "tereyağı"
+   ],
+   "ekipman": [
+    "Sahan veya küçük tava",
+    "Kapak"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/sucuklu-yumurta.svg",
+    "buyuk": "img/tarifler/sucuklu-yumurta.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "kiymali-borek",
+   "ad": "Kıymalı Tepsi Böreği",
+   "kategori": "Kahvaltı",
+   "zorluk": 2,
+   "hazirlik": 25,
+   "pisirme": 40,
+   "porsiyon": 6,
+   "vejetaryen": false,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "yufka"
+    },
+    {
+     "miktar": 250,
+     "birim": "gram",
+     "ad": "kıyma"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "karabiber"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "süt"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "sıvı yağ"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "yumurta sarısı (üzeri için)"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "susam veya çörek otu"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Kıymayı tavada suyunu çekene kadar kavur; ince doğranmış soğanı ekleyip 3 dakika daha pişir. Tuz ve baharatları ekleyip soğumaya bırak.",
+     "sure": 8
+    },
+    {
+     "metin": "Fırını 180 °C'ye ısıt. Yumurta, süt ve sıvı yağı çırparak sosu hazırla.",
+     "sure": 0
+    },
+    {
+     "metin": "Tepsiyi yağla. İlk yufkayı tepsiye ser, kenarları dışarı sarksın; üzerine 3-4 kaşık sos sür.",
+     "sure": 0
+    },
+    {
+     "metin": "İkinci yufkayı elinle buruşturarak parçalar halinde üstüne yay, sosla ıslat ve kıymalı harcın yarısını serp.",
+     "sure": 0
+    },
+    {
+     "metin": "Üçüncü yufkayla aynısını yapıp kalan harcı serp; sarkan kenarları içe katla ve kalan sosu her yere döktür.",
+     "sure": 0
+    },
+    {
+     "metin": "Üzerine yumurta sarısı sür, susam serp ve bıçakla kare dilimlere kes.",
+     "sure": 0
+    },
+    {
+     "metin": "Üzeri altın rengi olana kadar 30-35 dakika pişir; 10 dakika dinlendirip servis et.",
+     "sure": 35
+    }
+   ],
+   "ipuclari": [
+    "Kıymalı harcı mutlaka soğut; sıcak harç yufkayı hamur gibi yapar.",
+    "Ispanaklı yapmak için kıyma yerine 300 g kavrulmuş ıspanak ve beyaz peynir kullan."
+   ],
+   "hatalar": [
+    "Yufkaya fazla sos sürmek. Börek hamur kalır; yufkalar sadece nemlenmeli."
+   ],
+   "ozet": "Hazır yufkayla, sütlü yumurtalı sosla katlanan, kıymalı ev böreği.",
+   "ogren": "Yufkayı sosla yumuşatarak kat kat dizme ve böreği fırında kızartma.",
+   "ana": [
+    "yufka",
+    "kıyma",
+    "soğan",
+    "yumurta",
+    "süt"
+   ],
+   "ekipman": [
+    "Fırın tepsisi",
+    "Tava",
+    "Kâse",
+    "Fırça"
+   ],
+   "gorselNotu": "Fotoğraf, Balkan usulü kıymalı böreğe (burek) aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/kiymali-borek-k.webp",
+    "buyuk": "img/tarifler/kiymali-borek-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Burek"
+   }
+  },
+  {
    "id": "pirinc-pilavi",
    "ad": "Şehriyeli Pirinç Pilavı",
    "kategori": "Pilav & Makarna",
