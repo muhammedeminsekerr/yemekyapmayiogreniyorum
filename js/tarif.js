@@ -58,6 +58,8 @@ function tarifiCiz(tumTarifler) {
   document.getElementById('kirinti-ad').textContent = tarif.ad;
 
   const gorsel = document.getElementById('tarif-gorseli');
+  // Sayfanın en büyük öğesi bu görsel; tarayıcı onu diğer isteklerden önce indirsin (Largest Contentful Paint)
+  gorsel.fetchPriority = 'high';
   gorselHatasiniYakala(gorsel);
   gorsel.src = tarif.gorsel.buyuk;
   gorsel.srcset = `${tarif.gorsel.kucuk} 400w, ${tarif.gorsel.buyuk} 700w`;
