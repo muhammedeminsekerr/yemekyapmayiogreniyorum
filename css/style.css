@@ -632,6 +632,11 @@ a.rozet:focus-visible {
   align-self: flex-start;
 }
 
+.tarif-karti__puan {
+  color: var(--renk-ana-koyu);
+  font-weight: 800;
+}
+
 .tarif-karti__rozetler {
   display: flex;
   flex-wrap: wrap;

@@ -352,7 +352,9 @@ function filtreleVeSirala() {
       toplamSure(a) - toplamSure(b),
     sure: (a, b) => toplamSure(a) - toplamSure(b),
     ad: (a, b) => a.ad.localeCompare(b.ad, 'tr'),
-    zorluk: (a, b) => b.zorluk - a.zorluk || a.ad.localeCompare(b.ad, 'tr')
+    zorluk: (a, b) => b.zorluk - a.zorluk || a.ad.localeCompare(b.ad, 'tr'),
+    // Puan verilen tarifler en yüksek puandan başlayarak önce gelir
+    puanim: (a, b) => tarifPuani(b.id) - tarifPuani(a.id) || a.ad.localeCompare(b.ad, 'tr')
   };
   sonuc.sort(siralayicilar[filtre.siralama] || siralayicilar.onerilen);
   return { sonuc, eslesmeler };

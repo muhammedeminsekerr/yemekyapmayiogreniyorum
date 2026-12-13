@@ -293,10 +293,15 @@ function tarifKartiOlustur(tarif, eslesme = null) {
   });
   gorselHatasiniYakala(gorsel);
 
+  // Kullanıcı tarife puan verdiyse ya da not aldıysa kartta da görünür
+  const puan = tarifPuani(tarif.id);
+  const notuVar = Boolean(depodanOku(DEPO.NOTLAR, {})[tarif.id]);
   const bilgiler = ogeOlustur('ul', { sinif: 'tarif-karti__bilgi' },
     ogeOlustur('li', { metin: `⏱ ${sureYaz(toplamSure(tarif))}` }),
     ogeOlustur('li', { metin: `📊 ${ZORLUK_ADLARI[tarif.zorluk]}` }),
-    ogeOlustur('li', { metin: `👥 ${tarif.porsiyon} kişilik` })
+    ogeOlustur('li', { metin: `👥 ${tarif.porsiyon} kişilik` }),
+    puan ? ogeOlustur('li', { sinif: 'tarif-karti__puan', title: `Puanın: ${puan} yıldız`, metin: `★ ${puan}/5` }) : null,
+    notuVar ? ogeOlustur('li', { title: 'Bu tarife not almışsın', metin: '📝 Notun var' }) : null
   );
 
   let eslesmeOgesi = null;
