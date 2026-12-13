@@ -136,6 +136,11 @@ function ogeOlustur(etiket, ozellikler = {}, ...cocuklar) {
   return oge;
 }
 
+/** "Türk mutfağı", "İtalyan mutfağı" gibi okunur mutfak adı */
+function mutfakAdi(tarif) {
+  return `${tarif.mutfak || 'Türk'} mutfağı`;
+}
+
 /** Fotoğrafı olmayan tariflerde kapak görseli kullanılır; alt metin buna göre yazılır. */
 function gorselAltMetni(tarif) {
   return tarif.gorsel.kapak ? `${tarif.ad} kapak görseli` : `${tarif.ad} fotoğrafı`;
@@ -296,8 +301,13 @@ function tarifKartiOlustur(tarif, eslesme = null) {
     }
   }
 
-  const icerik = ogeOlustur('div', { sinif: 'tarif-karti__icerik' },
+  // Dünya mutfağından tariflerde ülke rozeti de gösterilir
+  const rozetler = ogeOlustur('div', { sinif: 'tarif-karti__rozetler' },
     ogeOlustur('span', { sinif: 'rozet', metin: `${KATEGORI_SIMGELERI[tarif.kategori] || ''} ${tarif.kategori}` }),
+    tarif.mutfak && tarif.mutfak !== 'Türk' ? ogeOlustur('span', { sinif: 'rozet rozet--sari', metin: `🌍 ${tarif.mutfak}` }) : null);
+
+  const icerik = ogeOlustur('div', { sinif: 'tarif-karti__icerik' },
+    rozetler,
     ogeOlustur('h3', { metin: tarif.ad }),
     ogeOlustur('p', { sinif: 'tarif-karti__ozet', metin: tarif.ozet }),
     eslesmeOgesi,

@@ -540,6 +540,16 @@ ol {
   color: var(--renk-metin);
 }
 
+/* Bağlantı olan rozet (tarif sayfasındaki mutfak rozeti) */
+a.rozet {
+  text-decoration: none;
+}
+
+a.rozet:hover,
+a.rozet:focus-visible {
+  text-decoration: underline;
+}
+
 /* ---------- 6. Kartlar ve ızgaralar ---------- */
 .kart-izgarasi {
   display: grid;
@@ -620,6 +630,12 @@ ol {
 
 .tarif-karti__icerik .rozet {
   align-self: flex-start;
+}
+
+.tarif-karti__rozetler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
 }
 
 .tarif-karti__icerik h3 {

@@ -69,6 +69,11 @@ function tarifiCiz(tumTarifler) {
   document.getElementById('gorsel-kaynak').textContent = kaynak;
 
   document.getElementById('tarif-kategori').textContent = `${KATEGORI_SIMGELERI[tarif.kategori]} ${tarif.kategori}`;
+  // Mutfak rozeti, aynı mutfaktaki diğer tarifleri listeleyen sayfaya bağlanır
+  const mutfakRozeti = document.getElementById('tarif-mutfak');
+  const turkMutfagi = (tarif.mutfak || 'Türk') === 'Türk';
+  mutfakRozeti.textContent = turkMutfagi ? mutfakAdi(tarif) : `🌍 ${mutfakAdi(tarif)}`;
+  mutfakRozeti.href = `tarifler.html?mutfak=${turkMutfagi ? 'turk' : 'dunya'}`;
   document.getElementById('tarif-vejetaryen').classList.toggle('gizli', !tarif.vejetaryen);
   document.getElementById('tarif-adi').textContent = tarif.ad;
   document.getElementById('tarif-ozet').textContent = tarif.ozet;
