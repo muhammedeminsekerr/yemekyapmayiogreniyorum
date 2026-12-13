@@ -17,6 +17,8 @@
 ![Kütüphane](https://img.shields.io/badge/k%C3%BCt%C3%BCphane-yok-3f7d4e)
 ![Tarif](https://img.shields.io/badge/tarif-130-c2410c)
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-yay%C4%B1nda-24292f?logo=github)
+[![Testler](https://github.com/muhammedeminsekerr/yemekyapmayiogreniyorum/actions/workflows/testler.yml/badge.svg)](https://github.com/muhammedeminsekerr/yemekyapmayiogreniyorum/actions/workflows/testler.yml)
+![Lighthouse erişilebilirlik](https://img.shields.io/badge/Lighthouse%20eri%C5%9Filebilirlik-100-2f7a43)
 
 **CEN303 Web Mobil Programlama – Final Projesi**<br>
 Muhammed Emin Şeker · Recep Tayyip Erdoğan Üniversitesi, Bilgisayar Mühendisliği
@@ -44,6 +46,8 @@ Site HTML, CSS ve JavaScript ile, hiçbir çerçeve veya kütüphane kullanılma
 - 🎓 **Öğrenme odaklı:** Her tarifte "Bu tarifte öğreneceklerin", püf noktaları ve sık yapılan hatalar; ölçü çevirici ve mutfak sözlüğü.
 - 🌙 **Karanlık mod, telefon uyumu ve erişilebilirlik:** Mobil öncelikli tasarım, klavyeyle tam kullanım, ekran okuyucu desteği.
 - 🔒 **Güvenli kod:** Projede hiç `innerHTML` yok; bütün metinler `textContent` ile yazılıyor, her sayfada içerik güvenlik politikası var.
+- ⭐ **Puan, rozet ve bildirim:** Tariflere yıldız ve not, 12 başarım rozeti, zamanlayıcı bitince bildirim, tek tıkla paylaşma.
+- ✅ **Otomatik testler:** 23 birim testi ve 66 uçtan uca kontrol her push'ta GitHub Actions'ta çalışır; Lighthouse erişilebilirlik puanı bütün sayfalarda 100.
 
 ## İçindekiler
 
@@ -51,6 +55,7 @@ Site HTML, CSS ve JavaScript ile, hiçbir çerçeve veya kütüphane kullanılma
 - [Site nasıl oluşturuldu?](#site-nasıl-oluşturuldu)
 - [Gereksinimlerin karşılandığı yerler](#gereksinimlerin-karşılandığı-yerler)
 - [Fazladan eklenen özellikler](#fazladan-eklenen-özellikler)
+- [Son eklenen özellikler](#son-eklenen-özellikler)
 - [Kullanılan API ve veri kaynakları](#kullanılan-api-ve-veri-kaynakları)
 - [Klasör yapısı](#klasör-yapısı)
 - [Yerelde çalıştırma](#yerelde-çalıştırma)
@@ -355,6 +360,7 @@ Yapılan çeviriler localStorage'da saklanır (en yeni 40 tarif). Pencere kapan�
 | `mc-haftalik-menu`, `mc-kisi-sayisi`, `mc-alisveris-tikleri` | Menü planı ve alışveriş listesi |
 | `mc-iletisim-taslagi`, `mc-gonderilenler` | Form taslağı ve gönderilen mesajlar |
 | `mc-kesfet-dili`, `mc-kesfet-cevirileri` | Dünya Mutfağı'nda seçilen dil (Türkçe / English) ve otomatik çevrilen tarifler |
+| `mc-puanlar`, `mc-basarimlar` | Tariflere verilen yıldızlar ve bildirimi gösterilmiş rozetler |
 
 **Form doğrulama.** HTML'deki `required`, `type="email"`, `minlength` nitelikleri korundu; forma `novalidate` eklendiği için mesajları tarayıcı yerine JavaScript gösterir. `submit` olayında `preventDefault()` ile sayfa yenilenmesi durdurulur ve her alan `KURALLAR` nesnesindeki kendi fonksiyonuyla kontrol edilir. Kullanıcı bir alandan çıkınca (`focusout`) o alan doğrulanır, sonra yazdıkça (`input`) mesaj anlık güncellenir. Hata varsa ilk hatalı alana odaklanılır.
 
@@ -413,41 +419,41 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 |---|---|
 | En az 3 ayrı sayfa | 8 sayfa: `index.html`, `tarifler.html`, `tarif.html`, `menu.html`, `kesfet.html`, `rehber.html`, `iletisim.html`, `404.html` |
 | Tüm sayfalarda ortak gezinme menüsü | Her sayfada aynı `<nav>`, ör. `index.html`, 39. satır |
-| Anlamsal etiketler | `<header>` `index.html`, 28. satır, `<nav>` `index.html`, 39. satır, `<main>` `index.html`, 53. satır, `<section>` `index.html`, 54. satır, `<article>` `index.html`, 78. satır, `<footer>` `index.html`, 156. satır; tarif sayfasında `<article>`, `<figure>`, `<figcaption>` `tarif.html`, 65. satır |
+| Anlamsal etiketler | `<header>` `index.html`, 28. satır, `<nav>` `index.html`, 39. satır, `<main>` `index.html`, 53. satır, `<section>` `index.html`, 54. satır, `<article>` `index.html`, 78. satır, `<footer>` `index.html`, 164. satır; tarif sayfasında `<article>`, `<figure>`, `<figcaption>` `tarif.html`, 65. satır |
 | meta viewport | `index.html`, 5. satır (her sayfada) |
 | Doğrulama nitelikleri olan form | `required minlength maxlength` `iletisim.html`, 72. satır, `type="email"` `iletisim.html`, 77. satır, `minlength="20"` `iletisim.html`, 104. satır |
-| Görsellerde anlamlı alt metni | `index.html`, 70. satır; dinamik kartlarda `js/ortak.js`, 145. satır; Dünya Mutfağı kartlarında `js/kesfet.js`, 228. satır; tarif sayfasında `js/tarif.js`, 62. satır |
+| Görsellerde anlamlı alt metni | `index.html`, 70. satır; dinamik kartlarda `js/ortak.js`, 152. satır; Dünya Mutfağı kartlarında `js/kesfet.js`, 228. satır; tarif sayfasında `js/tarif.js`, 67. satır |
 
 ### CSS
 
 | Gereksinim | Nerede |
 |---|---|
 | Tek bir harici stil dosyası | `css/style.css`, ör. `index.html`, 20. satır |
-| Flexbox | Üst menü `css/style.css`, 251. satır, düğme grupları `css/style.css`, 462. satır, kart içeriği `css/style.css`, 569. satır |
-| CSS Grid | Kart ızgarası `css/style.css`, 554. satır, menü planlayıcı `css/style.css`, 1427. satır, ana sayfa kolajı `css/style.css`, 727. satır |
-| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 901. satır, masaüstü `css/style.css`, 2278. satır (mobil öncelikli tasarım) |
-| Mobilde açılıp kapanan menü | CSS `css/style.css`, 346. satır, JS `js/ortak.js`, 405. satır |
+| Flexbox | Üst menü `css/style.css`, 253. satır, düğme grupları `css/style.css`, 464. satır, kart içeriği `css/style.css`, 571. satır |
+| CSS Grid | Kart ızgarası `css/style.css`, 556. satır, menü planlayıcı `css/style.css`, 1558. satır, ana sayfa kolajı `css/style.css`, 734. satır |
+| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 908. satır, masaüstü `css/style.css`, 2426. satır (mobil öncelikli tasarım) |
+| Mobilde açılıp kapanan menü | CSS `css/style.css`, 348. satır, JS `js/ortak.js`, 468. satır |
 | CSS değişkenleri (:root) | `css/style.css`, 29. satır, karanlık tema `css/style.css`, 63. satır |
-| Geçiş / animasyon | `transition` `css/style.css`, 579. satır, `@keyframes` `css/style.css`, 2182. satır ve sonrası |
-| :hover ve :focus durumları | `css/style.css`, 163. satır, `css/style.css`, 583. satır, `css/style.css`, 1947. satır |
+| Geçiş / animasyon | `transition` `css/style.css`, 581. satır, `@keyframes` `css/style.css`, 2330. satır ve sonrası |
+| :hover ve :focus durumları | `css/style.css`, 165. satır, `css/style.css`, 585. satır, `css/style.css`, 2084. satır |
 
 ### JavaScript: DOM ve olaylar
 
 | Gereksinim | Nerede |
 |---|---|
 | Harici .js dosyası, satır içi olay yok | `js/` klasöründe 9 dosya, ör. `index.html`, 22. satır; HTML'de hiç `onclick` yoktur |
-| addEventListener ile en az 3 farklı olay | `click` `js/tarifler.js`, 214. satır, `input` `js/tarifler.js`, 178. satır, `change` `js/tarifler.js`, 191. satır, `submit` `js/iletisim.js`, 89. satır, `reset` `js/tarifler.js`, 250. satır, `keydown` `js/ortak.js`, 421. satır, `focusout` `js/iletisim.js`, 81. satır, `dragstart`/`drop` `js/menu.js`, 269. satır |
-| JSON'dan createElement ile dinamik öğe | Yardımcı fonksiyon `js/ortak.js`, 116. satır, tarif kartı `js/ortak.js`, 279. satır, malzeme listesi `js/tarif.js`, 132. satır |
+| addEventListener ile en az 3 farklı olay | `click` `js/tarifler.js`, 214. satır, `input` `js/tarifler.js`, 178. satır, `change` `js/tarifler.js`, 191. satır, `submit` `js/iletisim.js`, 89. satır, `reset` `js/tarifler.js`, 250. satır, `keydown` `js/ortak.js`, 484. satır, `focusout` `js/iletisim.js`, 81. satır, `dragstart`/`drop` `js/menu.js`, 272. satır, `visibilitychange` `js/tarif.js`, 300. satır |
+| JSON'dan createElement ile dinamik öğe | Yardımcı fonksiyon `js/ortak.js`, 118. satır, tarif kartı `js/ortak.js`, 287. satır, malzeme listesi `js/tarif.js`, 138. satır |
 | Arama veya filtreleme | `js/tarifler.js`, 298. satır, puanlama `js/tarifler.js`, 282. satır, mutfak filtresi `js/tarifler.js`, 77. satır; sözlük araması `js/rehber.js`, 91. satır; Dünya Mutfağı'nda Türkçe arama `js/kesfet.js`, 168. satır |
-| classList ile görünüm değiştirme | Karanlık mod `js/ortak.js`, 399. satır, mobil menü `js/ortak.js`, 411. satır, tamamlanan adım `js/tarif.js`, 360. satır |
+| classList ile görünüm değiştirme | Karanlık mod `js/ortak.js`, 462. satır, mobil menü `js/ortak.js`, 474. satır, tamamlanan adım `js/tarif.js`, 452. satır |
 
 ### JavaScript: veri
 
 | Gereksinim | Nerede |
 |---|---|
-| fetch ve async/await ile veri çekme | Yerel `data/tarifler.json`: `js/ortak.js`, 209. satır; yerel `data/sozluk.json`: `js/rehber.js`, 74. satır; herkese açık API: `js/kesfet.js`, 48. satır; Türkçe sözlük `data/ceviri.json`: `js/kesfet.js`, 24. satır; çeviri API'si: `js/kesfet.js`, 491. satır |
-| Yükleniyor ve hata durumlarının ekranda gösterilmesi | `js/ortak.js`, 243. satır; kullanım: `js/tarifler.js`, 32. satır, `js/tarifler.js`, 48. satır; "Tekrar dene" düğmesi vardır. Ekran görüntüsü: `img/ekran/masaustu-api-hata.jpg` |
-| localStorage ile bilgi saklama | Okuma/yazma `js/ortak.js`, 61. satır. Saklananlar: tema, favoriler, denenen tarifler, son bakılanlar, malzeme tikleri, kişisel notlar, haftalık menü, kişi sayısı, alışveriş tikleri, form taslağı, gönderilen mesajlar, Dünya Mutfağı dil seçimi ve otomatik çeviriler (`js/ortak.js`, 17. satır) |
+| fetch ve async/await ile veri çekme | Yerel `data/tarifler.json`: `js/ortak.js`, 216. satır; yerel `data/sozluk.json`: `js/rehber.js`, 74. satır; herkese açık API: `js/kesfet.js`, 48. satır; Türkçe sözlük `data/ceviri.json`: `js/kesfet.js`, 24. satır; çeviri API'si: `js/kesfet.js`, 491. satır |
+| Yükleniyor ve hata durumlarının ekranda gösterilmesi | `js/ortak.js`, 250. satır; kullanım: `js/tarifler.js`, 32. satır, `js/tarifler.js`, 48. satır; "Tekrar dene" düğmesi vardır. Ekran görüntüsü: `img/ekran/masaustu-api-hata.jpg` |
+| localStorage ile bilgi saklama | Okuma/yazma `js/ortak.js`, 63. satır. Saklananlar: tema, favoriler, denenen tarifler, son bakılanlar, malzeme tikleri, kişisel notlar, haftalık menü, kişi sayısı, alışveriş tikleri, form taslağı, gönderilen mesajlar, Dünya Mutfağı dil seçimi ve otomatik çeviriler (`js/ortak.js`, 17. satır) |
 
 ### JavaScript: form
 
@@ -461,9 +467,9 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 
 | Gereksinim | Nerede |
 |---|---|
-| Kullanıcı girdisi textContent ile yazılır, innerHTML kullanılmaz | Projede **hiç** `innerHTML` yoktur. Bütün metinler `js/ortak.js`, 123. satır üzerinden yazılır. Form: `js/iletisim.js`, 194. satır; adresten gelen id: `js/tarif.js`, 36. satır |
+| Kullanıcı girdisi textContent ile yazılır, innerHTML kullanılmaz | Projede **hiç** `innerHTML` yoktur. Bütün metinler `js/ortak.js`, 125. satır üzerinden yazılır. Form: `js/iletisim.js`, 194. satır; adresten gelen id: `js/tarif.js`, 37. satır |
 | API anahtarı | Anahtar gerektiren servis kullanılmadı. TheMealDB adresindeki `1`, sitenin eğitim amaçlı herkese açık yayımladığı test anahtarıdır, gizli değildir: `js/kesfet.js`, 12. satır. MyMemory çeviri servisi de anahtarsız kullanılır: `js/kesfet.js`, 395. satır |
-| Ek önlemler | İçerik Güvenlik Politikası (CSP) `index.html`, 6. satır; API'den gelen bağlantılarda yalnızca http/https kabul edilir `js/kesfet.js`, 74. satır; sürükle-bırakta yalnızca bilinen tarif kimlikleri kabul edilir `js/menu.js`, 300. satır; dış bağlantılarda `rel="noopener noreferrer"` |
+| Ek önlemler | İçerik Güvenlik Politikası (CSP) `index.html`, 6. satır; API'den gelen bağlantılarda yalnızca http/https kabul edilir `js/kesfet.js`, 74. satır; sürükle-bırakta yalnızca bilinen tarif kimlikleri kabul edilir `js/menu.js`, 303. satır; dış bağlantılarda `rel="noopener noreferrer"` |
 
 ### Kod yönetimi
 
@@ -472,24 +478,104 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 | Düzenli klasör yapısı | `css/`, `js/`, `img/`, `data/` (aşağıda) |
 | Açıklayıcı değişken ve fonksiyon adları | Türkçe ve anlamlı adlar: `tarifleriGetir`, `filtreleVeSirala`, `alisverisListesiOlustur`, `zamanlayiciIslemi`… |
 | GitHub deposu ve commit geçmişi | Depo bağlantısı en üstte |
+| Otomatik testler (ekstra) | Birim testleri `test/birim/`, uçtan uca testler `test/uctan_uca.py`, her push'ta çalıştıran iş akışı `.github/workflows/testler.yml` |
 
 ## Fazladan eklenen özellikler
 
-- **Porsiyon hesaplayıcı:** Malzeme miktarları kişi sayısına göre yeniden hesaplanır ve ½, ¼ gibi kesirlerle gösterilir (`js/ortak.js`, 178. satır).
-- **Adım zamanlayıcıları:** Bitiş anı saklandığı için sekme arka plandayken de doğru sayar; süre dolunca Web Audio API ile bip sesi çalar (`js/tarif.js`, 267. satır).
-- **Pişirme modu:** Native `<dialog>` ile tam ekran adım adım görünüm; ← → tuşlarıyla gezilir, Screen Wake Lock API ile ekran kararmaz (`js/tarif.js`, 319. satır).
+- **Porsiyon hesaplayıcı:** Malzeme miktarları kişi sayısına göre yeniden hesaplanır ve ½, ¼ gibi kesirlerle gösterilir (`js/ortak.js`, 185. satır).
+- **Adım zamanlayıcıları:** Bitiş anı saklandığı için sekme arka plandayken de doğru sayar; süre dolunca Web Audio API ile bip sesi çalar (`js/tarif.js`, 316. satır).
+- **Pişirme modu:** Native `<dialog>` ile tam ekran adım adım görünüm; ← → tuşlarıyla gezilir, Screen Wake Lock API ile ekran kararmaz (`js/tarif.js`, 368. satır).
 - **"Elimde ne var?":** Seçilen malzemelere göre tarifler eşleşme oranıyla sıralanır, eksik malzemeler gösterilir.
 - **Haftalık menü ve alışveriş listesi:** Sürükle-bırak, rastgele doldurma, kişi sayısına göre toplanan malzemeler, panoya kopyalama (Clipboard API).
-- **Olay delegasyonu:** Kart listelerinde her karta ayrı dinleyici yerine kapsayıcıya tek dinleyici eklenir (`js/ortak.js`, 343. satır).
+- **Olay delegasyonu:** Kart listelerinde her karta ayrı dinleyici yerine kapsayıcıya tek dinleyici eklenir (`js/ortak.js`, 356. satır).
 - **İki dilli Dünya Mutfağı:** 790 yemek adı, 450 malzeme, 37 mutfak ve 14 kategoriyi kapsayan Türkçe sözlük; Türkçe arama; ölçü çevirisi; Türkçe / English sekmesi (`js/kesfet.js`, 569. satır).
 - **Otomatik çeviri zinciri:** Chrome Translator API → MyMemory → İngilizce aslı; zaman sınırları, model indirme yüzdesi ve localStorage önbelleği (`js/kesfet.js`, 507. satır).
-- **Kapak çizimleri:** Fotoğrafı olmayan 35 tarif için kategori renginde, simgeli SVG kapaklar; tarif sayfasında bunun bir çizim olduğu yazar (`js/ortak.js`, 145. satır).
+- **Kapak çizimleri:** Fotoğrafı olmayan 35 tarif için kategori renginde, simgeli SVG kapaklar; tarif sayfasında bunun bir çizim olduğu yazar (`js/ortak.js`, 152. satır).
 - **İstek iptali ve önbellek:** Hızlı arka arkaya yapılan aramalarda eski API isteği `AbortController` ile iptal edilir (`js/kesfet.js`, 52. satır).
 - **Erişilebilirlik:** "İçeriğe geç" bağlantısı, `aria-expanded`, `aria-pressed`, `aria-live` bölgeleri, klavye ile tam kullanım, `prefers-reduced-motion` desteği.
-- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 2393. satır).
+- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 2541. satır).
 - **Adres çubuğuyla filtre paylaşımı:** `tarifler.html?kategori=Çorba` gibi adresler filtreyi açar.
-- **Türkçe karakterden bağımsız arama:** "corba" yazınca "Çorba" bulunur (`js/ortak.js`, 166. satır).
+- **Türkçe karakterden bağımsız arama:** "corba" yazınca "Çorba" bulunur (`js/ortak.js`, 173. satır).
 - **Karanlık mod:** Sistem tercihine uyar, seçim kaydedilir; sayfa açılırken beyaz parlama olmaz (`js/tema.js`).
+
+## Son eklenen özellikler
+
+Ödev yönergesinde asgari gereksinimlerin bir alt sınır olduğu, fazlasının değerlendirmede artı puan sağladığı yazıyor. Siteyi teslime hazırladıktan sonra aşağıdaki özellikleri ayrıca ekledim. Hepsi bu bölümde bir arada; her biri ayrı commit'lerle depoda.
+
+### 1. Tarife yıldız puanı ve not
+
+- Tarif sayfasındaki **Puanın ve notların** bölümünde tarife 1-5 yıldız verilir. Yıldızlar aslında gizlenmiş radyo düğmeleridir; bu sayede fareyle olduğu kadar klavyedeki ok tuşlarıyla ve ekran okuyucuyla da kullanılır. Fareyle üzerine gelince o yıldıza kadar olanlar sarı görünür (CSS `~` kardeş seçicisiyle önizleme). Puan `mc-puanlar` anahtarıyla localStorage'da saklanır: `js/tarif.js`, 402. satır, CSS `css/style.css`, 1383. satır.
+- Puan verilen ya da not alınan tariflerin kartında "★ 4/5" ve "📝 Notun var" yazar: `js/ortak.js`, 300. satır. Tarif listesinde **Puanıma göre** sıralama var: `js/tarifler.js`, 357. satır.
+
+### 2. Zamanlayıcı bitince bildirim
+
+- Adım zamanlayıcısının süresi dolduğunda başka bir sekmedeysen bilgisayarın ya da telefonun bildirimi gelir (**Notification API**). İzin, yalnızca ilk zamanlayıcı başlatılırken bir kez sorulur: `js/tarif.js`, 271. satır.
+- Sekme görünmüyorsa bildirim gönderilir ve sekme başlığı "⏰ Süre doldu! – Tarif adı" olur; sekmeye dönünce `visibilitychange` olayıyla eski başlık geri gelir: `js/tarif.js`, 278. satır.
+- Android'deki Chrome bu şekilde (sayfanın içinden) bildirim oluşturmaya izin vermiyor; orada mevcut sesli uyarı ve titreşim çalışmaya devam eder.
+
+### 3. Paylaş düğmesi
+
+- Tarif sayfasındaki **🔗 Paylaş** düğmesi telefonda paylaşım menüsünü açar (**Web Share API**), tarif WhatsApp gibi bir uygulamayla gönderilebilir. Paylaşım menüsü olmayan tarayıcılarda tarifin bağlantısı panoya kopyalanır (Clipboard API): `js/tarif.js`, 378. satır.
+- Haftalık menüde alışveriş listesi de aynı yolla gönderilebilir; bu düğme yalnızca paylaşım menüsü olan cihazlarda görünür: `js/menu.js`, 372. satır.
+
+### 4. Başarım rozetleri
+
+Ana sayfadaki **Rozetlerin** bölümünde 12 rozet ve her birinin ilerlemesi (ör. "2/3") görünür.
+
+| Rozetler (örnek ilerlemeyle) | Tarif sayfasında puan ve not |
+|---|---|
+| ![](img/ekran/masaustu-rozetler.jpg) | ![](img/ekran/masaustu-puan-not.jpg) |
+ Yeni bir rozet kazanılınca ekranın altında bildirim çıkar. Rozetler localStorage'daki verilerden hesaplanır.
+
+| Rozet | Koşul | Rozet | Koşul |
+|---|---|---|---|
+| 🥄 İlk adım | İlk tarifini yap | 🧺 Her telden | 7 kategorinin her birinden bir tarif |
+| 🍲 Çorbacı | 3 çorba | 🫖 Ev yemekleri | 10 Türk yemeği |
+| 🍳 Kahvaltı sever | 3 kahvaltılık | 🌍 Dünya turu | 5 farklı ülkenin yemeği |
+| 🍚 Pilav ustası | 3 pilav ya da makarna | ⭐ Eleştirmen | 5 tarife puan ver |
+| 🥗 Meze sofrası | 3 salata ya da meze | 📝 Not defteri | 3 tarife not al |
+| 🍰 Tatlı dişi | 3 tatlı | 📅 Planlı şef | Haftalık menüde 7 öğün planla |
+
+- Rozet tanımları (her rozetin hedefi ve ilerlemeyi ölçen fonksiyonu): `js/ortak.js`, 399. satır; ilerleme hesabı `js/ortak.js`, 415. satır; ana sayfada çizim `js/anasayfa.js`, 87. satır; yeni rozet bildirimi `js/ortak.js`, 436. satır. Sayfa ilk açıldığında daha önce kazanılmış rozetler sessizce kaydedilir; böylece bildirim yalnızca gerçekten yeni kazanılan rozet için çıkar.
+
+### 5. Otomatik testler ve GitHub Actions
+
+Sitenin kendisinde hiçbir kütüphane yok; testler yalnızca geliştirme için, ayrı `test/` klasöründe.
+
+- **Birim testleri (`test/birim/`, 23 test):** Node.js'in kendi test çalıştırıcısıyla (`node:test`) yazıldı. Tarayıcı için yazılmış dosyalar Node'un `vm` modülüyle, sahte bir `document` ve `localStorage` ile yüklenir: `test/birim/yardimci.js`, 21. satır. Denenenler: Türkçe karakter sadeleştirme, kesirli miktarlar, süre yazımı, seviye ve rozet hesabı, ölçü çevirisi (`2 cups` → `2 su bardağı (480 ml)`), Türkçe arama kökleri, çeviri metninin parçalara bölünmesi, veri dosyalarının bütünlüğü (130 tarif, benzersiz kimlikler, her görsel dosyası var) ve güvenlik kuralları.
+- **Güvenlik ve yapı kontrolleri:** Hiçbir JavaScript dosyasında `innerHTML`'e değer atanmadığı, HTML'de `onclick` gibi satır içi olay olmadığı ve her sayfanın scriptleri birlikte yüklendiğinde ad çakışması olmadığı otomatik denetlenir: `test/birim/guvenlik.test.js`, 16. satır. Bu son kontrol, geliştirme sırasında gerçekten yaşanan bir hatadan doğdu: `ortak.js`'e eklenen bir fonksiyon `kesfet.js`'teki aynı adlı bir sabitle çakışınca Dünya Mutfağı sayfası tamamen çalışmamıştı.
+- **Uçtan uca testler (`test/uctan_uca.py`, 66 kontrol):** Site gerçek bir tarayıcıda (Playwright + Chromium) açılıp kullanıcı gibi denenir: arama, filtreler, porsiyon, zamanlayıcı, pişirme modu, menü, form, Dünya Mutfağı, yıldız puanı, rozetler, karanlık mod, mobil menü, API'ye ulaşılamaması ve veri dosyasının bozuk olması.
+- **GitHub Actions (`.github/workflows/testler.yml`):** Her push'ta GitHub'ın sunucusunda sırayla birim testleri, W3C HTML doğrulaması ve uçtan uca testler çalışır; sonuç README'nin başındaki rozette görünür. İş akışı daha ilk gününde işe yaradı: HTML'e eklenen `fetchpriority` niteliğini doğrulayıcının kullandığı sürüm tanımadığı için derleme kırmızıya döndü; nitelik JavaScript ile verilerek düzeltildi.
+
+Yerelde çalıştırmak için:
+
+```bash
+node --test "test/birim/*.test.js"          # birim testleri
+python -m http.server 8765 &                 # siteyi yerelde aç
+pip install playwright && python -m playwright install chromium
+python test/uctan_uca.py                     # uçtan uca testler
+```
+
+### 6. Erişilebilirlik ve performans ölçümü (Lighthouse)
+
+Bütün sayfalar Google Lighthouse ile canlı sitede ölçüldü (`bash test/lighthouse.sh`, 14.12.2026). Ölçümde bulunan sorunlar düzeltildi:
+
+- **Renk kontrastı:** Yeşil rozet yazısının kontrast oranı 4.2'ydi (küçük yazıda en az 4.5 gerekir); vurgu rengi koyulaştırılarak 5.4'e çıkarıldı.
+- **Liste yapısı:** Liste içinde gösterilen "yükleniyor / sonuç yok" mesajı `<li role="status">` idi; `<li>`'nin rolü değiştirilemediği için `<li><div role="status">` yapısına geçildi: `js/ortak.js`, 265. satır.
+- **Sayfa kayması (CLS):** İçerik JavaScript ile yüklenirken alt bilgi ilk ekranda görünüp sonra aşağı kayıyordu. Tarif sayfasında kayma puanı 0.93'tü (0.1'in altı iyi sayılır). `main` öğesine en az bir ekran yüksekliği verildi ve yüklenen listeler için önceden yer ayrıldı; kayma bütün sayfalarda 0.005'in altına indi: `css/style.css`, 115. satır. Masaüstü performans puanı tarif sayfasında 74'ten 98'e, tarif listesinde 78'den 97'ye çıktı.
+- **Ana görselin önceliği:** Tarif sayfasının en büyük öğesi olan fotoğraf diğer isteklerden önce indirilir: `js/tarif.js`, 62. satır.
+
+| Sayfa | Performans (mobil / masaüstü) | Erişilebilirlik | En iyi uygulamalar | SEO |
+|---|---|---|---|---|
+| Ana sayfa | 94 / 99 | 100 | 100 | 100 |
+| Tarifler | 99 / 97 | 100 | 100 | 100 |
+| Tarif sayfası | 88 / 98 | 100 | 100 | 100 |
+| Haftalık menü | 98 / 100 | 100 | 100 | 100 |
+| Dünya Mutfağı | 99 / 99 | 100 | 100 | 100 |
+| Mutfak rehberi | 99 / 100 | 100 | 100 | 100 |
+| İletişim | 92 / 100 | 100 | 100 | 100 |
+
+Mobil performans ölçümü yavaş bir telefon ve ağ taklit edilerek yapılır; puan ölçümden ölçüme birkaç puan oynayabilir.
 
 ## Kullanılan API ve veri kaynakları
 
@@ -517,6 +603,12 @@ yemekyapmayiogreniyorum/
 │   ├── ortak.js           # bütün sayfaların ortak fonksiyonları
 │   ├── anasayfa.js, tarifler.js, tarif.js, menu.js,
 │   └── kesfet.js, rehber.js, iletisim.js
+├── test/
+│   ├── birim/             # birim testleri (node:test)
+│   ├── uctan_uca.py       # tarayıcıda uçtan uca testler (Playwright)
+│   └── lighthouse.sh      # Lighthouse ölçüm betiği
+├── .github/workflows/
+│   └── testler.yml        # GitHub Actions: her push'ta testler
 ├── data/
 │   ├── tarifler.json      # 130 tarif (100 Türk, 30 dünya)
 │   ├── ceviri.json        # Dünya Mutfağı Türkçe sözlüğü
@@ -556,9 +648,10 @@ yemekyapmayiogreniyorum/
 
 ## Test
 
+- Testler her push'ta GitHub Actions'ta kendiliğinden çalışır (ayrıntılar: [Son eklenen özellikler](#5-otomatik-testler-ve-github-actions)). Rozet en üstte.
 - W3C Nu HTML doğrulayıcısında 8 sayfanın hiçbirinde hata yok.
 - Bütün sayfalar masaüstü (1366 px) ve telefon (390 px) genişliğinde konsol hatası olmadan açılıyor.
-- Arama, filtreler, "Elimde ne var?", porsiyon hesabı, zamanlayıcı, pişirme modu, favoriler, menü planlayıcı, sürükle-bırak, alışveriş listesi, form doğrulama, taslak kaydı, API araması, Türkçe arama, Türkçe / English sekmesi, mutfak filtresi, karanlık mod ve mobil menü tarayıcıda otomatik testlerle tek tek denendi (63 kontrolün tamamı geçti).
+- Arama, filtreler, "Elimde ne var?", porsiyon hesabı, zamanlayıcı, pişirme modu, favoriler, menü planlayıcı, sürükle-bırak, alışveriş listesi, form doğrulama, taslak kaydı, API araması, Türkçe arama, Türkçe / English sekmesi, mutfak filtresi, yıldız puanı, rozetler, karanlık mod ve mobil menü tarayıcıda otomatik testlerle tek tek denendi (66 kontrolün tamamı geçti). Ayrıca 23 birim testi var.
 - 130 tarif sayfasının her biri tek tek açılıp başlığın, görselin ve adımların geldiği kontrol edildi.
 - Hata durumları da denendi: API'ye ulaşılamadığında, veri dosyası okunamadığında ve site dosyadan açıldığında ekranda açıklayıcı mesaj ve "Tekrar dene" düğmesi çıkıyor. API'ye ulaşılamadığında Türkçe arama sözlükteki sonuçları göstermeye devam ediyor.
 - Otomatik çeviri üç durumda denendi: gerçek MyMemory servisiyle çeviri, servis sınırı dolduğunda (HTTP 429) İngilizce aslı ve "Tekrar dene" düğmesi, sahte bir yanıtla HTML kodlarının düz metne çevrilmesi ve çevirinin localStorage'dan geri gelmesi.
@@ -574,6 +667,7 @@ yemekyapmayiogreniyorum/
 - Sitenin nasıl olacağını belirledim: kolay yemeklerden başlaması, temel alınabilecek 50 yemek içermesi, her yemeğin "Pilav nasıl yapılır?" gibi kendi sayfasının ve görselinin olması, ödevdeki bütün gereksinimleri karşılaması.
 - Siteyi kullanırken eksikleri buldum: "pilav" aramasında ilgisiz tariflerin çıktığını ve sade pilavın olmadığını fark ettim, Dünya Mutfağı'nın tamamen İngilizce olmasını eksik buldum. Bunun üzerine tarif sayısını önce 100'e çıkarmaya ve Dünya Mutfağı'nın Türkçe + İngilizce olmasına karar verdim.
 - Sitenin son halinde 100 Türk yemeği ve 30 dünya yemeği olmasına karar verdim.
+- Ödev yönergesindeki "asgari gereksinimlerin fazlası artı puan sağlar" maddesine göre eklenecek özellikleri bir öneri listesinden seçtim: zamanlayıcı bildirimi, paylaş düğmesi, tarife puan ve not, başarım rozetleri, otomatik testler ve GitHub Actions.
 - GitHub deposunu oluşturdum, adını ve açıklamasını belirledim, siteyi GitHub Pages'te yayına aldım.
 
 **Yapay zekânın yaptıkları**
@@ -582,7 +676,8 @@ yemekyapmayiogreniyorum/
 - 130 tarifin metinleri: malzemeler, adımlar, püf noktaları, sık yapılan hatalar.
 - Tarif fotoğraflarının TheMealDB'den seçilmesi ve web için küçültülmesi; fotoğrafı olmayan tarifler için kapak çizimleri.
 - Dünya Mutfağı sözlüğü: 790 yemek adının, 450 malzemenin ve Türk mutfağındaki 30 tarifin yapılışının Türkçeye çevrilmesi.
-- Tarayıcıda otomatik testler, ekran görüntüleri, bu README ve commit'lerin depoya yüklenmesi.
+- Son eklenen özelliklerin kodu, birim testleri, uçtan uca testler, GitHub Actions iş akışı ve Lighthouse ölçümüyle bulunan erişilebilirlik ve performans düzeltmeleri.
+- Ekran görüntüleri, bu README ve commit'lerin depoya yüklenmesi.
 
 ## Kaynaklar
 
@@ -591,3 +686,6 @@ yemekyapmayiogreniyorum/
 - [Chrome Translator API](https://developer.chrome.com/docs/ai/translator-api) ve [MDN: Translator and Language Detector APIs](https://developer.mozilla.org/en-US/docs/Web/API/Translator_and_Language_Detector_APIs) – tarayıcıda çeviri
 - [MyMemory API](https://mymemory.translated.net/doc/spec.php) – ücretsiz çeviri servisi
 - [Google Fonts](https://fonts.google.com) – Fraunces ve Nunito yazı tipleri
+- [MDN: Notifications API](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API) ve [MDN: Web Share API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Share_API) – bildirim ve paylaşma
+- [Node.js test çalıştırıcısı (node:test)](https://nodejs.org/api/test.html), [Playwright](https://playwright.dev/python/) ve [GitHub Actions](https://docs.github.com/actions) – otomatik testler
+- [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview) – erişilebilirlik ve performans ölçümü
