@@ -428,6 +428,20 @@ function basarimDurumu(tarifler) {
   });
 }
 
+/**
+ * Yeni kazanılan rozetleri bulur, kaydeder ve bildirir.
+ * sessiz = true ise yalnızca kaydeder (sayfa ilk açıldığında eski rozetler için bildirim yağmuru olmasın diye).
+ */
+function yeniBasarimlariBildir(tarifler, sessiz = false) {
+  const bilinenler = new Set(depodanOku(DEPO.BASARIMLAR, []));
+  const yeniler = basarimDurumu(tarifler).filter((r) => r.kazanildi && !bilinenler.has(r.id));
+  if (!yeniler.length) return;
+  depoyaYaz(DEPO.BASARIMLAR, [...bilinenler, ...yeniler.map((r) => r.id)]);
+  if (!sessiz) {
+    yeniler.forEach((rozet) => bildirimGoster(`🏅 Yeni rozet: ${rozet.simge} ${rozet.ad}! Bütün rozetlerin ana sayfada.`, 'basari'));
+  }
+}
+
 /* ---------- Tema ve mobil menü (her sayfada) ---------- */
 
 function temaDugmesiniHazirla() {

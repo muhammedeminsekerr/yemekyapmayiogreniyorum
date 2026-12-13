@@ -22,6 +22,7 @@ async function anaSayfayiBaslat() {
     sonBakilanlariCiz(veri.tarifler);
     ilerlemeyiGuncelle(veri.tarifler.length);
     basarimlariCiz(veri.tarifler);
+    yeniBasarimlariBildir(veri.tarifler, true);
     istatistikleriYaz(veri);
     oneriyiHazirla(veri.tarifler);
     favoriDugmeleriniDinle(baslangicKabi);

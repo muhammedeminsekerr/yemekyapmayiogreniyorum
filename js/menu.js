@@ -33,6 +33,7 @@ async function menuSayfasiniBaslat() {
     const veri = await tarifleriGetir();
     tumTarifler = veri.tarifler;
     tarifHaritasi = new Map(tumTarifler.map((t) => [t.id, t]));
+    yeniBasarimlariBildir(tumTarifler, true);
     document.getElementById('kisi-sayisi').value = String(kisiSayisi());
     menuIzgarasiniCiz(veri.kategoriler);
     surukleListesiniCiz('');
@@ -157,6 +158,7 @@ function ogunuKaydet(gun, ogun, id) {
     delete menu[gun][ogun];
   }
   depoyaYaz(DEPO.MENU, menu);
+  yeniBasarimlariBildir(tumTarifler);
   menuyuGuncelle();
 }
 
@@ -248,6 +250,7 @@ function bosOgunleriDoldur() {
     }
   }
   depoyaYaz(DEPO.MENU, menu);
+  yeniBasarimlariBildir(tumTarifler);
   menuyuGuncelle();
   bildirimGoster(eklenen ? `${eklenen} boş öğün dolduruldu.` : 'Bütün öğünler zaten dolu.');
 }

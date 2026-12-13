@@ -10,6 +10,7 @@ let porsiyon = 1;            // Kullanıcının seçtiği kişi sayısı
 let pmAdim = 0;              // Pişirme modunda gösterilen adım
 let ekranKilidi = null;      // Pişirme modunda ekranın kararmasını önler
 let sesBaglami = null;       // Zamanlayıcı bitince bip sesi için
+let tumTarifListesi = [];    // Rozet hesabı için bütün tarifler
 const zamanlayicilar = new Map(); // adım sırası → { toplam, kalan, bitis, aralik, durum }
 
 const PORSIYON_MIN = 1;
@@ -37,6 +38,8 @@ async function tarifSayfasiniBaslat() {
       return;
     }
     porsiyon = tarif.porsiyon;
+    tumTarifListesi = veri.tarifler;
+    yeniBasarimlariBildir(tumTarifListesi, true);
     durumAlani.replaceChildren();
     tarifiCiz(veri.tarifler);
     olaylariBagla();
@@ -467,6 +470,7 @@ function olaylariBagla() {
     if (eklendi) {
       const sayi = depodanOku(DEPO.YAPILANLAR, []).length;
       bildirimGoster(`Tebrikler! Şimdiye kadar ${sayi} tarif denedin. Seviyen: ${seviyeBilgisi(sayi).ad}`, 'basari');
+      yeniBasarimlariBildir(tumTarifListesi);
     } else {
       bildirimGoster('İşaret kaldırıldı');
     }
@@ -489,6 +493,7 @@ function olaylariBagla() {
     menuFormu.classList.add('gizli');
     menuDugmesi.setAttribute('aria-expanded', 'false');
     bildirimGoster(`${tarif.ad}, ${gun} ${ogun.toLocaleLowerCase('tr')} öğününe eklendi.`, 'basari');
+    yeniBasarimlariBildir(tumTarifListesi);
   });
 
   document.getElementById('yazdir-dugmesi').addEventListener('click', () => window.print());
@@ -501,6 +506,7 @@ function olaylariBagla() {
     const puan = Number(olay.target.value);
     puaniKaydet(puan);
     document.getElementById('puan-durumu').textContent = `${puan} yıldız verdin ✓`;
+    yeniBasarimlariBildir(tumTarifListesi);
   });
   document.getElementById('puani-sil').addEventListener('click', () => {
     puaniKaydet(0);
@@ -521,6 +527,7 @@ function olaylariBagla() {
     depoyaYaz(DEPO.NOTLAR, notlar);
     const saat = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
     notDurumu.textContent = `Kaydedildi ✓ (${saat})`;
+    yeniBasarimlariBildir(tumTarifListesi);
   }, 600);
   notKutusu.addEventListener('input', () => {
     notDurumu.textContent = 'Yazıyorsun…';
