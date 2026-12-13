@@ -1,5 +1,5 @@
 /* =========================================================
-   anasayfa.js – Ana sayfa: kategoriler, başlangıç tarifleri,
+   anasayfa.js – Ana sayfa: kategoriler, mutfaklar, başlangıç tarifleri,
    "Bugün ne pişirsem?" önerisi, ilerleme ve son bakılanlar
    ========================================================= */
 'use strict';
@@ -108,6 +108,10 @@ function ilerlemeyiGuncelle(toplam) {
 function istatistikleriYaz(veri) {
   document.getElementById('ist-tarif').textContent = String(veri.tarifler.length);
   document.getElementById('ist-kategori').textContent = String(veri.kategoriler.length);
+  // "Türk mutfağı / Dünya mutfağı" kartlarındaki tarif sayıları
+  const turkSayisi = veri.tarifler.filter((t) => (t.mutfak || 'Türk') === 'Türk').length;
+  document.getElementById('mutfak-sayi-turk').textContent = `${turkSayisi} tarif`;
+  document.getElementById('mutfak-sayi-dunya').textContent = `${veri.tarifler.length - turkSayisi} tarif`;
 }
 
 function oneriyiHazirla(tarifler) {
