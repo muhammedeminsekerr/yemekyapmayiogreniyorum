@@ -2176,6 +2176,12 @@ input[type="range"] {
   grid-column: 1 / -1;
 }
 
+/* Liste içindeki durum kutusu: satır bütün sütunlara yayılır */
+.durum-satiri {
+  grid-column: 1 / -1;
+  list-style: none;
+}
+
 .durum p {
   margin: 0;
 }

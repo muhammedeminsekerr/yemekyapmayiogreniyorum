@@ -248,8 +248,7 @@ function hataMesajiUret(hata) {
  * tur: 'yukleniyor' | 'hata' | 'bos'
  */
 function durumGoster(kap, tur, mesaj, tekrarDene = null, ekOge = null) {
-  const etiket = kap.tagName === 'UL' || kap.tagName === 'OL' ? 'li' : 'div';
-  const kutu = ogeOlustur(etiket, {
+  const kutu = ogeOlustur('div', {
     sinif: `durum durum--${tur}`,
     role: tur === 'hata' ? 'alert' : 'status'
   });
@@ -262,7 +261,9 @@ function durumGoster(kap, tur, mesaj, tekrarDene = null, ekOge = null) {
     kutu.append(dugme);
   }
   if (ekOge) kutu.append(ekOge);
-  kap.replaceChildren(kutu);
+  // Liste içinde <li> rolü değiştirilemez; durum kutusu bir <li>'nin içine konur
+  const listeMi = kap.tagName === 'UL' || kap.tagName === 'OL';
+  kap.replaceChildren(listeMi ? ogeOlustur('li', { sinif: 'durum-satiri' }, kutu) : kutu);
 }
 
 /** Ekranın altında birkaç saniye görünen bildirim. */
