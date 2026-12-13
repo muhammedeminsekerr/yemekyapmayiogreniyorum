@@ -97,6 +97,7 @@ function tarifiCiz(tumTarifler) {
   document.getElementById('ekipman-listesi').replaceChildren(
     ...tarif.ekipman.map((e) => ogeOlustur('li', { sinif: 'rozet rozet--sari', metin: e })));
   document.getElementById('kisisel-not').value = depodanOku(DEPO.NOTLAR, {})[tarif.id] || '';
+  puaniGoster(tarifPuani(tarif.id));
   benzerTarifleriCiz(tumTarifler);
 }
 
@@ -324,6 +325,25 @@ async function ekraniAcikTut() {
   }
 }
 
+/* ---------- Yıldız puanı ---------- */
+
+function puaniKaydet(puan) {
+  const puanlar = depodanOku(DEPO.PUANLAR, {});
+  if (puan) puanlar[tarif.id] = puan;
+  else delete puanlar[tarif.id];
+  depoyaYaz(DEPO.PUANLAR, puanlar);
+  puaniGoster(puan);
+}
+
+/** Seçili yıldıza kadar olan yıldızları doldurur; puan yoksa "Puanı sil" düğmesi gizlenir */
+function puaniGoster(puan) {
+  document.querySelectorAll('#yildizlar input').forEach((secenek) => {
+    secenek.checked = Number(secenek.value) === puan;
+    secenek.nextElementSibling.classList.toggle('dolu', Number(secenek.value) <= puan);
+  });
+  document.getElementById('puani-sil').classList.toggle('gizli', !puan);
+}
+
 /* ---------- Olaylar ---------- */
 
 function olaylariBagla() {
@@ -405,6 +425,17 @@ function olaylariBagla() {
   });
 
   document.getElementById('yazdir-dugmesi').addEventListener('click', () => window.print());
+
+  // Yıldız puanı: radyo düğmeleri değişince (change) kaydedilir
+  document.getElementById('yildizlar').addEventListener('change', (olay) => {
+    const puan = Number(olay.target.value);
+    puaniKaydet(puan);
+    document.getElementById('puan-durumu').textContent = `${puan} yıldız verdin ✓`;
+  });
+  document.getElementById('puani-sil').addEventListener('click', () => {
+    puaniKaydet(0);
+    document.getElementById('puan-durumu').textContent = 'Puan silindi.';
+  });
 
   // Kişisel not: yazmayı bırakınca (geciktirilmiş) kaydedilir
   const notKutusu = document.getElementById('kisisel-not');

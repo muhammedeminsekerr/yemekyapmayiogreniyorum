@@ -20,6 +20,7 @@ const DEPO = {
   YAPILANLAR: 'mc-yapilanlar',
   SON_BAKILANLAR: 'mc-son-bakilanlar',
   NOTLAR: 'mc-notlar',
+  PUANLAR: 'mc-puanlar',
   MALZEME_TIKLERI: 'mc-malzeme-tikleri',
   MENU: 'mc-haftalik-menu',
   KISI_SAYISI: 'mc-kisi-sayisi',
@@ -134,6 +135,11 @@ function ogeOlustur(etiket, ozellikler = {}, ...cocuklar) {
     oge.append(cocuk instanceof Node ? cocuk : document.createTextNode(String(cocuk)));
   }
   return oge;
+}
+
+/** Kullanıcının tarife verdiği yıldız (1-5); puan verilmemişse 0 */
+function tarifPuani(id) {
+  return depodanOku(DEPO.PUANLAR, {})[id] || 0;
 }
 
 /** "Türk mutfağı", "İtalyan mutfağı" gibi okunur mutfak adı */

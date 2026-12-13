@@ -1283,6 +1283,60 @@ a.rozet:focus-visible {
   margin-top: 0.4rem;
 }
 
+/* Yıldız puanı: radyo düğmeleri gizli, etiketleri yıldız olarak görünür */
+.yildiz-puani {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.yildiz-puani__yildizlar {
+  display: inline-flex;
+  gap: 0.15rem;
+}
+
+.yildiz-puani__yildizlar input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.yildiz-puani__yildizlar label {
+  cursor: pointer;
+  padding: 0.1rem;
+  border-radius: var(--yaricap-kucuk);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.yildiz-puani__yildizlar label::before {
+  content: "★";
+  color: var(--renk-cizgi);
+  transition: color var(--gecis), transform var(--gecis);
+}
+
+.yildiz-puani__yildizlar label.dolu::before {
+  color: var(--renk-sari);
+}
+
+/* Fareyle üzerine gelince: o yıldıza kadar sarı, sonrakiler gri (önizleme) */
+.yildiz-puani__yildizlar:hover label::before {
+  color: var(--renk-sari);
+}
+
+.yildiz-puani__yildizlar label:hover ~ label::before {
+  color: var(--renk-cizgi);
+}
+
+.yildiz-puani__yildizlar label:hover::before {
+  transform: scale(1.15);
+}
+
+.yildiz-puani__yildizlar input:focus-visible + label {
+  outline: 3px solid var(--renk-ana);
+  outline-offset: 2px;
+}
+
 .not-alani textarea {
   min-height: 110px;
   resize: vertical;

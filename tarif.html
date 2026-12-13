@@ -143,7 +143,24 @@
             </div>
 
             <section class="panel not-alani" aria-labelledby="not-baslik">
-              <h2 id="not-baslik">Notların</h2>
+              <h2 id="not-baslik">Puanın ve notların</h2>
+              <fieldset class="yildiz-puani">
+                <legend class="alan-ipucu">Bu tarifi yaptıysan kaç yıldız verirsin?</legend>
+                <div class="yildiz-puani__yildizlar" id="yildizlar">
+                  <input type="radio" name="puan" id="puan-1" value="1">
+                  <label for="puan-1" title="1 yıldız"><span class="gorunmez">1 yıldız</span></label>
+                  <input type="radio" name="puan" id="puan-2" value="2">
+                  <label for="puan-2" title="2 yıldız"><span class="gorunmez">2 yıldız</span></label>
+                  <input type="radio" name="puan" id="puan-3" value="3">
+                  <label for="puan-3" title="3 yıldız"><span class="gorunmez">3 yıldız</span></label>
+                  <input type="radio" name="puan" id="puan-4" value="4">
+                  <label for="puan-4" title="4 yıldız"><span class="gorunmez">4 yıldız</span></label>
+                  <input type="radio" name="puan" id="puan-5" value="5">
+                  <label for="puan-5" title="5 yıldız"><span class="gorunmez">5 yıldız</span></label>
+                </div>
+                <button class="dugme dugme--sade dugme--kucuk gizli" type="button" id="puani-sil">Puanı sil</button>
+                <p class="kayit-durumu" id="puan-durumu" aria-live="polite"></p>
+              </fieldset>
               <label class="alan-ipucu" for="kisisel-not">Bu tarif için kendine not al. Notun yalnızca bu tarayıcıda saklanır.</label>
               <textarea id="kisisel-not" maxlength="1000" placeholder="ör. Tuzu biraz az geldi, bir dahakine yarım kaşık fazla koy."></textarea>
               <p class="kayit-durumu" id="not-durumu" aria-live="polite"></p>
