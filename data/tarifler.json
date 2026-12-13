@@ -11128,6 +11128,670 @@
    }
   },
   {
+   "id": "piyaz",
+   "ad": "Fasulye Piyazı",
+   "kategori": "Salata & Meze",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 0,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "haşlanmış kuru fasulye (konserve olabilir)"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kırmızı soğan"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad": "maydanoz"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "domates"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "yumurta"
+    },
+    {
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "sirke"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "sumak"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Yumurtaları 9-10 dakika haşla ve soğuk suya al.",
+     "sure": 10
+    },
+    {
+     "metin": "Fasulyeleri süzgeçte yıkayıp iyice süzdür.",
+     "sure": 0
+    },
+    {
+     "metin": "Soğanı ince piyazlık doğra, yarım tatlı kaşığı tuz ve sumakla ovarak 2 dakika bekle; acısı gider.",
+     "sure": 0
+    },
+    {
+     "metin": "Zeytinyağı, sirke ve kalan tuzu çırparak sosu hazırla.",
+     "sure": 0
+    },
+    {
+     "metin": "Fasulye, soğan, kıyılmış maydanoz ve doğranmış domatesi kâsede sosla harmanla.",
+     "sure": 0
+    },
+    {
+     "metin": "Üzerine dörde böldüğün yumurtaları koy, pul biber serperek servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Antalya usulü piyazda sirke yerine tahinli sos kullanılır: 3 yemek kaşığı tahin, limon suyu, su ve sarımsak."
+   ],
+   "hatalar": [
+    "Fasulyeleri karıştırırken ezmek. Kaşıkla değil, alttan üste doğru nazikçe harmanla."
+   ],
+   "ozet": "Haşlanmış kuru fasulye, soğan ve maydanozla; köftenin yanına olmazsa olmaz salata.",
+   "ogren": "Soğanı tuzla ovup acısını alma ve sirkeli sos hazırlama.",
+   "ana": [
+    "kuru fasulye",
+    "soğan",
+    "maydanoz",
+    "yumurta",
+    "sirke"
+   ],
+   "ekipman": [
+    "Geniş kâse",
+    "Süzgeç",
+    "Küçük tencere"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/piyaz.svg",
+    "buyuk": "img/tarifler/piyaz.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "haydari",
+   "ad": "Haydari",
+   "kategori": "Salata & Meze",
+   "zorluk": 1,
+   "hazirlik": 10,
+   "pisirme": 0,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "süzme yoğurt"
+    },
+    {
+     "miktar": 100,
+     "birim": "gram",
+     "ad": "beyaz peynir"
+    },
+    {
+     "miktar": 2,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 4,
+     "birim": "dal",
+     "ad": "dereotu"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "kuru nane"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Süzme yoğurdun yoksa normal yoğurdu tülbentle süzgece koyup buzdolabında 3-4 saat süzdür.",
+     "sure": 0
+    },
+    {
+     "metin": "Beyaz peyniri çatalla iyice ez.",
+     "sure": 0
+    },
+    {
+     "metin": "Yoğurt, peynir, ezilmiş sarımsak, kıyılmış dereotu, nane ve tuzu karıştır.",
+     "sure": 0
+    },
+    {
+     "metin": "Zeytinyağını küçük tavada ısıtıp pul biberi 10 saniye çevir ve haydarinin üzerine gezdir.",
+     "sure": 1
+    }
+   ],
+   "ipuclari": [
+    "Bir gece buzdolabında beklerse tatlar daha iyi oturur."
+   ],
+   "hatalar": [
+    "Sulu yoğurt kullanmak. Haydari cacık gibi akar; kaşıkta durmalı."
+   ],
+   "ozet": "Süzme yoğurt, beyaz peynir, sarımsak ve naneyle; meyhane masalarının koyu kıvamlı mezesi.",
+   "ogren": "Yoğurdu süzerek koyulaştırma ve meze kıvamı tutturma.",
+   "ana": [
+    "yoğurt",
+    "peynir",
+    "sarımsak",
+    "dereotu",
+    "nane"
+   ],
+   "ekipman": [
+    "Kâse",
+    "Çatal"
+   ],
+   "gorselNotu": "Fotoğraf, haydariye benzeyen salatalıklı yoğurt mezesine aittir.",
+   "gorsel": {
+    "kucuk": "img/tarifler/haydari-k.webp",
+    "buyuk": "img/tarifler/haydari-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Jajek"
+   }
+  },
+  {
+   "id": "gavurdagi-salatasi",
+   "ad": "Gavurdağı Salatası",
+   "kategori": "Salata & Meze",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 0,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "domates"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "sivri biber"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "kırmızı soğan"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "demet",
+     "ad": "maydanoz"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "ceviz içi"
+    },
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "nar ekşisi"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "sumak"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Domateslerin çekirdeklerini çıkarıp küçük küp doğra; biberleri, soğanı ve maydanozu ince kıy.",
+     "sure": 0
+    },
+    {
+     "metin": "Soğanı sumakla ovarak 2 dakika bekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Cevizleri bıçakla iri parçalar halinde kır.",
+     "sure": 0
+    },
+    {
+     "metin": "Zeytinyağı, nar ekşisi, pul biber ve tuzu çırp.",
+     "sure": 0
+    },
+    {
+     "metin": "Bütün malzemeleri sosla harmanla ve hemen servis et.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Domatesin çekirdeklerini çıkarmak salatanın sulanmasını önler."
+   ],
+   "hatalar": [
+    "Salatayı saatler önce sosla karıştırmak. Domates su salar ve salata cıvıklaşır."
+   ],
+   "ozet": "İnce kıyılmış domates, biber, soğan ve ceviz; nar ekşili sosuyla kebapların yanına.",
+   "ogren": "Salata malzemelerini aynı boyda, ince kıyma.",
+   "ana": [
+    "domates",
+    "biber",
+    "soğan",
+    "ceviz",
+    "nar ekşisi",
+    "maydanoz"
+   ],
+   "ekipman": [
+    "Kesme tahtası",
+    "Keskin bıçak",
+    "Kâse"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/gavurdagi-salatasi.svg",
+    "buyuk": "img/tarifler/gavurdagi-salatasi.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "saksuka",
+   "ad": "Patlıcan Şakşuka",
+   "kategori": "Salata & Meze",
+   "zorluk": 1,
+   "hazirlik": 20,
+   "pisirme": 20,
+   "porsiyon": 4,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "patlıcan"
+    },
+    {
+     "miktar": 2,
+     "birim": "adet",
+     "ad": "sivri biber"
+    },
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "domates"
+    },
+    {
+     "miktar": 3,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "sıvı yağ (kızartmak için)"
+    },
+    {
+     "miktar": 2,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "şeker"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Patlıcanları alacalı soyup küp doğra; tuzlu suda 15 dakika beklet, sonra sıkıp kâğıt havluyla kurula.",
+     "sure": 15
+    },
+    {
+     "metin": "Tavada sıvı yağı ısıt; patlıcanları altın rengi olana kadar kızart, biberleri de 2 dakika çevir. Kâğıt havluda süzdür.",
+     "sure": 8
+    },
+    {
+     "metin": "Domatesleri rendele.",
+     "sure": 0
+    },
+    {
+     "metin": "Başka bir tavada zeytinyağını ısıt ve ezilmiş sarımsağı 1 dakika çevir.",
+     "sure": 1
+    },
+    {
+     "metin": "Domatesi, tuzu ve şekeri ekle; sos koyulaşana kadar 8 dakika pişir.",
+     "sure": 8
+    },
+    {
+     "metin": "Patlıcan ve biberleri servis tabağına al, domates sosunu üzerine dök. Soğuyunca servis et; istersen yanına sarımsaklı yoğurt koy.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Daha hafif yapmak istersen patlıcanları yağlayıp 220 °C fırında 25 dakika pişirebilirsin."
+   ],
+   "hatalar": [
+    "Patlıcanları kurulamadan kızartmak. Yağ sıçrar ve patlıcan çok yağ çeker."
+   ],
+   "ozet": "Küp patlıcan, biber ve sarımsaklı domates sosuyla; soğuk servis edilen klasik meze.",
+   "ogren": "Patlıcanı kızartmadan önce tuzlayıp suyunu almak ve domates sosu pişirme.",
+   "ana": [
+    "patlıcan",
+    "domates",
+    "biber",
+    "sarımsak",
+    "zeytinyağı"
+   ],
+   "ekipman": [
+    "Tava",
+    "Kevgir",
+    "Kâğıt havlu"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/saksuka.svg",
+    "buyuk": "img/tarifler/saksuka.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "muhammara",
+   "ad": "Muhammara (Acuka)",
+   "kategori": "Salata & Meze",
+   "zorluk": 1,
+   "hazirlik": 15,
+   "pisirme": 0,
+   "porsiyon": 6,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 3,
+     "birim": "yemek kaşığı",
+     "ad": "biber salçası"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "ceviz içi"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "galeta unu"
+    },
+    {
+     "miktar": 1,
+     "birim": "diş",
+     "ad": "sarımsak"
+    },
+    {
+     "miktar": 4,
+     "birim": "yemek kaşığı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "nar ekşisi"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "kimyon"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "pul biber"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "çay kaşığı",
+     "ad": "tuz"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Cevizleri havanda ya da robotta iri kum gibi çek; birkaç parça iri kalsın.",
+     "sure": 0
+    },
+    {
+     "metin": "Biber salçası, galeta unu, ezilmiş sarımsak, zeytinyağı, nar ekşisi ve baharatları ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Elinle ya da kaşıkla, sürülebilir koyu bir ezme olana kadar 2-3 dakika yoğur. Çok koyuysa 1-2 kaşık su ekle.",
+     "sure": 0
+    },
+    {
+     "metin": "Tabağa yay, üzerine biraz zeytinyağı gezdir ve ceviz parçalarıyla süsle.",
+     "sure": 0
+    }
+   ],
+   "ipuclari": [
+    "Buzdolabında kapalı kapta 4-5 gün dayanır; kahvaltıda da çok güzel olur."
+   ],
+   "hatalar": [
+    "Cevizleri un gibi çekmek. Ezme yağlanır ve dokusunu kaybeder."
+   ],
+   "ozet": "Biber salçası, ceviz ve galeta unuyla; ekmeğe sürülen, Antakya mutfağından nar ekşili meze.",
+   "ogren": "Pişirmeden, yoğurarak sürülebilir meze kıvamı yakalama.",
+   "ana": [
+    "biber salçası",
+    "ceviz",
+    "galeta unu",
+    "nar ekşisi",
+    "zeytinyağı"
+   ],
+   "ekipman": [
+    "Kâse",
+    "Mutfak robotu (isteğe bağlı)"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/muhammara.svg",
+    "buyuk": "img/tarifler/muhammara.svg",
+    "kaynak": "Mutfak Çırağı",
+    "orijinalAd": null,
+    "kapak": true
+   }
+  },
+  {
+   "id": "yaprak-sarmasi",
+   "ad": "Zeytinyağlı Yaprak Sarması",
+   "kategori": "Salata & Meze",
+   "zorluk": 2,
+   "hazirlik": 45,
+   "pisirme": 45,
+   "porsiyon": 6,
+   "vejetaryen": true,
+   "mutfak": "Türk",
+   "malzemeler": [
+    {
+     "miktar": 40,
+     "birim": "yaprak",
+     "ad": "salamura asma yaprağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "su bardağı",
+     "ad": "pirinç"
+    },
+    {
+     "miktar": 3,
+     "birim": "adet",
+     "ad": "kuru soğan"
+    },
+    {
+     "miktar": 0.5,
+     "birim": "su bardağı",
+     "ad": "zeytinyağı"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "domates salçası"
+    },
+    {
+     "miktar": 1,
+     "birim": "yemek kaşığı",
+     "ad": "kuş üzümü"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "kuru nane"
+    },
+    {
+     "miktar": 1,
+     "birim": "çay kaşığı",
+     "ad": "yenibahar"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "şeker"
+    },
+    {
+     "miktar": 1,
+     "birim": "tatlı kaşığı",
+     "ad": "tuz"
+    },
+    {
+     "miktar": 2,
+     "birim": "su bardağı",
+     "ad": "sıcak su"
+    },
+    {
+     "miktar": 1,
+     "birim": "adet",
+     "ad": "limon"
+    }
+   ],
+   "adimlar": [
+    {
+     "metin": "Asma yapraklarını kaynar suda 5 dakika haşlayıp süz; salamura tuzu çıkar ve yumuşarlar.",
+     "sure": 5
+    },
+    {
+     "metin": "Tavada zeytinyağının yarısını ısıt; ince doğranmış soğanları 6 dakika kavur.",
+     "sure": 6
+    },
+    {
+     "metin": "Pirinci, salçayı, kuş üzümünü ve baharatları ekleyip 3 dakika çevir; harç soğusun.",
+     "sure": 3
+    },
+    {
+     "metin": "Yaprağı damarlı yüzü üste gelecek şekilde ser, saplı ucuna 1 tatlı kaşığı harç koy; önce alttan, sonra yanlardan katla ve sıkıca rulo yap.",
+     "sure": 0
+    },
+    {
+     "metin": "Tencerenin dibine yırtık yaprakları ser ve sarmaları yan yana, sıkıca diz.",
+     "sure": 0
+    },
+    {
+     "metin": "Kalan zeytinyağını, limon dilimlerini ve sıcak suyu ekle; üzerine ters bir tabak koy ki sarmalar açılmasın.",
+     "sure": 0
+    },
+    {
+     "metin": "Kapağı kapat ve kısık ateşte pirinç pişene kadar 40-45 dakika pişir. Tencerede soğumaya bırakıp soğuk servis et.",
+     "sure": 45
+    }
+   ],
+   "ipuclari": [
+    "Sarmaları çok sıkı sarma; pirinç pişerken şişer. Bir parmak kadar boşluk yeterli.",
+    "Salamura yaprak yerine taze yaprak kullanacaksan 1 dakika haşlaman yeterli."
+   ],
+   "hatalar": [
+    "Üstüne tabak koymadan pişirmek. Sarmalar kaynarken açılır ve harç dağılır."
+   ],
+   "ozet": "Pirinçli, soğanlı ve baharatlı iç harçla sarılan asma yaprakları; sabır ister ama emeğine değer.",
+   "ogren": "Asma yaprağını haşlayıp ince sarma ve tencerede ağırlıkla pişirme.",
+   "ana": [
+    "asma yaprağı",
+    "pirinç",
+    "soğan",
+    "zeytinyağı",
+    "limon"
+   ],
+   "ekipman": [
+    "Geniş tencere",
+    "Tavada harç için tava",
+    "Ters tabak"
+   ],
+   "gorsel": {
+    "kucuk": "img/tarifler/yaprak-sarmasi-k.webp",
+    "buyuk": "img/tarifler/yaprak-sarmasi-b.webp",
+    "kaynak": "TheMealDB",
+    "orijinalAd": "Stuffed Grape Leaves"
+   }
+  },
+  {
    "id": "patates-puresi",
    "ad": "Patates Püresi",
    "kategori": "Garnitür",
