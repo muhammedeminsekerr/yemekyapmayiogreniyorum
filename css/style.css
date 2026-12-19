@@ -2141,6 +2141,16 @@ th {
   font-weight: 800;
 }
 
+/* Sorular üç başlık altında toplanır */
+.sss h3 {
+  margin: 1.5rem 0 0.25rem;
+  color: var(--renk-ana-koyu);
+}
+
+.sss h2 + h3 {
+  margin-top: 0.5rem;
+}
+
 .sss details {
   border-bottom: 1px solid var(--renk-cizgi);
   padding: 0.75rem 0;
