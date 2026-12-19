@@ -7,6 +7,7 @@ import asyncio
 from playwright.async_api import async_playwright
 
 T = os.environ.get('SITE_ADRESI', 'http://127.0.0.1:8765/')
+DEPO_KOKU = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # deponun kök klasörü
 VEKIL = os.environ.get('HTTPS_PROXY')  # varsa internet erişimi bu vekil sunucu üzerinden
 # Sesli okuma testi için sahte konuşma motoru: okunması istenen her cümle ve dili kaydedilir
 SAHTE_KONUSMA = """
@@ -303,6 +304,66 @@ async def main():
         kontrol('mobilde filtreler katlı', not await m.locator('#filtre-detay').evaluate('d => d.open'))
         await m.goto(T + 'kesfet.html', wait_until='networkidle')
         await mctx.close()
+
+        # ---- Kendi tarifini ekleme (ayrı oturum: diğer testlerin verisine dokunmaz) ----
+        ectx = await b.new_context(viewport={'width': 1366, 'height': 900}, service_workers='block')
+        e = await ectx.new_page()
+        e.on('console', lambda m: hatalar.append(f'{m.type}: {m.text}') if m.type == 'error' else None)
+        e.on('pageerror', lambda h: hatalar.append(f'PAGEERROR {h}'))
+        await e.goto(T + 'tarif-ekle.html', wait_until='networkidle')
+        await e.click('#kaydet-dugmesi')
+        kontrol('tarif ekle: boş formda hatalar', await e.locator('.form-alan.gecersiz').count() == 4 and 'En az 2' in await e.text_content('#malzemeler-hata')
+                and await e.evaluate('document.activeElement.id') == 'ad', await e.text_content('#adimlar-hata'))
+        await e.fill('#ad', 'Annemin Fırın Makarnası')
+        await e.select_option('#kategori', 'Pilav & Makarna')
+        await e.fill('#hazirlik', '15'); await e.fill('#pisirme', '30')
+        m = e.locator('#malzeme-satirlari li')
+        await m.nth(0).locator('[name=miktar]').fill('500'); await m.nth(0).locator('[name=birim]').select_option('gram'); await m.nth(0).locator('[name=malzeme]').fill('makarna')
+        await m.nth(1).locator('[name=miktar]').fill('abc'); await m.nth(1).locator('[name=malzeme]').fill('kaşar')
+        a = e.locator('#adim-satirlari li')
+        await a.nth(0).locator('[name=adim]').fill('Makarnayı tuzlu suda haşla ve süz.'); await a.nth(0).locator('[name=sure]').fill('8')
+        await a.nth(1).locator('[name=adim]').fill('Beşamel ve kaşarla karıştırıp fırında pişir.')
+        await e.click('#kaydet-dugmesi')
+        kontrol('tarif ekle: hatalı miktar satırında gösteriliyor', 'sayı olmalı' in await m.nth(1).locator('.alan-hata').text_content())
+        await m.nth(1).locator('[name=miktar]').fill('1 1/2'); await m.nth(1).locator('[name=birim]').select_option('su bardağı')
+        await e.click('#adim-ekle')
+        await a.nth(2).locator('[name=adim]').fill('Fazladan adım, silinecek.')
+        await a.nth(2).locator('[data-satir-sil]').click()
+        kontrol('tarif ekle: satır eklenip silinebiliyor', await a.count() == 2)
+        await e.set_input_files('#gorsel-dosyasi', os.path.join(DEPO_KOKU, 'img/simge/simge-512.png'))
+        await e.wait_for_selector('#gorsel-onizleme-kutusu:not(.gizli)')
+        boyut = await e.evaluate("[document.getElementById('gorsel-onizleme').naturalWidth, document.getElementById('gorsel-onizleme').src.slice(0, 23)]")
+        kontrol('tarif ekle: fotoğraf 600 px JPEG\'e küçültülüyor', boyut == [600, 'data:image/jpeg;base64,'], str(boyut))
+        await e.click('#kaydet-dugmesi')
+        await e.wait_for_selector('#ekle-basari .basari-mesaji')
+        kontrol('tarif ekle: kaydedildi, form sıfırlandı', await e.input_value('#ad') == '' and await e.locator('#kendi-tarif-listesi .kendi-tarif').count() == 1)
+        kimlik = await e.evaluate("JSON.parse(localStorage.getItem('mc-kendi-tarifler'))[0].id")
+        await e.goto(T + 'tarifler.html?kendi=1', wait_until='networkidle')
+        kart = e.locator('#tarif-listesi .tarif-karti')
+        kontrol('tarif ekle: listede rozetiyle', await kart.count() == 1 and 'Senin tarifin' in await kart.first.text_content())
+        await e.goto(T + f'tarif.html?id={kimlik}', wait_until='networkidle')
+        malzemeler = [x.strip() for x in await e.locator('#malzeme-listesi li').all_text_contents()]
+        kontrol('tarif ekle: tarif sayfası, kesirli miktar ve zamanlayıcı', 'Annemin Fırın Makarnası' in await e.title() and '1½ su bardağı kaşar' in malzemeler
+                and await e.locator('#adim-listesi .zamanlayici').count() == 1 and 'senin fotoğrafın' in await e.text_content('#gorsel-kaynak'), str(malzemeler))
+        await e.goto(T + 'menu.html', wait_until='networkidle')
+        kontrol('tarif ekle: haftalık menüde seçilebiliyor', await e.locator(f'#secim-0-0 option[value="{kimlik}"]').count() == 1)
+        await e.goto(T + f'tarif.html?id={kimlik}', wait_until='networkidle')
+        await e.click('#tarif-kendi'); await e.wait_for_load_state('networkidle')
+        dolu = await e.input_value('#ad') == 'Annemin Fırın Makarnası' and await e.locator('#malzeme-satirlari li').count() == 2
+        await e.fill('#ad', 'Annemin Kaşarlı Makarnası'); await e.click('#kaydet-dugmesi')
+        await e.wait_for_selector('#ekle-basari .basari-mesaji')
+        await e.goto(T + f'tarif.html?id={kimlik}', wait_until='networkidle')
+        kontrol('tarif ekle: düzenleme', dolu and await e.text_content('#tarif-adi') == 'Annemin Kaşarlı Makarnası')
+        await e.click('#favori-dugmesi')
+        await e.goto(T + 'tarif-ekle.html', wait_until='networkidle')
+        await e.click(f'[data-sil="{kimlik}"]')
+        onay = await e.text_content(f'[data-sil="{kimlik}"]')
+        await e.click(f'[data-sil="{kimlik}"]')
+        favoriler = await e.evaluate("localStorage.getItem('mc-favoriler')")
+        kontrol('tarif ekle: onaylı silme, favoriden de çıkıyor', 'Emin' in onay and await e.locator('#kendi-tarif-listesi .kendi-tarif').count() == 0 and kimlik not in favoriler)
+        await e.goto(T + 'tarifler.html', wait_until='networkidle')
+        kontrol('tarif ekle: silinince 130 tarif', await e.locator('#tarif-listesi .tarif-karti').count() == 130)
+        await ectx.close()
 
         # ---- Telefona yüklenebilir site (PWA): service worker ve internetsiz açılma ----
         pctx = await b.new_context(viewport={'width': 1366, 'height': 900})
