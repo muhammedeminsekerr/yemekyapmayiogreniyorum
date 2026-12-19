@@ -69,9 +69,16 @@ function tarifiCiz(tumTarifler) {
   gorsel.alt = tarif.gorsel.kapak ? `${tarif.ad} kapak görseli` : `${tarif.ad} – servis edilmiş hali`;
 
   // Fotoğrafı henüz olmayan tariflerde kapak görseli gösterilir
-  let kaynak = tarif.gorsel.kapak
-    ? 'Bu tarifin fotoğrafı henüz eklenmedi; görsel bir kapak çizimidir.'
-    : `Fotoğraf: ${tarif.gorsel.kaynak} (“${tarif.gorsel.orijinalAd}”)`;
+  let kaynak;
+  if (tarif.kendi) {
+    kaynak = tarif.gorsel.kapak
+      ? 'Bu tarife fotoğraf eklemedin; görsel bir kapak çizimidir. "Düzenle" ile fotoğraf ekleyebilirsin.'
+      : 'Fotoğraf: senin fotoğrafın';
+  } else {
+    kaynak = tarif.gorsel.kapak
+      ? 'Bu tarifin fotoğrafı henüz eklenmedi; görsel bir kapak çizimidir.'
+      : `Fotoğraf: ${tarif.gorsel.kaynak} (“${tarif.gorsel.orijinalAd}”)`;
+  }
   if (tarif.gorselNotu) kaynak += ` · ${tarif.gorselNotu}`;
   document.getElementById('gorsel-kaynak').textContent = kaynak;
 
@@ -82,6 +89,10 @@ function tarifiCiz(tumTarifler) {
   mutfakRozeti.textContent = turkMutfagi ? tarifMutfakAdi(tarif) : `🌍 ${tarifMutfakAdi(tarif)}`;
   mutfakRozeti.href = `tarifler.html?mutfak=${turkMutfagi ? 'turk' : 'dunya'}`;
   document.getElementById('tarif-vejetaryen').classList.toggle('gizli', !tarif.vejetaryen);
+  // Kullanıcının eklediği tarifte düzenleme bağlantısı görünür
+  const kendiRozeti = document.getElementById('tarif-kendi');
+  kendiRozeti.classList.toggle('gizli', !tarif.kendi);
+  if (tarif.kendi) kendiRozeti.href = `tarif-ekle.html?duzenle=${encodeURIComponent(tarif.id)}`;
   document.getElementById('tarif-adi').textContent = tarif.ad;
   document.getElementById('tarif-ozet').textContent = tarif.ozet;
   document.getElementById('sure-hazirlik').textContent = sureYaz(tarif.hazirlik);
@@ -103,6 +114,11 @@ function tarifiCiz(tumTarifler) {
   document.getElementById('ogren-metni').textContent = tarif.ogren;
   document.getElementById('ekipman-listesi').replaceChildren(
     ...tarif.ekipman.map((e) => ogeOlustur('li', { sinif: 'rozet rozet--sari', metin: e })));
+  // Kullanıcının eklediği tariflerde bu bilgiler boş olabilir; boş kutular gösterilmez
+  document.querySelector('.ogren-kutusu').classList.toggle('gizli', !tarif.ogren);
+  document.querySelector('.ipucu-kutusu').classList.toggle('gizli', tarif.ipuclari.length === 0);
+  document.querySelector('.hata-ipucu-kutusu').classList.toggle('gizli', tarif.hatalar.length === 0);
+  document.getElementById('ekipman-bolumu').classList.toggle('gizli', tarif.ekipman.length === 0);
   document.getElementById('kisisel-not').value = depodanOku(DEPO.NOTLAR, {})[tarif.id] || '';
   puaniGoster(tarifPuani(tarif.id));
   benzerTarifleriCiz(tumTarifler);
