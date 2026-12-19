@@ -431,22 +431,22 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 |---|---|
 | Tek bir harici stil dosyası | `css/style.css`, ör. `index.html`, 20. satır |
 | Flexbox | Üst menü `css/style.css`, 253. satır, düğme grupları `css/style.css`, 464. satır, kart içeriği `css/style.css`, 571. satır |
-| CSS Grid | Kart ızgarası `css/style.css`, 556. satır, menü planlayıcı `css/style.css`, 1682. satır, ana sayfa girişi `css/style.css`, 716. satır ve vitrini `css/style.css`, 735. satır |
-| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 1032. satır, masaüstü `css/style.css`, 2550. satır (mobil öncelikli tasarım) |
+| CSS Grid | Kart ızgarası `css/style.css`, 556. satır, menü planlayıcı `css/style.css`, 1688. satır, ana sayfa girişi `css/style.css`, 716. satır ve vitrini `css/style.css`, 735. satır |
+| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 1038. satır, masaüstü `css/style.css`, 2556. satır (mobil öncelikli tasarım) |
 | Mobilde açılıp kapanan menü | CSS `css/style.css`, 348. satır, JS `js/ortak.js`, 468. satır |
 | CSS değişkenleri (:root) | `css/style.css`, 29. satır, karanlık tema `css/style.css`, 63. satır |
-| Geçiş / animasyon | `transition` `css/style.css`, 581. satır, `@keyframes` `css/style.css`, 2454. satır ve sonrası; ana sayfa vitrininde yumuşak geçiş `css/style.css`, 755. satır |
-| :hover ve :focus durumları | `css/style.css`, 165. satır, `css/style.css`, 585. satır, `css/style.css`, 2208. satır |
+| Geçiş / animasyon | `transition` `css/style.css`, 581. satır, `@keyframes` `css/style.css`, 2460. satır ve sonrası; ana sayfa vitrininde yumuşak geçiş `css/style.css`, 755. satır |
+| :hover ve :focus durumları | `css/style.css`, 165. satır, `css/style.css`, 585. satır, `css/style.css`, 2214. satır |
 
 ### JavaScript: DOM ve olaylar
 
 | Gereksinim | Nerede |
 |---|---|
 | Harici .js dosyası, satır içi olay yok | `js/` klasöründe 9 dosya, ör. `index.html`, 22. satır; HTML'de hiç `onclick` yoktur |
-| addEventListener ile en az 3 farklı olay | `click` `js/tarifler.js`, 214. satır, `input` `js/tarifler.js`, 178. satır, `change` `js/tarifler.js`, 191. satır, `submit` `js/iletisim.js`, 89. satır, `reset` `js/tarifler.js`, 250. satır, `keydown` `js/ortak.js`, 484. satır, `focusout` `js/iletisim.js`, 81. satır, `dragstart`/`drop` `js/menu.js`, 272. satır, `visibilitychange` `js/tarif.js`, 300. satır, `mouseenter`/`focusin` `js/anasayfa.js`, 123. satır |
+| addEventListener ile en az 3 farklı olay | `click` `js/tarifler.js`, 214. satır, `input` `js/tarifler.js`, 178. satır, `change` `js/tarifler.js`, 191. satır, `submit` `js/iletisim.js`, 89. satır, `reset` `js/tarifler.js`, 250. satır, `keydown` `js/ortak.js`, 484. satır, `focusout` `js/iletisim.js`, 81. satır, `dragstart`/`drop` `js/menu.js`, 272. satır, `visibilitychange` `js/tarif.js`, 300. satır, `mouseenter`/`focusin` `js/anasayfa.js`, 124. satır |
 | JSON'dan createElement ile dinamik öğe | Yardımcı fonksiyon `js/ortak.js`, 118. satır, tarif kartı `js/ortak.js`, 287. satır, malzeme listesi `js/tarif.js`, 138. satır |
 | Arama veya filtreleme | `js/tarifler.js`, 298. satır, puanlama `js/tarifler.js`, 282. satır, mutfak filtresi `js/tarifler.js`, 77. satır; sözlük araması `js/rehber.js`, 91. satır; Dünya Mutfağı'nda Türkçe arama `js/kesfet.js`, 168. satır |
-| classList ile görünüm değiştirme | Karanlık mod `js/ortak.js`, 462. satır, mobil menü `js/ortak.js`, 474. satır, tamamlanan adım `js/tarif.js`, 452. satır, vitrinde görünen slayt `js/anasayfa.js`, 163. satır |
+| classList ile görünüm değiştirme | Karanlık mod `js/ortak.js`, 462. satır, mobil menü `js/ortak.js`, 474. satır, tamamlanan adım `js/tarif.js`, 452. satır, vitrinde görünen slayt `js/anasayfa.js`, 164. satır |
 
 ### JavaScript: veri
 
@@ -494,7 +494,7 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 - **Kapak çizimleri:** Fotoğrafı olmayan 35 tarif için kategori renginde, simgeli SVG kapaklar; tarif sayfasında bunun bir çizim olduğu yazar (`js/ortak.js`, 152. satır).
 - **İstek iptali ve önbellek:** Hızlı arka arkaya yapılan aramalarda eski API isteği `AbortController` ile iptal edilir (`js/kesfet.js`, 52. satır).
 - **Erişilebilirlik:** "İçeriğe geç" bağlantısı, `aria-expanded`, `aria-pressed`, `aria-live` bölgeleri, klavye ile tam kullanım, `prefers-reduced-motion` desteği.
-- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 2665. satır).
+- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 2671. satır).
 - **Adres çubuğuyla filtre paylaşımı:** `tarifler.html?kategori=Çorba` gibi adresler filtreyi açar.
 - **Türkçe karakterden bağımsız arama:** "corba" yazınca "Çorba" bulunur (`js/ortak.js`, 173. satır).
 - **Karanlık mod:** Sistem tercihine uyar, seçim kaydedilir; sayfa açılırken beyaz parlama olmaz (`js/tema.js`).
@@ -505,7 +505,7 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 
 ### 1. Tarife yıldız puanı ve not
 
-- Tarif sayfasındaki **Puanın ve notların** bölümünde tarife 1-5 yıldız verilir. Yıldızlar aslında gizlenmiş radyo düğmeleridir; bu sayede fareyle olduğu kadar klavyedeki ok tuşlarıyla ve ekran okuyucuyla da kullanılır. Fareyle üzerine gelince o yıldıza kadar olanlar sarı görünür (CSS `~` kardeş seçicisiyle önizleme). Puan `mc-puanlar` anahtarıyla localStorage'da saklanır: `js/tarif.js`, 402. satır, CSS `css/style.css`, 1507. satır.
+- Tarif sayfasındaki **Puanın ve notların** bölümünde tarife 1-5 yıldız verilir. Yıldızlar aslında gizlenmiş radyo düğmeleridir; bu sayede fareyle olduğu kadar klavyedeki ok tuşlarıyla ve ekran okuyucuyla da kullanılır. Fareyle üzerine gelince o yıldıza kadar olanlar sarı görünür (CSS `~` kardeş seçicisiyle önizleme). Puan `mc-puanlar` anahtarıyla localStorage'da saklanır: `js/tarif.js`, 402. satır, CSS `css/style.css`, 1513. satır.
 - Puan verilen ya da not alınan tariflerin kartında "★ 4/5" ve "📝 Notun var" yazar: `js/ortak.js`, 300. satır. Tarif listesinde **Puanıma göre** sıralama var: `js/tarifler.js`, 357. satır.
 
 ### 2. Zamanlayıcı bitince bildirim
@@ -537,7 +537,7 @@ Ana sayfadaki **Rozetlerin** bölümünde 12 rozet ve her birinin ilerlemesi (ö
 | 🥗 Meze sofrası | 3 salata ya da meze | 📝 Not defteri | 3 tarife not al |
 | 🍰 Tatlı dişi | 3 tatlı | 📅 Planlı şef | Haftalık menüde 7 öğün planla |
 
-- Rozet tanımları (her rozetin hedefi ve ilerlemeyi ölçen fonksiyonu): `js/ortak.js`, 399. satır; ilerleme hesabı `js/ortak.js`, 415. satır; ana sayfada çizim `js/anasayfa.js`, 224. satır; yeni rozet bildirimi `js/ortak.js`, 436. satır. Sayfa ilk açıldığında daha önce kazanılmış rozetler sessizce kaydedilir; böylece bildirim yalnızca gerçekten yeni kazanılan rozet için çıkar.
+- Rozet tanımları (her rozetin hedefi ve ilerlemeyi ölçen fonksiyonu): `js/ortak.js`, 399. satır; ilerleme hesabı `js/ortak.js`, 415. satır; ana sayfada çizim `js/anasayfa.js`, 225. satır; yeni rozet bildirimi `js/ortak.js`, 436. satır. Sayfa ilk açıldığında daha önce kazanılmış rozetler sessizce kaydedilir; böylece bildirim yalnızca gerçekten yeni kazanılan rozet için çıkar.
 
 ### 5. Otomatik testler ve GitHub Actions
 
@@ -568,7 +568,7 @@ Bütün sayfalar Google Lighthouse ile canlı sitede ölçüldü (`bash test/lig
 
 | Sayfa | Performans (mobil / masaüstü) | Erişilebilirlik | En iyi uygulamalar | SEO |
 |---|---|---|---|---|
-| Ana sayfa | 94 / 99 | 100 | 100 | 100 |
+| Ana sayfa | 98 / 97 | 100 | 100 | 100 |
 | Tarifler | 99 / 97 | 100 | 100 | 100 |
 | Tarif sayfası | 88 / 98 | 100 | 100 | 100 |
 | Haftalık menü | 98 / 100 | 100 | 100 | 100 |
@@ -576,7 +576,7 @@ Bütün sayfalar Google Lighthouse ile canlı sitede ölçüldü (`bash test/lig
 | Mutfak rehberi | 99 / 100 | 100 | 100 | 100 |
 | İletişim | 92 / 100 | 100 | 100 | 100 |
 
-Mobil performans ölçümü yavaş bir telefon ve ağ taklit edilerek yapılır; puan ölçümden ölçüme birkaç puan oynayabilir.
+Mobil performans ölçümü yavaş bir telefon ve ağ taklit edilerek yapılır; puan ölçümden ölçüme birkaç puan oynayabilir. Ana sayfa, geçişli vitrin eklendikten sonra 19.12.2026'da yeniden ölçüldü.
 
 ### 7. Ana sayfada geçişli tarif vitrini
 
@@ -585,9 +585,9 @@ Ana sayfanın girişindeki sabit üç fotoğrafın yerinde artık bir vitrin var
 ![Ana sayfadaki geçişli tarif vitrini](img/ekran/masaustu-vitrin.jpg)
 
 - Her slaytta tarifin adı, toplam süresi ve zorluğu (dünya yemeklerinde ülkesi) yazar; slayta tıklanınca tarif sayfası açılır. Tarifler Fisher–Yates karıştırmasıyla seçilir: `js/anasayfa.js`, 49. satır; vitrinin kurulması `js/anasayfa.js`, 83. satır.
-- **Geçiş CSS ile yapılır:** Slaytlar üst üste durur, yalnızca görünen slaytın `opacity` değeri 1'dir; görünen fotoğraf aynı anda yavaşça yakınlaşır (`transform: scale`). Altındaki noktalardan etkin olanın içi 5 saniyede dolar (`@keyframes`): `css/style.css`, 749. satır, `css/style.css`, 837. satır.
+- **Geçiş CSS ile yapılır:** Slaytlar üst üste durur, yalnızca görünen slaytın `opacity` değeri 1'dir; görünen fotoğraf aynı anda yavaşça yakınlaşır (`transform: scale`). Altındaki noktalardan etkin olanın içi 5 saniyede dolar (`@keyframes`): `css/style.css`, 749. satır, `css/style.css`, 843. satır.
 - **Bütün fotoğraflar birden indirilmez:** Görselin adresi önce `data-src`'de bekler; slayt gösterilmeden hemen önce yüklenir, sıradaki slaytın fotoğrafı da önceden indirilir: `js/anasayfa.js`, 75. satır. İlk slayt HTML'de hazır olduğu için sayfa açılır açılmaz görünür ve sayfa kayması (CLS) olmaz.
-- **Erişilebilirlik:** Kendiliğinden hareket eden içeriğin durdurulabilmesi gerektiği için (WCAG 2.2.2) bir ⏸ düğmesi var. Fare ya da klavye odağı vitrinin üstündeyken ve sekme arka plandayken vitrin bekler; ← → tuşlarıyla gezilir; cihazda "hareketi azalt" ayarı açıksa kendiliğinden dönmez. Görünmeyen slaytlar `inert` olduğu için Tab tuşu onlara gitmez. Ekran okuyucu kendiliğinden olan geçişleri okumaz, elle geçişte yeni tarifi duyurur (`aria-live`): `js/anasayfa.js`, 117. satır, `js/anasayfa.js`, 141. satır.
+- **Erişilebilirlik:** Kendiliğinden hareket eden içeriğin durdurulabilmesi gerektiği için (WCAG 2.2.2) bir ⏸ düğmesi var. Fare ya da klavye odağı vitrinin üstündeyken ve sekme arka plandayken vitrin bekler; ← → tuşlarıyla gezilir; cihazda "hareketi azalt" ayarı açıksa kendiliğinden dönmez. Görünmeyen slaytlar `inert` olduğu için Tab tuşu onlara gitmez. Ekran okuyucu kendiliğinden olan geçişleri okumaz, elle geçişte yeni tarifi duyurur (`aria-live`): `js/anasayfa.js`, 118. satır, `js/anasayfa.js`, 142. satır.
 
 ## Kullanılan API ve veri kaynakları
 
