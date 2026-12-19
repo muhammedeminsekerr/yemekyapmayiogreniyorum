@@ -29,7 +29,7 @@ test('her tarifin kategorisi, adımları ve malzemeleri geçerli', () => {
     assert.ok(t.malzemeler.length >= 1, `${t.id}: malzeme yok`);
     for (const m of t.malzemeler) assert.ok(BIRIMLER.includes(m.birim), `${t.id}: "${m.birim}" birimi`);
     for (const a of t.adimlar) assert.ok(a.metin.length > 10 && a.sure >= 0, `${t.id}: adım`);
-    assert.ok([1, 2].includes(t.zorluk), `${t.id}: zorluk`);
+    assert.ok([1, 2, 3, 4].includes(t.zorluk), `${t.id}: zorluk`);
   }
 });
 
@@ -57,4 +57,20 @@ test('mutfak sözlüğü: terimler benzersiz, Türk alfabesine göre sıralı ve
   const sirali = [...adlar].sort((a, b) => a.localeCompare(b, 'tr'));
   assert.deepEqual(adlar, sirali, 'terimler alfabetik değil');
   for (const t of terimler) assert.ok(t.aciklama.length >= 30, `${t.terim}: açıklama çok kısa`);
+});
+
+test('dört zorluk seviyesi de kullanılıyor ve örnek tarifler doğru seviyede', () => {
+  const seviye = Object.fromEntries(tarifler.map((t) => [t.id, t.zorluk]));
+  for (const z of [1, 2, 3, 4]) assert.ok(tarifler.some((t) => t.zorluk === z), `${z}. seviyede tarif yok`);
+  // çok kolay: doğra, karıştır; kolay: temel teknik; orta: pilav, terbiye, mayalı hamur, kızartma; zor: birkaç hazırlık bir arada
+  assert.equal(seviye['sahanda-yumurta'], 1);
+  assert.equal(seviye['cacik'], 1);
+  assert.equal(seviye['mercimek-corbasi'], 2);
+  assert.equal(seviye['sade-pirinc-pilavi'], 3);
+  assert.equal(seviye['yayla-corbasi'], 3);
+  assert.equal(seviye['mihlama'], 3);
+  assert.equal(seviye['patlican-musakka'], 3);
+  assert.equal(seviye['karniyarik'], 4);
+  assert.equal(seviye['hunkar-begendi'], 4);
+  assert.equal(seviye['yaprak-sarmasi'], 4);
 });
