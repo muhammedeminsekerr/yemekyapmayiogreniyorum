@@ -451,13 +451,13 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 | Gereksinim | Nerede |
 |---|---|
 | Tek bir harici stil dosyası | `css/style.css`, ör. `index.html`, 22. satır |
-| Flexbox | Üst menü `css/style.css`, 267. satır, düğme grupları `css/style.css`, 495. satır, kart içeriği `css/style.css`, 608. satır |
-| CSS Grid | Kart ızgarası `css/style.css`, 593. satır, menü planlayıcı `css/style.css`, 1754. satır, ana sayfa girişi `css/style.css`, 748. satır ve vitrini `css/style.css`, 787. satır |
-| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 1095. satır, masaüstü `css/style.css`, 2835. satır (mobil öncelikli tasarım) |
-| Mobilde açılıp kapanan menü | CSS `css/style.css`, 377. satır, JS `js/ortak.js`, 517. satır |
+| Flexbox | Üst menü `css/style.css`, 267. satır, düğme grupları `css/style.css`, 493. satır, kart içeriği `css/style.css`, 606. satır |
+| CSS Grid | Kart ızgarası `css/style.css`, 591. satır, menü planlayıcı `css/style.css`, 1752. satır, ana sayfa girişi `css/style.css`, 746. satır ve vitrini `css/style.css`, 785. satır |
+| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 1093. satır, masaüstü `css/style.css`, 2833. satır (mobil öncelikli tasarım) |
+| Mobilde açılıp kapanan menü | CSS `css/style.css`, 375. satır, JS `js/ortak.js`, 517. satır |
 | CSS değişkenleri (:root) | `css/style.css`, 31. satır, karanlık tema `css/style.css`, 69. satır |
-| Geçiş / animasyon | `transition` `css/style.css`, 430. satır, `@keyframes` `css/style.css`, 2716. satır ve sonrası; ana sayfa vitrininde yumuşak geçiş `css/style.css`, 806. satır |
-| :hover ve :focus durumları | `css/style.css`, 174. satır, `css/style.css`, 622. satır, `css/style.css`, 2291. satır |
+| Geçiş / animasyon | `transition` `css/style.css`, 428. satır, `@keyframes` `css/style.css`, 2714. satır ve sonrası; ana sayfa vitrininde yumuşak geçiş `css/style.css`, 804. satır |
+| :hover ve :focus durumları | `css/style.css`, 174. satır, `css/style.css`, 620. satır, `css/style.css`, 2289. satır |
 
 ### JavaScript: DOM ve olaylar
 
@@ -515,7 +515,7 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 - **Kapak çizimleri:** Fotoğrafı olmayan 35 tarif için kategori renginde, simgeli SVG kapaklar; tarif sayfasında bunun bir çizim olduğu yazar (`js/ortak.js`, 165. satır).
 - **İstek iptali ve önbellek:** Hızlı arka arkaya yapılan aramalarda eski API isteği `AbortController` ile iptal edilir (`js/kesfet.js`, 52. satır).
 - **Erişilebilirlik:** "İçeriğe geç" bağlantısı, `aria-expanded`, `aria-pressed`, `aria-live` bölgeleri, klavye ile tam kullanım, `prefers-reduced-motion` desteği.
-- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 2958. satır).
+- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 2956. satır).
 - **Adres çubuğuyla filtre paylaşımı:** `tarifler.html?kategori=Çorba` gibi adresler filtreyi açar.
 - **Türkçe karakterden bağımsız arama:** "corba" yazınca "Çorba" bulunur (`js/ortak.js`, 186. satır).
 - **Karanlık mod:** Sistem tercihine uyar, seçim kaydedilir; sayfa açılırken beyaz parlama olmaz (`js/tema.js`).
@@ -526,7 +526,7 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 
 ### 1. Tarife yıldız puanı ve not
 
-- Tarif sayfasındaki **Puanın ve notların** bölümünde tarife 1-5 yıldız verilir. Yıldızlar aslında gizlenmiş radyo düğmeleridir; bu sayede fareyle olduğu kadar klavyedeki ok tuşlarıyla ve ekran okuyucuyla da kullanılır. Fareyle üzerine gelince o yıldıza kadar olanlar sarı görünür (CSS `~` kardeş seçicisiyle önizleme). Puan `mc-puanlar` anahtarıyla localStorage'da saklanır: `js/tarif.js`, 485. satır, CSS `css/style.css`, 1569. satır.
+- Tarif sayfasındaki **Puanın ve notların** bölümünde tarife 1-5 yıldız verilir. Yıldızlar aslında gizlenmiş radyo düğmeleridir; bu sayede fareyle olduğu kadar klavyedeki ok tuşlarıyla ve ekran okuyucuyla da kullanılır. Fareyle üzerine gelince o yıldıza kadar olanlar sarı görünür (CSS `~` kardeş seçicisiyle önizleme). Puan `mc-puanlar` anahtarıyla localStorage'da saklanır: `js/tarif.js`, 485. satır, CSS `css/style.css`, 1567. satır.
 - Puan verilen ya da not alınan tariflerin kartında "★ 4/5" ve "📝 Notun var" yazar: `js/ortak.js`, 348. satır. Tarif listesinde **Puanıma göre** sıralama var: `js/tarifler.js`, 363. satır.
 
 ### 2. Zamanlayıcı bitince bildirim
@@ -607,7 +607,7 @@ Ana sayfanın girişindeki sabit üç fotoğrafın yerinde artık bir vitrin var
 ![Ana sayfadaki geçişli tarif vitrini](img/ekran/masaustu-vitrin.jpg)
 
 - Her slaytta tarifin adı, toplam süresi ve zorluğu (dünya yemeklerinde ülkesi) yazar; slayta tıklanınca tarif sayfası açılır. Tarifler Fisher–Yates karıştırmasıyla seçilir: `js/anasayfa.js`, 49. satır; vitrinin kurulması `js/anasayfa.js`, 83. satır.
-- **Geçiş CSS ile yapılır:** Slaytlar üst üste durur, yalnızca görünen slaytın `opacity` değeri 1'dir; görünen fotoğraf aynı anda yavaşça yakınlaşır (`transform: scale`). Altındaki noktalardan etkin olanın içi 5 saniyede dolar (`@keyframes`): `css/style.css`, 800. satır, `css/style.css`, 897. satır.
+- **Geçiş CSS ile yapılır:** Slaytlar üst üste durur, yalnızca görünen slaytın `opacity` değeri 1'dir; görünen fotoğraf aynı anda yavaşça yakınlaşır (`transform: scale`). Altındaki noktalardan etkin olanın içi 5 saniyede dolar (`@keyframes`): `css/style.css`, 798. satır, `css/style.css`, 895. satır.
 - **Bütün fotoğraflar birden indirilmez:** Görselin adresi önce `data-src`'de bekler; slayt gösterilmeden hemen önce yüklenir, sıradaki slaytın fotoğrafı da önceden indirilir: `js/anasayfa.js`, 75. satır. İlk slayt HTML'de hazır olduğu için sayfa açılır açılmaz görünür ve sayfa kayması (CLS) olmaz.
 - **Erişilebilirlik:** Kendiliğinden hareket eden içeriğin durdurulabilmesi gerektiği için (WCAG 2.2.2) bir ⏸ düğmesi var. Fare ya da klavye odağı vitrinin üstündeyken ve sekme arka plandayken vitrin bekler; ← → tuşlarıyla gezilir; cihazda "hareketi azalt" ayarı açıksa kendiliğinden dönmez. Görünmeyen slaytlar `inert` olduğu için Tab tuşu onlara gitmez. Ekran okuyucu kendiliğinden olan geçişleri okumaz, elle geçişte yeni tarifi duyurur (`aria-live`): `js/anasayfa.js`, 118. satır, `js/anasayfa.js`, 142. satır.
 
@@ -624,7 +624,7 @@ Ana sayfanın girişindeki sabit üç fotoğrafın yerinde artık bir vitrin var
 
 Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıldıktan sonra internet yokken de çalışır.
 
-- **Web uygulaması bildirimi (`manifest.webmanifest`):** Uygulamanın adı, simgeleri, rengi, tam ekran açılması (`"display": "standalone"`) ve kısayolları (Tarifler, Haftalık Menü, Tarif ekle) bu dosyada: `manifest.webmanifest`, 10. satır. Simgeler sitenin logosundan üretildi (`img/simge/`); Android'in kendi şekline kırptığı "maskable" simgede logo güvenli alanın içindedir.
+- **Web uygulaması bildirimi (`manifest.webmanifest`):** Uygulamanın adı, simgeleri, rengi, tam ekran açılması (`"display": "standalone"`) ve kısayolları (Tarifler, Haftalık Menü, Tarif ekle) bu dosyada: `manifest.webmanifest`, 10. satır. Simgeler logodaki iki şef çiziminden üretildi (`img/simge/`); Android'in kendi şekline kırptığı "maskable" simgede şeflerin başları ortadaki güvenli alanın içindedir.
 - **Service worker (`sw.js`):** İlk ziyarette sayfalar, CSS, JavaScript ve tarif verisi önbelleğe alınır: `sw.js`, 43. satır. Sayfa, CSS, JS ve JSON istekleri **önce ağdan** gelir; internet varken her zaman en güncel dosya görünür, yoksa son kaydedilen kopya açılır: `sw.js`, 73. satır. Fotoğraflar **önce önbellekten** gelir; bir kez bakılan tarifin fotoğrafı tekrar indirilmez: `sw.js`, 94. satır. Başka sitelere giden istekler (TheMealDB, Google Fonts) service worker'a uğramaz. İnternet yokken Dünya Mutfağı "İnternet bağlantın yok gibi görünüyor" der, diğer sayfalar çalışır.
 - Önbelleğin bir sürüm adı var (`mutfak-ciragi-v2`); önbelleğe alınan dosya listesi değişince sürüm artırılır ve yeni service worker etkinleşince eskisi silinir: `sw.js`, 23. satır.
 - **Kayıt:** Service worker sayfa tamamen yüklendikten sonra kaydedilir, ilk açılışı yavaşlatmaz. Adresi sayfanın değil `ortak.js`'in adresine göre çözülür; böylece alt klasörlerde açılan 404 sayfasında da doğru dosya bulunur: `js/ortak.js`, 559. satır.
@@ -637,7 +637,7 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 |---|---|
 | ![](img/ekran/masaustu-tarif-ekle.jpg) | ![](img/ekran/masaustu-kendi-tarif.jpg) |
 
-- **Dinamik satırlar:** Malzeme ve adım satırları `createElement` ile oluşturulur; satır silme düğmelerinin hepsi için forma tek bir dinleyici eklenir (olay delegasyonu). Silinen satırın yerine odak komşu satıra geçer: `js/tarif-ekle.js`, 446. satır. Adım etiketleri CSS sayacıyla "1. adım", "2. adım" diye numaralanır; bir adım silinince numaralar kendiliğinden kayar: `css/style.css`, 2441. satır.
+- **Dinamik satırlar:** Malzeme ve adım satırları `createElement` ile oluşturulur; satır silme düğmelerinin hepsi için forma tek bir dinleyici eklenir (olay delegasyonu). Silinen satırın yerine odak komşu satıra geçer: `js/tarif-ekle.js`, 446. satır. Adım etiketleri CSS sayacıyla "1. adım", "2. adım" diye numaralanır; bir adım silinince numaralar kendiliğinden kayar: `css/style.css`, 2439. satır.
 - **Doğrulama:** Form `novalidate`; kurallar ekrandan bağımsız tek bir fonksiyonda toplandı, bu sayede birim testleriyle de denenir: `js/tarif-ekle.js`, 157. satır. Boş satırlar yok sayılır; en az 2 malzeme ve 2 adım gerekir; miktar "2", "1,5", "1/2" ya da "1 1/2" diye yazılabilir: `js/tarif-ekle.js`, 142. satır. Hatalar alanın, satırın ya da grubun altında yazar; ilk kaydetme denemesinden sonra yazdıkça güncellenir; odak ilk hataya gider.
 - **Kaydetme:** Form verisi sitenin tarif biçimine (`data/tarifler.json`'daki gibi) çevrilip `mc-kendi-tarifler` anahtarıyla saklanır: `js/tarif-ekle.js`, 193. satır. `ortak.js`, JSON'daki tarifleri yükledikten sonra kullanıcının tariflerini listeye katar: `js/ortak.js`, 238. satır. Bu yüzden arama, filtreler, tarif sayfası, porsiyon hesabı, zamanlayıcılar, pişirme modu, haftalık menü, alışveriş listesi ve rozetler eklenen tariflerle de hiçbir değişiklik gerektirmeden çalışır. Tarif listesinde **Kendi eklediğim tarifler** filtresi var: `js/tarifler.js`, 319. satır.
 - **Fotoğraf:** Seçilen fotoğraf `FileReader` ile okunur, **Canvas API** ile ortadan kare kırpılıp 600×600'e küçültülür ve JPEG verisine çevrilir; birkaç MB'lık bir telefon fotoğrafı böylece localStorage'a sığacak kadar küçülür: `js/tarif-ekle.js`, 376. satır. Fotoğraf eklenmezse kategorinin kapak çizimi kullanılır: `js/ortak.js`, 245. satır.
@@ -655,12 +655,17 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 - **Renkler:** Fayans grisi zemin, şişe yeşili ana renk, domates kırmızısı fiyat etiketleri, hardal vurgular (yıldızlar, seçili sayfa): `css/style.css`, 33. satır. Koyu tema "gece lokantası": koyu yeşil-siyah zemin, açık yeşil vurgular.
 - **Yazı tipleri:** Başlıklarda Oswald (dar, kalın, tabela gibi), metinde Barlow.
 - **Şekil dili:** Hap biçimli düğmeler yerine az yuvarlatılmış köşeler; yumuşak gölgeler yok; kartların ve panellerin üstünde yemek tepsisi gibi yeşil bir şerit. Kartlar fareyle üstüne gelince zıplamıyor, yalnızca çerçevesi renkleniyor.
-- **Üst şerit:** Şişe yeşili tabela; logo beyaz bir yuvarlağın içinde; seçili sayfa masaüstünde hardal alt çizgiyle, telefonda açılan yeşil menüde hardal sol şeritle gösteriliyor. Yeşil şeritte odak çerçevesi de hardal, çünkü yeşil üstünde yeşil görünmez: `css/style.css`, 263. satır.
-- **Akılda kalan tek öğe:** Ana sayfa başlığı, esnaf lokantalarının vitrinindeki harfli menü panosu gibi: koyu keçe zemin, harflerin takıldığı ince yatay oluklar (`repeating-linear-gradient`), alüminyum çerçeve, beyaz büyük harfler. Büyük harfe çevirme `<html lang="tr">` sayesinde Türkçe kurallarla yapılıyor ("yeni" → "YENİ"): `css/style.css`, 772. satır.
-- **Alt bilgi:** Lokanta duvarındaki beyaz fayanslar gibi hafif bir kare desen: `css/style.css`, 2654. satır.
-- **Uygulama simgesi:** Üst şeritteki amblemle aynı (yeşil zemin, beyaz yuvarlak içinde tencere); simgeler değiştiği için service worker önbelleği `v3`'e geçti.
+- **Üst şerit:** Şişe yeşili tabela; logo beyaz halkalı yeşil bir rozet; seçili sayfa masaüstünde hardal alt çizgiyle, telefonda açılan yeşil menüde hardal sol şeritle gösteriliyor. Yeşil şeritte odak çerçevesi de hardal, çünkü yeşil üstünde yeşil görünmez: `css/style.css`, 263. satır.
+- **Akılda kalan tek öğe:** Ana sayfa başlığı, esnaf lokantalarının vitrinindeki harfli menü panosu gibi: koyu keçe zemin, harflerin takıldığı ince yatay oluklar (`repeating-linear-gradient`), alüminyum çerçeve, beyaz büyük harfler. Büyük harfe çevirme `<html lang="tr">` sayesinde Türkçe kurallarla yapılıyor ("yeni" → "YENİ"): `css/style.css`, 770. satır.
+- **Alt bilgi:** Lokanta duvarındaki beyaz fayanslar gibi hafif bir kare desen: `css/style.css`, 2652. satır.
+- **Logo ve simgeler: iki şef.** İlk logo, yemek sitelerinde çok sık görülen buharlı bir tencereydi. Onun yerine siteye kimin öğrettiğini anlatan iki şef kondu: bir kadın ve bir erkek, beyaz kep ve ceketle; erkeğin fuları hardal, kadınınki domates kırmızısı, yani sitenin kendi renkleri. Logo, üst şeritte beyaz halkalı yeşil bir rozet: `css/style.css`, 293. satır. Tarayıcı sekmesinde simge 16 piksele kadar küçüldüğü için orada halka yok ve şeflerin başları büyütüldü; telefon simgesinde de şefler bütün kareyi kaplıyor ki 48 pikselde yüzleri seçilsin. Simgeler değiştiği için service worker önbelleği `v4`'e geçti; telefona yüklenmiş site de yeni simgeleri alıyor.
+
+| Telefon simgesi | Sekme simgesi (favicon) | Üst şeritteki rozet |
+|---|---|---|
+| ![](img/simge/simge-192.png) | <img src="img/favicon.svg" width="96" alt="Sekme simgesi"> | <img src="img/logo.svg" width="96" alt="Logo"> |
+
 - **Okunurluk:** Bütün renk çiftleri WCAG eşiğinin (normal metin için 4.5:1) üstünde; en düşük oran açık temadaki vejetaryen rozeti (4.6:1). Lighthouse erişilebilirlik puanı yeni tasarımda da bütün sayfalarda 100. Rehber sayfasında, uzun sık sorulanlar listesi yanındaki paneli boşuna uzatıyordu; paneller artık içerikleri kadar uzun.
-- Tasarım yedi ayrı commit'le uygulandı (renkler ve yazı tipleri, şekil dili, üst şerit, menü panosu, rozetler ve alt bilgi, rötuşlar, simgeler).
+- Tasarım yedi ayrı commit'le uygulandı (renkler ve yazı tipleri, şekil dili, üst şerit, menü panosu, rozetler ve alt bilgi, rötuşlar, simgeler); iki şefli logo, sekme simgesi ve uygulama simgeleri sonradan üç ayrı commit'le geldi.
 
 ## Kullanılan API ve veri kaynakları
 
@@ -837,6 +842,7 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 - Son olarak eklenecek üç özelliği bir öneri listesinden seçtim: kendi tarifini ekleme, adımları sesli okuma ve telefona yüklenebilir site.
 - Mutfak sözlüğünün ve sık sorulanlar bölümünün genişletilmesini istedim.
 - İlk tasarımın yapay zekâ yapmış gibi durduğunu fark edip değiştirilmesini istedim; önizlenen üç tasarım yönü arasından "esnaf lokantası"nı seçtim ve uygulanmadan önce son halini onayladım.
+- Logonun tencere yerine, sitenin renklerinde bir kadın ve bir erkek şef olmasını ben önerdim; tencereyle yan yana gerçek boyutlarda karşılaştırıp onayladım.
 
 **Yapay zekânın yaptıkları**
 
@@ -849,6 +855,7 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 - Kendi tarifini ekleme, sesli okuma ve PWA özelliklerinin kodu, uygulama simgeleri, bu özelliklerin testleri ve dar telefonlardaki taşmanın düzeltilmesi.
 - Mutfak sözlüğüne eklenen 38 terimin ve sık sorulanlara eklenen 14 soru ile cevabın yazılması.
 - Üç tasarım önizlemesinin hazırlanması, seçilen esnaf lokantası tasarımının CSS'e uygulanması, kontrast ölçümleri ve yeni uygulama simgeleri.
+- İki şef çiziminin SVG olarak hazırlanması, küçük boyutlar (sekme ve telefon simgesi) için sadeleştirilmesi ve simgelerin üretilmesi.
 - Ekran görüntüleri, bu README ve commit'lerin depoya yüklenmesi.
 
 ## Kaynaklar
