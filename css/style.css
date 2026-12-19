@@ -715,6 +715,7 @@ a.rozet:focus-visible {
 /* ---------- 7. Ana sayfa ---------- */
 .kahraman {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* içerik dar ekranda sütunu genişletemesin */
   gap: 2rem;
   align-items: center;
   padding-block: 2.5rem 1.5rem;
@@ -808,11 +809,14 @@ a.rozet:focus-visible {
   visibility: hidden;
 }
 
+/* Telefonda noktalar üst satırda, ‹ › ⏸ alt satırda; tablette hepsi tek satır.
+   Noktalar 24 px, düğmeler 44 px kalır (parmakla rahat basılsın diye küçültülmedi). */
 .vitrin__kontroller {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.4rem 0.5rem;
 }
 
 /* ‹ › işaretleri metin karakteri; 44 px düğmede okunsun diye büyütüldü */
@@ -848,6 +852,9 @@ a.rozet:focus-visible {
 
 .vitrin__noktalar {
   display: flex;
+  flex-basis: 100%;
+  justify-content: center;
+  order: -1;
   gap: 0.1rem;
 }
 
@@ -2176,6 +2183,7 @@ th {
 /* ---------- 13. Formlar ---------- */
 .form-izgarasi {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* telefonda alanlar ekran genişliğine göre daralır */
   gap: 1.1rem;
 }
 
@@ -2302,6 +2310,7 @@ input[type="range"] {
 .form-iki-sutun,
 .form-uc-sutun {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.1rem;
 }
 
@@ -2324,6 +2333,7 @@ input[type="range"] {
 
 .satir-listesi {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   margin: 0 0 0.5rem;
   padding: 0;
@@ -2342,12 +2352,12 @@ input[type="range"] {
   background: var(--renk-yuzey-2);
 }
 
-/* Telefonda: miktar + birim + sil üstte, malzeme adı altta tam genişlikte */
+/* Telefonda: miktar + birim üstte, malzeme adı + sil altta; tablette hepsi tek satır */
 .malzeme-satiri {
-  grid-template-columns: 5.5rem 1fr auto;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;   /* minmax: açılır liste dar ekranda daralabilsin */
   grid-template-areas:
-    "miktar birim sil"
-    "ad ad ad"
+    "miktar birim birim"
+    "ad ad sil"
     "hata hata hata";
 }
 
@@ -2357,7 +2367,7 @@ input[type="range"] {
 
 .adim-satiri {
   counter-increment: adim;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
     "metin sil"
     "sure ."
@@ -2716,23 +2726,28 @@ input[type="file"] {
 
   .form-iki-sutun {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.1rem;
   }
 
   .form-uc-sutun {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .vitrin__noktalar {
+    flex-basis: auto;
+    order: 0;
   }
 
   .malzeme-satiri {
-    grid-template-columns: 5.5rem 11rem 1fr auto;
+    grid-template-columns: 5.5rem 11rem minmax(0, 1fr) auto;
     grid-template-areas:
       "miktar birim ad sil"
       "hata hata hata hata";
   }
 
   .adim-satiri {
-    grid-template-columns: 1fr 9rem auto;
+    grid-template-columns: minmax(0, 1fr) 9rem auto;
     grid-template-areas:
       "metin sure sil"
       "hata hata hata";
