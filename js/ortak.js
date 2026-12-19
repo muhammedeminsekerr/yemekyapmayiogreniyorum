@@ -30,7 +30,8 @@ const DEPO = {
   GONDERILENLER: 'mc-gonderilenler',
   KESFET_DILI: 'mc-kesfet-dili',
   KESFET_CEVIRILERI: 'mc-kesfet-cevirileri',
-  SESLI_OKUMA: 'mc-sesli-okuma'
+  SESLI_OKUMA: 'mc-sesli-okuma',
+  KENDI_TARIFLER: 'mc-kendi-tarifler'
 };
 
 const GUNLER = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
@@ -47,6 +48,17 @@ const KATEGORI_SIMGELERI = {
 };
 
 const ZORLUK_ADLARI = { 1: 'Çok kolay', 2: 'Kolay', 3: 'Orta' };
+
+// Kullanıcının eklediği fotoğrafsız tariflerde kullanılan kategori kapaklarının dosya adları
+const KATEGORI_KISALTMALARI = {
+  'Çorba': 'corba',
+  'Kahvaltı': 'kahvalti',
+  'Pilav & Makarna': 'pilav-makarna',
+  'Ana Yemek': 'ana-yemek',
+  'Salata & Meze': 'salata-meze',
+  'Garnitür': 'garnitur',
+  'Tatlı': 'tatli'
+};
 
 /* ---------- localStorage yardımcıları ---------- */
 
@@ -221,7 +233,42 @@ async function tarifleriGetir() {
     throw new Error(`Veri dosyası okunamadı (HTTP ${yanit.status}).`);
   }
   tarifOnbellegi = await yanit.json();
+  // Kullanıcının eklediği tarifler listenin sonuna katılır; böylece arama, filtreler, tarif sayfası,
+  // haftalık menü ve alışveriş listesi onlarla da hiçbir değişiklik gerekmeden çalışır.
+  tarifOnbellegi.tarifler = tarifOnbellegi.tarifler.concat(kendiTarifleriniOku());
   return tarifOnbellegi;
+}
+
+/* ---------- Kullanıcının eklediği tarifler ---------- */
+
+/** Fotoğrafsız tarifin kategorisine göre kapak görseli */
+function kendiKapagi(kategori) {
+  const yol = `img/tarifler/kendi-${KATEGORI_KISALTMALARI[kategori]}.svg`;
+  return { kucuk: yol, buyuk: yol, kaynak: 'Mutfak Çırağı', orijinalAd: null, kapak: true };
+}
+
+/** localStorage'daki tarifleri okur. Bozuk ya da elle değiştirilmiş kayıtlar sayfayı çökertmesin diye
+ *  her tarif denetlenir; görsel yalnızca formda üretilen JPEG verisi olabilir, değilse kapak kullanılır. */
+function kendiTarifleriniOku() {
+  const liste = depodanOku(DEPO.KENDI_TARIFLER, []);
+  if (!Array.isArray(liste)) return [];
+  return liste
+    .filter((t) => t && typeof t.id === 'string' && t.id.startsWith('kendi-') && typeof t.ad === 'string'
+      && KATEGORI_SIMGELERI[t.kategori] && Array.isArray(t.malzemeler) && Array.isArray(t.adimlar) && t.adimlar.length > 0)
+    .map((t) => {
+      const foto = t.gorsel && typeof t.gorsel.buyuk === 'string' && t.gorsel.buyuk.startsWith('data:image/jpeg;base64,');
+      return {
+        ...t,
+        kendi: true,
+        ozet: t.ozet || '',
+        ogren: t.ogren || '',
+        ipuclari: Array.isArray(t.ipuclari) ? t.ipuclari : [],
+        hatalar: Array.isArray(t.hatalar) ? t.hatalar : [],
+        ekipman: Array.isArray(t.ekipman) ? t.ekipman : [],
+        ana: Array.isArray(t.ana) ? t.ana : [],
+        gorsel: foto ? { kucuk: t.gorsel.buyuk, buyuk: t.gorsel.buyuk, kaynak: 'Senin fotoğrafın', orijinalAd: null } : kendiKapagi(t.kategori)
+      };
+    });
 }
 
 /** Hataya göre kullanıcıya anlaşılır bir mesaj üretir. */
@@ -318,7 +365,8 @@ function tarifKartiOlustur(tarif, eslesme = null) {
   // Dünya mutfağından tariflerde ülke rozeti de gösterilir
   const rozetler = ogeOlustur('div', { sinif: 'tarif-karti__rozetler' },
     ogeOlustur('span', { sinif: 'rozet', metin: `${KATEGORI_SIMGELERI[tarif.kategori] || ''} ${tarif.kategori}` }),
-    tarif.mutfak && tarif.mutfak !== 'Türk' ? ogeOlustur('span', { sinif: 'rozet rozet--sari', metin: `🌍 ${tarif.mutfak}` }) : null);
+    tarif.mutfak && tarif.mutfak !== 'Türk' ? ogeOlustur('span', { sinif: 'rozet rozet--sari', metin: `🌍 ${tarif.mutfak}` }) : null,
+    tarif.kendi ? ogeOlustur('span', { sinif: 'rozet rozet--yesil', metin: '📝 Senin tarifin' }) : null);
 
   const icerik = ogeOlustur('div', { sinif: 'tarif-karti__icerik' },
     rozetler,
