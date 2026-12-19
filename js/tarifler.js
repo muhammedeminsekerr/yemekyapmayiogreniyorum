@@ -18,6 +18,7 @@ const filtre = {
   favori: false,
   vejetaryen: false,
   denenmemis: false,
+  kendi: false,              // yalnızca kullanıcının eklediği tarifler
   elimdekiler: new Set()
 };
 
@@ -57,6 +58,7 @@ function adrestenFiltreOku() {
   if (['turk', 'dunya'].includes(parametreler.get('mutfak'))) filtre.mutfak = parametreler.get('mutfak');
   if (['1', '2'].includes(parametreler.get('zorluk'))) filtre.zorluk = parametreler.get('zorluk');
   if (parametreler.get('favori') === '1') filtre.favori = true;
+  if (parametreler.get('kendi') === '1') filtre.kendi = true;
 }
 
 /** Filtre durumu adres çubuğuna yazılır; sayfa yenilenince ya da paylaşılınca korunur */
@@ -67,6 +69,7 @@ function adresiGuncelle() {
   if (filtre.kategori !== 'Tümü') parametreler.set('kategori', filtre.kategori);
   if (filtre.zorluk !== 'hepsi') parametreler.set('zorluk', filtre.zorluk);
   if (filtre.favori) parametreler.set('favori', '1');
+  if (filtre.kendi) parametreler.set('kendi', '1');
   const sorgu = parametreler.toString();
   history.replaceState(null, '', sorgu ? `?${sorgu}` : location.pathname);
 }
@@ -147,6 +150,7 @@ function formuFiltreyeGoreDoldur() {
   document.getElementById('sadece-favori').checked = filtre.favori;
   document.getElementById('sadece-vejetaryen').checked = filtre.vejetaryen;
   document.getElementById('denenmemis').checked = filtre.denenmemis;
+  document.getElementById('kendi-tariflerim').checked = filtre.kendi;
   sureEtiketiniGuncelle();
 }
 
@@ -162,7 +166,7 @@ function sureEtiketiniGuncelle() {
 function filtrePaneliniAyarla() {
   const panel = document.getElementById('filtre-detay');
   const masaustu = window.matchMedia('(min-width: 1024px)');
-  const filtreVarMi = filtre.kategori !== 'Tümü' || filtre.zorluk !== 'hepsi' || filtre.favori;
+  const filtreVarMi = filtre.kategori !== 'Tümü' || filtre.zorluk !== 'hepsi' || filtre.favori || filtre.kendi;
   panel.open = masaustu.matches || filtreVarMi;
   masaustu.addEventListener('change', (olay) => {
     if (olay.matches) panel.open = true;
@@ -194,6 +198,7 @@ function olaylariBagla() {
     if (hedef.id === 'sadece-favori') filtre.favori = hedef.checked;
     if (hedef.id === 'sadece-vejetaryen') filtre.vejetaryen = hedef.checked;
     if (hedef.id === 'denenmemis') filtre.denenmemis = hedef.checked;
+    if (hedef.id === 'kendi-tariflerim') filtre.kendi = hedef.checked;
     listeyiGuncelle();
   });
 
@@ -261,7 +266,7 @@ function olaylariBagla() {
 function filtreleriSifirla() {
   Object.assign(filtre, {
     arama: '', mutfak: 'hepsi', kategori: 'Tümü', zorluk: 'hepsi', maxSure: SURE_SINIRI_YOK,
-    favori: false, vejetaryen: false, denenmemis: false
+    favori: false, vejetaryen: false, denenmemis: false, kendi: false
   });
   filtre.elimdekiler.clear();
   formuFiltreyeGoreDoldur();
@@ -311,6 +316,7 @@ function filtreleVeSirala() {
     if (filtre.favori && !favoriler.includes(tarif.id)) return false;
     if (filtre.vejetaryen && !tarif.vejetaryen) return false;
     if (filtre.denenmemis && yapilanlar.includes(tarif.id)) return false;
+    if (filtre.kendi && !tarif.kendi) return false;
     if (kelimeler.length) {
       const puan = aramaPuani(tarif, kelimeler);
       if (!puan) return false;
