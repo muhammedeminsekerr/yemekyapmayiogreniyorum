@@ -23,36 +23,41 @@
 
 /* Google Fonts (ödevde izin verilen web fontu). HTML'de tek bir stil dosyası
    bağlı kalsın diye fontlar buradan içe aktarılıyor. */
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@400;500;600;700&display=swap");
 
 /* ---------- 1. CSS değişkenleri ---------- */
+/* Tasarım fikri: esnaf lokantası. Beyaz fayans duvar, şişe yeşili tabela, domates kırmızısı
+   fiyat etiketleri ve vitrindeki harfli menü panosu. */
 :root {
-  --renk-zemin: #fbf7f1;
-  --renk-ust-zemin: rgb(251 247 241 / 0.96);
+  --renk-zemin: #f4f6f5;       /* fayans duvarı */
+  --renk-ust-zemin: #11603f;   /* üst şerit: şişe yeşili tabela */
   --renk-yuzey: #ffffff;
-  --renk-yuzey-2: #f3ece2;
-  --renk-cizgi: #e6dccf;
-  --renk-metin: #2a211b;
-  --renk-metin-soluk: #6b5d52;
-  --renk-ana: #c2410c;
-  --renk-ana-koyu: #9a3412;
-  --renk-ana-acik: #fde8dc;
+  --renk-yuzey-2: #ebf0ed;
+  --renk-cizgi: #d5ddd9;
+  --renk-metin: #16211b;
+  --renk-metin-soluk: #55635d;
+  --renk-ana: #11603f;         /* şişe yeşili */
+  --renk-ana-koyu: #0a4a2f;
+  --renk-ana-acik: #e1efe6;
   --renk-ana-uzeri: #ffffff;
-  --renk-vurgu: #356b42;
-  --renk-vurgu-acik: #e3f0e5;
-  --renk-sari: #e9a23b;
-  --renk-sari-acik: #fdf1dc;
+  --renk-vurgu: #1e7a4a;
+  --renk-vurgu-acik: #e3f2e8;
+  --renk-sari: #e2a516;        /* hardal */
+  --renk-sari-acik: #fbefc8;
+  --renk-domates: #c8301f;     /* fiyat etiketi kırmızısı */
   --renk-hata: #b42318;
   --renk-hata-acik: #fdecea;
-  --renk-basari: #2f7a43;
+  --renk-basari: #1e7a4a;
+  --renk-pano: #232a27;        /* harfli menü panosu */
+  --renk-pano-cerceve: #b7bfbd;
 
-  --font-baslik: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-govde: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-baslik: "Oswald", "Arial Narrow", sans-serif;
+  --font-govde: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --yaricap: 16px;
-  --yaricap-kucuk: 10px;
-  --golge-1: 0 1px 2px rgb(42 33 27 / 0.06), 0 2px 8px rgb(42 33 27 / 0.06);
-  --golge-2: 0 6px 24px rgb(42 33 27 / 0.12);
+  --yaricap: 4px;
+  --yaricap-kucuk: 3px;
+  --golge-1: none;
+  --golge-2: 0 8px 24px rgb(22 33 27 / 0.16);
   --bosluk: 1rem;
   --genislik: 1180px;
   --gecis: 200ms ease;
@@ -61,25 +66,26 @@
 
 /* Karanlık tema: JS, <html> etiketine "koyu" sınıfını ekleyince değişkenler değişir */
 .koyu {
-  --renk-zemin: #161210;
-  --renk-ust-zemin: rgb(22 18 16 / 0.96);
-  --renk-yuzey: #211b17;
-  --renk-yuzey-2: #2b231e;
-  --renk-cizgi: #3a302a;
-  --renk-metin: #f4ece4;
-  --renk-metin-soluk: #b9aa9c;
-  --renk-ana: #f28a4b;
-  --renk-ana-koyu: #ffb07f;
-  --renk-ana-acik: #3a2418;
-  --renk-ana-uzeri: #1a120d;
-  --renk-vurgu: #86c995;
-  --renk-vurgu-acik: #1d3324;
-  --renk-sari: #f2b95b;
-  --renk-sari-acik: #3a2e1a;
+  --renk-zemin: #0f1512;
+  --renk-ust-zemin: #0c3a26;
+  --renk-yuzey: #171f1b;
+  --renk-yuzey-2: #1f2924;
+  --renk-cizgi: #2e3a34;
+  --renk-metin: #e8efeb;
+  --renk-metin-soluk: #a9b8b0;
+  --renk-ana: #5cc48f;
+  --renk-ana-koyu: #8bd9ae;
+  --renk-ana-acik: #17311f;
+  --renk-ana-uzeri: #06150d;
+  --renk-vurgu: #5cc48f;
+  --renk-vurgu-acik: #17311f;
+  --renk-sari: #f0c24b;
+  --renk-sari-acik: #3a3016;
   --renk-hata: #ff8a7a;
   --renk-hata-acik: #3d1f1b;
-  --renk-basari: #86c995;
-  --golge-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --renk-basari: #5cc48f;
+  --renk-pano-cerceve: #5b6461;
+  --golge-1: none;
   --golge-2: 0 8px 28px rgb(0 0 0 / 0.5);
   color-scheme: dark;
 }
@@ -122,7 +128,8 @@ h4 {
   font-family: var(--font-baslik);
   line-height: 1.2;
   margin: 0 0 0.5em;
-  font-weight: 650;
+  font-weight: 600;
+  letter-spacing: 0.005em;
 }
 
 h1 { font-size: clamp(1.9rem, 5vw, 3rem); }
@@ -163,7 +170,7 @@ ol {
 
 /* Klavyeyle gezinen kullanıcılar için belirgin odak çerçevesi */
 :focus-visible {
-  outline: 3px solid var(--renk-sari);
+  outline: 3px solid var(--renk-ana);
   outline-offset: 2px;
   border-radius: 4px;
 }
