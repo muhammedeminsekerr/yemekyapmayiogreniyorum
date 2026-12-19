@@ -209,6 +209,10 @@ async def main():
         # ---- Rehber ----
         await s.goto(T + 'rehber.html', wait_until='networkidle')
         kontrol('çevirici', '110 gram' in await s.text_content('#cevir-sonuc'), await s.text_content('#cevir-sonuc'))
+        terim = await s.locator('.sozluk-ogesi').count()
+        await s.locator('.sss summary', has_text='dibine tuttu').click()
+        kontrol('rehber: 63 terim, 18 soru, soru açılıyor', terim == 63 and await s.locator('.sss details').count() == 18
+                and await s.locator('.sss details[open]').count() == 1, f'{terim} terim')
         await s.fill('#sozluk-ara', 'demle')
         await s.wait_for_timeout(350)
         kontrol('sözlük arama', await s.locator('.sozluk-ogesi').count() >= 1, await s.text_content('#sozluk-sayisi'))

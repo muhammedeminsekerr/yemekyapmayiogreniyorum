@@ -48,3 +48,13 @@ test('Dünya Mutfağı sözlüğünde 790 yemek adı ve 30 Türkçe yapılış v
   assert.equal(Object.keys(ceviri.mutfaklar).length, 37);
   for (const [ad, ingilizce] of Object.values(ceviri.yemekler)) assert.ok(ad && ingilizce);
 });
+
+test('mutfak sözlüğü: terimler benzersiz, Türk alfabesine göre sıralı ve açıklamalı', () => {
+  const { terimler } = veriOku('data/sozluk.json');
+  assert.ok(terimler.length >= 60, `${terimler.length} terim`);
+  const adlar = terimler.map((t) => t.terim.toLocaleLowerCase('tr'));
+  assert.equal(new Set(adlar).size, adlar.length, 'aynı terim iki kez var');
+  const sirali = [...adlar].sort((a, b) => a.localeCompare(b, 'tr'));
+  assert.deepEqual(adlar, sirali, 'terimler alfabetik değil');
+  for (const t of terimler) assert.ok(t.aciklama.length >= 30, `${t.terim}: açıklama çok kısa`);
+});
