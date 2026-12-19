@@ -52,6 +52,12 @@ async def main():
         n = await s.locator('#tarif-listesi .tarif-karti').count()
         kontrol('Tatlı kategorisi 18 tarif', n == 18, str(n))
         await s.click('button[type=reset]')
+        await s.select_option('#zorluk', '4')
+        await s.wait_for_timeout(200)
+        n = await s.locator('#tarif-listesi .tarif-karti').count()
+        zor = await s.locator('#tarif-listesi .tarif-karti').first.text_content()
+        kontrol('Zor filtresi 3 tarif, kartta "Zor" yazıyor', n == 3 and 'Zor' in zor and 'zorluk=4' in s.url, f'{n} {s.url}')
+        await s.click('button[type=reset]')
         await s.wait_for_timeout(100)
         kontrol('Filtreleri temizle → 130', await s.locator('#tarif-listesi .tarif-karti').count() == 130)
         # Mutfak filtresi: Türk 100, dünya 30, adres çubuğuna yazılır
@@ -211,7 +217,7 @@ async def main():
         kontrol('çevirici', '110 gram' in await s.text_content('#cevir-sonuc'), await s.text_content('#cevir-sonuc'))
         terim = await s.locator('.sozluk-ogesi').count()
         await s.locator('.sss summary', has_text='dibine tuttu').click()
-        kontrol('rehber: 63 terim, 18 soru, soru açılıyor', terim == 63 and await s.locator('.sss details').count() == 18
+        kontrol('rehber: 63 terim, 19 soru, soru açılıyor', terim == 63 and await s.locator('.sss details').count() == 19
                 and await s.locator('.sss details[open]').count() == 1, f'{terim} terim')
         await s.fill('#sozluk-ara', 'demle')
         await s.wait_for_timeout(350)
