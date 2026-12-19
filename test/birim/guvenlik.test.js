@@ -16,7 +16,8 @@ const scriptler = fs.readdirSync(path.join(KOK, 'js')).filter((d) => d.endsWith(
 test('her sayfanın scriptleri birlikte yüklenince sözdizimi hatası ya da ad çakışması yok', () => {
   for (const sayfa of sayfalar) {
     const html = fs.readFileSync(path.join(KOK, sayfa), 'utf8');
-    const kaynaklar = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((e) => e[1]);
+    // 404.html'deki adresler sitenin kök klasöründen başlar (/yemekyapmayiogreniyorum/js/...); dosya yoluna çevrilir
+    const kaynaklar = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((e) => e[1].replace(/^\/yemekyapmayiogreniyorum\//, ''));
     const birlesik = kaynaklar.map((k) => fs.readFileSync(path.join(KOK, k), 'utf8')).join('\n;\n');
     assert.doesNotThrow(() => new vm.Script(birlesik, { filename: sayfa }), `${sayfa}: ${kaynaklar.join(', ')}`);
   }
