@@ -2452,6 +2452,11 @@ input[type="file"] {
   min-width: 0;
 }
 
+.kendi-tarif__islemler {
+  display: flex;
+  gap: 0.4rem;
+}
+
 .kendi-tarif__bilgi a {
   font-weight: 800;
 }

@@ -14,14 +14,25 @@ const EN_FAZLA_SATIR = 30;   // malzeme ve adım sayısı için üst sınır
 let satirSayaci = 0;         // her satıra benzersiz numara verir (label ile input'u eşleştirmek için)
 let gonderimDenendi = false; // ilk "Kaydet"ten sonra hatalar yazdıkça güncellenir
 let secilenGorsel = null;    // fotoğraf seçildiyse küçültülmüş JPEG verisi (data:image/jpeg;base64,...)
+let duzenlenen = null;       // ?duzenle=<kimlik> ile açıldıysa düzenlenen tarif, değilse null
 const BASIT_ALANLAR = ['ad', 'ozet', 'kategori', 'hazirlik', 'pisirme', 'porsiyon'];
 
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('tarif-formu');
 
-  // Boş form iki adım ve üç malzeme satırıyla başlar
-  for (let i = 0; i < 3; i++) malzemeSatiriEkle();
-  for (let i = 0; i < 2; i++) adimSatiriEkle();
+  // ?duzenle=<kimlik> varsa form o tarifle dolar; yoksa üç boş malzeme ve iki boş adımla başlar
+  const duzenlenecekId = new URLSearchParams(location.search).get('duzenle');
+  duzenlenen = duzenlenecekId ? kendiTarifleriniOku().find((t) => t.id === duzenlenecekId) || null : null;
+  if (duzenlenen) {
+    duzenlemeModunaGec(duzenlenen);
+  } else {
+    if (duzenlenecekId) {
+      bildirimGoster('Düzenlenecek tarif bulunamadı; silinmiş olabilir.');
+      history.replaceState(null, '', location.pathname);
+    }
+    for (let i = 0; i < 3; i++) malzemeSatiriEkle();
+    for (let i = 0; i < 2; i++) adimSatiriEkle();
+  }
 
   document.getElementById('malzeme-ekle').addEventListener('click', () => {
     const satir = malzemeSatiriEkle();
@@ -57,14 +68,36 @@ document.addEventListener('DOMContentLoaded', () => {
       bildirimGoster(`Lütfen ${hataSayisi} hatayı düzelt.`);
       return;
     }
-    const tarif = tarifNesnesiOlustur(veri, yeniKimlik(), secilenGorsel);
+    const tarif = tarifNesnesiOlustur(veri, duzenlenen ? duzenlenen.id : yeniKimlik(), secilenGorsel, duzenlenen);
     if (!tarifiKaydet(tarif)) {
       bildirimGoster('Tarif kaydedilemedi: tarayıcının depolama alanı dolu olabilir. Fotoğrafı kaldırıp tekrar dene.');
       return;
     }
-    basariMesajiGoster(tarif);
-    formuSifirla();
+    basariMesajiGoster(tarif, Boolean(duzenlenen));
+    if (duzenlenen) duzenlenen = tarif; // düzenlemeye devam edilebilir; form dolu kalır
+    else formuSifirla();
     kendiTarifListesiniCiz();
+  });
+
+  // Listede "Sil": ilk tıklamada onay ister, 4 saniye içinde ikinci tıklamada siler
+  document.getElementById('kendi-tarif-listesi').addEventListener('click', (olay) => {
+    const dugme = olay.target.closest('[data-sil]');
+    if (!dugme) return;
+    if (dugme.dataset.onay !== '1') {
+      dugme.dataset.onay = '1';
+      dugme.textContent = 'Emin misin? Sil';
+      dugme.setAttribute('aria-label', `${dugme.dataset.ad}: silmek için tekrar bas`);
+      dugme.classList.add('dugme--tehlike');
+      setTimeout(() => {
+        if (!dugme.isConnected) return;
+        dugme.dataset.onay = '';
+        dugme.textContent = 'Sil';
+        dugme.setAttribute('aria-label', `${dugme.dataset.ad}: sil`);
+        dugme.classList.remove('dugme--tehlike');
+      }, 4000);
+      return;
+    }
+    tarifiSil(dugme.dataset.sil);
   });
 
   kendiTarifListesiniCiz();
@@ -153,6 +186,34 @@ function tarifNesnesiOlustur(veri, id, gorsel = null, eskisi = null) {
   };
 }
 
+/** Tarifi siler ve ona bağlı kayıtları (favori, menü, not, puan…) temizler; menü silinmiş bir tarife işaret etmez */
+function tarifIzleriniTemizle(id) {
+  const kayitli = depodanOku(DEPO.KENDI_TARIFLER, []);
+  depoyaYaz(DEPO.KENDI_TARIFLER, (Array.isArray(kayitli) ? kayitli : []).filter((t) => t && t.id !== id));
+  for (const anahtar of [DEPO.FAVORILER, DEPO.YAPILANLAR, DEPO.SON_BAKILANLAR]) {
+    const liste = depodanOku(anahtar, []);
+    if (Array.isArray(liste) && liste.includes(id)) depoyaYaz(anahtar, liste.filter((x) => x !== id));
+  }
+  for (const anahtar of [DEPO.NOTLAR, DEPO.PUANLAR, DEPO.MALZEME_TIKLERI]) {
+    const nesne = depodanOku(anahtar, {});
+    if (nesne && id in nesne) {
+      delete nesne[id];
+      depoyaYaz(anahtar, nesne);
+    }
+  }
+  const menu = depodanOku(DEPO.MENU, {});
+  let menuDegisti = false;
+  for (const gun of Object.values(menu)) {
+    for (const [ogun, tarifId] of Object.entries(gun || {})) {
+      if (tarifId === id) {
+        delete gun[ogun];
+        menuDegisti = true;
+      }
+    }
+  }
+  if (menuDegisti) depoyaYaz(DEPO.MENU, menu);
+}
+
 /** Benzersiz kimlik: kendi-<zaman><rastgele> (JSON'daki tariflerle çakışmaz) */
 function yeniKimlik() {
   return `kendi-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
@@ -238,15 +299,60 @@ function ilkHatayaOdaklan(hatalar) {
   }
 }
 
-function basariMesajiGoster(tarif) {
+function basariMesajiGoster(tarif, duzenlemeMi = false) {
   const alan = document.getElementById('ekle-basari');
   alan.replaceChildren(ogeOlustur('div', { sinif: 'basari-mesaji', role: 'status' },
-    ogeOlustur('h2', { metin: `"${tarif.ad}" kaydedildi 🎉` }),
-    ogeOlustur('p', { metin: 'Artık tarif listesinde, haftalık menüde ve pişirme modunda kullanabilirsin.' }),
+    ogeOlustur('h2', { metin: duzenlemeMi ? `"${tarif.ad}" güncellendi ✓` : `"${tarif.ad}" kaydedildi 🎉` }),
+    ogeOlustur('p', { metin: duzenlemeMi
+      ? 'Değişiklikler tarif sayfasında, listede ve menüde görünür.'
+      : 'Artık tarif listesinde, haftalık menüde ve pişirme modunda kullanabilirsin.' }),
     ogeOlustur('p', {}, ogeOlustur('a', { href: `tarif.html?id=${encodeURIComponent(tarif.id)}`, metin: 'Tarifi aç →' }))));
   alan.classList.remove('gizli');
   alan.focus();
-  bildirimGoster('Tarifin kaydedildi ✓', 'basari');
+  bildirimGoster(duzenlemeMi ? 'Değişiklikler kaydedildi ✓' : 'Tarifin kaydedildi ✓', 'basari');
+}
+
+/** Formu düzenlenecek tarifin bilgileriyle doldurur, başlık ve düğme metinlerini değiştirir */
+function duzenlemeModunaGec(tarif) {
+  const form = document.getElementById('tarif-formu');
+  form.elements.ad.value = tarif.ad;
+  form.elements.ozet.value = tarif.ozet === 'Kendi eklediğin tarif.' ? '' : tarif.ozet;
+  form.elements.kategori.value = tarif.kategori;
+  form.elements.mutfak.value = tarif.mutfak || 'Türk';
+  form.elements.hazirlik.value = tarif.hazirlik;
+  form.elements.pisirme.value = tarif.pisirme;
+  form.elements.porsiyon.value = tarif.porsiyon;
+  form.elements.vejetaryen.checked = Boolean(tarif.vejetaryen);
+  form.querySelector(`input[name="zorluk"][value="${tarif.zorluk === 2 ? 2 : 1}"]`).checked = true;
+  form.elements.ipuclari.value = tarif.ipuclari.join('\n');
+  tarif.malzemeler.forEach((m) => malzemeSatiriEkle(m));
+  tarif.adimlar.forEach((a) => adimSatiriEkle(a));
+  if (!tarif.gorsel.kapak) gorseliGoster(tarif.gorsel.buyuk);
+
+  document.getElementById('sayfa-basligi').textContent = 'Tarifi düzenle';
+  document.getElementById('form-baslik').textContent = `"${tarif.ad}" tarifini düzenliyorsun`;
+  document.getElementById('kaydet-dugmesi').textContent = 'Değişiklikleri kaydet';
+  const vazgec = document.getElementById('duzenlemeyi-birak');
+  vazgec.href = `tarif.html?id=${encodeURIComponent(tarif.id)}`;
+  vazgec.classList.remove('gizli');
+  document.title = `${tarif.ad} – Tarifi düzenle | Mutfak Çırağı`;
+}
+
+/** Fotoğraf önizlemesini gösterir ve seçili fotoğrafı saklar */
+function gorseliGoster(veri) {
+  secilenGorsel = veri;
+  document.getElementById('gorsel-onizleme').src = veri;
+  document.getElementById('gorsel-onizleme-kutusu').classList.remove('gizli');
+}
+
+function tarifiSil(id) {
+  const tarif = kendiTarifleriniOku().find((t) => t.id === id);
+  if (!tarif) return;
+  tarifIzleriniTemizle(id);
+  kendiTarifListesiniCiz();
+  bildirimGoster(`"${tarif.ad}" silindi.`);
+  // Düzenlenen tarif silindiyse form boş "yeni tarif" haline döner
+  if (duzenlenen && duzenlenen.id === id) location.replace('tarif-ekle.html');
 }
 
 /** Formu ilk haline getirir: üç boş malzeme, iki boş adım, hata yok */
@@ -348,5 +454,8 @@ function kendiTarifListesiniCiz() {
     ogeOlustur('img', { src: tarif.gorsel.kucuk, alt: '', width: 56, height: 56 }),
     ogeOlustur('div', { sinif: 'kendi-tarif__bilgi' },
       ogeOlustur('a', { href: `tarif.html?id=${encodeURIComponent(tarif.id)}`, metin: tarif.ad }),
-      ogeOlustur('span', { metin: `${KATEGORI_SIMGELERI[tarif.kategori]} ${tarif.kategori} · ⏱ ${sureYaz(toplamSure(tarif))}` })))));
+      ogeOlustur('span', { metin: `${KATEGORI_SIMGELERI[tarif.kategori]} ${tarif.kategori} · ⏱ ${sureYaz(toplamSure(tarif))}` })),
+    ogeOlustur('div', { sinif: 'kendi-tarif__islemler' },
+      ogeOlustur('a', { sinif: 'dugme dugme--sade dugme--kucuk', href: `tarif-ekle.html?duzenle=${encodeURIComponent(tarif.id)}`, 'aria-label': `${tarif.ad}: düzenle`, metin: 'Düzenle' }),
+      ogeOlustur('button', { type: 'button', sinif: 'dugme dugme--sade dugme--kucuk', 'aria-label': `${tarif.ad}: sil`, veri: { sil: tarif.id, ad: tarif.ad }, metin: 'Sil' })))));
 }
