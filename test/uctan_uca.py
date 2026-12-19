@@ -26,7 +26,9 @@ def kontrol(ad, kosul, ek=''):
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(proxy={'server': VEKIL, 'bypass': '127.0.0.1,localhost'} if VEKIL else None)
-        ctx = await b.new_context(viewport={'width': 1366, 'height': 900})
+        # Service worker bu oturumda kapalı: Playwright, service worker'ın yönettiği istekleri yolda yakalayamaz
+        # (aşağıdaki API ve veri dosyası hata testleri istekleri yolda keser). PWA en sonda ayrı oturumda denenir.
+        ctx = await b.new_context(viewport={'width': 1366, 'height': 900}, service_workers='block')
         hatalar = []
         async def yeni_sayfa():
             s = await ctx.new_page()
@@ -288,7 +290,7 @@ async def main():
 
         await ctx.close()
         # ---- Mobil menü ----
-        mctx = await b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
+        mctx = await b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, service_workers='block')
         m = await mctx.new_page()
         await m.goto(T + 'index.html', wait_until='networkidle')
         kontrol('mobil menü başta gizli', not await m.locator('#ana-menu a').first.is_visible())
@@ -301,6 +303,33 @@ async def main():
         kontrol('mobilde filtreler katlı', not await m.locator('#filtre-detay').evaluate('d => d.open'))
         await m.goto(T + 'kesfet.html', wait_until='networkidle')
         await mctx.close()
+
+        # ---- Telefona yüklenebilir site (PWA): service worker ve internetsiz açılma ----
+        pctx = await b.new_context(viewport={'width': 1366, 'height': 900})
+        w = await pctx.new_page()
+        w.on('pageerror', lambda e: hatalar.append(f'PAGEERROR {e}'))
+        await w.goto(T + 'index.html', wait_until='networkidle')
+        man = await w.evaluate("fetch(document.querySelector('link[rel=manifest]').href).then(r => r.json())")
+        simgeler = [await w.evaluate(f"fetch('{i['src']}').then(r => r.status)") for i in man['icons']]
+        kontrol('manifest ve simgeler', man['display'] == 'standalone' and simgeler == [200] * len(simgeler), f"{man['short_name']} {simgeler}")
+        await w.wait_for_function('navigator.serviceWorker.controller !== null', timeout=15000)
+        dosya = await w.evaluate("caches.keys().then(a => caches.open(a[0])).then(c => c.keys()).then(k => k.length)")
+        kontrol('service worker etkin, temel dosyalar önbellekte', dosya >= 20, f'{dosya} dosya')
+        await w.goto(T + 'tarif.html?id=menemen', wait_until='networkidle')
+        await pctx.set_offline(True)
+        await w.goto(T + 'tarif.html?id=pirinc-pilavi', wait_until='networkidle')
+        kontrol('internetsiz: hiç açılmamış tarif açılıyor', 'Pirinç Pilavı' in await w.title() and await w.locator('#adim-listesi li').count() > 0, await w.title())
+        await w.goto(T + 'tarif.html?id=menemen', wait_until='networkidle')
+        kontrol('internetsiz: bakılan tarifin fotoğrafı önbellekten', await w.evaluate("document.getElementById('tarif-gorseli').naturalWidth") > 0)
+        await w.goto(T + 'index.html', wait_until='networkidle')
+        kontrol('internetsiz: ana sayfa verisi geliyor', await w.locator('#kategori-listesi a').count() == 7)
+        await pctx.set_offline(False)
+        await w.evaluate("""() => { const o = new Event('beforeinstallprompt'); o.prompt = () => { window.__yukle = true; };
+                            o.userChoice = Promise.resolve({ outcome: 'accepted' }); window.dispatchEvent(o); }""")
+        gorunur = await w.locator('#uygulamayi-yukle').is_visible()
+        await w.click('#uygulamayi-yukle')
+        kontrol('"Uygulama olarak yükle" düğmesi', gorunur and await w.evaluate('window.__yukle === true'))
+        await pctx.close()
         await b.close()
     print('\nKonsol hataları:', hatalar if hatalar else 'yok')
     basarisiz = [x for x in sonuclar if not x[1]]
@@ -310,7 +339,7 @@ async def main():
 
 def hatalar_var(hatalar):
     # API ve veri dosyası hata testleri bilerek istek engeller; o kasıtlı hatalar sayılmaz
-    beklenen = ('Failed to load resource', 'net::ERR_FAILED', 'status of 500')
+    beklenen = ('Failed to load resource', 'net::ERR_FAILED', 'status of 500', 'ERR_INTERNET_DISCONNECTED')
     return any(not any(b in h for b in beklenen) for h in hatalar)
 
 asyncio.run(main())
