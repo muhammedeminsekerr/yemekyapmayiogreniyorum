@@ -8,6 +8,17 @@ from playwright.async_api import async_playwright
 
 T = os.environ.get('SITE_ADRESI', 'http://127.0.0.1:8765/')
 VEKIL = os.environ.get('HTTPS_PROXY')  # varsa internet erişimi bu vekil sunucu üzerinden
+# Sesli okuma testi için sahte konuşma motoru: okunması istenen her cümle ve dili kaydedilir
+SAHTE_KONUSMA = """
+window.__okunanlar = []; window.__iptal = 0;
+Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
+  cancel() { window.__iptal++; },
+  speak(soz) { window.__okunanlar.push({ metin: soz.text, dil: soz.lang }); },
+  getVoices() { return [{ lang: 'tr-TR', name: 'Sahte Türkçe ses' }]; },
+  addEventListener() {}
+} });
+window.SpeechSynthesisUtterance = function (metin) { this.text = metin; };
+"""
 sonuclar = []
 def kontrol(ad, kosul, ek=''):
     sonuclar.append((ad, bool(kosul), ek)); print(('✓' if kosul else '✗'), ad, ek)
@@ -99,6 +110,30 @@ async def main():
         kontrol('pişirme modunda zamanlayıcı (adım 4 = 2 dk)', pm_ekran == '02:00', pm_ekran)
         await s.keyboard.press('Escape')
         kontrol('Esc kapatır', not await s.locator('#pisirme-modu').evaluate('d => d.open'))
+        # sesli okuma (sahte konuşma motoruyla)
+        sp = await yeni_sayfa()
+        await sp.add_init_script(SAHTE_KONUSMA)
+        await sp.goto(T + 'tarif.html?id=menemen', wait_until='networkidle')
+        await sp.click('#pisirme-modu-ac')
+        await sp.click('#pm-sesli')
+        okunan = await sp.evaluate('window.__okunanlar')
+        kontrol('sesli okuma: 1. adım Türkçe okunuyor', okunan and okunan[0]['metin'].startswith('Adım 1. Biberleri') and all(o['dil'] == 'tr-TR' for o in okunan), str([o['metin'] for o in okunan])[:90])
+        await sp.keyboard.press('ArrowRight')
+        okunan = await sp.evaluate('window.__okunanlar')
+        kontrol('sesli okuma: sonraki adım okunuyor', any(o['metin'].startswith('Adım 2. ') for o in okunan))
+        await sp.click('#pm-zamanlayici [data-islem="baslat"]')
+        await sp.evaluate('zamanlayicilar.get(1).bitis = Date.now()')   # süreyi beklemeden bitir
+        await sp.wait_for_timeout(700)
+        okunan = await sp.evaluate('window.__okunanlar')
+        kontrol('sesli okuma: süre dolunca söyleniyor', any(o['metin'] == '2. adımın süresi doldu.' for o in okunan), okunan[-1]['metin'] if okunan else '')
+        iptal = await sp.evaluate('window.__iptal')
+        await sp.keyboard.press('Escape')
+        await sp.wait_for_timeout(300)   # dialog'un "close" olayı bir sonraki adımda gelir
+        kontrol('sesli okuma: kapanınca susuyor', await sp.evaluate('window.__iptal') > iptal)
+        await sp.click('#pisirme-modu-ac'); await sp.click('#pm-sesli')   # tercihi geri kapat
+        kontrol('sesli okuma: kapatılabiliyor', await sp.get_attribute('#pm-sesli', 'aria-pressed') == 'false')
+        await sp.keyboard.press('Escape')
+        await sp.close()
         # favori / yaptım / menüye ekle / not
         await s.click('#favori-dugmesi')
         kontrol('favori düğmesi', await s.get_attribute('#favori-dugmesi', 'aria-pressed') == 'true')
