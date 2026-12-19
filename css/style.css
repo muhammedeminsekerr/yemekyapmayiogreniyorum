@@ -293,7 +293,7 @@ ol {
   height: 44px;
   padding: 0;
   border: 1px solid var(--renk-cizgi);
-  border-radius: 50%;
+  border-radius: var(--yaricap-kucuk);
   background: var(--renk-yuzey);
   cursor: pointer;
   font-size: 1.15rem;
@@ -397,7 +397,7 @@ ol {
   min-height: 44px;
   padding: 0.6rem 1.2rem;
   border: 2px solid var(--renk-ana);
-  border-radius: 999px;
+  border-radius: var(--yaricap-kucuk);
   background: var(--renk-ana);
   color: var(--renk-ana-uzeri);
   font-weight: 800;
@@ -481,7 +481,7 @@ ol {
   min-height: 38px;
   padding: 0.35rem 0.9rem;
   border: 1px solid var(--renk-cizgi);
-  border-radius: 999px;
+  border-radius: var(--yaricap-kucuk);
   background: var(--renk-yuzey);
   color: var(--renk-metin);
   font-weight: 700;
@@ -530,8 +530,8 @@ ol {
 
 .rozet {
   display: inline-block;
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  border-radius: 2px;
   background: var(--renk-ana-acik);
   color: var(--renk-ana-koyu);
   font-size: 0.78rem;
@@ -582,17 +582,16 @@ a.rozet:focus-visible {
   height: 100%;
   background: var(--renk-yuzey);
   border: 1px solid var(--renk-cizgi);
+  border-top: 4px solid var(--renk-ana);
   border-radius: var(--yaricap);
   overflow: hidden;
-  box-shadow: var(--golge-1);
-  transition: transform var(--gecis), box-shadow var(--gecis);
+  transition: border-color var(--gecis);
   animation: belir 350ms ease both;
 }
 
 .tarif-karti:hover,
 .tarif-karti:focus-within {
-  transform: translateY(-4px);
-  box-shadow: var(--golge-2);
+  border-color: var(--renk-ana);
 }
 
 .tarif-karti__baglanti {
@@ -623,10 +622,6 @@ a.rozet:focus-visible {
   height: 100%;
   object-fit: cover;
   transition: transform 400ms ease;
-}
-
-.tarif-karti:hover .tarif-karti__gorsel img {
-  transform: scale(1.05);
 }
 
 .tarif-karti__icerik {
@@ -919,9 +914,9 @@ a.rozet:focus-visible {
 .panel {
   background: var(--renk-yuzey);
   border: 1px solid var(--renk-cizgi);
+  border-top: 4px solid var(--renk-ana);
   border-radius: var(--yaricap);
   padding: 1.25rem;
-  box-shadow: var(--golge-1);
 }
 
 .oneri-paneli {
@@ -975,7 +970,7 @@ a.rozet:focus-visible {
 
 .ilerleme__cubuk {
   height: 14px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--renk-yuzey-2);
   overflow: hidden;
 }
@@ -1013,13 +1008,13 @@ a.rozet:focus-visible {
   border-radius: var(--yaricap);
   background: var(--renk-yuzey);
   border: 1px solid var(--renk-cizgi);
+  border-top: 4px solid var(--renk-ana);
   color: var(--renk-metin);
   text-decoration: none;
-  transition: transform var(--gecis), border-color var(--gecis), background-color var(--gecis);
+  transition: border-color var(--gecis), background-color var(--gecis);
 }
 
 .kategori-karti:hover {
-  transform: translateY(-3px);
   border-color: var(--renk-ana);
   background: var(--renk-ana-acik);
   color: var(--renk-metin);
@@ -1908,14 +1903,13 @@ a.rozet:focus-visible {
   background: var(--renk-yuzey);
   text-align: left;
   cursor: pointer;
-  box-shadow: var(--golge-1);
-  transition: transform var(--gecis), box-shadow var(--gecis);
+  border-top: 4px solid var(--renk-ana);
+  transition: border-color var(--gecis);
   animation: belir 350ms ease both;
 }
 
 .api-karti:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--golge-2);
+  border-color: var(--renk-ana);
 }
 
 .api-karti img {
@@ -2049,7 +2043,7 @@ a.rozet:focus-visible {
   justify-self: start;
   padding: 0.25rem;
   border: 1px solid var(--renk-cizgi);
-  border-radius: 999px;
+  border-radius: var(--yaricap);
   background: var(--renk-zemin);
 }
 
@@ -2057,7 +2051,7 @@ a.rozet:focus-visible {
   min-height: 38px;
   padding: 0.35rem 1.1rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--yaricap-kucuk);
   background: transparent;
   color: var(--renk-metin);
   font: inherit;
