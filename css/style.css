@@ -2298,6 +2298,165 @@ input[type="range"] {
   margin: 0;
 }
 
+/* İki ve üç sütunlu alan grupları: telefonda alt alta, aralarında boşlukla; tablette yan yana */
+.form-iki-sutun,
+.form-uc-sutun {
+  display: grid;
+  gap: 1.1rem;
+}
+
+/* Kendi tarifini ekle: malzeme ve adım satırları */
+
+.satir-grubu {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.satir-grubu legend {
+  margin-bottom: 0.35rem;
+}
+
+.satir-grubu > .dugme {
+  align-self: flex-start;
+}
+
+.satir-listesi {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: adim;
+}
+
+.malzeme-satiri,
+.adim-satiri {
+  display: grid;
+  gap: 0.5rem 0.6rem;
+  align-items: end;
+  padding: 0.75rem;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: var(--yaricap-kucuk);
+  background: var(--renk-yuzey-2);
+}
+
+/* Telefonda: miktar + birim + sil üstte, malzeme adı altta tam genişlikte */
+.malzeme-satiri {
+  grid-template-columns: 5.5rem 1fr auto;
+  grid-template-areas:
+    "miktar birim sil"
+    "ad ad ad"
+    "hata hata hata";
+}
+
+.malzeme-satiri > :nth-child(1) { grid-area: miktar; }
+.malzeme-satiri > :nth-child(2) { grid-area: birim; }
+.malzeme-satiri > :nth-child(3) { grid-area: ad; }
+
+.adim-satiri {
+  counter-increment: adim;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "metin sil"
+    "sure ."
+    "hata hata";
+}
+
+.adim-satiri > :nth-child(1) { grid-area: metin; }
+.adim-satiri > :nth-child(2) { grid-area: sure; max-width: 12rem; }
+
+/* Etiket "1. adım: Ne yapılacak?" diye numaralanır; adım silinince numaralar kendiliğinden kayar */
+.adim-satiri > :nth-child(1) label::before {
+  content: counter(adim) ". adım: ";
+  color: var(--renk-ana);
+}
+
+.satir-sil {
+  grid-area: sil;
+}
+
+.malzeme-satiri .alan-hata,
+.adim-satiri .alan-hata {
+  grid-area: hata;
+  min-height: 0;
+}
+
+.satir-alani {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.satir-alani label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--renk-metin-soluk);
+}
+
+.satir-alani.gecersiz input,
+.satir-alani.gecersiz textarea {
+  border-color: var(--renk-hata);
+  background: var(--renk-hata-acik);
+}
+
+input[type="file"] {
+  font: inherit;
+}
+
+.gorsel-onizleme {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gorsel-onizleme img {
+  border-radius: var(--yaricap-kucuk);
+  object-fit: cover;
+  box-shadow: var(--golge-1);
+}
+
+.kendi-tarif-listesi {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.kendi-tarif {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.kendi-tarif img {
+  flex-shrink: 0;
+  border-radius: var(--yaricap-kucuk);
+  object-fit: cover;
+}
+
+.kendi-tarif__bilgi {
+  display: flex;
+  flex: 1 1 10rem;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.kendi-tarif__bilgi a {
+  font-weight: 800;
+}
+
+.kendi-tarif__bilgi span,
+.kendi-tarif-bos {
+  font-size: 0.88rem;
+  color: var(--renk-metin-soluk);
+}
+
 .gonderilenler {
   list-style: none;
   margin: 0;
@@ -2551,6 +2710,24 @@ input[type="range"] {
     gap: 1.1rem;
   }
 
+  .form-uc-sutun {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .malzeme-satiri {
+    grid-template-columns: 5.5rem 11rem 1fr auto;
+    grid-template-areas:
+      "miktar birim ad sil"
+      "hata hata hata hata";
+  }
+
+  .adim-satiri {
+    grid-template-columns: 1fr 9rem auto;
+    grid-template-areas:
+      "metin sure sil"
+      "hata hata hata";
+  }
+
   .api-araclari {
     grid-template-columns: 2fr 1fr 1fr auto;
     align-items: end;
@@ -2660,7 +2837,8 @@ input[type="range"] {
     grid-column: 1 / -1;
   }
 
-  .iletisim-duzeni {
+  .iletisim-duzeni,
+  .tarif-ekle-duzeni {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
     gap: 2rem;

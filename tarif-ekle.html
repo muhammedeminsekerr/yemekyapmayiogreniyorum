@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.themealdb.com; connect-src 'self' https://www.themealdb.com https://api.mymemory.translated.net; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Kendi tarifini yaz; tarif listesinde, haftalık menüde ve pişirme modunda diğer tarifler gibi kullan.">
+  <meta name="author" content="Muhammed Emin Şeker">
+  <meta name="theme-color" content="#c2410c">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Mutfak Çırağı">
+  <meta property="og:title" content="Kendi Tarifini Ekle | Mutfak Çırağı">
+  <meta property="og:description" content="Kendi tarifini yaz; tarif listesinde, haftalık menüde ve pişirme modunda diğer tarifler gibi kullan.">
+  <meta property="og:image" content="https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/img/ekran/masaustu-index.jpg">
+  <title>Kendi Tarifini Ekle | Mutfak Çırağı</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/simge/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/tarif-ekle.js" defer></script>
+</head>
+<body>
+  <a class="atla-link" href="#ana-icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="kapsayici ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>Mutfak Çırağı</span>
+      </a>
+      <button class="ikon-dugme menu-dugme" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="tarifler.html" aria-current="page">Tarifler</a></li>
+          <li><a href="menu.html">Haftalık Menü</a></li>
+          <li><a href="kesfet.html">Dünya Mutfağı</a></li>
+          <li><a href="rehber.html">Mutfak Rehberi</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="ikon-dugme tema-dugme" type="button" aria-label="Karanlık temaya geç" aria-pressed="false">🌙</button>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <div class="kapsayici sayfa-ust">
+      <h1 id="sayfa-basligi">Kendi tarifini ekle</h1>
+      <p>Annenden öğrendiğin bir yemeği ya da kendi denemeni yaz. Tarifin yalnızca bu tarayıcıda saklanır; tarif listesinde, haftalık menüde, alışveriş listesinde ve pişirme modunda diğer tarifler gibi kullanılır.</p>
+    </div>
+
+    <div class="kapsayici tarif-ekle-duzeni bolum">
+      <section class="panel" aria-labelledby="form-baslik">
+        <h2 id="form-baslik">Tarif bilgileri</h2>
+        <div id="ekle-basari" class="gizli" tabindex="-1"></div>
+
+        <form class="form-izgarasi" id="tarif-formu" novalidate>
+          <div class="form-alan">
+            <label for="ad">Tarifin adı <span class="zorunlu" aria-hidden="true">*</span></label>
+            <input type="text" id="ad" name="ad" required minlength="3" maxlength="60" placeholder="ör. Annemin fırın makarnası" aria-describedby="ad-hata">
+            <p class="alan-hata" id="ad-hata" aria-live="polite"></p>
+          </div>
+
+          <div class="form-alan">
+            <label for="ozet">Kısa açıklama (isteğe bağlı)</label>
+            <input type="text" id="ozet" name="ozet" maxlength="160" placeholder="ör. Kaşarlı, beşamelli; misafir sofralarının favorisi." aria-describedby="ozet-hata">
+            <p class="alan-hata" id="ozet-hata" aria-live="polite"></p>
+          </div>
+
+          <div class="form-iki-sutun">
+            <div class="form-alan">
+              <label for="kategori">Kategori <span class="zorunlu" aria-hidden="true">*</span></label>
+              <select id="kategori" name="kategori" required aria-describedby="kategori-hata">
+                <option value="">Seçiniz</option>
+                <option>Çorba</option>
+                <option>Kahvaltı</option>
+                <option>Pilav &amp; Makarna</option>
+                <option>Ana Yemek</option>
+                <option>Salata &amp; Meze</option>
+                <option>Garnitür</option>
+                <option>Tatlı</option>
+              </select>
+              <p class="alan-hata" id="kategori-hata" aria-live="polite"></p>
+            </div>
+            <div class="form-alan">
+              <label for="mutfak">Mutfak</label>
+              <select id="mutfak" name="mutfak">
+                <option>Türk</option>
+                <option>Amerikan</option>
+                <option>Avrupa</option>
+                <option>Belçika</option>
+                <option>Çin</option>
+                <option>Fransız</option>
+                <option>İngiliz</option>
+                <option>İspanyol</option>
+                <option>İtalyan</option>
+                <option>Japon</option>
+                <option>Meksika</option>
+                <option>Orta Doğu</option>
+                <option>Rus</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-uc-sutun">
+            <div class="form-alan">
+              <label for="hazirlik">Hazırlık (dakika) <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input type="number" id="hazirlik" name="hazirlik" required min="1" max="600" step="1" inputmode="numeric" aria-describedby="hazirlik-hata">
+              <p class="alan-hata" id="hazirlik-hata" aria-live="polite"></p>
+            </div>
+            <div class="form-alan">
+              <label for="pisirme">Pişirme (dakika) <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input type="number" id="pisirme" name="pisirme" required min="0" max="600" step="1" inputmode="numeric" aria-describedby="pisirme-ipucu pisirme-hata">
+              <p class="alan-ipucu" id="pisirme-ipucu">Pişirme yoksa 0 yaz.</p>
+              <p class="alan-hata" id="pisirme-hata" aria-live="polite"></p>
+            </div>
+            <div class="form-alan">
+              <label for="porsiyon">Kaç kişilik <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input type="number" id="porsiyon" name="porsiyon" required min="1" max="12" step="1" value="4" inputmode="numeric" aria-describedby="porsiyon-hata">
+              <p class="alan-hata" id="porsiyon-hata" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-iki-sutun">
+            <div class="form-alan">
+              <fieldset>
+                <legend>Zorluk</legend>
+                <div class="dugme-grubu">
+                  <label class="secenek"><input type="radio" name="zorluk" value="1" checked> Çok kolay</label>
+                  <label class="secenek"><input type="radio" name="zorluk" value="2"> Kolay</label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="form-alan">
+              <fieldset>
+                <legend>Diğer</legend>
+                <label class="secenek"><input type="checkbox" id="vejetaryen" name="vejetaryen"> Vejetaryen (et ve balık yok)</label>
+              </fieldset>
+            </div>
+          </div>
+
+          <fieldset class="form-alan satir-grubu" aria-describedby="malzeme-ipucu malzemeler-hata">
+            <legend>Malzemeler <span class="zorunlu" aria-hidden="true">*</span></legend>
+            <p class="alan-ipucu" id="malzeme-ipucu">En az 2 malzeme. Miktar boş kalabilir ("tuz, göz kararı" gibi); kesir de yazabilirsin: 1/2 ya da 1,5.</p>
+            <ol class="satir-listesi" id="malzeme-satirlari"></ol>
+            <button class="dugme dugme--sade dugme--kucuk" type="button" id="malzeme-ekle">+ Malzeme ekle</button>
+            <p class="alan-hata" id="malzemeler-hata" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="form-alan satir-grubu" aria-describedby="adim-ipucu adimlar-hata">
+            <legend>Yapılışı <span class="zorunlu" aria-hidden="true">*</span></legend>
+            <p class="alan-ipucu" id="adim-ipucu">En az 2 adım. Bir adımda bekleme varsa süresini yaz; tarif sayfasında o adımda zamanlayıcı çıkar.</p>
+            <ol class="satir-listesi" id="adim-satirlari"></ol>
+            <button class="dugme dugme--sade dugme--kucuk" type="button" id="adim-ekle">+ Adım ekle</button>
+            <p class="alan-hata" id="adimlar-hata" aria-live="polite"></p>
+          </fieldset>
+
+          <div class="form-alan">
+            <label for="ipuclari">Püf noktaları (isteğe bağlı)</label>
+            <textarea id="ipuclari" name="ipuclari" rows="3" maxlength="600" aria-describedby="ipuclari-ipucu"></textarea>
+            <p class="alan-ipucu" id="ipuclari-ipucu">Her satıra bir püf noktası yaz.</p>
+          </div>
+
+          <div class="form-alan">
+            <label for="gorsel-dosyasi">Fotoğraf (isteğe bağlı)</label>
+            <input type="file" id="gorsel-dosyasi" name="gorsel" accept="image/*" aria-describedby="gorsel-ipucu gorsel-hata">
+            <p class="alan-ipucu" id="gorsel-ipucu">Telefonda kamerayla da çekebilirsin. Fotoğraf kare kırpılıp küçültülür ve yalnızca bu tarayıcıda saklanır. Eklemezsen kategorinin kapak çizimi kullanılır.</p>
+            <div class="gorsel-onizleme gizli" id="gorsel-onizleme-kutusu">
+              <img id="gorsel-onizleme" src="img/yer-tutucu.svg" alt="Seçilen fotoğrafın önizlemesi" width="160" height="160">
+              <button class="dugme dugme--sade dugme--kucuk" type="button" id="gorsel-kaldir">Fotoğrafı kaldır</button>
+            </div>
+            <p class="alan-hata" id="gorsel-hata" aria-live="polite"></p>
+          </div>
+
+          <div class="dugme-grubu">
+            <button class="dugme" type="submit" id="kaydet-dugmesi">Tarifi kaydet</button>
+            <a class="dugme dugme--sade gizli" id="duzenlemeyi-birak" href="tarif-ekle.html">Vazgeç</a>
+          </div>
+        </form>
+      </section>
+
+      <aside class="panel" aria-labelledby="kendi-liste-baslik">
+        <h2 id="kendi-liste-baslik">Eklediğin tarifler</h2>
+        <ul class="kendi-tarif-listesi" id="kendi-tarif-listesi"></ul>
+        <p class="alan-ipucu">Tarifler bu tarayıcıda saklanır; başka bir cihazda ya da tarayıcı verileri silinince görünmez.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-alt">
+    <div class="kapsayici">
+      <div class="alt-izgara">
+        <section aria-labelledby="alt-hakkinda">
+          <h2 id="alt-hakkinda">Mutfak Çırağı</h2>
+          <p class="soluk">Yemek yapmayı yeni öğrenenler için 130 kolay tarif, haftalık menü planlayıcı ve mutfak rehberi. Favorilerin, notların ve menün yalnızca bu tarayıcıda saklanır.</p>
+          <button class="dugme dugme--sade dugme--kucuk yukle-dugmesi gizli" type="button" id="uygulamayi-yukle">📲 Uygulama olarak yükle</button>
+        </section>
+        <nav aria-labelledby="alt-sayfalar">
+          <h2 id="alt-sayfalar">Sayfalar</h2>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="tarifler.html">Tarifler</a></li>
+            <li><a href="menu.html">Haftalık Menü</a></li>
+            <li><a href="kesfet.html">Dünya Mutfağı</a></li>
+            <li><a href="rehber.html">Mutfak Rehberi</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+            <li><a href="tarif-ekle.html">Kendi tarifini ekle</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="alt-kaynaklar">
+          <h2 id="alt-kaynaklar">Kaynaklar</h2>
+          <ul>
+            <li><a href="https://www.themealdb.com" target="_blank" rel="noopener noreferrer">TheMealDB (fotoğraflar ve API)</a></li>
+            <li><a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">Google Fonts</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="alt-not">Hazırlayan: Muhammed Emin Şeker</p>
+    </div>
+  </footer>
+
+  <div class="bildirimler" aria-live="polite"></div>
+</body>
+</html>
