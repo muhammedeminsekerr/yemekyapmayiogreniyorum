@@ -289,13 +289,11 @@ ol {
   color: var(--renk-sari-acik);
 }
 
-/* Logo, yeşil şeritte beyaz bir yuvarlağın içinde (tabeladaki amblem gibi) */
+/* Logo: beyaz halkalı yeşil rozet (tabeladaki amblem gibi); halka rozetin kendi çiziminde */
 .logo img {
-  width: 38px;
-  height: 38px;
-  padding: 4px;
-  border-radius: 50%;
-  background: #fff;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
 }
 
 .site-ust .ikon-dugme {
