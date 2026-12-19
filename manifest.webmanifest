@@ -1,0 +1,27 @@
+{
+  "name": "Mutfak Çırağı – Kolay Tarifler",
+  "short_name": "Mutfak Çırağı",
+  "description": "Yemek yapmayı öğrenenler için 130 kolay tarif, adım adım pişirme modu ve haftalık menü planlayıcı.",
+  "lang": "tr",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf7f1",
+  "theme_color": "#c2410c",
+  "categories": ["food", "education", "lifestyle"],
+  "icons": [
+    { "src": "img/simge/simge-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/simge/simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/simge/simge-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Tarifler", "url": "./tarifler.html", "icons": [{ "src": "img/simge/simge-192.png", "sizes": "192x192" }] },
+    { "name": "Haftalık Menü", "url": "./menu.html", "icons": [{ "src": "img/simge/simge-192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "img/ekran/mobil-index.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Telefonda ana sayfa" },
+    { "src": "img/ekran/masaustu-index.jpg", "sizes": "1366x860", "type": "image/jpeg", "form_factor": "wide", "label": "Bilgisayarda ana sayfa" }
+  ]
+}
