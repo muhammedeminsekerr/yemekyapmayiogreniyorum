@@ -4,7 +4,7 @@
 
 # Mutfak Çırağı
 
-**Yemek yapmayı öğrenenler için 100 Türk yemeği ve 30 dünya yemeğiyle 130 kolay tarif, adım adım pişirme modu, haftalık menü planlayıcı ve Türkçe + İngilizce dünya mutfağı**
+**Yemek yapmayı öğrenenler için 100 Türk yemeği ve 30 dünya yemeğiyle çok kolaydan zora 130 tarif, adım adım pişirme modu, haftalık menü planlayıcı ve Türkçe + İngilizce dünya mutfağı**
 
 **Canlı site:** https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/<br>
 **GitHub deposu:** https://github.com/muhammedeminsekerr/yemekyapmayiogreniyorum
@@ -35,7 +35,7 @@ Site HTML, CSS ve JavaScript ile, hiçbir çerçeve veya kütüphane kullanılma
 
 ## Öne çıkanlar
 
-- 🍳 **130 kolay tarif:** 100'ü Türk mutfağından, 30'u dünya mutfağından; zorluk dört seviyede: 44'ü "çok kolay", 61'i "kolay", 22'si "orta", 3'ü "zor". Her yemeğin "… nasıl yapılır?" başlıklı kendi sayfası var; sade pirinç pilavından hünkar beğendiye, mıhlamadan ev pizzasına.
+- 🍳 **130 tarif:** 100'ü Türk mutfağından, 30'u dünya mutfağından; zorluk dört seviyede: 44'ü "çok kolay", 61'i "kolay", 22'si "orta", 3'ü "zor". Her yemeğin "… nasıl yapılır?" başlıklı kendi sayfası var; sade pirinç pilavından hünkar beğendiye, mıhlamadan ev pizzasına.
 - 🫖 **Türk mutfağı / dünya mutfağı:** Tarif listesinde tek tıkla mutfak seçimi; dünya yemeklerinin kartında ülkesi yazar (🌍 İtalyan, 🌍 Fransız…).
 - ⚖️ **Porsiyon hesaplayıcı:** Kişi sayısı değişince bütün malzeme miktarları ½, ¼ gibi kesirlerle yeniden hesaplanıyor.
 - ⏱️ **Adım zamanlayıcıları:** Süreli her adımda zamanlayıcı var; süre dolunca bip sesi ve bildirim geliyor.
@@ -70,7 +70,7 @@ Site HTML, CSS ve JavaScript ile, hiçbir çerçeve veya kütüphane kullanılma
 ## Sitede neler var?
 
 ### Ana Sayfa (`index.html`)
-- **Giriş:** "Mutfakta yeni misin? 130 kolay tarifle başla." başlığı, tariflere ve menü planlayıcıya giden düğmeler, kısa bir özet (tarif sayısı, kategori sayısı, denenen tarif sayısı) ve fotoğraflı tariflerin 5 saniyede bir yumuşakça değiştiği bir vitrin. Vitrindeki tarife tıklanınca tarif sayfası açılır; vitrin durdurulabilir ve ← → tuşlarıyla gezilebilir.
+- **Giriş:** "Mutfakta yeni misin? Kolay tariflerle başla." başlığı, tariflere ve menü planlayıcıya giden düğmeler, kısa bir özet (tarif sayısı, kategori sayısı, denenen tarif sayısı) ve fotoğraflı tariflerin 5 saniyede bir yumuşakça değiştiği bir vitrin. Vitrindeki tarife tıklanınca tarif sayfası açılır; vitrin durdurulabilir ve ← → tuşlarıyla gezilebilir.
 - **Bugün ne pişirsem?:** Düğmeye basınca rastgele bir tarif önerilir. "Sadece çok kolay tarifler" ve "Henüz denemediklerim" seçenekleri vardır; aynı tarif art arda önerilmez.
 - **Mutfak yolculuğun:** Denenen tarif sayısına göre dolan bir ilerleme çubuğu ve seviye adı (Çırak adayı → Mutfak çırağı → Kalfa adayı → Mutfak kalfası → Kıdemli kalfa → Usta yolunda → Mutfak ustası; son basamaklar 100 tarifte Mutfak ustası, 130 tarifin hepsinde Dünya şefi).
 - **Kategoriler:** 7 kategori ve her birindeki tarif sayısı. Tıklanınca tarifler sayfası o kategoriyle açılır.
