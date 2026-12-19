@@ -50,6 +50,7 @@
   --renk-basari: #1e7a4a;
   --renk-pano: #232a27;        /* harfli menü panosu */
   --renk-pano-cerceve: #b7bfbd;
+  --renk-derz: rgb(22 33 27 / 0.06);   /* fayans aralarındaki derz çizgileri */
 
   --font-baslik: "Oswald", "Arial Narrow", sans-serif;
   --font-govde: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -85,6 +86,7 @@
   --renk-hata-acik: #3d1f1b;
   --renk-basari: #5cc48f;
   --renk-pano-cerceve: #5b6461;
+  --renk-derz: rgb(255 255 255 / 0.045);
   --golge-1: none;
   --golge-2: 0 8px 28px rgb(0 0 0 / 0.5);
   color-scheme: dark;
@@ -567,8 +569,8 @@ ol {
 }
 
 .rozet--sari {
-  background: var(--renk-sari-acik);
-  color: var(--renk-metin);
+  background: var(--renk-domates);
+  color: #fff;
 }
 
 /* Bağlantı olan rozet (tarif sayfasındaki mutfak rozeti) */
@@ -2643,11 +2645,15 @@ input[type="file"] {
 }
 
 /* ---------- 15. Alt bölüm ---------- */
+/* Alt bilgi: lokanta duvarındaki beyaz fayanslar gibi hafif bir kare desen */
 .site-alt {
   margin-top: 2rem;
   padding-block: 2.5rem 1.5rem;
-  background: var(--renk-yuzey);
-  border-top: 1px solid var(--renk-cizgi);
+  background-color: var(--renk-yuzey);
+  background-image: linear-gradient(var(--renk-derz) 1px, transparent 1px),
+    linear-gradient(90deg, var(--renk-derz) 1px, transparent 1px);
+  background-size: 44px 44px;
+  border-top: 4px solid var(--renk-ana);
 }
 
 .alt-izgara {
