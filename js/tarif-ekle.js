@@ -1,6 +1,9 @@
 /* =========================================================
    tarif-ekle.js – Kendi tarifini ekleme sayfası (tarif-ekle.html)
    - Malzeme ve adım satırları JavaScript ile eklenir ve silinir.
+   - Form "novalidate"; doğrulamayı JS yapar, hatalar ilgili alanın altına yazılır.
+   - Tarifler localStorage'da (DEPO.KENDI_TARIFLER) saklanır; ortak.js onları
+     diğer tariflere katar, böylece sitenin her yerinde kullanılırlar.
    - Kullanıcı girdisi ekrana yalnızca textContent ile yazılır.
    ========================================================= */
 'use strict';
@@ -9,6 +12,9 @@ const BIRIMLER = ['', 'adet', 'su bardağı', 'çay bardağı', 'yemek kaşığ�
   'gram', 'kilogram', 'mililitre', 'litre', 'paket', 'demet', 'diş', 'dilim', 'tutam'];
 const EN_FAZLA_SATIR = 30;   // malzeme ve adım sayısı için üst sınır
 let satirSayaci = 0;         // her satıra benzersiz numara verir (label ile input'u eşleştirmek için)
+let gonderimDenendi = false; // ilk "Kaydet"ten sonra hatalar yazdıkça güncellenir
+let secilenGorsel = null;    // fotoğraf seçildiyse küçültülmüş JPEG verisi (data:image/jpeg;base64,...)
+const BASIT_ALANLAR = ['ad', 'ozet', 'kategori', 'hazirlik', 'pisirme', 'porsiyon'];
 
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('tarif-formu');
@@ -32,8 +38,229 @@ document.addEventListener('DOMContentLoaded', () => {
     if (dugme) satiriSil(dugme.closest('li'));
   });
 
+  // Doğrulama: ilk kaydetme denemesinden sonra her değişiklikte hatalar yeniden hesaplanır
+  const canliDenetle = () => {
+    if (gonderimDenendi) hatalariGoster(tarifVerisiniDenetle(formuOku()));
+  };
+  form.addEventListener('input', canliDenetle);
+  form.addEventListener('change', canliDenetle);
+
+  form.addEventListener('submit', (olay) => {
+    olay.preventDefault();
+    gonderimDenendi = true;
+    const veri = formuOku();
+    const hatalar = tarifVerisiniDenetle(veri);
+    hatalariGoster(hatalar);
+    const hataSayisi = Object.keys(hatalar).length;
+    if (hataSayisi) {
+      ilkHatayaOdaklan(hatalar);
+      bildirimGoster(`Lütfen ${hataSayisi} hatayı düzelt.`);
+      return;
+    }
+    const tarif = tarifNesnesiOlustur(veri, yeniKimlik(), secilenGorsel);
+    if (!tarifiKaydet(tarif)) {
+      bildirimGoster('Tarif kaydedilemedi: tarayıcının depolama alanı dolu olabilir. Fotoğrafı kaldırıp tekrar dene.');
+      return;
+    }
+    basariMesajiGoster(tarif);
+    formuSifirla();
+    kendiTarifListesiniCiz();
+  });
+
   kendiTarifListesiniCiz();
 });
+
+/* ---------- Formu okuma, denetleme, tarife çevirme (ekrandan bağımsız, birim testleri var) ---------- */
+
+/** "2", "1,5", "0.5", "1/2", "1 1/2" → sayı; boş → null; okunamazsa NaN */
+function miktarCoz(metin) {
+  const deger = String(metin).trim().replace(',', '.');
+  if (!deger) return null;
+  const karisik = deger.match(/^(\d+)\s+(\d+)\/(\d+)$/);   // "1 1/2"
+  if (karisik) return Number(karisik[3]) === 0 ? NaN : Number(karisik[1]) + Number(karisik[2]) / Number(karisik[3]);
+  const kesir = deger.match(/^(\d+)\/(\d+)$/);              // "1/2"
+  if (kesir) return Number(kesir[2]) === 0 ? NaN : Number(kesir[1]) / Number(kesir[2]);
+  return /^\d+(\.\d+)?$/.test(deger) ? Number(deger) : NaN;
+}
+
+const tamSayiMi = (deger, en, enFazla) => String(deger).trim() !== '' && Number.isInteger(Number(deger))
+  && Number(deger) >= en && Number(deger) <= enFazla;
+
+/** Ham form verisini denetler. Her hatalı alan için bir mesaj döner; boş nesne = form geçerli.
+ *  Satır hataları "malzeme-0", "adim-1" gibi satır sırasıyla adlandırılır. */
+function tarifVerisiniDenetle(veri) {
+  const hatalar = {};
+  const ad = veri.ad.trim();
+  if (!ad) hatalar.ad = 'Tarifin adını yazmalısın.';
+  else if (ad.length < 3) hatalar.ad = 'Tarifin adı en az 3 karakter olmalı.';
+  else if (ad.length > 60) hatalar.ad = 'Tarifin adı en fazla 60 karakter olabilir.';
+  if (veri.ozet.trim().length > 160) hatalar.ozet = 'Kısa açıklama en fazla 160 karakter olabilir.';
+  if (!KATEGORI_SIMGELERI[veri.kategori]) hatalar.kategori = 'Bir kategori seçmelisin.';
+  if (!tamSayiMi(veri.hazirlik, 1, 600)) hatalar.hazirlik = 'Hazırlık süresi 1 ile 600 dakika arasında tam sayı olmalı.';
+  if (!tamSayiMi(veri.pisirme, 0, 600)) hatalar.pisirme = 'Pişirme süresi 0 ile 600 dakika arasında tam sayı olmalı.';
+  if (!tamSayiMi(veri.porsiyon, 1, 12)) hatalar.porsiyon = 'Kişi sayısı 1 ile 12 arasında olmalı.';
+
+  // Malzemeler: yalnızca adı ya da miktarı yazılan satırlar sayılır, boş satırlar yok sayılır
+  let malzemeSayisi = 0;
+  veri.malzemeler.forEach((m, i) => {
+    if (!m.ad.trim() && !m.miktar.trim()) return;
+    malzemeSayisi++;
+    const miktar = miktarCoz(m.miktar);
+    if (m.ad.trim().length < 2) hatalar[`malzeme-${i}`] = 'Malzemenin adını yaz.';
+    else if (Number.isNaN(miktar)) hatalar[`malzeme-${i}`] = 'Miktar bir sayı olmalı (ör. 2, 1,5 ya da 1/2).';
+    else if (miktar !== null && (miktar <= 0 || miktar > 10000)) hatalar[`malzeme-${i}`] = 'Miktar 0\'dan büyük ve 10000\'den küçük olmalı.';
+  });
+  if (malzemeSayisi < 2) hatalar.malzemeler = `En az 2 malzeme yazmalısın (şu an ${malzemeSayisi}).`;
+
+  let adimSayisi = 0;
+  veri.adimlar.forEach((a, i) => {
+    if (!a.metin.trim() && !a.sure.trim()) return;
+    adimSayisi++;
+    if (a.metin.trim().length < 5) hatalar[`adim-${i}`] = 'Adımı biraz daha açık yaz (en az 5 karakter).';
+    else if (a.sure.trim() && !tamSayiMi(a.sure, 1, 600)) hatalar[`adim-${i}`] = 'Süre 1 ile 600 dakika arasında tam sayı olmalı.';
+  });
+  if (adimSayisi < 2) hatalar.adimlar = `En az 2 adım yazmalısın (şu an ${adimSayisi}).`;
+  return hatalar;
+}
+
+/** Geçerli form verisini sitenin tarif biçimine (data/tarifler.json'daki gibi) çevirir */
+function tarifNesnesiOlustur(veri, id, gorsel = null, eskisi = null) {
+  const malzemeler = veri.malzemeler
+    .filter((m) => m.ad.trim())
+    .map((m) => ({ miktar: miktarCoz(m.miktar), birim: m.birim, ad: m.ad.trim() }));
+  const ad = veri.ad.trim();
+  return {
+    id,
+    ad,
+    kategori: veri.kategori,
+    zorluk: veri.zorluk === '2' ? 2 : 1,
+    hazirlik: Number(veri.hazirlik),
+    pisirme: Number(veri.pisirme),
+    porsiyon: Number(veri.porsiyon),
+    vejetaryen: veri.vejetaryen,
+    mutfak: veri.mutfak || 'Türk',
+    malzemeler,
+    adimlar: veri.adimlar
+      .filter((a) => a.metin.trim())
+      .map((a) => ({ metin: a.metin.trim(), sure: a.sure.trim() ? Number(a.sure) : 0 })),
+    ipuclari: veri.ipuclari.split('\n').map((s) => s.trim()).filter(Boolean),
+    ozet: veri.ozet.trim() || 'Kendi eklediğin tarif.',
+    // "Elimde ne var?" eşleştirmesi ve arama için ilk dört malzemenin adı
+    ana: malzemeler.slice(0, 4).map((m) => m.ad.toLocaleLowerCase('tr')),
+    gorsel: gorsel ? { buyuk: gorsel } : null,
+    eklenme: eskisi ? eskisi.eklenme : new Date().toISOString(),
+    guncelleme: eskisi ? new Date().toISOString() : null
+  };
+}
+
+/** Benzersiz kimlik: kendi-<zaman><rastgele> (JSON'daki tariflerle çakışmaz) */
+function yeniKimlik() {
+  return `kendi-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+}
+
+/** Yeni tarifi ekler ya da aynı kimlikli tarifin yerine yazar. Kaydedilemezse false döner. */
+function tarifiKaydet(tarif) {
+  const kayitli = depodanOku(DEPO.KENDI_TARIFLER, []);
+  const liste = Array.isArray(kayitli) ? kayitli : [];
+  const sira = liste.findIndex((t) => t && t.id === tarif.id);
+  if (sira >= 0) liste[sira] = tarif;
+  else liste.push(tarif);
+  return depoyaYaz(DEPO.KENDI_TARIFLER, liste);
+}
+
+/* ---------- Formun ekranla ilgili kısmı ---------- */
+
+function formuOku() {
+  const form = document.getElementById('tarif-formu');
+  const veri = new FormData(form);
+  const deger = (ad) => String(veri.get(ad) || '');
+  return {
+    ad: deger('ad'),
+    ozet: deger('ozet'),
+    kategori: deger('kategori'),
+    mutfak: deger('mutfak'),
+    zorluk: deger('zorluk'),
+    hazirlik: deger('hazirlik'),
+    pisirme: deger('pisirme'),
+    porsiyon: deger('porsiyon'),
+    vejetaryen: veri.get('vejetaryen') === 'on',
+    ipuclari: deger('ipuclari'),
+    malzemeler: [...document.querySelectorAll('#malzeme-satirlari li')].map((li) => ({
+      miktar: li.querySelector('[name="miktar"]').value,
+      birim: li.querySelector('[name="birim"]').value,
+      ad: li.querySelector('[name="malzeme"]').value
+    })),
+    adimlar: [...document.querySelectorAll('#adim-satirlari li')].map((li) => ({
+      metin: li.querySelector('[name="adim"]').value,
+      sure: li.querySelector('[name="sure"]').value
+    }))
+  };
+}
+
+function hatalariGoster(hatalar) {
+  for (const ad of BASIT_ALANLAR) {
+    const mesaj = hatalar[ad] || '';
+    const alan = document.getElementById(ad);
+    document.getElementById(`${ad}-hata`).textContent = mesaj;
+    alan.setAttribute('aria-invalid', String(Boolean(mesaj)));
+    alan.closest('.form-alan').classList.toggle('gecersiz', Boolean(mesaj));
+  }
+  document.getElementById('malzemeler-hata').textContent = hatalar.malzemeler || '';
+  document.getElementById('adimlar-hata').textContent = hatalar.adimlar || '';
+  satirHatalariniGoster('#malzeme-satirlari li', 'malzeme', hatalar);
+  satirHatalariniGoster('#adim-satirlari li', 'adim', hatalar);
+}
+
+function satirHatalariniGoster(secici, onek, hatalar) {
+  document.querySelectorAll(secici).forEach((satir, i) => {
+    const mesaj = hatalar[`${onek}-${i}`] || '';
+    satir.querySelector('.alan-hata').textContent = mesaj;
+    satir.classList.toggle('gecersiz', Boolean(mesaj));
+    satir.querySelectorAll('input, textarea').forEach((alan) => alan.setAttribute('aria-invalid', String(Boolean(mesaj))));
+  });
+}
+
+/** Odak, formdaki sırasıyla ilk hatalı alana gider */
+function ilkHatayaOdaklan(hatalar) {
+  const ilkAlan = BASIT_ALANLAR.find((ad) => hatalar[ad]);
+  if (ilkAlan) {
+    document.getElementById(ilkAlan).focus();
+    return;
+  }
+  const gruplar = [['malzeme', '#malzeme-satirlari li', 'malzemeler'], ['adim', '#adim-satirlari li', 'adimlar']];
+  for (const [onek, secici, grupAnahtari] of gruplar) {
+    const satirlar = [...document.querySelectorAll(secici)];
+    const hatali = satirlar.find((s, i) => hatalar[`${onek}-${i}`]);
+    if (hatali || hatalar[grupAnahtari]) {
+      (hatali || satirlar[0]).querySelector('input, textarea').focus();
+      return;
+    }
+  }
+}
+
+function basariMesajiGoster(tarif) {
+  const alan = document.getElementById('ekle-basari');
+  alan.replaceChildren(ogeOlustur('div', { sinif: 'basari-mesaji', role: 'status' },
+    ogeOlustur('h2', { metin: `"${tarif.ad}" kaydedildi 🎉` }),
+    ogeOlustur('p', { metin: 'Artık tarif listesinde, haftalık menüde ve pişirme modunda kullanabilirsin.' }),
+    ogeOlustur('p', {}, ogeOlustur('a', { href: `tarif.html?id=${encodeURIComponent(tarif.id)}`, metin: 'Tarifi aç →' }))));
+  alan.classList.remove('gizli');
+  alan.focus();
+  bildirimGoster('Tarifin kaydedildi ✓', 'basari');
+}
+
+/** Formu ilk haline getirir: üç boş malzeme, iki boş adım, hata yok */
+function formuSifirla() {
+  const form = document.getElementById('tarif-formu');
+  form.reset();
+  gonderimDenendi = false;
+  secilenGorsel = null;
+  document.getElementById('malzeme-satirlari').replaceChildren();
+  document.getElementById('adim-satirlari').replaceChildren();
+  for (let i = 0; i < 3; i++) malzemeSatiriEkle();
+  for (let i = 0; i < 2; i++) adimSatiriEkle();
+  hatalariGoster({});
+}
 
 /* ---------- Malzeme ve adım satırları ---------- */
 

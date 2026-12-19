@@ -2377,6 +2377,17 @@ input[type="range"] {
   grid-area: sil;
 }
 
+.malzeme-satiri.gecersiz,
+.adim-satiri.gecersiz {
+  border-color: var(--renk-hata);
+}
+
+.malzeme-satiri.gecersiz input,
+.adim-satiri.gecersiz input,
+.adim-satiri.gecersiz textarea {
+  border-color: var(--renk-hata);
+}
+
 .malzeme-satiri .alan-hata,
 .adim-satiri .alan-hata {
   grid-area: hata;
@@ -2394,12 +2405,6 @@ input[type="range"] {
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--renk-metin-soluk);
-}
-
-.satir-alani.gecersiz input,
-.satir-alani.gecersiz textarea {
-  border-color: var(--renk-hata);
-  background: var(--renk-hata-acik);
 }
 
 input[type="file"] {
