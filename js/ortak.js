@@ -47,7 +47,9 @@ const KATEGORI_SIMGELERI = {
   'Tatlı': '🍰'
 };
 
-const ZORLUK_ADLARI = { 1: 'Çok kolay', 2: 'Kolay', 3: 'Orta' };
+// Zorluk seviyeleri: çok kolay (doğra, karıştır), kolay (temel teknikler), orta (bozulması kolay bir teknik:
+// pilav, terbiye, mayalı hamur, kızartma), zor (birkaç hazırlık bir arada, el becerisi ister)
+const ZORLUK_ADLARI = { 1: 'Çok kolay', 2: 'Kolay', 3: 'Orta', 4: 'Zor' };
 
 // Kullanıcının eklediği fotoğrafsız tariflerde kullanılan kategori kapaklarının dosya adları
 const KATEGORI_KISALTMALARI = {
@@ -266,6 +268,7 @@ function kendiTarifleriniOku() {
         hatalar: Array.isArray(t.hatalar) ? t.hatalar : [],
         ekipman: Array.isArray(t.ekipman) ? t.ekipman : [],
         ana: Array.isArray(t.ana) ? t.ana : [],
+        zorluk: ZORLUK_ADLARI[t.zorluk] ? t.zorluk : 1,
         gorsel: foto ? { kucuk: t.gorsel.buyuk, buyuk: t.gorsel.buyuk, kaynak: 'Senin fotoğrafın', orijinalAd: null } : kendiKapagi(t.kategori)
       };
     });

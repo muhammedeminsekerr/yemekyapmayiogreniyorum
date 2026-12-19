@@ -56,7 +56,7 @@ function adrestenFiltreOku() {
   if (parametreler.has('q')) filtre.arama = parametreler.get('q').slice(0, 50);
   if (parametreler.has('kategori')) filtre.kategori = parametreler.get('kategori');
   if (['turk', 'dunya'].includes(parametreler.get('mutfak'))) filtre.mutfak = parametreler.get('mutfak');
-  if (['1', '2'].includes(parametreler.get('zorluk'))) filtre.zorluk = parametreler.get('zorluk');
+  if (['1', '2', '3', '4'].includes(parametreler.get('zorluk'))) filtre.zorluk = parametreler.get('zorluk');
   if (parametreler.get('favori') === '1') filtre.favori = true;
   if (parametreler.get('kendi') === '1') filtre.kendi = true;
 }
