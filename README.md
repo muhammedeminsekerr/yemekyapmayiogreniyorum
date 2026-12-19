@@ -608,6 +608,7 @@ Ana sayfanın girişindeki sabit üç fotoğrafın yerinde artık bir vitrin var
 yemekyapmayiogreniyorum/
 ├── index.html, tarifler.html, tarif.html, menu.html,
 │   kesfet.html, rehber.html, iletisim.html, 404.html
+├── .nojekyll              # GitHub Pages: dosyalar Jekyll'den geçmeden yayınlanır
 ├── css/
 │   └── style.css          # tek stil dosyası
 ├── js/
@@ -630,6 +631,78 @@ yemekyapmayiogreniyorum/
     ├── tarifler/          # 95 fotoğraf (küçük ve büyük WebP) + 35 SVG kapak
     └── ekran/             # README ekran görüntüleri
 ```
+
+## Yayına alma
+
+Site **GitHub Pages**'te yayında: https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/
+
+### Nasıl yayına aldım
+
+1. Depo ayarlarında **Settings → Pages → Build and deployment** bölümünde kaynak olarak **Deploy from a branch**, dal olarak `main`, klasör olarak `/ (root)` seçildi. Sitenin derleme adımı yok; depodaki dosyalar olduğu gibi yayınlanır.
+2. `main` dalına yapılan her push'ta GitHub kendi **pages build and deployment** iş akışını çalıştırıp siteyi yeniden yayınlar. Aynı push'ta projenin **Testler** iş akışı da çalışır; ikisi depodaki *Actions* sekmesinde yan yana görünür.
+3. Kök klasörde boş bir `.nojekyll` dosyası var. GitHub Pages, daldan yayınlanan siteleri normalde Jekyll adlı site üreticisinden geçirir. Bu site düz HTML, CSS ve JavaScript olduğu için o adıma gerek yok; `.nojekyll` dosyaların olduğu gibi yayınlanmasını sağlar.
+4. Var olmayan bir adres açılınca GitHub Pages kök klasördeki `404.html` dosyasını **404** durum koduyla gönderir; yanlış yazılmış bir bağlantıda da sitenin kendi "Sayfa bulunamadı" sayfası ve menüsü görünür. Bu sayfa her derinlikteki adreste gönderildiği için içindeki adresler göreli değil, kök klasörden başlar: `404.html`, 20. satır. İlk sürümde göreli adres (`css/style.css`) vardı; `…/tarifler/corba` gibi iki seviyeli bir adreste tarayıcı stil dosyasını `…/tarifler/css/style.css`'te arıyor ve sayfa tasarımsız açılıyordu. Bu hata canlı sitede yapılan kontrolde fark edilip düzeltildi.
+
+### Alan adı ve barındırma
+
+- **Barındırma:** GitHub Pages ücretsiz bir statik dosya barındırma hizmeti. Sitede sunucuda çalışan kod (PHP, Node.js, veritabanı) olmadığı için bu yeterli: sunucunun tek işi istenen dosyayı göndermek, sayfayı oluşturan bütün iş ziyaretçinin tarayıcısında JavaScript ile yapılıyor.
+- **Alan adı:** Ödev yönergesine uygun olarak alan adı satın alınmadı. GitHub her kullanıcıya `kullaniciadi.github.io` biçiminde ücretsiz bir alt alan adı verir; depo adı adresin yolu olur: `muhammedeminsekerr.github.io` + `/yemekyapmayiogreniyorum/`. HTTPS sertifikasını da GitHub kendisi sağlar.
+- **Kendi alan adım olsaydı** (ör. `ornek.com`):
+  1. Alan adını aldığım firmanın DNS panelinde `www` için `muhammedeminsekerr.github.io` adresini gösteren bir **CNAME** kaydı, `ornek.com`'un kendisi için GitHub Pages'in dört IP adresine (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) **A** kayıtları eklenir.
+  2. Depo ayarlarında *Pages → Custom domain* alanına alan adı yazılır (GitHub kök klasöre `CNAME` adlı bir dosya ekler) ve *Enforce HTTPS* açık tutulur.
+  3. Site o zaman alt klasörde değil alan adının kökünde yayınlanacağı için `404.html`'deki `/yemekyapmayiogreniyorum/` ön eki `/` olur. Diğer sayfalardaki bütün adresler göreli olduğu için (`css/style.css`, `tarif.html?id=…`) başka hiçbir dosyada değişiklik gerekmez.
+
+### Biri siteyi açtığında neler oluyor?
+
+Ziyaretçinin tarayıcısı **istemci**, GitHub Pages ve TheMealDB **sunucu**dur. Ana sayfa açılırken:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant T as Tarayıcı (istemci)
+    participant D as DNS
+    participant G as GitHub Pages (CDN)
+    participant M as TheMealDB
+    T->>D: muhammedeminsekerr.github.io hangi adreste?
+    D-->>T: 185.199.108.153 (ve üç yedek adres)
+    T->>G: GET /yemekyapmayiogreniyorum/ (HTTPS)
+    G-->>T: 200 index.html
+    T->>G: GET css/style.css, js/*.js, görseller
+    G-->>T: 200 dosyalar (gzip ile sıkıştırılmış)
+    Note over T: JavaScript çalışır ve sayfayı doldurur
+    T->>G: fetch data/tarifler.json
+    G-->>T: 200 JSON, 130 tarif
+    Note over T,M: Yalnızca Dünya Mutfağı sayfasında
+    T->>M: fetch search.php?s=...
+    M-->>T: 200 JSON ve CORS izni
+```
+
+- Sitenin kendi dosyaları (HTML, CSS, JavaScript ve `data/tarifler.json`) aynı sunucudan gelir. Dünya Mutfağı sayfası ise başka bir sunucuya, TheMealDB'ye istek atar. Tarayıcı, sayfanın geldiği adresten farklı bir sunucuya yapılan `fetch` isteğinin yanıtını ancak o sunucu izin verirse sayfaya verir (**CORS**). TheMealDB'nin yanıtlarında `access-control-allow-origin: *` başlığı olduğu için istek çalışır.
+- Ters yönde de bir sınır var: her sayfadaki İçerik Güvenlik Politikası (`connect-src`), sayfanın yalnızca kendi sunucusuna, TheMealDB'ye ve MyMemory'ye istek atabilmesine izin verir: `index.html`, 6. satır.
+- Bu yapı yüzünden `index.html` dosyaya çift tıklanarak açılınca veri okunmaz: `file://` adresinde bir sunucu yoktur ve tarayıcı `fetch` ile yerel dosya okumaya izin vermez (bkz. [Yerelde çalıştırma](#yerelde-çalıştırma)).
+
+### Canlı sitede yapılan ölçümler
+
+19.12.2026'da canlı sitenin sunucu yanıtları komut satırından incelendi. Aynı ölçümler şu komutlarla tekrarlanabilir:
+
+```bash
+nslookup muhammedeminsekerr.github.io                                   # DNS
+curl -I http://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/    # şifresiz istek
+curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt başlıkları
+```
+
+| Ölçüm | Sonuç | Anlamı |
+|---|---|---|
+| DNS | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` | Alan adı GitHub Pages'in dört sunucu adresine çözülüyor; biri yanıt vermezse diğerleri kullanılabilir. |
+| `http://` ile istek | `301 Moved Permanently` → `https://…` | Şifresiz bağlantı kabul edilmiyor, HTTPS'e yönlendiriliyor. |
+| `https://` ile istek | `HTTP/2 200`, `server: GitHub.com` | Sayfa HTTP/2 ile GitHub'ın sunucusundan geliyor. |
+| `strict-transport-security` | `max-age=31556952` | Tarayıcı bu siteye bir yıl boyunca yalnızca HTTPS ile bağlanır (HSTS). |
+| `via`, `x-cache` | `1.1 varnish`; ilk istekte `MISS`, sonrakilerde `HIT` | Dosyalar bir içerik dağıtım ağının (CDN) ziyaretçiye yakın önbellek sunucusundan gelir; `HIT`, dosyanın önbellekte hazır olduğunu gösterir. |
+| `cache-control` | `max-age=600` | Tarayıcı dosyaları 10 dakika önbellekte tutar. Bu yüzden yeni bir push canlı sitede birkaç dakika gecikmeyle görünebilir. |
+| `etag` ile koşullu istek | `304 Not Modified` | Süre dolunca tarayıcı "dosya değişti mi?" diye sorar; değişmediyse dosya yeniden gönderilmez. |
+| `data/tarifler.json` | yaklaşık 340 KB, `content-encoding: gzip` ile 60 KB | Metin dosyaları sıkıştırılarak gönderiliyor; 130 tarifin verisi telefonda da hızlı iniyor. |
+| Olmayan bir adres | `404` ve sitenin kendi `404.html` sayfası | Bkz. yukarıdaki 4. madde. |
+| TheMealDB yanıtı | `access-control-allow-origin: *`, `server: cloudflare` | Başka bir sunucudan veri çekmeye izin var (CORS); TheMealDB de bir CDN arkasında çalışıyor. |
 
 ## Yerelde çalıştırma
 
@@ -665,6 +738,7 @@ yemekyapmayiogreniyorum/
 - Bütün sayfalar masaüstü (1366 px) ve telefon (390 px) genişliğinde konsol hatası olmadan açılıyor.
 - Arama, filtreler, "Elimde ne var?", porsiyon hesabı, zamanlayıcı, pişirme modu, favoriler, menü planlayıcı, sürükle-bırak, alışveriş listesi, form doğrulama, taslak kaydı, API araması, Türkçe arama, Türkçe / English sekmesi, mutfak filtresi, yıldız puanı, rozetler, ana sayfa vitrini, karanlık mod ve mobil menü tarayıcıda otomatik testlerle tek tek denendi (70 kontrolün tamamı geçti). Ayrıca 23 birim testi var.
 - 130 tarif sayfasının her biri tek tek açılıp başlığın, görselin ve adımların geldiği kontrol edildi.
+- 404 sayfası, GitHub Pages gibi olmayan her adrese `404.html` gönderen yerel bir sunucuyla üç farklı derinlikte (`/olmayan-sayfa`, `/tarifler/corba`, `/a/b/c/d`) denendi; üçünde de stil ve script dosyaları yükleniyor. Düzeltme canlı sitede de doğrulandı.
 - Hata durumları da denendi: API'ye ulaşılamadığında, veri dosyası okunamadığında ve site dosyadan açıldığında ekranda açıklayıcı mesaj ve "Tekrar dene" düğmesi çıkıyor. API'ye ulaşılamadığında Türkçe arama sözlükteki sonuçları göstermeye devam ediyor.
 - Otomatik çeviri üç durumda denendi: gerçek MyMemory servisiyle çeviri, servis sınırı dolduğunda (HTTP 429) İngilizce aslı ve "Tekrar dene" düğmesi, sahte bir yanıtla HTML kodlarının düz metne çevrilmesi ve çevirinin localStorage'dan geri gelmesi.
 - Güvenlik denemesi: Ad soyad ya da tarif adı alanına `<img src=x onerror=alert(1)>` yazıldığında kod çalışmıyor, ekranda düz metin olarak görünüyor.
@@ -681,6 +755,7 @@ yemekyapmayiogreniyorum/
 - Sitenin son halinde 100 Türk yemeği ve 30 dünya yemeği olmasına karar verdim.
 - Ödev yönergesindeki "asgari gereksinimlerin fazlası artı puan sağlar" maddesine göre eklenecek özellikleri bir öneri listesinden seçtim: zamanlayıcı bildirimi, paylaş düğmesi, tarife puan ve not, başarım rozetleri, otomatik testler ve GitHub Actions.
 - GitHub deposunu oluşturdum, adını ve açıklamasını belirledim, siteyi GitHub Pages'te yayına aldım.
+- Ana sayfaya geçişli yemek fotoğrafları konmasını önerdim.
 
 **Yapay zekânın yaptıkları**
 
@@ -689,6 +764,7 @@ yemekyapmayiogreniyorum/
 - Tarif fotoğraflarının TheMealDB'den seçilmesi ve web için küçültülmesi; fotoğrafı olmayan tarifler için kapak çizimleri.
 - Dünya Mutfağı sözlüğü: 790 yemek adının, 450 malzemenin ve Türk mutfağındaki 30 tarifin yapılışının Türkçeye çevrilmesi.
 - Son eklenen özelliklerin kodu, birim testleri, uçtan uca testler, GitHub Actions iş akışı ve Lighthouse ölçümüyle bulunan erişilebilirlik ve performans düzeltmeleri.
+- Canlı sitenin sunucu yanıtlarının incelenmesi, 404 sayfasındaki adres hatasının bulunup düzeltilmesi ve "Yayına alma" bölümü.
 - Ekran görüntüleri, bu README ve commit'lerin depoya yüklenmesi.
 
 ## Kaynaklar
@@ -701,3 +777,5 @@ yemekyapmayiogreniyorum/
 - [MDN: Notifications API](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API) ve [MDN: Web Share API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Share_API) – bildirim ve paylaşma
 - [Node.js test çalıştırıcısı (node:test)](https://nodejs.org/api/test.html), [Playwright](https://playwright.dev/python/) ve [GitHub Actions](https://docs.github.com/actions) – otomatik testler
 - [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview) – erişilebilirlik ve performans ölçümü
+- [GitHub Pages belgeleri](https://docs.github.com/en/pages): [yayın kaynağı](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [özel alan adı](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) ve [HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https) – yayına alma
+- [MDN: HTTP önbelleği](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching) ve [MDN: CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) – sunucu yanıtlarının yorumlanması
