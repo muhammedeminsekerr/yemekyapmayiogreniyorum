@@ -137,3 +137,15 @@ test('sitedeki her kategorinin, fotoğrafsız eklenen tarifler için bir kapağ�
     assert.ok(fs.existsSync(path.join(KOK, `img/tarifler/kendi-${kisaltmalar[kategori]}.svg`)), `${kategori} kapağı yok`);
   }
 });
+
+test('kendi tarifinde dört zorluk seviyesi seçilebilir; bilinmeyen değer "çok kolay" olur', () => {
+  const olustur = al('tarifNesnesiOlustur');
+  for (const z of ['1', '2', '3', '4']) assert.equal(olustur(gecerliVeri({ zorluk: z }), 'kendi-z', null).zorluk, Number(z));
+  assert.equal(olustur(gecerliVeri({ zorluk: '9' }), 'kendi-z', null).zorluk, 1);
+  baglam.localStorage.setItem('mc-kendi-tarifler', JSON.stringify([
+    { id: 'kendi-a', ad: 'A', kategori: 'Çorba', zorluk: 4, malzemeler: [], adimlar: [{ metin: 'Karıştır', sure: 0 }] },
+    { id: 'kendi-b', ad: 'B', kategori: 'Çorba', zorluk: 7, malzemeler: [], adimlar: [{ metin: 'Karıştır', sure: 0 }] }
+  ]));
+  assert.deepEqual(duz(al('kendiTarifleriniOku()')).map((t) => t.zorluk), [4, 1]);
+  baglam.localStorage.removeItem('mc-kendi-tarifler');
+});

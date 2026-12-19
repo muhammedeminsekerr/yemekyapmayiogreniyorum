@@ -199,7 +199,7 @@ function tarifNesnesiOlustur(veri, id, gorsel = null, eskisi = null) {
     id,
     ad,
     kategori: veri.kategori,
-    zorluk: veri.zorluk === '2' ? 2 : 1,
+    zorluk: ZORLUK_ADLARI[veri.zorluk] ? Number(veri.zorluk) : 1,
     hazirlik: Number(veri.hazirlik),
     pisirme: Number(veri.pisirme),
     porsiyon: Number(veri.porsiyon),
@@ -356,7 +356,7 @@ function duzenlemeModunaGec(tarif) {
   form.elements.pisirme.value = tarif.pisirme;
   form.elements.porsiyon.value = tarif.porsiyon;
   form.elements.vejetaryen.checked = Boolean(tarif.vejetaryen);
-  form.querySelector(`input[name="zorluk"][value="${tarif.zorluk === 2 ? 2 : 1}"]`).checked = true;
+  form.querySelector(`input[name="zorluk"][value="${ZORLUK_ADLARI[tarif.zorluk] ? tarif.zorluk : 1}"]`).checked = true;
   form.elements.ipuclari.value = tarif.ipuclari.join('\n');
   tarif.malzemeler.forEach((m) => malzemeSatiriEkle(m));
   tarif.adimlar.forEach((a) => adimSatiriEkle(a));
