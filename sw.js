@@ -20,19 +20,23 @@
 
 // Önbelleğin adı. Önbelleğe alınan dosya listesi değişince sürüm artırılır;
 // yeni service worker etkinleşince eski sürümün önbelleği silinir.
-const ONBELLEK_ADI = 'mutfak-ciragi-v1';
+const ONBELLEK_ADI = 'mutfak-ciragi-v2';
 
 // Kurulumda hemen indirilen dosyalar: bunlar sayesinde site ilk ziyaretten
 // sonra internetsiz de açılır (Dünya Mutfağı hariç; o canlı API'ye bağlı).
 const TEMEL_DOSYALAR = [
   './',
   'index.html', 'tarifler.html', 'tarif.html', 'menu.html',
-  'kesfet.html', 'rehber.html', 'iletisim.html', '404.html',
+  'kesfet.html', 'rehber.html', 'iletisim.html', 'tarif-ekle.html', '404.html',
   'css/style.css',
   'js/tema.js', 'js/ortak.js', 'js/anasayfa.js', 'js/tarifler.js', 'js/tarif.js',
-  'js/menu.js', 'js/kesfet.js', 'js/rehber.js', 'js/iletisim.js',
+  'js/menu.js', 'js/kesfet.js', 'js/rehber.js', 'js/iletisim.js', 'js/tarif-ekle.js',
   'data/tarifler.json', 'data/sozluk.json',
   'img/logo.svg', 'img/favicon.svg', 'img/yer-tutucu.svg',
+  // Kullanıcının eklediği fotoğrafsız tariflerin kapakları (eklenen tarifler internetsiz de kapağıyla görünsün)
+  'img/tarifler/kendi-corba.svg', 'img/tarifler/kendi-kahvalti.svg', 'img/tarifler/kendi-pilav-makarna.svg',
+  'img/tarifler/kendi-ana-yemek.svg', 'img/tarifler/kendi-salata-meze.svg', 'img/tarifler/kendi-garnitur.svg',
+  'img/tarifler/kendi-tatli.svg',
   'manifest.webmanifest', 'img/simge/simge-192.png'
 ];
 
