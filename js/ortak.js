@@ -500,7 +500,48 @@ function mobilMenuyuHazirla() {
   window.matchMedia('(min-width: 1024px)').addEventListener('change', () => menuyuAyarla(false));
 }
 
+/* ---------- Telefona yüklenebilir site (PWA) ---------- */
+
+// Sitenin kök adresi: ortak.js'in bulunduğu js/ klasörünün bir üstü. 404 sayfası alt klasörlerde de
+// açıldığı için service worker'ın adresi sayfanın adresine göre değil, buna göre çözülür.
+const SITE_KOKU = document.currentScript ? new URL('../', document.currentScript.src).href : './';
+let yuklemeIstegi = null; // tarayıcının "uygulamayı yükle" penceresi; düğmeye basılınca açılır
+
+/** sw.js'i kaydeder. Sayfa tamamen yüklendikten sonra yapılır, ilk açılışı yavaşlatmaz. */
+function servisCalisaniniKaydet() {
+  if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(new URL('sw.js', SITE_KOKU).href)
+      .catch((hata) => console.info('Service worker kaydedilemedi:', hata.message));
+  });
+}
+
+/** Chrome, Edge ve Android, site yüklenebilir olduğunda "beforeinstallprompt" olayını gönderir.
+ *  Olay saklanır ve alt bilgideki "Uygulama olarak yükle" düğmesi görünür hale gelir. */
+function yuklemeDugmesiniHazirla() {
+  const dugme = document.getElementById('uygulamayi-yukle');
+  if (!dugme) return;
+  window.addEventListener('beforeinstallprompt', (olay) => {
+    olay.preventDefault(); // tarayıcının kendi küçük çubuğu yerine sitenin düğmesi kullanılır
+    yuklemeIstegi = olay;
+    dugme.classList.remove('gizli');
+  });
+  dugme.addEventListener('click', async () => {
+    if (!yuklemeIstegi) return;
+    yuklemeIstegi.prompt();
+    await yuklemeIstegi.userChoice;
+    yuklemeIstegi = null;
+    dugme.classList.add('gizli');
+  });
+  window.addEventListener('appinstalled', () => {
+    dugme.classList.add('gizli');
+    bildirimGoster('Mutfak Çırağı uygulama olarak yüklendi 🎉', 'basari');
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   temaDugmesiniHazirla();
   mobilMenuyuHazirla();
+  yuklemeDugmesiniHazirla();
+  servisCalisaniniKaydet();
 });

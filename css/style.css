@@ -2444,6 +2444,10 @@ input[type="range"] {
   color: var(--renk-ana);
 }
 
+.yukle-dugmesi {
+  margin-top: 0.4rem;
+}
+
 .alt-not {
   margin-top: 2rem;
   padding-top: 1rem;
