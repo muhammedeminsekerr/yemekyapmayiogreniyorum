@@ -254,7 +254,12 @@ ol {
   top: 0;
   z-index: 50;
   background: var(--renk-ust-zemin);
-  border-bottom: 1px solid var(--renk-cizgi);
+  color: #fff;
+}
+
+/* Yeşil şeritte yeşil odak çerçevesi görünmez; burada hardal kullanılır */
+.site-ust :focus-visible {
+  outline-color: var(--renk-sari);
 }
 
 .ust-ic {
@@ -272,18 +277,34 @@ ol {
   margin-right: auto;
   font-family: var(--font-baslik);
   font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--renk-metin);
+  font-size: 1.3rem;
+  letter-spacing: 0.01em;
+  color: #fff;
   text-decoration: none;
 }
 
 .logo:hover {
-  color: var(--renk-ana);
+  color: var(--renk-sari-acik);
 }
 
+/* Logo, yeşil şeritte beyaz bir yuvarlağın içinde (tabeladaki amblem gibi) */
 .logo img {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
+  padding: 4px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.site-ust .ikon-dugme {
+  border-color: rgb(255 255 255 / 0.45);
+  background: transparent;
+  color: #fff;
+}
+
+.site-ust .ikon-dugme:hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.12);
 }
 
 .ikon-dugme {
@@ -343,8 +364,7 @@ ol {
   left: -1rem;
   right: -1rem;
   padding: 0.5rem 1rem 1rem;
-  background: var(--renk-yuzey);
-  border-bottom: 1px solid var(--renk-cizgi);
+  background: var(--renk-ust-zemin);
   box-shadow: var(--golge-2);
   opacity: 0;
   visibility: hidden;
@@ -371,7 +391,7 @@ ol {
   display: block;
   padding: 0.7rem 0.9rem;
   border-radius: var(--yaricap-kucuk);
-  color: var(--renk-metin);
+  color: #fff;
   text-decoration: none;
   font-weight: 700;
   transition: background-color var(--gecis), color var(--gecis);
@@ -379,13 +399,15 @@ ol {
 
 .ana-menu a:hover,
 .ana-menu a:focus-visible {
-  background: var(--renk-ana-acik);
-  color: var(--renk-ana-koyu);
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
 }
 
+/* Telefonda açılan menüde seçili sayfanın solunda hardal şerit */
 .ana-menu a[aria-current="page"] {
-  color: var(--renk-ana-koyu);
-  background: var(--renk-ana-acik);
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 4px 0 0 var(--renk-sari);
 }
 
 /* ---------- 5. Düğmeler, çipler, rozetler ---------- */
@@ -2807,6 +2829,13 @@ input[type="file"] {
 
   .ana-menu a {
     padding: 0.5rem 0.8rem;
+    border-radius: 0;
+  }
+
+  /* Masaüstünde seçili sayfanın altında hardal çizgi */
+  .ana-menu a[aria-current="page"] {
+    background: transparent;
+    box-shadow: inset 0 -3px 0 var(--renk-sari);
   }
 
   .kahraman {
