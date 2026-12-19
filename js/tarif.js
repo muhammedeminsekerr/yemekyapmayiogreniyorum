@@ -1,7 +1,7 @@
 /* =========================================================
    tarif.js – Tek tarif sayfası (tarif.html?id=...)
    Porsiyon hesaplayıcı, malzeme işaretleme, adım zamanlayıcıları,
-   pişirme modu, favori / yaptım / menüye ekle ve kişisel notlar
+   pişirme modu (adımları sesli okuma ile), favori / yaptım / menüye ekle ve kişisel notlar
    ========================================================= */
 'use strict';
 
@@ -11,6 +11,8 @@ let pmAdim = 0;              // Pişirme modunda gösterilen adım
 let ekranKilidi = null;      // Pişirme modunda ekranın kararmasını önler
 let sesBaglami = null;       // Zamanlayıcı bitince bip sesi için
 let tumTarifListesi = [];    // Rozet hesabı için bütün tarifler
+let sesliOkuma = false;      // Pişirme modunda adımlar sesli okunsun mu
+let turkceSes = null;        // Cihazda bulunan Türkçe ses (yoksa varsayılan ses kullanılır)
 const zamanlayicilar = new Map(); // adım sırası → { toplam, kalan, bitis, aralik, durum }
 
 const PORSIYON_MIN = 1;
@@ -254,6 +256,7 @@ function zamanlayiciIslemi(sira, islem) {
         clearInterval(z.aralik);
         z.durum = 'bitti';
         sesliUyari();
+        seslendir(`${sira + 1}. adımın süresi doldu.`);
         bildirimGoster(`⏰ ${sira + 1}. adımın süresi doldu!`, 'basari');
         sistemBildirimiGonder(sira);
       }
@@ -350,6 +353,7 @@ function pisirmeModunuCiz() {
   document.getElementById('pm-zamanlayici').replaceChildren(adim.sure > 0 ? zamanlayiciOlustur(pmAdim, adim.sure) : '');
   document.getElementById('pm-onceki').disabled = pmAdim === 0;
   document.getElementById('pm-sonraki').textContent = pmAdim === toplam - 1 ? 'Bitir ✓' : 'Sonraki →';
+  adimiSeslendir();
 }
 
 function pisirmeModundaGit(yon) {
@@ -362,6 +366,65 @@ function pisirmeModundaGit(yon) {
   }
   pmAdim = yeni;
   pisirmeModunuCiz();
+}
+
+/* ---------- Adımları sesli okuma (Web Speech API) ---------- */
+
+function sesliOkumaDestekleniyor() {
+  return 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+}
+
+/** Cihazdaki Türkçe sesi bulur. Ses listesi bazı tarayıcılarda sonradan yüklendiği için
+ *  "voiceschanged" olayında tekrar bakılır. */
+function turkceSesiBul() {
+  turkceSes = speechSynthesis.getVoices().find((ses) => ses.lang.toLowerCase().startsWith('tr')) || null;
+}
+
+/** Metni sesli okur. Chrome uzun metinleri yarıda kesebildiği için metin cümlelere bölünür,
+ *  cümleler sırayla okunur. Yeni okuma başlamadan öncekisi susturulur. */
+function seslendir(metin) {
+  if (!sesliOkuma || !sesliOkumaDestekleniyor()) return;
+  speechSynthesis.cancel();
+  metin.split(/(?<=[.!?])\s+/).forEach((cumle) => {
+    const soz = new SpeechSynthesisUtterance(cumle);
+    soz.lang = 'tr-TR';
+    if (turkceSes) soz.voice = turkceSes;
+    soz.rate = 0.95;
+    speechSynthesis.speak(soz);
+  });
+}
+
+function adimiSeslendir() {
+  seslendir(`Adım ${pmAdim + 1}. ${tarif.adimlar[pmAdim].metin}`);
+}
+
+function sesliDugmesiniGuncelle() {
+  const dugme = document.getElementById('pm-sesli');
+  dugme.setAttribute('aria-pressed', String(sesliOkuma));
+  // Yazı kısa kalır (telefonda başlığa yer kalsın); açık olduğu yeşil renkten ve aria-pressed'den anlaşılır
+  dugme.textContent = sesliOkuma ? '🔊 Sesli oku' : '🔈 Sesli oku';
+}
+
+function sesliOkumayiDegistir() {
+  sesliOkuma = !sesliOkuma;
+  depoyaYaz(DEPO.SESLI_OKUMA, sesliOkuma);
+  sesliDugmesiniGuncelle();
+  if (!sesliOkuma) {
+    speechSynthesis.cancel();
+    return;
+  }
+  if (!turkceSes) bildirimGoster('Bu cihazda Türkçe ses bulunamadı; adımlar cihazın varsayılan sesiyle okunacak.');
+  adimiSeslendir();
+}
+
+/** Desteklenmeyen tarayıcıda düğme gizli kalır; destekleniyorsa son seçim hatırlanır */
+function sesliOkumayiHazirla() {
+  if (!sesliOkumaDestekleniyor()) return;
+  sesliOkuma = depodanOku(DEPO.SESLI_OKUMA, false) === true;
+  turkceSesiBul();
+  speechSynthesis.addEventListener('voiceschanged', turkceSesiBul);
+  document.getElementById('pm-sesli').classList.remove('gizli');
+  sesliDugmesiniGuncelle();
 }
 
 /** Screen Wake Lock API: destekleyen tarayıcılarda ekranın kararmasını önler */
@@ -540,6 +603,8 @@ function olaylariBagla() {
   const pisirmeModu = document.getElementById('pisirme-modu');
   document.getElementById('pisirme-modu-ac').addEventListener('click', pisirmeModunuAc);
   document.getElementById('pm-kapat').addEventListener('click', () => pisirmeModu.close());
+  document.getElementById('pm-sesli').addEventListener('click', sesliOkumayiDegistir);
+  sesliOkumayiHazirla();
   document.getElementById('pm-onceki').addEventListener('click', () => pisirmeModundaGit(-1));
   document.getElementById('pm-sonraki').addEventListener('click', () => pisirmeModundaGit(1));
   pisirmeModu.addEventListener('keydown', (olay) => {
@@ -547,6 +612,7 @@ function olaylariBagla() {
     if (olay.key === 'ArrowLeft') pisirmeModundaGit(-1);
   });
   pisirmeModu.addEventListener('close', () => {
+    if (sesliOkumaDestekleniyor()) speechSynthesis.cancel();
     if (ekranKilidi) {
       ekranKilidi.release();
       ekranKilidi = null;

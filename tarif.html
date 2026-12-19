@@ -124,7 +124,7 @@
           <div>
             <section aria-labelledby="adim-baslik">
               <h2 id="adim-baslik">Yapılışı</h2>
-              <p class="alan-ipucu yazdirma-gizle">Bitirdiğin adımın numarasına dokunarak işaretleyebilirsin. Süreli adımlarda zamanlayıcıyı başlat; süre dolunca sesli uyarı alırsın, başka bir sekmedeysen bildirim de gelir.</p>
+              <p class="alan-ipucu yazdirma-gizle">Bitirdiğin adımın numarasına dokunarak işaretleyebilirsin. Süreli adımlarda zamanlayıcıyı başlat; süre dolunca sesli uyarı alırsın, başka bir sekmedeysen bildirim de gelir. Pişirme modunda "Sesli oku" düğmesiyle adımları ekrana bakmadan dinleyebilirsin.</p>
               <ol class="adim-listesi" id="adim-listesi"></ol>
             </section>
 
@@ -180,7 +180,10 @@
       <div class="pisirme-modu__ic">
         <div class="pisirme-modu__ust">
           <h2 id="pm-baslik">Pişirme modu</h2>
-          <button class="ikon-dugme" type="button" id="pm-kapat" aria-label="Pişirme modunu kapat">✕</button>
+          <div class="pisirme-modu__dugmeler">
+            <button class="dugme dugme--sade dugme--kucuk gizli" type="button" id="pm-sesli" aria-pressed="false">🔈 Sesli oku</button>
+            <button class="ikon-dugme" type="button" id="pm-kapat" aria-label="Pişirme modunu kapat">✕</button>
+          </div>
         </div>
         <div class="ilerleme__cubuk">
           <div class="ilerleme__dolgu" id="pm-ilerleme"></div>
