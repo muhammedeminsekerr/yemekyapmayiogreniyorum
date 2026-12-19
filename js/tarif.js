@@ -385,7 +385,8 @@ function turkceSesiBul() {
 function seslendir(metin) {
   if (!sesliOkuma || !sesliOkumaDestekleniyor()) return;
   speechSynthesis.cancel();
-  metin.split(/(?<=[.!?])\s+/).forEach((cumle) => {
+  // Rakamdan sonraki nokta cümle sonu sayılmaz: "2. adımın süresi doldu" bölünmez
+  metin.split(/(?<=\D[.!?])\s+/).forEach((cumle) => {
     const soz = new SpeechSynthesisUtterance(cumle);
     soz.lang = 'tr-TR';
     if (turkceSes) soz.voice = turkceSes;
