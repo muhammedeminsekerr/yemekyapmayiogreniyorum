@@ -816,6 +816,30 @@ a.rozet:focus-visible {
   color: var(--renk-metin);
 }
 
+.vitrin__kontroller .vitrin__oynat {
+  margin-left: 0.4rem;
+  font-size: 1rem;
+}
+
+/* Etkin noktanın içi 5 saniyede dolar; vitrin durunca dolum da durur */
+.vitrin__nokta[aria-current="true"]::before {
+  background: linear-gradient(90deg, var(--renk-ana) 50%, var(--renk-cizgi) 50%) right / 200% 100%;
+  animation: vitrin-dolum 5s linear forwards;
+}
+
+.vitrin--durdu .vitrin__nokta[aria-current="true"]::before,
+.vitrin:hover .vitrin__nokta[aria-current="true"]::before,
+.vitrin:focus-within .vitrin__nokta[aria-current="true"]::before {
+  background: var(--renk-ana);
+  animation: none;
+}
+
+@keyframes vitrin-dolum {
+  to {
+    background-position: left;
+  }
+}
+
 .vitrin__noktalar {
   display: flex;
   gap: 0.1rem;

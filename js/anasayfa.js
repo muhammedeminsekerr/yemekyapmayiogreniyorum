@@ -11,6 +11,8 @@ const VITRIN_SURESI = 5000;        // her tarif 5 saniye görünür
 let vitrinSlaytlari = [];
 let vitrinSirasi = 0;
 let vitrinZamanlayici = null;
+let vitrinKullaniciDurdurdu = false;   // ⏸ düğmesiyle durduruldu mu
+let vitrinUzerinde = false;            // fare ya da klavye odağı vitrinin üstünde mi
 
 document.addEventListener('DOMContentLoaded', anaSayfayiBaslat);
 
@@ -99,17 +101,61 @@ function vitriniHazirla(tarifler) {
 
   noktalar.addEventListener('click', (olay) => {
     const nokta = olay.target.closest('[data-sira]');
-    if (nokta) vitrineGit(Number(nokta.dataset.sira));
+    if (nokta) vitrineGit(Number(nokta.dataset.sira), true);
   });
-  document.getElementById('vitrin-onceki').addEventListener('click', () => vitrineGit(vitrinSirasi - 1));
-  document.getElementById('vitrin-sonraki').addEventListener('click', () => vitrineGit(vitrinSirasi + 1));
+  document.getElementById('vitrin-onceki').addEventListener('click', () => vitrineGit(vitrinSirasi - 1, true));
+  document.getElementById('vitrin-sonraki').addEventListener('click', () => vitrineGit(vitrinSirasi + 1, true));
+  vitrinKontrolleriniDinle();
 
   vitrineGit(0);
-  vitrinZamanlayici = setInterval(() => vitrineGit(vitrinSirasi + 1), VITRIN_SURESI);
+  // "Hareketi azalt" ayarı açık olanlarda vitrin kendiliğinden dönmez (WCAG 2.2.2)
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) vitrinKullaniciDurdurdu = true;
+  vitrinDurumunuGuncelle();
 }
 
-/** İstenen slaytı gösterir; görünmeyen slaytlar inert olduğu için klavyeyle odaklanılamaz */
-function vitrineGit(sira) {
+/** Durdur/oynat düğmesi, üstüne gelince bekleme, ok tuşları ve sekme gizlenince durma */
+function vitrinKontrolleriniDinle() {
+  const vitrin = document.getElementById('vitrin');
+  document.getElementById('vitrin-oynat').addEventListener('click', () => {
+    vitrinKullaniciDurdurdu = !vitrinKullaniciDurdurdu;
+    vitrinDurumunuGuncelle();
+  });
+  vitrin.addEventListener('mouseenter', () => { vitrinUzerinde = true; vitrinDurumunuGuncelle(); });
+  vitrin.addEventListener('mouseleave', () => { vitrinUzerinde = vitrin.contains(document.activeElement); vitrinDurumunuGuncelle(); });
+  vitrin.addEventListener('focusin', () => { vitrinUzerinde = true; vitrinDurumunuGuncelle(); });
+  vitrin.addEventListener('focusout', (olay) => {
+    if (vitrin.contains(olay.relatedTarget)) return;
+    vitrinUzerinde = vitrin.matches(':hover');
+    vitrinDurumunuGuncelle();
+  });
+  vitrin.addEventListener('keydown', (olay) => {
+    if (olay.key === 'ArrowLeft') vitrineGit(vitrinSirasi - 1, true);
+    else if (olay.key === 'ArrowRight') vitrineGit(vitrinSirasi + 1, true);
+    else return;
+    olay.preventDefault();
+  });
+  document.addEventListener('visibilitychange', vitrinDurumunuGuncelle);
+}
+
+/** Zamanlayıcıyı duruma göre kurar ya da kaldırır; düğmenin simgesini ve etiketini günceller */
+function vitrinDurumunuGuncelle() {
+  clearInterval(vitrinZamanlayici);
+  vitrinZamanlayici = null;
+  const donuyor = !vitrinKullaniciDurdurdu && !vitrinUzerinde && !document.hidden;
+  if (donuyor) vitrinZamanlayici = setInterval(() => vitrineGit(vitrinSirasi + 1), VITRIN_SURESI);
+
+  const dugme = document.getElementById('vitrin-oynat');
+  // \uFE0E: simge bazı telefonlarda renkli emojiye dönüşmesin, düz metin olarak kalsın
+  dugme.textContent = vitrinKullaniciDurdurdu ? '▶\uFE0E' : '⏸\uFE0E';
+  dugme.setAttribute('aria-label', vitrinKullaniciDurdurdu ? 'Vitrini oynat' : 'Vitrini durdur');
+  document.getElementById('vitrin').classList.toggle('vitrin--durdu', vitrinKullaniciDurdurdu);
+  // Kendiliğinden dönerken ekran okuyucu her slaytı okumasın; elle geçişte yeni tarif duyurulur
+  document.getElementById('vitrin-sahne').setAttribute('aria-live', donuyor ? 'off' : 'polite');
+}
+
+/** İstenen slaytı gösterir; görünmeyen slaytlar inert olduğu için klavyeyle odaklanılamaz.
+ *  elle = true ise (düğme, nokta, ok tuşu) süre baştan başlar, hemen ardından otomatik geçiş olmaz. */
+function vitrineGit(sira, elle = false) {
   const adet = vitrinSlaytlari.length;
   vitrinSirasi = (sira + adet) % adet;
   vitrinSlaytlari.forEach((slayt, i) => {
@@ -122,6 +168,7 @@ function vitrineGit(sira) {
   document.querySelectorAll('#vitrin-noktalar [data-sira]').forEach((nokta) => {
     nokta.setAttribute('aria-current', String(Number(nokta.dataset.sira) === vitrinSirasi));
   });
+  if (elle && vitrinZamanlayici) vitrinDurumunuGuncelle();
 }
 
 function kategorileriCiz(veri, kap) {
