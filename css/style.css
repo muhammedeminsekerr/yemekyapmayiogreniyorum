@@ -573,6 +573,12 @@ ol {
   color: #fff;
 }
 
+/* Gerekli ekipman listesi bilgi amaçlı; kırmızı fiyat etiketi yerine sade rozet */
+.malzeme-bolumu .rozet--sari {
+  background: var(--renk-yuzey-2);
+  color: var(--renk-metin);
+}
+
 /* Bağlantı olan rozet (tarif sayfasındaki mutfak rozeti) */
 a.rozet {
   text-decoration: none;
@@ -789,7 +795,6 @@ a.rozet:focus-visible {
   aspect-ratio: 5 / 4;
   border-radius: var(--yaricap);
   background: var(--renk-yuzey-2);
-  box-shadow: var(--golge-2);
 }
 
 .vitrin__slayt {
@@ -1306,7 +1311,6 @@ a.rozet:focus-visible {
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: var(--yaricap);
-  box-shadow: var(--golge-2);
 }
 
 .tarif-ust__gorsel figcaption {
@@ -2115,6 +2119,7 @@ a.rozet:focus-visible {
 /* ---------- 12. Mutfak rehberi ---------- */
 .rehber-izgarasi {
   display: grid;
+  align-items: start;
   gap: 1.5rem;
   padding-bottom: 3rem;
 }
