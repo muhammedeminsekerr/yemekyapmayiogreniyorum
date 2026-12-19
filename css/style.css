@@ -802,6 +802,12 @@ a.rozet:focus-visible {
   outline-offset: -3px;
 }
 
+/* Düğmeler, vitrin JavaScript ile kurulana kadar görünmez (veri yüklenemezse çalışmayan düğme kalmasın);
+   visibility kullanıldığı için yerleri korunur, sayfa kaymaz */
+.vitrin:not(.vitrin--hazir) .vitrin__kontroller {
+  visibility: hidden;
+}
+
 .vitrin__kontroller {
   display: flex;
   align-items: center;

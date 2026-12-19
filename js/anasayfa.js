@@ -108,6 +108,7 @@ function vitriniHazirla(tarifler) {
   vitrinKontrolleriniDinle();
 
   vitrineGit(0);
+  document.getElementById('vitrin').classList.add('vitrin--hazir');
   // "Hareketi azalt" ayarı açık olanlarda vitrin kendiliğinden dönmez (WCAG 2.2.2)
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) vitrinKullaniciDurdurdu = true;
   vitrinDurumunuGuncelle();
