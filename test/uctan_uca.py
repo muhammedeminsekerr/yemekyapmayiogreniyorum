@@ -131,6 +131,18 @@ async def main():
         kazanilan = await s.locator('#basarim-listesi .basarim-karti--kazanildi').count()
         kontrol('12 rozet, "İlk adım" kazanıldı', rozetler == 12 and kazanilan >= 1, f'{kazanilan}/{rozetler}')
         kontrol('başlangıç 8 tarif', await s.locator('#baslangic-tarifleri .tarif-karti').count() == 8)
+        # geçişli tarif vitrini
+        slayt = await s.locator('#vitrin-sahne .vitrin__slayt').count()
+        acik = await s.evaluate("[...document.querySelectorAll('.vitrin__slayt')].filter(x => !x.inert).length")
+        kontrol('vitrin: 8 slayt, yalnızca biri odaklanabilir', slayt == 8 and acik == 1, f'{slayt} slayt, {acik} açık')
+        once = await s.locator('.vitrin__slayt--aktif strong').text_content()
+        await s.click('#vitrin-sonraki')
+        sonra = await s.locator('.vitrin__slayt--aktif strong').text_content()
+        kontrol('vitrin: sonraki düğmesi', once != sonra and await s.locator('#vitrin-noktalar [data-sira="1"]').get_attribute('aria-current') == 'true', f'{once} → {sonra}')
+        await s.click('#vitrin-oynat')
+        kontrol('vitrin: durdur düğmesi', await s.get_attribute('#vitrin-oynat', 'aria-label') == 'Vitrini oynat')
+        href = await s.locator('.vitrin__slayt--aktif').get_attribute('href')
+        kontrol('vitrin: slayt tarife bağlanıyor', href.startswith('tarif.html?id='), href)
         await s.click('#oneri-dugmesi')
         kontrol('öneri kartı', await s.locator('.oneri-karti h3').count() == 1, await s.locator('.oneri-karti h3').text_content())
         # tema
