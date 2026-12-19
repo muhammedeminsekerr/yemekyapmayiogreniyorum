@@ -377,7 +377,12 @@ async def main():
         man = await w.evaluate("fetch(document.querySelector('link[rel=manifest]').href).then(r => r.json())")
         simgeler = [await w.evaluate(f"fetch('{i['src']}').then(r => r.status)") for i in man['icons']]
         kontrol('manifest ve simgeler', man['display'] == 'standalone' and simgeler == [200] * len(simgeler), f"{man['short_name']} {simgeler}")
-        await w.wait_for_function('navigator.serviceWorker.controller !== null', timeout=15000)
+        # wait_for_function burada kullanılmaz: sayfanın CSP'si 'unsafe-eval'e izin vermediği için koşul sayfada
+        # tekrar tekrar değerlendirilemez. Bunun yerine Python tarafında 15 saniyeye kadar bakılır.
+        for _ in range(60):
+            if await w.evaluate('navigator.serviceWorker.controller !== null'):
+                break
+            await w.wait_for_timeout(250)
         dosya = await w.evaluate("caches.keys().then(a => caches.open(a[0])).then(c => c.keys()).then(k => k.length)")
         kontrol('service worker etkin, temel dosyalar önbellekte', dosya >= 20, f'{dosya} dosya')
         await w.goto(T + 'tarif.html?id=menemen', wait_until='networkidle')
