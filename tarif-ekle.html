@@ -130,24 +130,23 @@
             </div>
           </div>
 
-          <div class="form-iki-sutun">
-            <div class="form-alan">
-              <fieldset>
-                <legend>Zorluk</legend>
-                <div class="dugme-grubu">
-                  <label class="secenek"><input type="radio" name="zorluk" value="1" checked> Çok kolay</label>
-                  <label class="secenek"><input type="radio" name="zorluk" value="2"> Kolay</label>
-                  <label class="secenek"><input type="radio" name="zorluk" value="3"> Orta</label>
-                  <label class="secenek"><input type="radio" name="zorluk" value="4"> Zor</label>
-                </div>
-              </fieldset>
-            </div>
-            <div class="form-alan">
-              <fieldset>
-                <legend>Diğer</legend>
-                <label class="secenek"><input type="checkbox" id="vejetaryen" name="vejetaryen"> Vejetaryen (et ve balık yok)</label>
-              </fieldset>
-            </div>
+          <!-- Dört zorluk seçeneği tek satıra sığsın diye bu iki alan alt alta (yan yana değil) -->
+          <div class="form-alan">
+            <fieldset>
+              <legend>Zorluk</legend>
+              <div class="dugme-grubu">
+                <label class="secenek"><input type="radio" name="zorluk" value="1" checked> Çok kolay</label>
+                <label class="secenek"><input type="radio" name="zorluk" value="2"> Kolay</label>
+                <label class="secenek"><input type="radio" name="zorluk" value="3"> Orta</label>
+                <label class="secenek"><input type="radio" name="zorluk" value="4"> Zor</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="form-alan">
+            <fieldset>
+              <legend>Diğer</legend>
+              <label class="secenek"><input type="checkbox" id="vejetaryen" name="vejetaryen"> Vejetaryen (et ve balık yok)</label>
+            </fieldset>
           </div>
 
           <fieldset class="form-alan satir-grubu" aria-describedby="malzeme-ipucu malzemeler-hata">
