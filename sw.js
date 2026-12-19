@@ -20,7 +20,7 @@
 
 // Önbelleğin adı. Önbelleğe alınan dosya listesi değişince sürüm artırılır;
 // yeni service worker etkinleşince eski sürümün önbelleği silinir.
-const ONBELLEK_ADI = 'mutfak-ciragi-v3';
+const ONBELLEK_ADI = 'mutfak-ciragi-v4';
 
 // Kurulumda hemen indirilen dosyalar: bunlar sayesinde site ilk ziyaretten
 // sonra internetsiz de açılır (Dünya Mutfağı hariç; o canlı API'ye bağlı).
