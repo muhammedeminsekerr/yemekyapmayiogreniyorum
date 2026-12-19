@@ -177,22 +177,26 @@ tarif.html?id=menemen açılır
 
 Bütün stil tek dosyada, başta bir içindekiler listesiyle 18 bölüm halinde (değişkenler, temel stiller, üst bölüm, düğmeler, kartlar, her sayfanın kendi bölümü, durumlar, animasyonlar, medya sorguları, yazdırma).
 
+**Tasarım fikri: esnaf lokantası.** Sitenin görünümü Türkiye'deki esnaf lokantalarından alındı: beyaz fayans duvar (açık gri zemin ve alt bilgideki kare desen), şişe yeşili tabela (üst şerit), domates kırmızısı fiyat etiketleri (dünya mutfağı rozetleri), yemek tepsileri (kartların üstündeki yeşil şerit) ve vitrindeki harfli menü panosu (ana sayfa başlığı). Ayrıntılar: [Son eklenen özellikler → Tasarım](#11-tasarım-esnaf-lokantası).
+
 **Renkler ve ölçüler değişkenlerde.** Bütün renkler `:root` içinde tanımlı, bileşenler yalnızca bu değişkenleri kullanır. Karanlık tema için JS `<html>` etiketine `koyu` sınıfını ekler; bu sınıf aynı değişkenleri koyu renklerle değiştirir ve bütün site tek satırla renk değiştirir:
 
 ```css
 :root {
-  --renk-zemin: #fbf7f1;
-  --renk-metin: #2a211b;
-  --renk-ana: #c2410c;      /* domates kırmızısı */
-  --renk-vurgu: #3f7d4e;    /* fesleğen yeşili */
-  --yaricap: 16px;
+  --renk-zemin: #f4f6f5;       /* fayans duvarı */
+  --renk-ust-zemin: #11603f;   /* üst şerit: şişe yeşili tabela */
+  --renk-metin: #16211b;
+  --renk-ana: #11603f;         /* şişe yeşili */
+  --renk-domates: #c8301f;     /* fiyat etiketi kırmızısı */
+  --renk-sari: #e2a516;        /* hardal */
+  --yaricap: 4px;
   --gecis: 200ms ease;
 }
 
 .koyu {
-  --renk-zemin: #161210;
-  --renk-metin: #f4ece4;
-  --renk-ana: #f28a4b;
+  --renk-zemin: #0f1512;
+  --renk-metin: #e8efeb;
+  --renk-ana: #5cc48f;
 }
 
 body {
@@ -201,7 +205,7 @@ body {
 }
 ```
 
-**Yazı tipleri:** Başlıklarda Fraunces, metinde Nunito (Google Fonts). HTML'de yalnızca tek bir stil dosyası bağlı kalsın diye fontlar `style.css`'in başında `@import` ile alındı.
+**Yazı tipleri:** Başlıklarda lokanta tabelalarını andıran dar ve kalın Oswald, metinde okunaklı Barlow (Google Fonts; ikisinde de Türkçe harfler var). HTML'de yalnızca tek bir stil dosyası bağlı kalsın diye fontlar `style.css`'in başında `@import` ile alındı.
 
 **Mobil öncelikli tasarım.** Stiller önce telefon için yazıldı; ekran genişledikçe iki kırılma noktası devreye girer:
 
@@ -447,13 +451,13 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 | Gereksinim | Nerede |
 |---|---|
 | Tek bir harici stil dosyası | `css/style.css`, ör. `index.html`, 22. satır |
-| Flexbox | Üst menü `css/style.css`, 253. satır, düğme grupları `css/style.css`, 464. satır, kart içeriği `css/style.css`, 571. satır |
-| CSS Grid | Kart ızgarası `css/style.css`, 556. satır, menü planlayıcı `css/style.css`, 1705. satır, ana sayfa girişi `css/style.css`, 716. satır ve vitrini `css/style.css`, 736. satır |
-| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 1045. satır, masaüstü `css/style.css`, 2782. satır (mobil öncelikli tasarım) |
-| Mobilde açılıp kapanan menü | CSS `css/style.css`, 348. satır, JS `js/ortak.js`, 517. satır |
-| CSS değişkenleri (:root) | `css/style.css`, 29. satır, karanlık tema `css/style.css`, 63. satır |
-| Geçiş / animasyon | `transition` `css/style.css`, 581. satır, `@keyframes` `css/style.css`, 2663. satır ve sonrası; ana sayfa vitrininde yumuşak geçiş `css/style.css`, 756. satır |
-| :hover ve :focus durumları | `css/style.css`, 165. satır, `css/style.css`, 585. satır, `css/style.css`, 2242. satır |
+| Flexbox | Üst menü `css/style.css`, 267. satır, düğme grupları `css/style.css`, 495. satır, kart içeriği `css/style.css`, 608. satır |
+| CSS Grid | Kart ızgarası `css/style.css`, 593. satır, menü planlayıcı `css/style.css`, 1754. satır, ana sayfa girişi `css/style.css`, 748. satır ve vitrini `css/style.css`, 787. satır |
+| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 1095. satır, masaüstü `css/style.css`, 2835. satır (mobil öncelikli tasarım) |
+| Mobilde açılıp kapanan menü | CSS `css/style.css`, 377. satır, JS `js/ortak.js`, 517. satır |
+| CSS değişkenleri (:root) | `css/style.css`, 31. satır, karanlık tema `css/style.css`, 69. satır |
+| Geçiş / animasyon | `transition` `css/style.css`, 430. satır, `@keyframes` `css/style.css`, 2716. satır ve sonrası; ana sayfa vitrininde yumuşak geçiş `css/style.css`, 806. satır |
+| :hover ve :focus durumları | `css/style.css`, 174. satır, `css/style.css`, 622. satır, `css/style.css`, 2291. satır |
 
 ### JavaScript: DOM ve olaylar
 
@@ -511,7 +515,7 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 - **Kapak çizimleri:** Fotoğrafı olmayan 35 tarif için kategori renginde, simgeli SVG kapaklar; tarif sayfasında bunun bir çizim olduğu yazar (`js/ortak.js`, 165. satır).
 - **İstek iptali ve önbellek:** Hızlı arka arkaya yapılan aramalarda eski API isteği `AbortController` ile iptal edilir (`js/kesfet.js`, 52. satır).
 - **Erişilebilirlik:** "İçeriğe geç" bağlantısı, `aria-expanded`, `aria-pressed`, `aria-live` bölgeleri, klavye ile tam kullanım, `prefers-reduced-motion` desteği.
-- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 2898. satır).
+- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 2958. satır).
 - **Adres çubuğuyla filtre paylaşımı:** `tarifler.html?kategori=Çorba` gibi adresler filtreyi açar.
 - **Türkçe karakterden bağımsız arama:** "corba" yazınca "Çorba" bulunur (`js/ortak.js`, 186. satır).
 - **Karanlık mod:** Sistem tercihine uyar, seçim kaydedilir; sayfa açılırken beyaz parlama olmaz (`js/tema.js`).
@@ -522,7 +526,7 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 
 ### 1. Tarife yıldız puanı ve not
 
-- Tarif sayfasındaki **Puanın ve notların** bölümünde tarife 1-5 yıldız verilir. Yıldızlar aslında gizlenmiş radyo düğmeleridir; bu sayede fareyle olduğu kadar klavyedeki ok tuşlarıyla ve ekran okuyucuyla da kullanılır. Fareyle üzerine gelince o yıldıza kadar olanlar sarı görünür (CSS `~` kardeş seçicisiyle önizleme). Puan `mc-puanlar` anahtarıyla localStorage'da saklanır: `js/tarif.js`, 485. satır, CSS `css/style.css`, 1520. satır.
+- Tarif sayfasındaki **Puanın ve notların** bölümünde tarife 1-5 yıldız verilir. Yıldızlar aslında gizlenmiş radyo düğmeleridir; bu sayede fareyle olduğu kadar klavyedeki ok tuşlarıyla ve ekran okuyucuyla da kullanılır. Fareyle üzerine gelince o yıldıza kadar olanlar sarı görünür (CSS `~` kardeş seçicisiyle önizleme). Puan `mc-puanlar` anahtarıyla localStorage'da saklanır: `js/tarif.js`, 485. satır, CSS `css/style.css`, 1569. satır.
 - Puan verilen ya da not alınan tariflerin kartında "★ 4/5" ve "📝 Notun var" yazar: `js/ortak.js`, 348. satır. Tarif listesinde **Puanıma göre** sıralama var: `js/tarifler.js`, 363. satır.
 
 ### 2. Zamanlayıcı bitince bildirim
@@ -580,21 +584,21 @@ Bütün sayfalar Google Lighthouse ile canlı sitede ölçüldü (`bash test/lig
 
 - **Renk kontrastı:** Yeşil rozet yazısının kontrast oranı 4.2'ydi (küçük yazıda en az 4.5 gerekir); vurgu rengi koyulaştırılarak 5.4'e çıkarıldı.
 - **Liste yapısı:** Liste içinde gösterilen "yükleniyor / sonuç yok" mesajı `<li role="status">` idi; `<li>`'nin rolü değiştirilemediği için `<li><div role="status">` yapısına geçildi: `js/ortak.js`, 313. satır.
-- **Sayfa kayması (CLS):** İçerik JavaScript ile yüklenirken alt bilgi ilk ekranda görünüp sonra aşağı kayıyordu. Tarif sayfasında kayma puanı 0.93'tü (0.1'in altı iyi sayılır). `main` öğesine en az bir ekran yüksekliği verildi ve yüklenen listeler için önceden yer ayrıldı; kayma bütün sayfalarda 0.005'in altına indi: `css/style.css`, 115. satır. Masaüstü performans puanı tarif sayfasında 74'ten 98'e, tarif listesinde 78'den 97'ye çıktı.
+- **Sayfa kayması (CLS):** İçerik JavaScript ile yüklenirken alt bilgi ilk ekranda görünüp sonra aşağı kayıyordu. Tarif sayfasında kayma puanı 0.93'tü (0.1'in altı iyi sayılır). `main` öğesine en az bir ekran yüksekliği verildi ve yüklenen listeler için önceden yer ayrıldı; kayma bütün sayfalarda 0.005'in altına indi: `css/style.css`, 123. satır. Masaüstü performans puanı tarif sayfasında 74'ten 98'e, tarif listesinde 78'den 97'ye çıktı.
 - **Ana görselin önceliği:** Tarif sayfasının en büyük öğesi olan fotoğraf diğer isteklerden önce indirilir: `js/tarif.js`, 64. satır.
 
 | Sayfa | Performans (mobil / masaüstü) | Erişilebilirlik | En iyi uygulamalar | SEO |
 |---|---|---|---|---|
-| Ana sayfa | 97 / 100 | 100 | 100 | 100 |
-| Tarifler | 99 / 97 | 100 | 100 | 100 |
-| Tarif sayfası | 86 / 97 | 100 | 100 | 100 |
-| Haftalık menü | 98 / 100 | 100 | 100 | 100 |
-| Dünya Mutfağı | 99 / 99 | 100 | 100 | 100 |
-| Mutfak rehberi | 99 / 100 | 100 | 100 | 100 |
-| İletişim | 92 / 100 | 100 | 100 | 100 |
-| Kendi tarifini ekle | 98 / 100 | 100 | 100 | 100 |
+| Ana sayfa | 97 / 95 | 100 | 100 | 100 |
+| Tarifler | 98 / 98 | 100 | 100 | 100 |
+| Tarif sayfası | 86 / 98 | 100 | 100 | 100 |
+| Haftalık menü | 97 / 98 | 100 | 100 | 100 |
+| Dünya Mutfağı | 98 / 99 | 100 | 100 | 100 |
+| Mutfak rehberi | 97 / 97 | 100 | 100 | 100 |
+| İletişim | 97 / 100 | 100 | 100 | 100 |
+| Kendi tarifini ekle | 98 / 99 | 100 | 100 | 100 |
 
-Mobil performans ölçümü yavaş bir telefon ve ağ taklit edilerek yapılır; puan ölçümden ölçüme birkaç puan oynayabilir. Ana sayfa, tarif sayfası ve tarif ekleme sayfası, son özellikler eklendikten sonra 19.12.2026'da yeniden ölçüldü.
+Mobil performans ölçümü yavaş bir telefon ve ağ taklit edilerek yapılır; puan ölçümden ölçüme birkaç puan oynayabilir. Bütün sayfalar, yeni tasarım (esnaf lokantası) yayına alındıktan sonra 19.12.2026'da canlı sitede yeniden ölçüldü.
 
 ### 7. Ana sayfada geçişli tarif vitrini
 
@@ -603,7 +607,7 @@ Ana sayfanın girişindeki sabit üç fotoğrafın yerinde artık bir vitrin var
 ![Ana sayfadaki geçişli tarif vitrini](img/ekran/masaustu-vitrin.jpg)
 
 - Her slaytta tarifin adı, toplam süresi ve zorluğu (dünya yemeklerinde ülkesi) yazar; slayta tıklanınca tarif sayfası açılır. Tarifler Fisher–Yates karıştırmasıyla seçilir: `js/anasayfa.js`, 49. satır; vitrinin kurulması `js/anasayfa.js`, 83. satır.
-- **Geçiş CSS ile yapılır:** Slaytlar üst üste durur, yalnızca görünen slaytın `opacity` değeri 1'dir; görünen fotoğraf aynı anda yavaşça yakınlaşır (`transform: scale`). Altındaki noktalardan etkin olanın içi 5 saniyede dolar (`@keyframes`): `css/style.css`, 750. satır, `css/style.css`, 847. satır.
+- **Geçiş CSS ile yapılır:** Slaytlar üst üste durur, yalnızca görünen slaytın `opacity` değeri 1'dir; görünen fotoğraf aynı anda yavaşça yakınlaşır (`transform: scale`). Altındaki noktalardan etkin olanın içi 5 saniyede dolar (`@keyframes`): `css/style.css`, 800. satır, `css/style.css`, 897. satır.
 - **Bütün fotoğraflar birden indirilmez:** Görselin adresi önce `data-src`'de bekler; slayt gösterilmeden hemen önce yüklenir, sıradaki slaytın fotoğrafı da önceden indirilir: `js/anasayfa.js`, 75. satır. İlk slayt HTML'de hazır olduğu için sayfa açılır açılmaz görünür ve sayfa kayması (CLS) olmaz.
 - **Erişilebilirlik:** Kendiliğinden hareket eden içeriğin durdurulabilmesi gerektiği için (WCAG 2.2.2) bir ⏸ düğmesi var. Fare ya da klavye odağı vitrinin üstündeyken ve sekme arka plandayken vitrin bekler; ← → tuşlarıyla gezilir; cihazda "hareketi azalt" ayarı açıksa kendiliğinden dönmez. Görünmeyen slaytlar `inert` olduğu için Tab tuşu onlara gitmez. Ekran okuyucu kendiliğinden olan geçişleri okumaz, elle geçişte yeni tarifi duyurur (`aria-live`): `js/anasayfa.js`, 118. satır, `js/anasayfa.js`, 142. satır.
 
@@ -633,12 +637,30 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 |---|---|
 | ![](img/ekran/masaustu-tarif-ekle.jpg) | ![](img/ekran/masaustu-kendi-tarif.jpg) |
 
-- **Dinamik satırlar:** Malzeme ve adım satırları `createElement` ile oluşturulur; satır silme düğmelerinin hepsi için forma tek bir dinleyici eklenir (olay delegasyonu). Silinen satırın yerine odak komşu satıra geçer: `js/tarif-ekle.js`, 446. satır. Adım etiketleri CSS sayacıyla "1. adım", "2. adım" diye numaralanır; bir adım silinince numaralar kendiliğinden kayar: `css/style.css`, 2392. satır.
+- **Dinamik satırlar:** Malzeme ve adım satırları `createElement` ile oluşturulur; satır silme düğmelerinin hepsi için forma tek bir dinleyici eklenir (olay delegasyonu). Silinen satırın yerine odak komşu satıra geçer: `js/tarif-ekle.js`, 446. satır. Adım etiketleri CSS sayacıyla "1. adım", "2. adım" diye numaralanır; bir adım silinince numaralar kendiliğinden kayar: `css/style.css`, 2441. satır.
 - **Doğrulama:** Form `novalidate`; kurallar ekrandan bağımsız tek bir fonksiyonda toplandı, bu sayede birim testleriyle de denenir: `js/tarif-ekle.js`, 157. satır. Boş satırlar yok sayılır; en az 2 malzeme ve 2 adım gerekir; miktar "2", "1,5", "1/2" ya da "1 1/2" diye yazılabilir: `js/tarif-ekle.js`, 142. satır. Hatalar alanın, satırın ya da grubun altında yazar; ilk kaydetme denemesinden sonra yazdıkça güncellenir; odak ilk hataya gider.
 - **Kaydetme:** Form verisi sitenin tarif biçimine (`data/tarifler.json`'daki gibi) çevrilip `mc-kendi-tarifler` anahtarıyla saklanır: `js/tarif-ekle.js`, 193. satır. `ortak.js`, JSON'daki tarifleri yükledikten sonra kullanıcının tariflerini listeye katar: `js/ortak.js`, 238. satır. Bu yüzden arama, filtreler, tarif sayfası, porsiyon hesabı, zamanlayıcılar, pişirme modu, haftalık menü, alışveriş listesi ve rozetler eklenen tariflerle de hiçbir değişiklik gerektirmeden çalışır. Tarif listesinde **Kendi eklediğim tarifler** filtresi var: `js/tarifler.js`, 319. satır.
 - **Fotoğraf:** Seçilen fotoğraf `FileReader` ile okunur, **Canvas API** ile ortadan kare kırpılıp 600×600'e küçültülür ve JPEG verisine çevrilir; birkaç MB'lık bir telefon fotoğrafı böylece localStorage'a sığacak kadar küçülür: `js/tarif-ekle.js`, 376. satır. Fotoğraf eklenmezse kategorinin kapak çizimi kullanılır: `js/ortak.js`, 245. satır.
 - **Düzenleme ve silme:** `tarif-ekle.html?duzenle=<kimlik>` formu tarifin bilgileriyle doldurur: `js/tarif-ekle.js`, 349. satır. Silme düğmesi önce "Emin misin?" diye sorar; silinen tarifin favori, menü, not ve puan kayıtları da temizlenir, böylece haftalık menü silinmiş bir tarife işaret etmez: `js/tarif-ekle.js`, 223. satır.
 - **Güvenlik:** Kullanıcının yazdığı her şey ekrana `textContent` ile yazılır. localStorage elle değiştirilmiş olsa bile sayfa çökmez: okunan her tarif denetlenir, bozuk kayıtlar atlanır, görsel olarak yalnızca formun ürettiği JPEG verisi kabul edilir: `js/ortak.js`, 252. satır.
+
+### 11. Tasarım: esnaf lokantası
+
+İlk tasarım (krem zemin, kiremit rengi, tırnaklı başlık yazı tipi, her yerde yumuşak gölgeli yuvarlak kartlar) bugün yapay zekâ araçlarının çok sık ürettiği, şablon gibi duran bir görünümdü. Siteye kendine ait bir kimlik vermek için konunun kendi dünyasından üç tasarım yönü hazırlandı ve sitenin gerçek sayfaları üzerinde önizlendi: *çırak defteri* (kareli defter, el yazısı başlıklar), *esnaf lokantası* ve *semt pazarı*. Esnaf lokantası seçildi.
+
+| Ana sayfa | Tarif listesi |
+|---|---|
+| ![](img/ekran/masaustu-index.jpg) | ![](img/ekran/masaustu-tarifler.jpg) |
+
+- **Renkler:** Fayans grisi zemin, şişe yeşili ana renk, domates kırmızısı fiyat etiketleri, hardal vurgular (yıldızlar, seçili sayfa): `css/style.css`, 33. satır. Koyu tema "gece lokantası": koyu yeşil-siyah zemin, açık yeşil vurgular.
+- **Yazı tipleri:** Başlıklarda Oswald (dar, kalın, tabela gibi), metinde Barlow.
+- **Şekil dili:** Hap biçimli düğmeler yerine az yuvarlatılmış köşeler; yumuşak gölgeler yok; kartların ve panellerin üstünde yemek tepsisi gibi yeşil bir şerit. Kartlar fareyle üstüne gelince zıplamıyor, yalnızca çerçevesi renkleniyor.
+- **Üst şerit:** Şişe yeşili tabela; logo beyaz bir yuvarlağın içinde; seçili sayfa masaüstünde hardal alt çizgiyle, telefonda açılan yeşil menüde hardal sol şeritle gösteriliyor. Yeşil şeritte odak çerçevesi de hardal, çünkü yeşil üstünde yeşil görünmez: `css/style.css`, 263. satır.
+- **Akılda kalan tek öğe:** Ana sayfa başlığı, esnaf lokantalarının vitrinindeki harfli menü panosu gibi: koyu keçe zemin, harflerin takıldığı ince yatay oluklar (`repeating-linear-gradient`), alüminyum çerçeve, beyaz büyük harfler. Büyük harfe çevirme `<html lang="tr">` sayesinde Türkçe kurallarla yapılıyor ("yeni" → "YENİ"): `css/style.css`, 772. satır.
+- **Alt bilgi:** Lokanta duvarındaki beyaz fayanslar gibi hafif bir kare desen: `css/style.css`, 2654. satır.
+- **Uygulama simgesi:** Üst şeritteki amblemle aynı (yeşil zemin, beyaz yuvarlak içinde tencere); simgeler değiştiği için service worker önbelleği `v3`'e geçti.
+- **Okunurluk:** Bütün renk çiftleri WCAG eşiğinin (normal metin için 4.5:1) üstünde; en düşük oran açık temadaki vejetaryen rozeti (4.6:1). Lighthouse erişilebilirlik puanı yeni tasarımda da bütün sayfalarda 100. Rehber sayfasında, uzun sık sorulanlar listesi yanındaki paneli boşuna uzatıyordu; paneller artık içerikleri kadar uzun.
+- Tasarım yedi ayrı commit'le uygulandı (renkler ve yazı tipleri, şekil dili, üst şerit, menü panosu, rozetler ve alt bilgi, rötuşlar, simgeler).
 
 ## Kullanılan API ve veri kaynakları
 
@@ -651,7 +673,7 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 | TheMealDB görselleri | 95 tarifin fotoğrafı TheMealDB'den alınıp `img/tarifler/` klasörüne WebP olarak küçültülmüştür. Fotoğraflar temsilidir; fotoğraf başka bir ülkenin benzer yemeğine aitse (ör. menemen için shakshuka, karnıyarık için imam bayıldı) bu durum tarif sayfasında fotoğrafın altında belirtilmiştir (37 tarif). Fotoğrafı bulunamayan 35 tarifte kapak çizimi kullanılır. |
 | [Chrome Translator API](https://developer.chrome.com/docs/ai/translator-api) | Dünya Mutfağı'nda hazır çevirisi olmayan tariflerin yapılışını tarayıcının kendi modeliyle cihazda çevirir (masaüstü Chrome 138+). |
 | [MyMemory API](https://mymemory.translated.net/doc/spec.php) | Chrome çevirmeni yoksa kullanılan ücretsiz, anahtarsız çeviri servisi (`/get?q=...&langpair=en\|tr`). İstek başına 500 bayt sınırı ve günlük ücretsiz kullanım sınırı vardır. |
-| Google Fonts | Fraunces (başlıklar) ve Nunito (metin) yazı tipleri |
+| Google Fonts | Oswald (başlıklar) ve Barlow (metin) yazı tipleri |
 | Tarayıcının kendi API'leri | Web Speech API (sesli okuma), Service Worker ve Cache API (internetsiz çalışma), Canvas ve FileReader API (fotoğraf küçültme), Notification, Web Share, Clipboard, Screen Wake Lock ve Web Audio API. Hepsi tarayıcıda yerleşik; kütüphane ya da anahtar gerekmez. |
 
 ## Klasör yapısı
@@ -814,6 +836,7 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 - Ana sayfaya geçişli yemek fotoğrafları konmasını önerdim.
 - Son olarak eklenecek üç özelliği bir öneri listesinden seçtim: kendi tarifini ekleme, adımları sesli okuma ve telefona yüklenebilir site.
 - Mutfak sözlüğünün ve sık sorulanlar bölümünün genişletilmesini istedim.
+- İlk tasarımın yapay zekâ yapmış gibi durduğunu fark edip değiştirilmesini istedim; önizlenen üç tasarım yönü arasından "esnaf lokantası"nı seçtim ve uygulanmadan önce son halini onayladım.
 
 **Yapay zekânın yaptıkları**
 
@@ -825,6 +848,7 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 - Canlı sitenin sunucu yanıtlarının incelenmesi, 404 sayfasındaki adres hatasının bulunup düzeltilmesi ve "Yayına alma" bölümü.
 - Kendi tarifini ekleme, sesli okuma ve PWA özelliklerinin kodu, uygulama simgeleri, bu özelliklerin testleri ve dar telefonlardaki taşmanın düzeltilmesi.
 - Mutfak sözlüğüne eklenen 38 terimin ve sık sorulanlara eklenen 14 soru ile cevabın yazılması.
+- Üç tasarım önizlemesinin hazırlanması, seçilen esnaf lokantası tasarımının CSS'e uygulanması, kontrast ölçümleri ve yeni uygulama simgeleri.
 - Ekran görüntüleri, bu README ve commit'lerin depoya yüklenmesi.
 
 ## Kaynaklar
@@ -833,7 +857,7 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 - [TheMealDB API](https://www.themealdb.com/api.php) – Dünya Mutfağı sayfasındaki canlı veri ve tarif fotoğrafları
 - [Chrome Translator API](https://developer.chrome.com/docs/ai/translator-api) ve [MDN: Translator and Language Detector APIs](https://developer.mozilla.org/en-US/docs/Web/API/Translator_and_Language_Detector_APIs) – tarayıcıda çeviri
 - [MyMemory API](https://mymemory.translated.net/doc/spec.php) – ücretsiz çeviri servisi
-- [Google Fonts](https://fonts.google.com) – Fraunces ve Nunito yazı tipleri
+- [Google Fonts](https://fonts.google.com) – Oswald ve Barlow yazı tipleri
 - [MDN: Notifications API](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API) ve [MDN: Web Share API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Share_API) – bildirim ve paylaşma
 - [Node.js test çalıştırıcısı (node:test)](https://nodejs.org/api/test.html), [Playwright](https://playwright.dev/python/) ve [GitHub Actions](https://docs.github.com/actions) – otomatik testler
 - [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview) – erişilebilirlik ve performans ölçümü
