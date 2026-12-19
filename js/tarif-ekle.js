@@ -11,6 +11,8 @@
 const BIRIMLER = ['', 'adet', 'su bardağı', 'çay bardağı', 'yemek kaşığı', 'tatlı kaşığı', 'çay kaşığı',
   'gram', 'kilogram', 'mililitre', 'litre', 'paket', 'demet', 'diş', 'dilim', 'tutam'];
 const EN_FAZLA_SATIR = 30;   // malzeme ve adım sayısı için üst sınır
+const GORSEL_BOYUTU = 600;   // fotoğraf bu boyutta kare olarak saklanır (piksel)
+const EN_BUYUK_DOSYA = 15 * 1024 * 1024;
 let satirSayaci = 0;         // her satıra benzersiz numara verir (label ile input'u eşleştirmek için)
 let gonderimDenendi = false; // ilk "Kaydet"ten sonra hatalar yazdıkça güncellenir
 let secilenGorsel = null;    // fotoğraf seçildiyse küçültülmüş JPEG verisi (data:image/jpeg;base64,...)
@@ -47,6 +49,37 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('click', (olay) => {
     const dugme = olay.target.closest('[data-satir-sil]');
     if (dugme) satiriSil(dugme.closest('li'));
+  });
+
+  // Fotoğraf: seçilince küçültülüp önizlenir; "Fotoğrafı kaldır" ile vazgeçilir
+  const dosyaAlani = document.getElementById('gorsel-dosyasi');
+  dosyaAlani.addEventListener('change', async () => {
+    const dosya = dosyaAlani.files[0];
+    const hata = document.getElementById('gorsel-hata');
+    hata.textContent = '';
+    if (!dosya) return;
+    if (!dosya.type.startsWith('image/')) {
+      hata.textContent = 'Lütfen bir fotoğraf dosyası seç (JPEG, PNG, WebP…).';
+      dosyaAlani.value = '';
+      return;
+    }
+    if (dosya.size > EN_BUYUK_DOSYA) {
+      hata.textContent = 'Fotoğraf çok büyük; en fazla 15 MB olabilir.';
+      dosyaAlani.value = '';
+      return;
+    }
+    try {
+      gorseliGoster(await fotografiKucult(dosya));
+    } catch (sorun) {
+      hata.textContent = 'Bu fotoğraf açılamadı. Başka bir fotoğraf dene.';
+      dosyaAlani.value = '';
+    }
+  });
+  document.getElementById('gorsel-kaldir').addEventListener('click', () => {
+    secilenGorsel = null;
+    dosyaAlani.value = '';
+    document.getElementById('gorsel-onizleme-kutusu').classList.add('gizli');
+    dosyaAlani.focus();
   });
 
   // Doğrulama: ilk kaydetme denemesinden sonra her değişiklikte hatalar yeniden hesaplanır
@@ -338,6 +371,33 @@ function duzenlemeModunaGec(tarif) {
   document.title = `${tarif.ad} – Tarifi düzenle | Mutfak Çırağı`;
 }
 
+/** Fotoğrafı ortadan kare kırpar, 600×600'e küçültür ve JPEG verisine çevirir (Canvas API).
+ *  Telefon fotoğrafları birkaç MB olabilir; küçültülünce localStorage'a sığacak kadar (yaklaşık 50-100 KB) olur. */
+function fotografiKucult(dosya) {
+  return new Promise((coz, reddet) => {
+    const okuyucu = new FileReader();
+    okuyucu.addEventListener('error', () => reddet(okuyucu.error));
+    okuyucu.addEventListener('load', () => {
+      const resim = new Image();
+      resim.addEventListener('error', () => reddet(new Error('Fotoğraf açılamadı')));
+      resim.addEventListener('load', () => {
+        const kenar = Math.min(resim.naturalWidth, resim.naturalHeight);
+        const tuval = document.createElement('canvas');
+        tuval.width = GORSEL_BOYUTU;
+        tuval.height = GORSEL_BOYUTU;
+        const cizim = tuval.getContext('2d');
+        cizim.fillStyle = '#ffffff'; // saydam PNG'lerde arka plan siyah olmasın
+        cizim.fillRect(0, 0, GORSEL_BOYUTU, GORSEL_BOYUTU);
+        cizim.drawImage(resim, (resim.naturalWidth - kenar) / 2, (resim.naturalHeight - kenar) / 2, kenar, kenar,
+          0, 0, GORSEL_BOYUTU, GORSEL_BOYUTU);
+        coz(tuval.toDataURL('image/jpeg', 0.8));
+      });
+      resim.src = okuyucu.result; // data: adresi; sayfanın İçerik Güvenlik Politikası buna izin verir
+    });
+    okuyucu.readAsDataURL(dosya);
+  });
+}
+
 /** Fotoğraf önizlemesini gösterir ve seçili fotoğrafı saklar */
 function gorseliGoster(veri) {
   secilenGorsel = veri;
@@ -365,6 +425,8 @@ function formuSifirla() {
   document.getElementById('adim-satirlari').replaceChildren();
   for (let i = 0; i < 3; i++) malzemeSatiriEkle();
   for (let i = 0; i < 2; i++) adimSatiriEkle();
+  document.getElementById('gorsel-onizleme-kutusu').classList.add('gizli');
+  document.getElementById('gorsel-hata').textContent = '';
   hatalariGoster({});
 }
 

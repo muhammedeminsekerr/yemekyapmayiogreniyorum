@@ -64,8 +64,11 @@ function tarifiCiz(tumTarifler) {
   gorsel.fetchPriority = 'high';
   gorselHatasiniYakala(gorsel);
   gorsel.src = tarif.gorsel.buyuk;
-  gorsel.srcset = `${tarif.gorsel.kucuk} 400w, ${tarif.gorsel.buyuk} 700w`;
-  gorsel.sizes = '(min-width: 1024px) 420px, 100vw';
+  // Sitenin fotoğraflarının küçük (400) ve büyük (700) iki sürümü var; kullanıcının fotoğrafı tek sürüm (600)
+  if (!tarif.kendi) {
+    gorsel.srcset = `${tarif.gorsel.kucuk} 400w, ${tarif.gorsel.buyuk} 700w`;
+    gorsel.sizes = '(min-width: 1024px) 420px, 100vw';
+  }
   gorsel.alt = tarif.gorsel.kapak ? `${tarif.ad} kapak görseli` : `${tarif.ad} – servis edilmiş hali`;
 
   // Fotoğrafı henüz olmayan tariflerde kapak görseli gösterilir
