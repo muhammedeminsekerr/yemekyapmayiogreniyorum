@@ -50,7 +50,7 @@ Site HTML, CSS ve JavaScript ile, hiçbir çerçeve veya kütüphane kullanılma
 - 📝 **Kendi tarifini ekle:** Formla kendi tarifini (isteğe bağlı fotoğrafıyla) yazarsın; tarif listesinde, menüde ve pişirme modunda diğer tarifler gibi kullanılır, sonra düzenlenip silinebilir.
 - 🔊 **Adımları sesli okuma:** Pişirme modunda adımlar Türkçe sesle okunur; eller hamurdayken ekrana bakmak gerekmez.
 - 📲 **Telefona yüklenebilir:** Site telefonun ana ekranına uygulama gibi eklenir ve bir kez açıldıktan sonra internet yokken de çalışır (PWA).
-- ✅ **Otomatik testler:** 33 birim testi ve 92 uçtan uca kontrol her push'ta GitHub Actions'ta çalışır; Lighthouse erişilebilirlik puanı bütün sayfalarda 100.
+- ✅ **Otomatik testler:** 34 birim testi ve 93 uçtan uca kontrol her push'ta GitHub Actions'ta çalışır; Lighthouse erişilebilirlik puanı bütün sayfalarda 100.
 
 ## İçindekiler
 
@@ -118,8 +118,9 @@ Site HTML, CSS ve JavaScript ile, hiçbir çerçeve veya kütüphane kullanılma
 ### Mutfak Rehberi (`rehber.html`)
 - **Ölçü çevirici:** Miktar, ölçü (su bardağı, çay bardağı, yemek/tatlı/çay kaşığı) ve malzeme seçilince yaklaşık gram ve mililitre karşılığı yazar (ör. 1 su bardağı un ≈ 110 gram).
 - **Fırın sıcaklıkları** tablosu.
-- **Mutfak sözlüğü:** "Kavurmak", "demlendirmek", "benmari" gibi 25 terim; aranabilir.
-- **Mutfak güvenliği** kuralları ve açılıp kapanan **sık sorulanlar** ("Pilavım neden lapa oldu?" gibi).
+- **Mutfak sözlüğü:** "Kavurmak", "demlendirmek", "göz göz olmak", "suyunu çekmek", "silme / tepeleme ölçü" gibi tariflerde geçen 63 terim; Türk alfabesine göre sıralı ve aranabilir ("goz" yazınca "Göz kararı" bulunur).
+- **Mutfak güvenliği** kuralları.
+- **Sık sorulanlar:** Açılıp kapanan 18 soru, üç başlık altında: *Pişirirken* ("Pilavım neden lapa oldu?", "Yemek dibine tuttu, ne yapmalıyım?", "Etim neden sert oldu?"…), *Ölçü ve saklama* ("Donmuş eti nasıl çözdürmeliyim?", "Pişmiş yemeği kaç gün saklayabilirim?"…) ve *Siteyi kullanırken* (tek kişilik pişirme, kendi tarifini ekleme, internetsiz kullanma).
 
 ### İletişim (`iletisim.html`)
 - Ad soyad, e-posta, konu, tarif adı, mesaj, isteğe bağlı değerlendirme ve onay kutusundan oluşan form.
@@ -448,11 +449,11 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 | Tek bir harici stil dosyası | `css/style.css`, ör. `index.html`, 22. satır |
 | Flexbox | Üst menü `css/style.css`, 253. satır, düğme grupları `css/style.css`, 464. satır, kart içeriği `css/style.css`, 571. satır |
 | CSS Grid | Kart ızgarası `css/style.css`, 556. satır, menü planlayıcı `css/style.css`, 1705. satır, ana sayfa girişi `css/style.css`, 716. satır ve vitrini `css/style.css`, 736. satır |
-| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 1045. satır, masaüstü `css/style.css`, 2772. satır (mobil öncelikli tasarım) |
+| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 1045. satır, masaüstü `css/style.css`, 2782. satır (mobil öncelikli tasarım) |
 | Mobilde açılıp kapanan menü | CSS `css/style.css`, 348. satır, JS `js/ortak.js`, 517. satır |
 | CSS değişkenleri (:root) | `css/style.css`, 29. satır, karanlık tema `css/style.css`, 63. satır |
-| Geçiş / animasyon | `transition` `css/style.css`, 581. satır, `@keyframes` `css/style.css`, 2653. satır ve sonrası; ana sayfa vitrininde yumuşak geçiş `css/style.css`, 756. satır |
-| :hover ve :focus durumları | `css/style.css`, 165. satır, `css/style.css`, 585. satır, `css/style.css`, 2232. satır |
+| Geçiş / animasyon | `transition` `css/style.css`, 581. satır, `@keyframes` `css/style.css`, 2663. satır ve sonrası; ana sayfa vitrininde yumuşak geçiş `css/style.css`, 756. satır |
+| :hover ve :focus durumları | `css/style.css`, 165. satır, `css/style.css`, 585. satır, `css/style.css`, 2242. satır |
 
 ### JavaScript: DOM ve olaylar
 
@@ -510,7 +511,7 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 - **Kapak çizimleri:** Fotoğrafı olmayan 35 tarif için kategori renginde, simgeli SVG kapaklar; tarif sayfasında bunun bir çizim olduğu yazar (`js/ortak.js`, 165. satır).
 - **İstek iptali ve önbellek:** Hızlı arka arkaya yapılan aramalarda eski API isteği `AbortController` ile iptal edilir (`js/kesfet.js`, 52. satır).
 - **Erişilebilirlik:** "İçeriğe geç" bağlantısı, `aria-expanded`, `aria-pressed`, `aria-live` bölgeleri, klavye ile tam kullanım, `prefers-reduced-motion` desteği.
-- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 2888. satır).
+- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 2898. satır).
 - **Adres çubuğuyla filtre paylaşımı:** `tarifler.html?kategori=Çorba` gibi adresler filtreyi açar.
 - **Türkçe karakterden bağımsız arama:** "corba" yazınca "Çorba" bulunur (`js/ortak.js`, 186. satır).
 - **Karanlık mod:** Sistem tercihine uyar, seçim kaydedilir; sayfa açılırken beyaz parlama olmaz (`js/tema.js`).
@@ -559,9 +560,9 @@ Ana sayfadaki **Rozetlerin** bölümünde 12 rozet ve her birinin ilerlemesi (ö
 
 Sitenin kendisinde hiçbir kütüphane yok; testler yalnızca geliştirme için, ayrı `test/` klasöründe.
 
-- **Birim testleri (`test/birim/`, 33 test):** Node.js'in kendi test çalıştırıcısıyla (`node:test`) yazıldı. Tarayıcı için yazılmış dosyalar Node'un `vm` modülüyle, sahte bir `document` ve `localStorage` ile yüklenir: `test/birim/yardimci.js`, 21. satır. Denenenler: Türkçe karakter sadeleştirme, kesirli miktarlar, süre yazımı, seviye ve rozet hesabı, ölçü çevirisi (`2 cups` → `2 su bardağı (480 ml)`), Türkçe arama kökleri, çeviri metninin parçalara bölünmesi, veri dosyalarının bütünlüğü (130 tarif, benzersiz kimlikler, her görsel dosyası var), güvenlik kuralları ve tarif ekleme formu (kesirli miktar, doğrulama, tarife çevirme, bozuk kayıtların ayıklanması, silinen tarifin izlerinin temizlenmesi): `test/birim/tarif-ekle.test.js`, 48. satır.
+- **Birim testleri (`test/birim/`, 34 test):** Node.js'in kendi test çalıştırıcısıyla (`node:test`) yazıldı. Tarayıcı için yazılmış dosyalar Node'un `vm` modülüyle, sahte bir `document` ve `localStorage` ile yüklenir: `test/birim/yardimci.js`, 21. satır. Denenenler: Türkçe karakter sadeleştirme, kesirli miktarlar, süre yazımı, seviye ve rozet hesabı, ölçü çevirisi (`2 cups` → `2 su bardağı (480 ml)`), Türkçe arama kökleri, çeviri metninin parçalara bölünmesi, veri dosyalarının bütünlüğü (130 tarif, benzersiz kimlikler, her görsel dosyası var, sözlük terimleri benzersiz ve Türk alfabesine göre sıralı), güvenlik kuralları ve tarif ekleme formu (kesirli miktar, doğrulama, tarife çevirme, bozuk kayıtların ayıklanması, silinen tarifin izlerinin temizlenmesi): `test/birim/tarif-ekle.test.js`, 48. satır.
 - **Güvenlik ve yapı kontrolleri:** Hiçbir JavaScript dosyasında `innerHTML`'e değer atanmadığı, HTML'de `onclick` gibi satır içi olay olmadığı ve her sayfanın scriptleri birlikte yüklendiğinde ad çakışması olmadığı otomatik denetlenir: `test/birim/guvenlik.test.js`, 16. satır. Bu son kontrol, geliştirme sırasında gerçekten yaşanan bir hatadan doğdu: `ortak.js`'e eklenen bir fonksiyon `kesfet.js`'teki aynı adlı bir sabitle çakışınca Dünya Mutfağı sayfası tamamen çalışmamıştı.
-- **Uçtan uca testler (`test/uctan_uca.py`, 92 kontrol):** Site gerçek bir tarayıcıda (Playwright + Chromium) açılıp kullanıcı gibi denenir: arama, filtreler, porsiyon, zamanlayıcı, pişirme modu, sesli okuma (sahte bir konuşma motoruyla), menü, form, Dünya Mutfağı, yıldız puanı, rozetler, ana sayfa vitrini, kendi tarifini ekleme (fotoğraf yükleme, düzenleme ve silme dahil), service worker ile internetsiz açılma, karanlık mod, mobil menü, API'ye ulaşılamaması ve veri dosyasının bozuk olması.
+- **Uçtan uca testler (`test/uctan_uca.py`, 93 kontrol):** Site gerçek bir tarayıcıda (Playwright + Chromium) açılıp kullanıcı gibi denenir: arama, filtreler, porsiyon, zamanlayıcı, pişirme modu, sesli okuma (sahte bir konuşma motoruyla), menü, form, Dünya Mutfağı, yıldız puanı, rozetler, ana sayfa vitrini, kendi tarifini ekleme (fotoğraf yükleme, düzenleme ve silme dahil), service worker ile internetsiz açılma, karanlık mod, mobil menü, API'ye ulaşılamaması ve veri dosyasının bozuk olması.
 - **GitHub Actions (`.github/workflows/testler.yml`):** Her push'ta GitHub'ın sunucusunda sırayla birim testleri, W3C HTML doğrulaması ve uçtan uca testler çalışır; sonuç README'nin başındaki rozette görünür. İş akışı daha ilk gününde işe yaradı: HTML'e eklenen `fetchpriority` niteliğini doğrulayıcının kullandığı sürüm tanımadığı için derleme kırmızıya döndü; nitelik JavaScript ile verilerek düzeltildi.
 
 Yerelde çalıştırmak için:
@@ -632,7 +633,7 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 |---|---|
 | ![](img/ekran/masaustu-tarif-ekle.jpg) | ![](img/ekran/masaustu-kendi-tarif.jpg) |
 
-- **Dinamik satırlar:** Malzeme ve adım satırları `createElement` ile oluşturulur; satır silme düğmelerinin hepsi için forma tek bir dinleyici eklenir (olay delegasyonu). Silinen satırın yerine odak komşu satıra geçer: `js/tarif-ekle.js`, 446. satır. Adım etiketleri CSS sayacıyla "1. adım", "2. adım" diye numaralanır; bir adım silinince numaralar kendiliğinden kayar: `css/style.css`, 2382. satır.
+- **Dinamik satırlar:** Malzeme ve adım satırları `createElement` ile oluşturulur; satır silme düğmelerinin hepsi için forma tek bir dinleyici eklenir (olay delegasyonu). Silinen satırın yerine odak komşu satıra geçer: `js/tarif-ekle.js`, 446. satır. Adım etiketleri CSS sayacıyla "1. adım", "2. adım" diye numaralanır; bir adım silinince numaralar kendiliğinden kayar: `css/style.css`, 2392. satır.
 - **Doğrulama:** Form `novalidate`; kurallar ekrandan bağımsız tek bir fonksiyonda toplandı, bu sayede birim testleriyle de denenir: `js/tarif-ekle.js`, 157. satır. Boş satırlar yok sayılır; en az 2 malzeme ve 2 adım gerekir; miktar "2", "1,5", "1/2" ya da "1 1/2" diye yazılabilir: `js/tarif-ekle.js`, 142. satır. Hatalar alanın, satırın ya da grubun altında yazar; ilk kaydetme denemesinden sonra yazdıkça güncellenir; odak ilk hataya gider.
 - **Kaydetme:** Form verisi sitenin tarif biçimine (`data/tarifler.json`'daki gibi) çevrilip `mc-kendi-tarifler` anahtarıyla saklanır: `js/tarif-ekle.js`, 193. satır. `ortak.js`, JSON'daki tarifleri yükledikten sonra kullanıcının tariflerini listeye katar: `js/ortak.js`, 238. satır. Bu yüzden arama, filtreler, tarif sayfası, porsiyon hesabı, zamanlayıcılar, pişirme modu, haftalık menü, alışveriş listesi ve rozetler eklenen tariflerle de hiçbir değişiklik gerektirmeden çalışır. Tarif listesinde **Kendi eklediğim tarifler** filtresi var: `js/tarifler.js`, 319. satır.
 - **Fotoğraf:** Seçilen fotoğraf `FileReader` ile okunur, **Canvas API** ile ortadan kare kırpılıp 600×600'e küçültülür ve JPEG verisine çevrilir; birkaç MB'lık bir telefon fotoğrafı böylece localStorage'a sığacak kadar küçülür: `js/tarif-ekle.js`, 376. satır. Fotoğraf eklenmezse kategorinin kapak çizimi kullanılır: `js/ortak.js`, 245. satır.
@@ -645,7 +646,7 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 |---|---|
 | `data/tarifler.json` | 130 tarifin tamamı (malzemeler, adımlar, süreler, püf noktaları, mutfak bilgisi). Proje içindeki yerel veri dosyasıdır. |
 | `data/ceviri.json` | Dünya Mutfağı'nın Türkçe sözlüğü: kategori, mutfak, malzeme ve yemek adları, Türk mutfağındaki 30 tarifin Türkçe yapılışı |
-| `data/sozluk.json` | Mutfak sözlüğündeki 25 terim |
+| `data/sozluk.json` | Mutfak sözlüğündeki 63 terim |
 | [TheMealDB API](https://www.themealdb.com/api.php) | Dünya Mutfağı sayfasında canlı arama (`search.php`), filtre (`filter.php`), detay (`lookup.php`), rastgele (`random.php`), listeler (`list.php`). Anahtar gerektirmez; eğitim amaçlı test anahtarı `1` kullanılır. |
 | TheMealDB görselleri | 95 tarifin fotoğrafı TheMealDB'den alınıp `img/tarifler/` klasörüne WebP olarak küçültülmüştür. Fotoğraflar temsilidir; fotoğraf başka bir ülkenin benzer yemeğine aitse (ör. menemen için shakshuka, karnıyarık için imam bayıldı) bu durum tarif sayfasında fotoğrafın altında belirtilmiştir (37 tarif). Fotoğrafı bulunamayan 35 tarifte kapak çizimi kullanılır. |
 | [Chrome Translator API](https://developer.chrome.com/docs/ai/translator-api) | Dünya Mutfağı'nda hazır çevirisi olmayan tariflerin yapılışını tarayıcının kendi modeliyle cihazda çevirir (masaüstü Chrome 138+). |
@@ -791,7 +792,7 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 - Testler her push'ta GitHub Actions'ta kendiliğinden çalışır (ayrıntılar: [Son eklenen özellikler](#5-otomatik-testler-ve-github-actions)). Rozet en üstte.
 - W3C Nu HTML doğrulayıcısında 9 sayfanın hiçbirinde hata yok.
 - Bütün sayfalar masaüstü (1366 px) ve telefon (390 px) genişliğinde konsol hatası olmadan açılıyor; 320 ve 360 piksellik dar telefonlarda da hiçbir sayfa yatay taşmıyor.
-- Arama, filtreler, "Elimde ne var?", porsiyon hesabı, zamanlayıcı, pişirme modu, favoriler, menü planlayıcı, sürükle-bırak, alışveriş listesi, form doğrulama, taslak kaydı, API araması, Türkçe arama, Türkçe / English sekmesi, mutfak filtresi, yıldız puanı, rozetler, ana sayfa vitrini, sesli okuma, kendi tarifini ekleme, düzenleme ve silme, internetsiz açılma, karanlık mod ve mobil menü tarayıcıda otomatik testlerle tek tek denendi (92 kontrolün tamamı geçti). Ayrıca 33 birim testi var.
+- Arama, filtreler, "Elimde ne var?", porsiyon hesabı, zamanlayıcı, pişirme modu, favoriler, menü planlayıcı, sürükle-bırak, alışveriş listesi, form doğrulama, taslak kaydı, API araması, Türkçe arama, Türkçe / English sekmesi, mutfak filtresi, yıldız puanı, rozetler, ana sayfa vitrini, sesli okuma, kendi tarifini ekleme, düzenleme ve silme, internetsiz açılma, mutfak sözlüğü ve sık sorulanlar, karanlık mod ve mobil menü tarayıcıda otomatik testlerle tek tek denendi (93 kontrolün tamamı geçti). Ayrıca 34 birim testi var.
 - 130 tarif sayfasının her biri tek tek açılıp başlığın, görselin ve adımların geldiği kontrol edildi.
 - 404 sayfası, GitHub Pages gibi olmayan her adrese `404.html` gönderen yerel bir sunucuyla üç farklı derinlikte (`/olmayan-sayfa`, `/tarifler/corba`, `/a/b/c/d`) denendi; üçünde de stil ve script dosyaları yükleniyor. Düzeltme canlı sitede de doğrulandı.
 - Hata durumları da denendi: API'ye ulaşılamadığında, veri dosyası okunamadığında ve site dosyadan açıldığında ekranda açıklayıcı mesaj ve "Tekrar dene" düğmesi çıkıyor. API'ye ulaşılamadığında Türkçe arama sözlükteki sonuçları göstermeye devam ediyor.
@@ -812,6 +813,7 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 - GitHub deposunu oluşturdum, adını ve açıklamasını belirledim, siteyi GitHub Pages'te yayına aldım.
 - Ana sayfaya geçişli yemek fotoğrafları konmasını önerdim.
 - Son olarak eklenecek üç özelliği bir öneri listesinden seçtim: kendi tarifini ekleme, adımları sesli okuma ve telefona yüklenebilir site.
+- Mutfak sözlüğünün ve sık sorulanlar bölümünün genişletilmesini istedim.
 
 **Yapay zekânın yaptıkları**
 
@@ -822,6 +824,7 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 - Son eklenen özelliklerin kodu, birim testleri, uçtan uca testler, GitHub Actions iş akışı ve Lighthouse ölçümüyle bulunan erişilebilirlik ve performans düzeltmeleri.
 - Canlı sitenin sunucu yanıtlarının incelenmesi, 404 sayfasındaki adres hatasının bulunup düzeltilmesi ve "Yayına alma" bölümü.
 - Kendi tarifini ekleme, sesli okuma ve PWA özelliklerinin kodu, uygulama simgeleri, bu özelliklerin testleri ve dar telefonlardaki taşmanın düzeltilmesi.
+- Mutfak sözlüğüne eklenen 38 terimin ve sık sorulanlara eklenen 14 soru ile cevabın yazılması.
 - Ekran görüntüleri, bu README ve commit'lerin depoya yüklenmesi.
 
 ## Kaynaklar
