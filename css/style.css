@@ -2920,6 +2920,271 @@ input[type="file"] {
   }
 }
 
+/* ---------- 15. Mutfak yarışması ---------- */
+/* Kart döndürme: .yarisma-sahne perspective verir, .yarisma-kart iki yüzü 3D uzayda tutar.
+   Arka yüz baştan 180° çevrilidir; "dondu" sınıfı kartı 180° çevirince o öne gelir. */
+.yarisma {
+  padding-bottom: 3rem;
+}
+
+.yarisma > * {
+  max-width: 820px;
+  scroll-margin-top: calc(var(--ust-yukseklik) + 1rem);
+}
+
+.yarisma-konular {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.yarisma-giris .soluk {
+  margin: 1rem 0 0;
+}
+
+.yarisma-ilerleme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.yarisma-ilerleme p {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.yarisma-noktalar {
+  display: flex;
+  gap: clamp(3px, 1vw, 7px);
+}
+
+.yarisma-nokta {
+  width: clamp(9px, 2.6vw, 14px);
+  aspect-ratio: 1;
+  border: 2px solid var(--renk-cizgi);
+  border-radius: 50%;
+}
+
+.yarisma-nokta.simdi {
+  border-color: var(--renk-ana);
+}
+
+.yarisma-nokta.dogru {
+  border-color: var(--renk-basari);
+  background: var(--renk-basari);
+}
+
+.yarisma-nokta.yanlis {
+  border-color: var(--renk-hata);
+  background: var(--renk-hata);
+}
+
+.yarisma-sahne {
+  position: relative;
+  perspective: 1400px;
+}
+
+/* Arkada bekleyen kartlar: kalan soru kadar (en çok iki) */
+.yarisma-sahne::before,
+.yarisma-sahne::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: var(--yaricap);
+  background: var(--renk-yuzey-2);
+}
+
+.yarisma-sahne::before {
+  transform: translate(4px, 10px) rotate(0.7deg);
+}
+
+.yarisma-sahne::after {
+  transform: translate(-3px, 6px) rotate(-0.6deg);
+}
+
+.yarisma-sahne[data-kalan="0"]::before,
+.yarisma-sahne[data-kalan="0"]::after,
+.yarisma-sahne[data-kalan="1"]::before {
+  display: none;
+}
+
+.yarisma-kart {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(0.4, 0.1, 0.3, 1);
+  animation: kart-gel 380ms ease backwards;
+}
+
+.yarisma-kart.dondu {
+  transform: rotateY(180deg);
+}
+
+/* İki yüz aynı ızgara hücresinde durur; kart, uzun olan yüzün boyunu alır */
+.yarisma-kart__yuz {
+  grid-area: 1 / 1;
+  min-height: 330px;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid var(--renk-cizgi);
+  border-top: 4px solid var(--renk-ana);
+  border-radius: var(--yaricap);
+  background: var(--renk-yuzey);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.yarisma-kart__arka {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  transform: rotateY(180deg);
+}
+
+.yarisma-kart__arka p {
+  max-width: 60ch;
+  margin: 0 0 0.75rem;
+}
+
+.yarisma-kart__arka.dogru {
+  border-top-color: var(--renk-basari);
+}
+
+.yarisma-kart__arka.yanlis {
+  border-top-color: var(--renk-hata);
+}
+
+.yarisma-kart__arka .yarisma-kart__hukum {
+  margin: 0;
+  font-weight: 700;
+}
+
+.dogru .yarisma-kart__hukum {
+  color: var(--renk-basari);
+}
+
+.yanlis .yarisma-kart__hukum {
+  color: var(--renk-hata);
+}
+
+.yarisma-kart__arka .yarisma-kart__cevap {
+  font-family: var(--font-baslik);
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.yarisma-kart__on h2:focus,
+.yarisma-sonuc h2:focus {
+  outline: none;
+}
+
+.yarisma-kart__on blockquote {
+  margin: 0 0 1.25rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--yaricap-kucuk);
+  background: var(--renk-yuzey-2);
+  font-size: 1.08rem;
+}
+
+.yarisma-kart__on--fotolu {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.yarisma-kart__foto {
+  width: 100%;
+  height: auto;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: var(--yaricap-kucuk);
+}
+
+.yarisma-siklar {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yarisma-sik {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--renk-cizgi);
+  border-radius: var(--yaricap-kucuk);
+  background: var(--renk-yuzey);
+  color: var(--renk-metin);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--gecis), background-color var(--gecis);
+}
+
+.yarisma-sik:hover {
+  border-color: var(--renk-ana);
+  background: var(--renk-ana-acik);
+}
+
+.yarisma-sonuc {
+  display: grid;
+  justify-items: start;
+}
+
+.yarisma-tabak {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 132px;
+  aspect-ratio: 1;
+  margin-bottom: 1rem;
+  border: 10px solid var(--renk-yuzey);
+  border-radius: 50%;
+  outline: 2px solid var(--renk-cizgi);
+  background: var(--renk-ana-acik);
+  line-height: 1.1;
+}
+
+.yarisma-tabak strong {
+  font-family: var(--font-baslik);
+  font-size: 2.6rem;
+}
+
+.yarisma-rekor-yazisi {
+  padding: 0.35rem 0.8rem;
+  border-radius: 2px;
+  background: var(--renk-sari-acik);
+  font-weight: 700;
+}
+
+.yarisma-sonuc h3 {
+  margin-top: 1.75rem;
+}
+
+.yarisma-yanlislar {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+@keyframes kart-gel {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotateX(-12deg);
+  }
+}
+
 /* ---------- 16. Durumlar ---------- */
 .durum {
   display: flex;
@@ -3178,6 +3443,30 @@ input[type="file"] {
     grid-template-areas:
       "metin sure sil"
       "hata hata hata";
+  }
+
+  .yarisma-siklar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .yarisma-kart__on--fotolu {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .yarisma-kart__on--fotolu .yarisma-siklar {
+    grid-template-columns: 1fr;
+  }
+
+  .yarisma-kart__foto {
+    max-height: 300px;
+  }
+
+  .yarisma-sahne::before {
+    transform: translate(10px, 12px) rotate(1.4deg);
+  }
+
+  .yarisma-sahne::after {
+    transform: translate(-6px, 7px) rotate(-1deg);
   }
 
   .api-araclari {

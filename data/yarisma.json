@@ -1,0 +1,10 @@
+{
+  "aciklama": "Fotoğraf sorularında kullanılan tarifler. Yalnızca fotoğrafı yemeğin kendisini açıkça gösterenler seçildi; temsili fotoğraflar listede yok.",
+  "fotograflar": [
+    "mercimek-corbasi", "brokoli-corbasi", "tavuklu-sehriye-corbasi", "pankek", "firin-makarna",
+    "spagetti-karbonara", "kumpir", "hamburger", "firinda-tavuk-sis", "firinda-tavuk-kanat", "firinda-somon",
+    "tavuk-durum", "lavas-lahmacun", "ev-pizzasi", "humus", "cacik", "acili-ezme", "coban-salatasi",
+    "rus-salatasi", "lahana-salatasi", "falafel", "yaprak-sarmasi", "patates-kizartmasi",
+    "firinda-peynirli-misir", "sutlac", "brownie", "limonlu-kek", "cikolata-toplari"
+  ]
+}
