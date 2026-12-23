@@ -972,6 +972,99 @@ a.rozet:focus-visible {
   gap: 1.25rem;
 }
 
+/* Yemek haritası ve yarışma tanıtımı */
+.tanitim-izgarasi {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.tanitim-karti {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  color: var(--renk-metin);
+  text-decoration: none;
+  transition: border-color var(--gecis);
+}
+
+.tanitim-karti:hover {
+  border-color: var(--renk-ana);
+}
+
+.tanitim-karti__sahne {
+  display: grid;
+  place-items: center;
+  height: 210px;
+  overflow: hidden;
+  perspective: 700px;
+  border-radius: var(--yaricap-kucuk);
+  background: var(--renk-yuzey-2);
+}
+
+.tanitim-karti__sahne img {
+  width: min(92%, 430px);
+  height: auto;
+  transform: rotateX(42deg);
+  transition: transform 500ms ease;
+}
+
+.tanitim-karti:hover .tanitim-karti__sahne img {
+  transform: rotateX(28deg) scale(1.04);
+}
+
+.tanitim-karti h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.tanitim-karti p {
+  margin: 0;
+}
+
+.tanitim-karti__git {
+  font-weight: 700;
+  color: var(--renk-ana-koyu);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Yarışma kartının küçük modeli: üzerine gelince döner */
+.tanitim-soru {
+  position: relative;
+  display: grid;
+  width: 200px;
+  height: 136px;
+  transform-style: preserve-3d;
+  transform: rotateX(8deg) rotateY(-24deg);
+  transition: transform 700ms ease;
+}
+
+.tanitim-karti:hover .tanitim-soru {
+  transform: rotateX(4deg) rotateY(-180deg);
+}
+
+.tanitim-soru span {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  border: 1px solid var(--renk-cizgi);
+  border-top: 4px solid var(--renk-ana);
+  border-radius: var(--yaricap);
+  background: var(--renk-yuzey);
+  font-family: var(--font-baslik);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tanitim-soru span:last-child {
+  border-top-color: var(--renk-sari);
+  transform: rotateY(180deg);
+}
 
 .oneri-sonucu {
   margin-top: 1rem;
@@ -3533,7 +3626,8 @@ input[type="file"] {
     padding-block: 3.5rem 2rem;
   }
 
-  .oneri-paneli {
+  .oneri-paneli,
+  .tanitim-izgarasi {
     grid-template-columns: 1.4fr 1fr;
   }
 
