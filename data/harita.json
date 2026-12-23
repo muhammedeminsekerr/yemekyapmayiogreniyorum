@@ -1,0 +1,239 @@
+{
+  "genislik": 1000,
+  "yukseklik": 430,
+  "kaynak": "Sınırlar: Natural Earth (kamu malı), il sınırlarından birleştirilip sadeleştirildi.",
+  "tur": [
+    "marmara",
+    "ege",
+    "akdeniz",
+    "ic-anadolu",
+    "karadeniz",
+    "dogu-anadolu",
+    "guneydogu-anadolu"
+  ],
+  "bolgeler": [
+    {
+      "id": "marmara",
+      "ad": "Marmara",
+      "tabak": "kumpir",
+      "ozet": "İstanbul, yüzyıllarca Osmanlı sarayına ev sahipliği yaptı. Saray yemekleri de sokak lezzetleri de burada yan yana yaşıyor.",
+      "yemekler": [
+        {
+          "tarif": "hunkar-begendi",
+          "neden": "Osmanlı saray mutfağından bugüne gelen patlıcanlı et yemeği."
+        },
+        {
+          "tarif": "kumpir",
+          "neden": "İstanbul'da kumpir denince akla Ortaköy sahili gelir.",
+          "soru": "Kumpir"
+        },
+        {
+          "tarif": "keskul",
+          "neden": "Eski adı keşkül-ü fukara; Osmanlı mutfağından kalan bademli sütlü tatlı."
+        }
+      ],
+      "meshur": [
+        "İskender kebap (Bursa)",
+        "Karaköy poğaçası (İstanbul)"
+      ],
+      "yol": "M 42.7 9.3 52.6 2.3 65.9 1 79.8 14.1 94.4 8 115.4 40.3 153 59.6 163.7 61.8 156.9 78.2 137.9 80.6 113.9 72.7 101.5 80.4 79.3 79.1 60.8 104.1 49.4 109.1 34.5 116.5 18.1 137.5 9.8 125.1 42.3 106.2 39.7 102.2 14.2 106.3 1 102.1 17.3 80.8 15.8 60.5 32 51.7 29.9 36.2 15.9 28 31.3 9.8 42.7 9.3 Z M 171.3 87.1 159.3 79.6 170.2 61.4 204.9 67.9 233.9 66.4 262 72.6 257.3 83.8 258.5 97.5 247.8 108.2 244.4 125.1 250.4 136.5 240.6 140.2 234.5 152.5 224.1 158.5 218.3 173 208.2 175.2 196 168.2 193.9 154.6 179.1 155.3 170.9 177.1 156.1 176.5 147.8 196.9 139.7 206.1 111.3 212.5 97.7 193.2 73.7 190.8 66.9 185 39.6 205.2 33.8 195.9 47.4 183.6 33.7 179.1 6.3 185.4 6.3 152.1 14.7 146.8 37.3 120.1 52.1 120.9 67.5 116.3 81.8 126.2 115.7 120.4 145.7 120.2 156.8 115.8 157.1 103.3 180.6 100 171.3 87.1 Z",
+      "konum": [
+        176,
+        84
+      ]
+    },
+    {
+      "id": "ege",
+      "ad": "Ege",
+      "tabak": "yaprak-sarmasi",
+      "ozet": "Zeytinyağı, taze otlar ve sebze. Ege sofrasında yemekler hafif pişer, sebzenin kendi tadı öne çıkar.",
+      "yemekler": [
+        {
+          "tarif": "izmir-kofte",
+          "neden": "Adını İzmir'den alan, patatesli ve domates soslu köfte.",
+          "soru": "İzmir köfte"
+        },
+        {
+          "tarif": "yaprak-sarmasi",
+          "neden": "Zeytinyağlı yaprak sarma, Ege sofralarının vazgeçilmezi."
+        },
+        {
+          "tarif": "zeytinyagli-taze-fasulye",
+          "neden": "Ege'nin zeytinyağlı geleneğinin en bilinen örneklerinden."
+        },
+        {
+          "tarif": "tarhana-corbasi",
+          "neden": "Uşak tarhanasıyla ünlü; sebze ve yoğurt mayalanıp kurutulur."
+        },
+        {
+          "tarif": "kabak-mucver",
+          "neden": "Sebzeyi kızartıp hafif bir öğüne çeviren Ege klasiği."
+        }
+      ],
+      "meshur": [
+        "Boyoz (İzmir)",
+        "Çökertme kebabı (Muğla)",
+        "Tire köftesi (İzmir)"
+      ],
+      "yol": "M 39.6 205.2 66.9 185 73.7 190.8 97.7 193.2 111.3 212.5 139.7 206.1 147.8 196.9 156.1 176.5 170.9 177.1 179.1 155.3 193.9 154.6 196 168.2 208.2 175.2 218.3 173 226.2 181.9 234.6 202.7 244.1 210.9 262.3 206.3 278 197.5 288.4 210.6 301.5 210.5 302.4 221.7 296 239.5 277.8 256 269.6 249.8 252.7 265.8 239.3 271.6 211.9 299.6 202.8 300.7 186.5 313 189 324.1 178.6 346.8 194.5 357.1 188.5 377.9 177.1 386.9 171.7 398 164.5 389.8 163 373.5 136.7 369 127.2 362.7 110.5 377.6 103.9 349 65.4 353.8 67.5 343.4 80.9 342.7 84.2 333.1 72.8 323.9 61.5 327.6 65.3 292.1 64.1 285.4 48.7 280 38.6 270 30.5 277.3 12.3 265.2 23.5 259.8 16.7 242.6 25.1 240.5 39 260 48.1 255.3 36.4 235.8 52.1 225.6 41.1 220.2 39.6 205.2 Z",
+      "konum": [
+        112,
+        292
+      ]
+    },
+    {
+      "id": "akdeniz",
+      "ad": "Akdeniz",
+      "tabak": "humus",
+      "ozet": "Mezeler diyarı. Hatay'da tahin, nar ekşisi ve cevizle yapılan mezelerin birçoğu coğrafi işaret aldı.",
+      "yemekler": [
+        {
+          "tarif": "humus",
+          "neden": "Hatay humusu coğrafi işaretli; Tarsus'ta ise ana yemek olarak yenir.",
+          "soru": "Humus"
+        },
+        {
+          "tarif": "muhammara",
+          "neden": "Hatay'da \"cevizli biber\" diye bilinir ve coğrafi işaretlidir.",
+          "soru": "Muhammara"
+        },
+        {
+          "tarif": "kisir",
+          "neden": "Hatay'da adı \"sarma içi\"; bu adla coğrafi işaret aldı."
+        }
+      ],
+      "meshur": [
+        "Künefe (Hatay)",
+        "Adana kebabı",
+        "Tantuni (Mersin)"
+      ],
+      "yol": "M 554.5 354 565.6 362.8 559 384.8 561.8 396 549.7 405.4 548.4 418.1 537.8 429.1 519.2 396.3 540.5 377.6 540.5 364.5 526.9 359.8 509.5 368.6 495.8 381.5 473.7 369.4 465 363.6 453.5 366.8 428.1 390.1 428.1 395.7 399.7 407.8 367.6 410.5 360.3 415.5 348 411.1 337 405.6 318.9 381.6 282.4 364.1 247.6 358.6 241.4 365.9 241.4 382.6 234.5 401.6 224.6 397.1 193.4 407.9 171.7 398 177.1 386.9 188.5 377.9 194.5 357.1 178.6 346.8 189 324.1 186.5 313 202.8 300.7 211.9 299.6 239.3 271.6 252.7 265.8 269.6 249.8 277.8 256 297.3 277.5 288.1 284.4 288.3 299.3 281.8 308.8 282 323.3 286.4 327.8 307.7 331.5 334.8 354.1 341.8 373 352.2 388.5 373.6 386.6 379.4 376.6 369.7 364.4 390.6 352.2 417.1 347.5 431.9 341.1 451.3 328 466.1 325.6 469.8 303.6 487.4 296.8 510.8 300 509.6 287.7 529.4 274.1 538.2 257.9 551.8 253.7 557.4 262.8 570.3 244.1 598.8 243.8 595.7 249 622.8 261.2 625.3 265.8 613.8 296.6 606.2 305.1 617 316.8 616.6 323.8 590.8 330.8 568.9 333.3 554.5 354 Z",
+      "konum": [
+        505,
+        350
+      ]
+    },
+    {
+      "id": "ic-anadolu",
+      "ad": "İç Anadolu",
+      "tabak": "cevizli-eriste",
+      "ozet": "Bozkırın tahılı ve hamur işi. Kışa hazırlık olarak kesilen erişte ve Kayseri'nin sucuğu bu mutfağın temel taşları.",
+      "yemekler": [
+        {
+          "tarif": "cevizli-eriste",
+          "neden": "Niğde'de tam böyle, tereyağı, ceviz ve beyaz peynirle yapılır."
+        },
+        {
+          "tarif": "sucuklu-yumurta",
+          "neden": "Sucuk denince akla gelen ilk şehir Kayseri."
+        },
+        {
+          "tarif": "dugun-corbasi",
+          "neden": "Düğün sofralarının çorbası; Ankara Akyurt'ta toyga aşına da \"düğün çorbası\" denir."
+        }
+      ],
+      "meshur": [
+        "Kayseri mantısı",
+        "Etli ekmek (Konya)",
+        "Çiğ börek (Eskişehir)",
+        "Arabaşı (Yozgat)"
+      ],
+      "yol": "M 257 138.2 268 119.5 294.5 126.7 326.9 118.2 342.9 110.6 344.5 99 345.5 93.2 374.5 71.8 392.5 81.2 412.9 71.8 414.5 83.6 425.5 88.1 432 118.7 422.1 129.7 429.2 146.4 426.8 154.5 448.4 148 466.1 148.3 486.7 141 494.7 131.9 504.4 135 512.2 142.1 530.8 140.2 535.2 153.4 556.4 150.5 566 145.7 569.5 134.8 602.4 130.1 617.5 116.1 626.4 124.8 645.4 111.7 651.6 135.2 677.5 144.3 676.2 150.5 658.6 151.5 655.9 180.8 656.2 206.6 613.1 218.9 615.5 228.1 598.8 243.8 570.3 244.1 557.4 262.8 551.8 253.7 538.2 257.9 529.4 274.1 509.6 287.7 510.8 300 487.4 296.8 469.8 303.6 466.1 325.6 451.3 328 431.9 341.1 417.1 347.5 390.6 352.2 369.7 364.4 379.4 376.6 373.6 386.6 352.2 388.5 341.8 373 334.8 354.1 307.7 331.5 286.4 327.8 282 323.3 281.8 308.8 288.3 299.3 288.1 284.4 297.3 277.5 277.8 256 296 239.5 302.4 221.7 301.5 210.5 288.4 210.6 278 197.5 262.3 206.3 244.1 210.9 234.6 202.7 226.2 181.9 218.3 173 224.1 158.5 234.5 152.5 240.6 140.2 250.4 136.5 257 138.2 Z",
+      "konum": [
+        362,
+        205
+      ]
+    },
+    {
+      "id": "karadeniz",
+      "ad": "Karadeniz",
+      "tabak": "mihlama",
+      "ozet": "Mısır unu, tereyağı ve yayla peyniri. Yağmurlu yaylaların sütü hem mıhlamaya hem sütlaca lezzet verir.",
+      "yemekler": [
+        {
+          "tarif": "mihlama",
+          "neden": "Trabzon'da kuymak, Rize'de muhlama denir; ikisi de coğrafi işaretli.",
+          "soru": "Mıhlama"
+        },
+        {
+          "tarif": "sutlac",
+          "neden": "Trabzon'un Hamsiköy sütlacı 2017'de coğrafi işaret aldı."
+        }
+      ],
+      "meshur": [
+        "Akçaabat köftesi (Trabzon)",
+        "Banduma (Kastamonu)",
+        "Kızılcık tarhanası (Bolu)"
+      ],
+      "yol": "M 873.9 48 878.5 64.9 864.7 83.6 851.2 84.5 840.3 107.2 831.6 103.5 818 109.5 816.1 95.6 803.4 91.5 785.5 104.3 769.5 110.4 774 128.4 783.2 137.8 769 145.6 758.4 144.8 736.4 147.1 723.3 155.4 710.7 155.5 686.6 143.2 677.5 144.3 651.6 135.2 645.4 111.7 626.4 124.8 617.5 116.1 602.4 130.1 569.5 134.8 566 145.7 556.4 150.5 535.2 153.4 530.8 140.2 512.2 142.1 504.4 135 494.7 131.9 486.7 141 466.1 148.3 448.4 148 426.8 154.5 429.2 146.4 422.1 129.7 432 118.7 425.5 88.1 414.5 83.6 412.9 71.8 392.5 81.2 374.5 71.8 345.5 93.2 344.5 99 342.9 110.6 326.9 118.2 294.5 126.7 268 119.5 257 138.2 250.4 136.5 244.4 125.1 247.8 108.2 258.5 97.5 257.3 83.8 262 72.6 282.7 67.8 285.8 56.1 324.7 36 331.6 27.5 360 17.6 388 6.2 435.5 10.4 461 11.4 482.8 6 489.2 24.5 503.9 33.1 524.8 28.4 536.9 34 537.6 45.8 554.5 61.4 563.5 51.9 582.9 57.6 591.8 68 610.6 75.3 618.6 70.1 631.4 79.6 643 81.3 654.5 84.1 675.1 81.5 698.1 73.3 713.1 70.5 721.7 76.6 751 83.8 762.2 78.8 807.3 57.1 824.4 42.1 839.3 48.4 847.1 42.7 873.9 48 Z",
+      "konum": [
+        590,
+        98
+      ]
+    },
+    {
+      "id": "dogu-anadolu",
+      "ad": "Doğu Anadolu",
+      "tabak": "peynirli-omlet",
+      "ozet": "Sert kışların doyurucu mutfağı. Yoğurt, buğday, et ve peynir öne çıkar; Kars, peynirleriyle ünlü.",
+      "yemekler": [
+        {
+          "tarif": "yayla-corbasi",
+          "neden": "Erzurum'un ayran aşı da yoğurtla pişer; sitemizde ona en yakın çorba bu."
+        },
+        {
+          "tarif": "peynirli-omlet",
+          "neden": "Peyniri Kars kaşarı ya da gravyer seçersen tadı bambaşka olur."
+        }
+      ],
+      "meshur": [
+        "Cağ kebabı (Erzurum)",
+        "Su böreği (Erzurum)",
+        "Piti (Kars)",
+        "Keledoş (Van)"
+      ],
+      "yol": "M 864.7 83.6 878.5 64.9 873.9 48 880 38.3 900.8 47.6 915.4 66.2 926.5 70.9 935.3 80.9 941.9 101 934.7 124.1 938.5 140.5 958.1 147.5 969.9 145.1 981 150 992.7 162.1 980.7 172.8 977.9 187.1 958.9 193.7 966.3 206.9 963.7 217.2 971 227.5 971.7 258.8 978.9 259.1 967.2 291 988.1 303.6 987.5 323.1 999 331.9 968.8 352.5 968.2 334.5 928.6 335.2 922.4 331.2 923.7 302.4 904.3 302.6 904 274.3 891.8 272.4 885.5 288.3 853.1 269.3 832.7 269.6 824.9 247.1 819 248.5 810.5 234.6 791.3 244 777.7 242.7 759.4 252.3 741.6 252.9 712.5 261.6 696.3 261.4 696.3 271.6 679.7 278.5 659.9 270.1 643.7 290.9 613.8 296.6 625.3 265.8 622.8 261.2 595.7 249 598.8 243.8 615.5 228.1 613.1 218.9 656.2 206.6 655.9 180.8 658.6 151.5 676.2 150.5 677.5 144.3 686.6 143.2 710.7 155.5 723.3 155.4 736.4 147.1 758.4 144.8 769 145.6 783.2 137.8 774 128.4 769.5 110.4 785.5 104.3 803.4 91.5 816.1 95.6 818 109.5 831.6 103.5 840.3 107.2 851.2 84.5 864.7 83.6 Z",
+      "konum": [
+        868,
+        176
+      ]
+    },
+    {
+      "id": "guneydogu-anadolu",
+      "ad": "Güneydoğu Anadolu",
+      "tabak": "lavas-lahmacun",
+      "ozet": "Biber salçası, bulgur ve kebap. Gaziantep, coğrafi işaretli ürün sayısında Türkiye'nin en önde gelen illerinden.",
+      "yemekler": [
+        {
+          "tarif": "lavas-lahmacun",
+          "neden": "Antep lahmacunu 2025'te Avrupa Birliği'nden de tescil aldı; bizimki lavaşla kolay hali.",
+          "soru": "Lahmacun"
+        },
+        {
+          "tarif": "ezogelin-corbasi",
+          "neden": "Adını Gaziantep Oğuzelili Ezo Gelin'den alır.",
+          "soru": "Ezogelin çorbası"
+        },
+        {
+          "tarif": "gavurdagi-salatasi",
+          "neden": "Gaziantep sofralarında kebabın yanındaki cevizli, nar ekşili salata.",
+          "soru": "Gavurdağı salatası"
+        },
+        {
+          "tarif": "mercimek-koftesi",
+          "neden": "Diyarbakır'ın adıyla da anılan etsiz köfte."
+        }
+      ],
+      "meshur": [
+        "Antep baklavası",
+        "Beyran (Gaziantep)",
+        "Urfa kebabı"
+      ],
+      "yol": "M 904.3 302.6 923.7 302.4 922.4 331.2 890.9 326.4 879.7 341.6 859.4 331 844.3 341.1 822.2 346.4 781.1 344.7 757.3 356.5 730.9 368.5 702.9 373.8 672.3 370 665.1 362.4 647 357.6 638.3 362.3 611.5 373 584.5 375.1 581.8 367.7 565.6 362.8 554.5 354 568.9 333.3 590.8 330.8 616.6 323.8 617 316.8 606.2 305.1 613.8 296.6 643.7 290.9 659.9 270.1 679.7 278.5 696.3 271.6 696.3 261.4 712.5 261.6 741.6 252.9 759.4 252.3 777.7 242.7 791.3 244 810.5 234.6 819 248.5 824.9 247.1 832.7 269.6 853.1 269.3 885.5 288.3 891.8 272.4 904 274.3 904.3 302.6 Z",
+      "konum": [
+        705,
+        322
+      ]
+    }
+  ]
+}
