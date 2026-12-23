@@ -3510,9 +3510,16 @@ input[type="file"] {
     gap: 0.25rem;
   }
 
+  /* Sekiz bağlantı 1024 px'te de tek satıra sığsın; geniş ekranda aralar açılır (aşağıda, 1200 px) */
   .ana-menu a {
-    padding: 0.5rem 0.8rem;
+    padding: 0.5rem 0.35rem;
     border-radius: 0;
+    font-size: 0.94rem;
+    white-space: nowrap;
+  }
+
+  .logo {
+    white-space: nowrap;
   }
 
   /* Masaüstünde seçili sayfanın altında hardal çizgi */
@@ -3600,6 +3607,14 @@ input[type="file"] {
     grid-template-columns: 1.5fr 1fr;
     gap: 2rem;
     align-items: start;
+  }
+}
+
+/* Geniş masaüstü: 1200px ve üzeri */
+@media (min-width: 1200px) {
+  .ana-menu a {
+    padding: 0.5rem 0.8rem;
+    font-size: 1rem;
   }
 }
 
