@@ -513,7 +513,7 @@ function kendiTarifListesiniCiz() {
     return;
   }
   liste.replaceChildren(...tarifler.map((tarif) => ogeOlustur('li', { sinif: 'kendi-tarif' },
-    ogeOlustur('img', { src: tarif.gorsel.kucuk, alt: '', width: 56, height: 56 }),
+    ogeOlustur('img', { src: tarif.gorsel.kucuk, alt: gorselAltMetni(tarif), width: 56, height: 56 }),
     ogeOlustur('div', { sinif: 'kendi-tarif__bilgi' },
       ogeOlustur('a', { href: `tarif.html?id=${encodeURIComponent(tarif.id)}`, metin: tarif.ad }),
       ogeOlustur('span', { metin: `${KATEGORI_SIMGELERI[tarif.kategori]} ${tarif.kategori} · ⏱ ${sureYaz(toplamSure(tarif))}` })),

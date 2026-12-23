@@ -123,7 +123,7 @@ function haritayiCiz() {
 function tabakOlustur(bolge, sira) {
   const tarif = tarifSozlugu[bolge.tabak];
   // Fotoğrafı olmayan yemeğin kapağında yalnızca çizimin olduğu kısım tabağa sığacak şekilde büyütülür
-  const gorsel = ogeOlustur('img', { sinif: tarif.gorsel.kapak ? 'harita-tabak__cizim' : null, src: tarif.gorsel.kucuk, alt: '', width: 80, height: 80, draggable: 'false' });
+  const gorsel = ogeOlustur('img', { sinif: tarif.gorsel.kapak ? 'harita-tabak__cizim' : null, src: tarif.gorsel.kucuk, alt: gorselAltMetni(tarif), width: 80, height: 80, draggable: 'false' });
   gorselHatasiniYakala(gorsel);
   const tabak = ogeOlustur('div', { sinif: 'harita-tabak', id: `tabak-${bolge.id}`, veri: { bolge: bolge.id } },
     ogeOlustur('div', { sinif: 'harita-tabak__ic' },
@@ -182,7 +182,7 @@ function bolgeSec(id, adresiGuncelle = true) {
 function bolgeDetayiniCiz(bolge) {
   const yemekler = bolge.yemekler.filter((y) => tarifSozlugu[y.tarif]).map((y) => {
     const tarif = tarifSozlugu[y.tarif];
-    const gorsel = ogeOlustur('img', { src: tarif.gorsel.kucuk, alt: '', width: 64, height: 64, loading: 'lazy' });
+    const gorsel = ogeOlustur('img', { src: tarif.gorsel.kucuk, alt: gorselAltMetni(tarif), width: 64, height: 64, loading: 'lazy' });
     gorselHatasiniYakala(gorsel);
     return ogeOlustur('li', {},
       ogeOlustur('a', { sinif: 'yore-yemegi', href: `tarif.html?id=${encodeURIComponent(tarif.id)}` },

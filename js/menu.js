@@ -97,7 +97,7 @@ function surukleListesiniCiz(aranan) {
   const ogeler = tumTarifler
     .filter((t) => !kelime || aramaIcinSadelestir(t.ad).includes(kelime))
     .map((t) => {
-      const gorsel = ogeOlustur('img', { src: t.gorsel.kucuk, alt: '', width: 40, height: 40, loading: 'lazy' });
+      const gorsel = ogeOlustur('img', { src: t.gorsel.kucuk, alt: gorselAltMetni(t), width: 40, height: 40, loading: 'lazy' });
       gorselHatasiniYakala(gorsel);
       return ogeOlustur('li', { sinif: 'surukle-ogesi', draggable: 'true', veri: { id: t.id } }, gorsel, t.ad);
     });
@@ -118,7 +118,7 @@ function menuyuGuncelle() {
     kutu.querySelector('select').value = tarif ? id : '';
     const secili = kutu.querySelector('.ogun__secili');
     if (tarif) {
-      const gorsel = ogeOlustur('img', { src: tarif.gorsel.kucuk, alt: '', width: 36, height: 36 });
+      const gorsel = ogeOlustur('img', { src: tarif.gorsel.kucuk, alt: gorselAltMetni(tarif), width: 36, height: 36 });
       gorselHatasiniYakala(gorsel);
       secili.replaceChildren(gorsel, ogeOlustur('a', { href: `tarif.html?id=${encodeURIComponent(id)}`, metin: 'Tarife git →' }));
     } else {
