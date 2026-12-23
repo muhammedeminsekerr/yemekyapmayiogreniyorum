@@ -14,11 +14,13 @@
    11. Dünya mutfağı (API) sayfası
    12. Mutfak rehberi
    13. Formlar
-   14. Durumlar: yükleniyor, hata, boş sonuç, bildirim
-   15. Alt bölüm (footer)
-   16. Animasyonlar
-   17. Medya sorguları (tablet 600px, masaüstü 1024px)
-   18. Erişilebilirlik ve yazdırma
+   14. Türkiye yemek haritası (3D)
+   15. Mutfak yarışması (dönen kartlar)
+   16. Durumlar: yükleniyor, hata, boş sonuç, bildirim
+   17. Alt bölüm (footer)
+   18. Animasyonlar
+   19. Medya sorguları (tablet 600px, masaüstü 1024px)
+   20. Erişilebilirlik ve yazdırma
    ========================================================= */
 
 /* Google Fonts (ödevde izin verilen web fontu). HTML'de tek bir stil dosyası
@@ -969,6 +971,7 @@ a.rozet:focus-visible {
   display: grid;
   gap: 1.25rem;
 }
+
 
 .oneri-sonucu {
   margin-top: 1rem;
@@ -2554,7 +2557,370 @@ input[type="file"] {
   color: var(--renk-metin-soluk);
 }
 
-/* ---------- 14. Durumlar ---------- */
+/* ---------- 14. Türkiye yemek haritası (3D) ---------- */
+/* 3D görünüm kütüphanesiz, yalnızca CSS ile:
+   .harita-sahne  → perspective: bakış mesafesi
+   .harita-tabla  → --egim ve --donus kadar yatırılıp çevrilen masa (değerleri js/harita.js yazar)
+   .harita-bolge  → seçilince translateZ ile masadan yükselen parça
+   .harita-tabak  → masanın dönüşünü geri alarak hep dik duran tabak */
+.harita-bolge--marmara { --bolge: #2f7396; }            /* deniz */
+.harita-bolge--ege { --bolge: #7d9438; }                /* zeytin */
+.harita-bolge--akdeniz { --bolge: #e28a1b; }            /* portakal */
+.harita-bolge--ic-anadolu { --bolge: #d8b34c; }         /* buğday */
+.harita-bolge--karadeniz { --bolge: #1e7a4a; }          /* çay */
+.harita-bolge--dogu-anadolu { --bolge: #86a9bf; }       /* karlı dağ */
+.harita-bolge--guneydogu-anadolu { --bolge: #c8301f; }  /* biber */
+
+.harita-duzeni {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.harita-sahne {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(228px, 58vw, 420px);
+  overflow: hidden;
+  perspective: 1100px;
+  border: 1px solid var(--renk-cizgi);
+  border-top: 4px solid var(--renk-ana);
+  border-radius: var(--yaricap);
+  background: var(--renk-yuzey-2);
+  cursor: grab;
+  touch-action: pan-y;        /* parmakla dikey hareket sayfayı kaydırmaya devam eder */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.harita-sahne.surukleniyor {
+  cursor: grabbing;
+}
+
+.harita-tabla {
+  position: relative;
+  --kalkma: clamp(11px, 3vw, 26px);   /* seçilen bölgenin yükselme payı */
+  width: 90%;
+  aspect-ratio: 1000 / 430;
+  transform-style: preserve-3d;
+  transform: translateY(12%) rotateX(var(--egim, 0deg)) rotateZ(var(--donus, 0deg));
+  transition: transform 500ms ease;
+}
+
+/* Sürüklerken harita parmağı gecikmeden izlesin */
+.surukleniyor .harita-tabla,
+.surukleniyor .harita-tabak {
+  transition: none;
+}
+
+/* Lokanta masası: beyaz fayans. Kenarları maskeyle sahnenin rengine karışır; dev bir yüzey çizmek gerekmez. */
+.harita-masa {
+  position: absolute;
+  inset: -75% -28%;
+  transform: translateZ(-2px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent);
+  mask-image: radial-gradient(closest-side, #000 45%, transparent);
+  background-image:
+    linear-gradient(var(--renk-derz) 2px, transparent 2px),
+    linear-gradient(90deg, var(--renk-derz) 2px, transparent 2px);
+  background-size: 44px 44px;
+}
+
+.harita-taban,
+.harita-bolge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.harita-taban {
+  transform: translateZ(-1px);
+}
+
+/* Kalınlık: --k. kopya, k birim aşağıda. Yönü js/harita.js dönüşe göre verir. */
+.harita-kenar {
+  fill: #0a4a2f;
+  transform: translate(calc(var(--yan-x, 0) * var(--k) * 1px), calc(var(--yan-y, 1) * var(--k) * 1px));
+}
+
+.harita-bolge .harita-kenar {
+  fill: color-mix(in srgb, var(--bolge) 58%, #000);
+  opacity: 0;
+  transition: opacity var(--gecis);
+}
+
+.harita-ust {
+  fill: var(--bolge);
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: filter var(--gecis);
+}
+
+.harita-ust:hover {
+  filter: brightness(1.1);
+}
+
+/* Bölgeler sayfa açılınca sırayla yerine düşer, seçilen bölge masadan yükselir */
+.harita-bolge {
+  transition: transform 450ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  animation: bolge-dus 620ms cubic-bezier(0.3, 1.2, 0.5, 1) backwards;
+  animation-delay: calc(var(--sira) * 90ms);
+}
+
+.harita-bolge.secili {
+  transform: translateZ(var(--kalkma));
+}
+
+.harita-bolge.secili .harita-kenar {
+  opacity: 1;
+}
+
+.harita-tabak,
+.harita-motor {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: translateZ(3px) rotateZ(calc(var(--donus, 0deg) * -1)) rotateX(calc(var(--egim, 0deg) * -1));
+  transform-style: preserve-3d;
+  transition: transform 450ms ease;
+}
+
+.harita-tabak.secili {
+  transform: translateZ(calc(var(--kalkma) + 5px)) rotateZ(calc(var(--donus, 0deg) * -1)) rotateX(calc(var(--egim, 0deg) * -1));
+}
+
+.harita-tabak__ic {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  cursor: pointer;
+  animation: tabak-kon 420ms cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  animation-delay: calc(650ms + var(--sira) * 90ms);
+}
+
+.harita-tabak__foto {
+  display: block;
+  width: clamp(30px, 7.2vw, 56px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(22 33 27 / 0.35), 0 5px 8px rgb(22 33 27 / 0.3);
+  transition: width var(--gecis);
+}
+
+.harita-tabak.secili .harita-tabak__foto {
+  width: clamp(40px, 9.4vw, 78px);
+}
+
+.harita-tabak img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.harita-tabak .harita-tabak__cizim {
+  transform: scale(2.3);
+  transform-origin: 50% 21%;
+}
+
+.harita-tabak__ad {
+  display: none;
+  margin-top: 3px;
+  padding: 0 0.45rem;
+  border-radius: 2px;
+  background: #16211b;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.harita-tabak.secili .harita-tabak__ad {
+  display: block;
+}
+
+/* Seçilen tabağın üstünden buhar tüter */
+.harita-tabak__buhar {
+  display: none;
+  gap: 6px;
+  height: 18px;
+}
+
+.harita-tabak.secili .harita-tabak__buhar {
+  display: flex;
+}
+
+.harita-tabak__buhar i {
+  width: 4px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--renk-metin-soluk);
+  opacity: 0;
+  animation: buhar 1.8s ease-in-out infinite;
+}
+
+.harita-tabak__buhar i:nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.harita-tabak__buhar i:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.harita-motor {
+  visibility: hidden;
+  z-index: 2;
+  /* Sondaki translateZ, motoru tabakların önüne (bakana doğru) alır */
+  transform: translateZ(calc(var(--kalkma) + 6px)) rotateZ(calc(var(--donus, 0deg) * -1)) rotateX(calc(var(--egim, 0deg) * -1)) translateZ(60px);
+}
+
+.harita-motor.yolda {
+  visibility: visible;
+}
+
+/* Motor simgesi sola bakar; sağa giderken çevrilir */
+.harita-motor span {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  font-size: clamp(1.5rem, 5vw, 2.6rem);
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+.harita-motor.saga-bakiyor span {
+  transform: translateX(-50%) scaleX(-1);
+}
+
+.harita-araclari {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-block: 0.9rem;
+}
+
+.harita-araclari__cevir {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.harita-cip::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 50%;
+  background: var(--bolge);
+}
+
+.harita-detay {
+  border-top-color: var(--bolge, var(--renk-ana));
+}
+
+.yore-listesi {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yore-yemegi {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.45rem;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: var(--yaricap-kucuk);
+  color: var(--renk-metin);
+  text-decoration: none;
+  transition: border-color var(--gecis), background-color var(--gecis);
+}
+
+.yore-yemegi:hover {
+  border-color: var(--renk-ana);
+  background: var(--renk-ana-acik);
+}
+
+.yore-yemegi img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.yore-yemegi__yazi {
+  display: grid;
+  line-height: 1.35;
+}
+
+.yore-yemegi__yazi span {
+  font-size: 0.93rem;
+}
+
+.yore-yemegi__yazi small {
+  margin-top: 0.15rem;
+  color: var(--renk-metin-soluk);
+}
+
+.yore-meshur {
+  margin: 0;
+}
+
+.harita-not {
+  max-width: 75ch;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+@keyframes bolge-dus {
+  from {
+    opacity: 0;
+    transform: translateZ(260px);
+  }
+}
+
+@keyframes tabak-kon {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-60px) scale(0.4);
+  }
+}
+
+@keyframes buhar {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scaleX(1);
+  }
+
+  40% {
+    opacity: 0.65;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scaleX(1.6);
+  }
+}
+
+/* ---------- 16. Durumlar ---------- */
 .durum {
   display: flex;
   flex-direction: column;
@@ -2647,7 +3013,7 @@ input[type="file"] {
   animation: kaybol 300ms ease both;
 }
 
-/* ---------- 15. Alt bölüm ---------- */
+/* ---------- 17. Alt bölüm ---------- */
 /* Alt bilgi: lokanta duvarındaki beyaz fayanslar gibi hafif bir kare desen */
 .site-alt {
   margin-top: 2rem;
@@ -2710,7 +3076,7 @@ input[type="file"] {
   line-height: 1;
 }
 
-/* ---------- 16. Animasyonlar ---------- */
+/* ---------- 18. Animasyonlar ---------- */
 @keyframes don {
   to {
     transform: rotate(360deg);
@@ -2752,7 +3118,7 @@ input[type="file"] {
   }
 }
 
-/* ---------- 17. Medya sorguları ---------- */
+/* ---------- 19. Medya sorguları ---------- */
 
 /* Tablet: 600px ve üzeri */
 @media (min-width: 600px) {
@@ -2930,6 +3296,15 @@ input[type="file"] {
     grid-column: 1 / -1;
   }
 
+  .harita-duzeni {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .harita-tabak__ad {
+    display: block;
+  }
+
   .iletisim-duzeni,
   .tarif-ekle-duzeni {
     display: grid;
@@ -2939,7 +3314,7 @@ input[type="file"] {
   }
 }
 
-/* ---------- 18. Erişilebilirlik ve yazdırma ---------- */
+/* ---------- 20. Erişilebilirlik ve yazdırma ---------- */
 
 /* Hareket hassasiyeti olan kullanıcılar için animasyonları kapat */
 @media (prefers-reduced-motion: reduce) {

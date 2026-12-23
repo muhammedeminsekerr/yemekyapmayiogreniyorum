@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.themealdb.com; connect-src 'self' https://www.themealdb.com https://api.mymemory.translated.net; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Türkiye haritasında bir bölge seç, o yöreyle bilinen yemekleri ve tariflerini gör.">
+  <meta name="author" content="Muhammed Emin Şeker">
+  <meta name="theme-color" content="#11603f">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Mutfak Çırağı">
+  <meta property="og:title" content="Türkiye Yemek Haritası | Mutfak Çırağı">
+  <meta property="og:description" content="Türkiye haritasında bir bölge seç, o yöreyle bilinen yemekleri ve tariflerini gör.">
+  <meta property="og:image" content="https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/img/ekran/masaustu-index.jpg">
+  <title>Türkiye Yemek Haritası | Mutfak Çırağı</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/simge/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/harita.js" defer></script>
+</head>
+<body>
+  <a class="atla-link" href="#ana-icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="kapsayici ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>Mutfak Çırağı</span>
+      </a>
+      <button class="ikon-dugme menu-dugme" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="tarifler.html">Tarifler</a></li>
+          <li><a href="menu.html">Haftalık Menü</a></li>
+          <li><a href="harita.html" aria-current="page">Yemek Haritası</a></li>
+          <li><a href="kesfet.html">Dünya Mutfağı</a></li>
+          <li><a href="rehber.html">Mutfak Rehberi</a></li>
+          <li><a href="yarisma.html">Yarışma</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="ikon-dugme tema-dugme" type="button" aria-label="Karanlık temaya geç" aria-pressed="false">🌙</button>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <div class="kapsayici sayfa-ust">
+      <h1>Türkiye Yemek Haritası</h1>
+      <p>Bir bölgeye dokun, o yöreyle bilinen yemekler gelsin. Haritayı sağa sola sürükleyip çevirebilirsin.</p>
+    </div>
+
+    <div class="kapsayici harita-duzeni">
+      <section class="harita-bolumu" aria-labelledby="harita-baslik">
+        <h2 class="gorunmez" id="harita-baslik">Bölge seç</h2>
+        <!-- Harita görsel bir kısayoldur; aynı seçim aşağıdaki düğmelerle klavyeden de yapılır -->
+        <div class="harita-sahne" id="harita-sahne" aria-hidden="true">
+          <div class="harita-tabla" id="harita-tabla"></div>
+        </div>
+        <div class="harita-araclari">
+          <button class="dugme" type="button" id="harita-tur" aria-pressed="false">🛵 Yemek turuna çık</button>
+          <div class="harita-araclari__cevir">
+            <button class="ikon-dugme" type="button" id="harita-sola" aria-label="Haritayı sola çevir">↺</button>
+            <button class="ikon-dugme" type="button" id="harita-saga" aria-label="Haritayı sağa çevir">↻</button>
+            <button class="dugme dugme--sade" type="button" id="harita-boyut" aria-pressed="true">3D görünüm</button>
+          </div>
+        </div>
+        <ul class="cip-listesi harita-cipleri" id="harita-cipleri" aria-label="Bölgeler"></ul>
+      </section>
+
+      <section class="panel harita-detay" id="harita-detay" aria-live="polite" aria-label="Seçilen bölge"></section>
+    </div>
+
+    <div class="kapsayici bolum">
+      <p class="soluk harita-not" id="harita-not"></p>
+    </div>
+  </main>
+
+  <footer class="site-alt">
+    <div class="kapsayici">
+      <div class="alt-izgara">
+        <section aria-labelledby="alt-hakkinda">
+          <h2 id="alt-hakkinda">Mutfak Çırağı</h2>
+          <p class="soluk">Yemek yapmayı yeni öğrenenler için kolay tarifler ve mutfak rehberi. Favorilerin ve notların yalnızca bu tarayıcıda saklanır.</p>
+          <button class="dugme dugme--sade dugme--kucuk yukle-dugmesi gizli" type="button" id="uygulamayi-yukle">📲 Uygulama olarak yükle</button>
+        </section>
+        <nav aria-labelledby="alt-sayfalar">
+          <h2 id="alt-sayfalar">Sayfalar</h2>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="tarifler.html">Tarifler</a></li>
+            <li><a href="menu.html">Haftalık Menü</a></li>
+            <li><a href="harita.html">Yemek Haritası</a></li>
+            <li><a href="kesfet.html">Dünya Mutfağı</a></li>
+            <li><a href="rehber.html">Mutfak Rehberi</a></li>
+            <li><a href="yarisma.html">Yarışma</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+            <li><a href="tarif-ekle.html">Kendi tarifini ekle</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="alt-kaynaklar">
+          <h2 id="alt-kaynaklar">Kaynaklar</h2>
+          <ul>
+            <li><a href="https://www.themealdb.com" target="_blank" rel="noopener noreferrer">TheMealDB (fotoğraflar ve API)</a></li>
+            <li><a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">Google Fonts</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="alt-not">Hazırlayan: Muhammed Emin Şeker</p>
+    </div>
+  </footer>
+
+  <div class="bildirimler" aria-live="polite"></div>
+</body>
+</html>
