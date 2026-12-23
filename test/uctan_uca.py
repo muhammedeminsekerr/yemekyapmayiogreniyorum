@@ -375,6 +375,66 @@ async def main():
         kontrol('tarif ekle: silinince 130 tarif', await e.locator('#tarif-listesi .tarif-karti').count() == 130)
         await ectx.close()
 
+        # ---- Türkiye yemek haritası ----
+        hctx = await b.new_context(viewport={'width': 1366, 'height': 900}, service_workers='block')
+        h = await hctx.new_page()
+        h.on('pageerror', lambda e: hatalar.append(f'PAGEERROR {e}'))
+        h.on('console', lambda m: hatalar.append(m.text) if m.type == 'error' else None)
+        secili = "document.querySelector('.harita-cip[aria-pressed=true]').textContent"
+        await h.goto(T + 'harita.html?bolge=ege', wait_until='networkidle')
+        await h.wait_for_timeout(1800)  # bölgelerin düşme animasyonu bitsin
+        kontrol('harita: 7 bölge, 7 tabak, adresteki bölge açık',
+                await h.locator('.harita-bolge .harita-ust').count() == 7 and await h.locator('.harita-tabak').count() == 7
+                and await h.evaluate(secili) == 'Ege' and await h.locator('.yore-yemegi').count() == 5)
+        await h.locator('.harita-cip', has_text='Karadeniz').click()
+        kontrol('harita: düğmeyle bölge seçimi', 'Mıhlama' in await h.text_content('#harita-detay') and 'bolge=karadeniz' in h.url
+                and await h.locator('#parca-karadeniz.secili').count() == 1)
+        # Haritanın üstünden tıklama: Güneydoğu Anadolu'nun yüzeyindeki bir nokta
+        kutu = await h.locator('.harita-ust[data-bolge=guneydogu-anadolu]').bounding_box()
+        await h.mouse.click(kutu['x'] + kutu['width'] * 0.62, kutu['y'] + kutu['height'] * 0.6)
+        await h.wait_for_timeout(500)
+        kontrol('harita: haritaya tıklayınca bölge seçiliyor', await h.evaluate(secili) == 'Güneydoğu Anadolu')
+        sahne = await h.locator('#harita-sahne').bounding_box()
+        ox, oy = sahne['x'] + sahne['width'] / 2, sahne['y'] + sahne['height'] / 2
+        await h.mouse.move(ox, oy)
+        await h.mouse.down()
+        await h.mouse.move(ox + 120, oy, steps=6)
+        await h.mouse.up()
+        donus = await h.evaluate("parseFloat(document.getElementById('harita-tabla').style.getPropertyValue('--donus'))")
+        kontrol('harita: sürükleyince dönüyor, seçim değişmiyor', donus > 10 and await h.evaluate(secili) == 'Güneydoğu Anadolu', f'{donus}°')
+        await h.click('#harita-boyut')
+        kontrol('harita: 2D görünüm', await h.evaluate("document.getElementById('harita-tabla').style.getPropertyValue('--egim')") == '0deg')
+        await h.click('#harita-boyut')
+        await h.click('#harita-tur')
+        ilk = await h.evaluate(secili)
+        await h.wait_for_timeout(5600)
+        ikinci = await h.evaluate(secili)
+        await h.click('#harita-tur')
+        kontrol('harita: yemek turu ilerliyor ve durduruluyor', (ilk, ikinci) == ('Marmara', 'Ege')
+                and 'Yemek turuna çık' in await h.text_content('#harita-tur'), f'{ilk} → {ikinci}')
+
+        # ---- Mutfak yarışması ----
+        # Doğru cevap sayfada yazmaz; test onu sitenin kendi "oyun" değişkeninden okur
+        await h.goto(T + 'yarisma.html', wait_until='networkidle')
+        await h.click('#yarisma-formu button')
+        await h.wait_for_selector('.yarisma-sik')
+        kontrol('yarışma: 4 şık, arka yüz kapalı', await h.locator('.yarisma-sik').count() == 4 and await h.evaluate("document.getElementById('kart-arka').inert"))
+        for i in range(10):
+            dogru = await h.evaluate('oyun.sorular[oyun.sira].dogru')
+            siklar = await h.locator('.yarisma-sik').all_text_contents()
+            hedef = dogru if i != 4 else next(x for x in siklar if x != dogru)  # beşinci soru bilerek yanlış
+            await h.locator('.yarisma-sik').nth(siklar.index(hedef)).click()
+            if i == 0:
+                arka = await h.text_content('#kart-arka')
+                kontrol('yarışma: doğru cevapta kart dönüyor', 'Doğru!' in arka and dogru in arka and 'null' not in arka
+                        and await h.locator('.yarisma-kart.dondu').count() == 1)
+            if i == 4:
+                kontrol('yarışma: yanlış cevapta doğrusu gösteriliyor', dogru in await h.text_content('#kart-arka') and hedef in await h.text_content('#kart-arka'))
+            await h.locator('#kart-arka .dugme').first.click()
+        kontrol('yarışma: 10 soruda 9 doğru, rekor saklandı', '9 doğru' in await h.text_content('.yarisma-sonuc h2')
+                and await h.evaluate("localStorage.getItem('mc-yarisma-rekoru')") == '9' and await h.locator('.yarisma-yanlislar li').count() == 1)
+        await hctx.close()
+
         # ---- Telefona yüklenebilir site (PWA): service worker ve internetsiz açılma ----
         pctx = await b.new_context(viewport={'width': 1366, 'height': 900})
         w = await pctx.new_page()
