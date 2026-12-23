@@ -383,8 +383,10 @@ async def main():
         secili = "document.querySelector('.harita-cip[aria-pressed=true]').textContent"
         await h.goto(T + 'harita.html?bolge=ege', wait_until='networkidle')
         await h.wait_for_timeout(1800)  # bölgelerin düşme animasyonu bitsin
+        # Dönüşümü olmayan bölge Firefox'ta koyu tabanın altında kalır; yedisinin de dönüşümü olmalı
+        donusumsuz = await h.evaluate("[...document.querySelectorAll('svg.harita-bolge')].filter(e => getComputedStyle(e).transform === 'none').length")
         kontrol('harita: 7 bölge, 7 tabak, adresteki bölge açık',
-                await h.locator('.harita-bolge .harita-ust').count() == 7 and await h.locator('.harita-tabak').count() == 7
+                donusumsuz == 0 and await h.locator('.harita-bolge .harita-ust').count() == 7 and await h.locator('.harita-tabak').count() == 7
                 and await h.evaluate(secili) == 'Ege' and await h.locator('.yore-yemegi').count() == 5)
         await h.locator('.harita-cip', has_text='Karadeniz').click()
         kontrol('harita: düğmeyle bölge seçimi', 'Mıhlama' in await h.text_content('#harita-detay') and 'bolge=karadeniz' in h.url
@@ -418,7 +420,8 @@ async def main():
         await h.goto(T + 'yarisma.html', wait_until='networkidle')
         await h.click('#yarisma-formu button')
         await h.wait_for_selector('.yarisma-sik')
-        kontrol('yarışma: 4 şık, arka yüz kapalı', await h.locator('.yarisma-sik').count() == 4 and await h.evaluate("document.getElementById('kart-arka').inert"))
+        kontrol('yarışma: 4 şık, arka yüz kapalı', await h.locator('.yarisma-sik').count() == 4 and await h.evaluate("document.getElementById('kart-arka').inert")
+                and not await h.locator('#kart-arka').is_visible() and await h.locator('#kart-on').is_visible())
         for i in range(10):
             dogru = await h.evaluate('oyun.sorular[oyun.sira].dogru')
             siklar = await h.locator('.yarisma-sik').all_text_contents()
