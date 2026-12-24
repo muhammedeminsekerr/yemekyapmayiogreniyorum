@@ -227,14 +227,28 @@ function zeybekSahnesi() {
   });
 }
 
+/* ---------- Akdeniz: Çukurova halayı ---------- */
+function cukurovaSahnesi() {
+  return dansSahnesi({
+    tempo: 500,
+    arka: [portakalDali(32, 104), dalga(248, 160)],
+    kollar: [kol('M95 78Q82 92 80 104', '#e8821b'), el(80, 107), kol('M185 78Q206 80 210 54'), el(210, 48), mendil(210, 46, '#e2a516'),
+      kol('M115 78Q128 96 137 99', '#e8821b'), kol('M165 78Q152 96 143 99'), el(137.5, 101), el(142.5, 101)],
+    kadinCiz: kadin({ salvarRengi: '#b8412a', onluk: ['#24475e', '#e2a516', '#fff'], elbise: '#e8821b', yelek: '#24475e', altlik: yazmaArkasi('#fff'), baslik: yazma('#fff', '#e8821b', '#24475e') }),
+    erkekCiz: erkek({ bacak: (y) => salvar(y, SIYAH, 26), yelek: '#b98a4a', islemeli: '#fff', kusak: '#e8821b', serit: '#fff', baslik: pusi('#e8821b') }),
+    on: [sisTabagi(140, 165)]
+  });
+}
+
 /** Oyun → sahne. İl panelinde yalnızca o ilde oynandığı kaynakta yazan oyunun sahnesi çıkar. */
 const OYUN_SAHNELERI = {
   horon: { ad: 'Horon', ciz: horonSahnesi, aciklama: 'Yöresel kıyafetli bir kadın ve bir erkek el ele horon tepiyor; çevrelerinde sıçrayan hamsiler, mısır ekmeği ve mısır koçanı var.' },
   hora: { ad: 'Hora', ciz: horaSahnesi, aciklama: 'Trakya kıyafetli bir kadın ve bir erkek mendil sallayarak hora oynuyor; çevrelerinde ayçiçekleri, önlerinde köfte tabağı var.' },
-  zeybek: { ad: 'Zeybek', ciz: zeybekSahnesi, aciklama: 'Kolları iki yana açık bir efe ve bir kadın ağır ağır zeybek oynuyor; çevrelerinde zeytin dalları, önlerinde boyoz var.' }
+  zeybek: { ad: 'Zeybek', ciz: zeybekSahnesi, aciklama: 'Kolları iki yana açık bir efe ve bir kadın ağır ağır zeybek oynuyor; çevrelerinde zeytin dalları, önlerinde boyoz var.' },
+  cukurova: { ad: 'Çukurova halayı', ciz: cukurovaSahnesi, aciklama: 'El ele tutuşan bir kadın ve bir erkek mendil sallayarak halay çekiyor; yanlarında portakal ağacı, önlerinde şiş kebap var.' }
 };
 
 /** Bölge haritada canlanınca oynayan sahne */
 const BOLGE_OYUNLARI = {
-  marmara: 'hora', ege: 'zeybek', karadeniz: 'horon'
+  marmara: 'hora', ege: 'zeybek', akdeniz: 'cukurova', karadeniz: 'horon'
 };

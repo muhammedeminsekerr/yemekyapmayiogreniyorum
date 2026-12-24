@@ -35,7 +35,12 @@
           "aciklama": "Adana'nın tescilli şerbetli hamur tatlısı.",
           "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
         }
-      ]
+      ],
+      "oyun": {
+        "ad": "Çukurova halayı",
+        "sahne": "cukurova",
+        "kaynak": "https://sehitykio.meb.k12.tr/meb_iys_dosyalar/32/02/705498/dosyalar/2021_03/04153908_HALK_OYUNLARI.pdf"
+      }
     },
     {
       "kod": "02",
@@ -2417,7 +2422,12 @@
           "kaynak": "https://osmaniye.ktb.gov.tr/TR-60801/yore-mutfagi-gastronomi.html",
           "tarif": "kisir"
         }
-      ]
+      ],
+      "oyun": {
+        "ad": "Çukurova halayı",
+        "sahne": "cukurova",
+        "kaynak": "https://sehitykio.meb.k12.tr/meb_iys_dosyalar/32/02/705498/dosyalar/2021_03/04153908_HALK_OYUNLARI.pdf"
+      }
     },
     {
       "kod": "81",
