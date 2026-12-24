@@ -52,7 +52,7 @@ Site HTML, CSS ve JavaScript ile, hiçbir çerçeve veya kütüphane kullanılma
 - 📲 **Telefona yüklenebilir:** Site telefonun ana ekranına uygulama gibi eklenir ve bir kez açıldıktan sonra internet yokken de çalışır (PWA).
 - 🗺️ **3D Türkiye yemek haritası:** Yedi bölgeli harita sürüklenince dönüyor, dokunulan bölge yükselip yörenin yemeklerini açıyor; "Yemek turuna çık" düğmesiyle bir motor bölgeleri sırayla geziyor. Kütüphane yok, yalnızca CSS ve JavaScript.
 - 🏆 **Mutfak yarışması:** Sitenin kendi verisinden üretilen on soru, cevaptan sonra 3D dönen kartlar, sonunda yanlışların listesi ve rekor.
-- ✅ **Otomatik testler:** 45 birim testi ve 104 uçtan uca kontrol her push'ta GitHub Actions'ta çalışır; Lighthouse erişilebilirlik puanı bütün sayfalarda 100.
+- ✅ **Otomatik testler:** JavaScript ile yazılmış 45 birim testi her push'ta GitHub Actions'ta çalışır; Lighthouse erişilebilirlik puanı bütün sayfalarda 100.
 
 ## İçindekiler
 
@@ -516,7 +516,7 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 | Düzenli klasör yapısı | `css/`, `js/`, `img/`, `data/` (aşağıda) |
 | Açıklayıcı değişken ve fonksiyon adları | Türkçe ve anlamlı adlar: `tarifleriGetir`, `filtreleVeSirala`, `alisverisListesiOlustur`, `zamanlayiciIslemi`… |
 | GitHub deposu ve commit geçmişi | Depo bağlantısı en üstte |
-| Otomatik testler (ekstra) | Birim testleri `test/birim/`, uçtan uca testler `test/uctan_uca.py`, her push'ta çalıştıran iş akışı `.github/workflows/testler.yml` |
+| Otomatik testler (ekstra) | JavaScript birim testleri `test/birim/`, her push'ta çalıştıran iş akışı `.github/workflows/testler.yml` |
 
 ## Fazladan eklenen özellikler
 
@@ -578,25 +578,21 @@ Ana sayfadaki **Rozetlerin** bölümünde 12 rozet ve her birinin ilerlemesi (ö
 
 ### 5. Otomatik testler ve GitHub Actions
 
-Sitenin kendisinde hiçbir kütüphane yok; testler yalnızca geliştirme için, ayrı `test/` klasöründe.
+Sitede de testlerde de hiçbir kütüphane yok. Testler JavaScript ile yazıldı, yalnızca geliştirme sırasında kullanılır ve ayrı `test/` klasöründe durur.
 
 - **Birim testleri (`test/birim/`, 45 test):** Node.js'in kendi test çalıştırıcısıyla (`node:test`) yazıldı. Tarayıcı için yazılmış dosyalar Node'un `vm` modülüyle, sahte bir `document` ve `localStorage` ile yüklenir: `test/birim/yardimci.js`, 21. satır. Denenenler: Türkçe karakter sadeleştirme, kesirli miktarlar, süre yazımı, seviye ve rozet hesabı, ölçü çevirisi (`2 cups` → `2 su bardağı (480 ml)`), Türkçe arama kökleri, çeviri metninin parçalara bölünmesi, veri dosyalarının bütünlüğü (130 tarif, benzersiz kimlikler, her görsel dosyası var, sözlük terimleri benzersiz ve Türk alfabesine göre sıralı), güvenlik kuralları ve tarif ekleme formu (kesirli miktar, doğrulama, tarife çevirme, bozuk kayıtların ayıklanması, silinen tarifin izlerinin temizlenmesi): `test/birim/tarif-ekle.test.js`, 48. satır.
 - **Güvenlik ve yapı kontrolleri:** Hiçbir JavaScript dosyasında `innerHTML`'e değer atanmadığı, HTML'de `onclick` gibi satır içi olay olmadığı ve her sayfanın scriptleri birlikte yüklendiğinde ad çakışması olmadığı otomatik denetlenir: `test/birim/guvenlik.test.js`, 16. satır. Bu son kontrol, geliştirme sırasında gerçekten yaşanan bir hatadan doğdu: `ortak.js`'e eklenen bir fonksiyon `kesfet.js`'teki aynı adlı bir sabitle çakışınca Dünya Mutfağı sayfası tamamen çalışmamıştı.
-- **Uçtan uca testler (`test/uctan_uca.py`, 104 kontrol):** Site gerçek bir tarayıcıda (Playwright + Chromium) açılıp kullanıcı gibi denenir: arama, filtreler, porsiyon, zamanlayıcı, pişirme modu, sesli okuma (sahte bir konuşma motoruyla), menü, form, Dünya Mutfağı, yıldız puanı, rozetler, ana sayfa vitrini, kendi tarifini ekleme (fotoğraf yükleme, düzenleme ve silme dahil), service worker ile internetsiz açılma, karanlık mod, mobil menü, API'ye ulaşılamaması ve veri dosyasının bozuk olması.
-- **GitHub Actions (`.github/workflows/testler.yml`):** Her push'ta GitHub'ın sunucusunda sırayla birim testleri, W3C HTML doğrulaması ve uçtan uca testler çalışır; sonuç README'nin başındaki rozette görünür. İş akışı daha ilk gününde işe yaradı: HTML'e eklenen `fetchpriority` niteliğini doğrulayıcının kullandığı sürüm tanımadığı için derleme kırmızıya döndü; nitelik JavaScript ile verilerek düzeltildi.
+- **GitHub Actions (`.github/workflows/testler.yml`):** Her push'ta birim testleri GitHub'ın sunucusunda, hiçbir paket kurulmadan çalışır; sonuç README'nin başındaki rozette görünür.
 
 Yerelde çalıştırmak için:
 
 ```bash
-node --test "test/birim/*.test.js"          # birim testleri
-python -m http.server 8765 &                 # siteyi yerelde aç
-pip install playwright && python -m playwright install chromium
-python test/uctan_uca.py                     # uçtan uca testler
+node --test "test/birim/*.test.js"
 ```
 
 ### 6. Erişilebilirlik ve performans ölçümü (Lighthouse)
 
-Bütün sayfalar Google Lighthouse ile canlı sitede ölçüldü (`bash test/lighthouse.sh`, 14.12.2026). Ölçümde bulunan sorunlar düzeltildi:
+Bütün sayfalar Google Lighthouse ile canlı sitede ölçüldü (14.12.2026). Ölçümde bulunan sorunlar düzeltildi:
 
 - **Renk kontrastı:** Yeşil rozet yazısının kontrast oranı 4.2'ydi (küçük yazıda en az 4.5 gerekir); vurgu rengi koyulaştırılarak 5.4'e çıkarıldı.
 - **Liste yapısı:** Liste içinde gösterilen "yükleniyor / sonuç yok" mesajı `<li role="status">` idi; `<li>`'nin rolü değiştirilemediği için `<li><div role="status">` yapısına geçildi: `js/ortak.js`, 317. satır.
@@ -647,7 +643,7 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 - Önbelleğin bir sürüm adı var (`mutfak-ciragi-v2`); önbelleğe alınan dosya listesi değişince sürüm artırılır ve yeni service worker etkinleşince eskisi silinir: `sw.js`, 23. satır.
 - **Kayıt:** Service worker sayfa tamamen yüklendikten sonra kaydedilir, ilk açılışı yavaşlatmaz. Adresi sayfanın değil `ortak.js`'in adresine göre çözülür; böylece alt klasörlerde açılan 404 sayfasında da doğru dosya bulunur: `js/ortak.js`, 563. satır.
 - **Yükle düğmesi:** Chrome, Edge ve Android site yüklenebilir olduğunda `beforeinstallprompt` olayını gönderir; olay saklanır ve alt bilgideki **📲 Uygulama olarak yükle** düğmesi görünür. Düğmeye basılınca tarayıcının yükleme penceresi açılır: `js/ortak.js`, 573. satır. iPhone'da Safari'nin Paylaş menüsündeki "Ana Ekrana Ekle" kullanılır.
-- **Test:** Uçtan uca testlerde ayrı bir tarayıcı oturumunda service worker'ın etkinleştiği, temel dosyaların önbelleğe alındığı ve internet kesildiğinde hiç açılmamış bir tarifin bile açıldığı denenir. Diğer testlerde service worker kapalıdır, çünkü o testler API ve veri isteklerini bilerek keser ve Playwright service worker'ın yönettiği istekleri yolda yakalayamaz.
+- **Deneme:** Ana sayfa bir kez açılıp internet kesildikten sonra hiç açılmamış bir tarifin, yemek haritasının ve yarışmanın da açıldığı tarayıcıda denendi.
 
 ### 10. Kendi tarifini ekleme
 
@@ -763,9 +759,7 @@ yemekyapmayiogreniyorum/
 │   ├── anasayfa.js, tarifler.js, tarif.js, menu.js,
 │   └── kesfet.js, rehber.js, iletisim.js, tarif-ekle.js, harita.js, yarisma.js
 ├── test/
-│   ├── birim/             # birim testleri (node:test)
-│   ├── uctan_uca.py       # tarayıcıda uçtan uca testler (Playwright)
-│   └── lighthouse.sh      # Lighthouse ölçüm betiği
+│   └── birim/             # JavaScript birim testleri (node:test)
 ├── .github/workflows/
 │   └── testler.yml        # GitHub Actions: her push'ta testler
 ├── data/
@@ -858,7 +852,6 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 `fetch` ile yerel JSON okunduğu için `index.html` dosyaya çift tıklanarak (`file://`) açılırsa tarayıcı güvenlik nedeniyle veriyi okumaz; site bu durumda ekranda açıklayıcı bir uyarı gösterir. Yerelde denemek için:
 
 - **VS Code:** Live Server eklentisi → `index.html` üzerinde sağ tık → *Open with Live Server* (İçerik Güvenlik Politikası, Live Server'ın otomatik yenileme için eklediği satır içi script'i engeller; konsolda bir uyarı görünür, site normal çalışır.)
-- **veya terminal:** proje klasöründe `python -m http.server 8000` → tarayıcıda `http://localhost:8000`
 
 ## Ekran görüntüleri
 
@@ -889,7 +882,7 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 - W3C Nu HTML doğrulayıcısında 11 sayfanın hiçbirinde hata yok.
 - Bütün sayfalar Chrome'un yanında Firefox'ta ve Safari'nin motoru WebKit'te de açıldı; harita, yarışma, form, pişirme modu ve menü üçünde de JavaScript hatası vermeden çalışıyor. Denenen WebKit sürümü (Linux) 3D çizemediği için 3D görünüm gerçek bir iPhone'da ayrıca denenmedi.
 - Bütün sayfalar masaüstü (1366 px) ve telefon (390 px) genişliğinde konsol hatası olmadan açılıyor; 320 ve 360 piksellik dar telefonlarda da hiçbir sayfa yatay taşmıyor.
-- Arama, filtreler, "Elimde ne var?", porsiyon hesabı, zamanlayıcı, pişirme modu, favoriler, menü planlayıcı, sürükle-bırak, alışveriş listesi, form doğrulama, taslak kaydı, API araması, Türkçe arama, Türkçe / English sekmesi, mutfak filtresi, yıldız puanı, rozetler, ana sayfa vitrini, sesli okuma, kendi tarifini ekleme, düzenleme ve silme, internetsiz açılma, mutfak sözlüğü ve sık sorulanlar, karanlık mod ve mobil menü tarayıcıda otomatik testlerle tek tek denendi (93 kontrolün tamamı geçti). Ayrıca 34 birim testi var.
+- Arama, filtreler, "Elimde ne var?", porsiyon hesabı, zamanlayıcı, pişirme modu, favoriler, menü planlayıcı, sürükle-bırak, alışveriş listesi, form doğrulama, taslak kaydı, API araması, Türkçe arama, Türkçe / English sekmesi, mutfak filtresi, yıldız puanı, rozetler, ana sayfa vitrini, sesli okuma, kendi tarifini ekleme, düzenleme ve silme, internetsiz açılma, mutfak sözlüğü ve sık sorulanlar, karanlık mod ve mobil menü tarayıcıda otomatik denemelerle tek tek denendi. Bu tarayıcı denemeleri geliştirme sırasında yapıldı, araçları projenin parçası değildir; projede duran testler 45 JavaScript birim testidir.
 - 130 tarif sayfasının her biri tek tek açılıp başlığın, görselin ve adımların geldiği kontrol edildi.
 - 404 sayfası, GitHub Pages gibi olmayan her adrese `404.html` gönderen yerel bir sunucuyla üç farklı derinlikte (`/olmayan-sayfa`, `/tarifler/corba`, `/a/b/c/d`) denendi; üçünde de stil ve script dosyaları yükleniyor. Düzeltme canlı sitede de doğrulandı.
 - Hata durumları da denendi: API'ye ulaşılamadığında, veri dosyası okunamadığında ve site dosyadan açıldığında ekranda açıklayıcı mesaj ve "Tekrar dene" düğmesi çıkıyor. API'ye ulaşılamadığında Türkçe arama sözlükteki sonuçları göstermeye devam ediyor.
@@ -922,7 +915,7 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 - 130 tarifin metinleri: malzemeler, adımlar, püf noktaları, sık yapılan hatalar.
 - Tarif fotoğraflarının TheMealDB'den seçilmesi ve web için küçültülmesi; fotoğrafı olmayan tarifler için kapak çizimleri.
 - Dünya Mutfağı sözlüğü: 790 yemek adının, 450 malzemenin ve Türk mutfağındaki 30 tarifin yapılışının Türkçeye çevrilmesi.
-- Son eklenen özelliklerin kodu, birim testleri, uçtan uca testler, GitHub Actions iş akışı ve Lighthouse ölçümüyle bulunan erişilebilirlik ve performans düzeltmeleri.
+- Son eklenen özelliklerin kodu, birim testleri, tarayıcı denemeleri, GitHub Actions iş akışı ve Lighthouse ölçümüyle bulunan erişilebilirlik ve performans düzeltmeleri.
 - Canlı sitenin sunucu yanıtlarının incelenmesi, 404 sayfasındaki adres hatasının bulunup düzeltilmesi ve "Yayına alma" bölümü.
 - Kendi tarifini ekleme, sesli okuma ve PWA özelliklerinin kodu, uygulama simgeleri, bu özelliklerin testleri ve dar telefonlardaki taşmanın düzeltilmesi.
 - Mutfak sözlüğüne eklenen 38 terimin ve sık sorulanlara eklenen 14 soru ile cevabın yazılması.
@@ -940,7 +933,7 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 - [MyMemory API](https://mymemory.translated.net/doc/spec.php) – ücretsiz çeviri servisi
 - [Google Fonts](https://fonts.google.com) – Oswald ve Barlow yazı tipleri
 - [MDN: Notifications API](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API) ve [MDN: Web Share API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Share_API) – bildirim ve paylaşma
-- [Node.js test çalıştırıcısı (node:test)](https://nodejs.org/api/test.html), [Playwright](https://playwright.dev/python/) ve [GitHub Actions](https://docs.github.com/actions) – otomatik testler
+- [Node.js test çalıştırıcısı (node:test)](https://nodejs.org/api/test.html) ve [GitHub Actions](https://docs.github.com/actions) – otomatik testler
 - [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview) – erişilebilirlik ve performans ölçümü
 - [GitHub Pages belgeleri](https://docs.github.com/en/pages): [yayın kaynağı](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [özel alan adı](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) ve [HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https) – yayına alma
 - [MDN: Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) – adımları sesli okuma

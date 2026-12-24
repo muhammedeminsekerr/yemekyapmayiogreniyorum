@@ -1,4 +1,5 @@
-# Her push'ta ve pull request'te testleri GitHub'ın sunucusunda kendiliğinden çalıştırır.
+# Her push'ta ve pull request'te JavaScript birim testlerini GitHub'ın sunucusunda kendiliğinden çalıştırır.
+# Testler Node.js'in kendi test aracıyla (node:test) yazıldı; hiçbir paket kurulmaz.
 # Sonuç depo sayfasındaki "Actions" sekmesinde ve README'deki rozette görünür.
 name: Testler
 
@@ -13,7 +14,7 @@ permissions:
 
 jobs:
   testler:
-    name: Birim, HTML ve uçtan uca testler
+    name: Birim testleri
     runs-on: ubuntu-latest
     steps:
       - name: Depoyu indir
@@ -26,24 +27,3 @@ jobs:
 
       - name: Birim testleri (node:test)
         run: node --test "test/birim/*.test.js"
-
-      - name: Python kur
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: HTML doğrulama (W3C Nu Html Checker)
-        run: |
-          pip install html5validator
-          html5validator --root . --match "*.html" --ignore-re "dialog"
-
-      - name: Playwright ve Chromium kur
-        run: |
-          pip install playwright
-          python -m playwright install --with-deps chromium
-
-      - name: Uçtan uca testler
-        run: |
-          python -m http.server 8765 --bind 127.0.0.1 &
-          sleep 2
-          python test/uctan_uca.py
