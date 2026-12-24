@@ -9,7 +9,33 @@
       "bolge": "akdeniz",
       "konum": [500.0, 317.0],
       "yol": "M 533.7 350.7 526.9 359.8 509.5 368.6 495.8 381.5 473.7 369.4 480.8 364.9 481.6 349.6 473.8 345.8 466.1 325.6 469.8 303.6 487.4 296.8 510.8 300 509.6 287.7 529.4 274.1 538.2 257.9 551.8 253.7 557.4 262.8 552.7 269.8 545.4 306.8 536.3 307.1 527.3 326.8 533.7 350.7 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Adana Kebabı",
+          "aciklama": "Zırhla kıyılan kuzu eti şişe sarılıp köz ateşinde pişirilir.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Analı Kızlı",
+          "aciklama": "İri köftelerle minik köfteler nohutlu, ekşili bir suda birlikte pişer.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Adana İçli Köfte",
+          "aciklama": "İnce bulgurdan yapılan kabuğun içine kıymalı harç konan köfte.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Adana Şırdan",
+          "aciklama": "Hazırlaması ustalık isteyen, içi doldurulup pişirilen sakatat yemeği.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/ae0033e7-e8db-458e-90fd-08e5e08a0051.pdf"
+        },
+        {
+          "ad": "Adana Karakuş Tatlısı",
+          "aciklama": "Adana'nın tescilli şerbetli hamur tatlısı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "02",
@@ -83,7 +109,28 @@
       "bolge": "akdeniz",
       "konum": [285.0, 346.0],
       "yol": "M 171.7 398 177.1 386.9 188.5 377.9 194.5 357.1 206.1 339.9 226.8 331.1 234.5 336 252.9 335.7 260.8 326.1 282 323.3 286.4 327.8 307.7 331.5 334.8 354.1 341.8 373 352.2 388.5 348 411.1 337 405.6 318.9 381.6 282.4 364.1 247.6 358.6 241.4 365.9 241.4 382.6 234.5 401.6 224.6 397.1 193.4 407.9 171.7 398 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Antalya Piyazı",
+          "aciklama": "Kuru fasulyenin tahinli sosla buluştuğu piyaz.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/315.pdf"
+        },
+        {
+          "ad": "Alanya Gülüklü Çorba",
+          "aciklama": "Minik köftelerle pişen, Alanya ilçesinin tescilli çorbası.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Antalya Serpme Böreği",
+          "aciklama": "İncecik açılan hamurla yapılan, Antalya'nın tescilli böreği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Antalya Kabak Tatlısı",
+          "aciklama": "Antalya'nın tescilli kabak tatlısı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "08",
@@ -216,7 +263,23 @@
       "bolge": "akdeniz",
       "konum": [222.0, 315.0],
       "yol": "M 194.5 357.1 178.6 346.8 189 324.1 186.5 313 202.8 300.7 211.9 299.6 229 294.9 248.7 306.7 260.8 326.1 252.9 335.7 234.5 336 226.8 331.1 206.1 339.9 194.5 357.1 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Burdur Şiş Köftesi",
+          "aciklama": "Burdur'un şişte pişen tescilli köftesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Burdur Haşhaş Helvası",
+          "aciklama": "Kavrulmuş haşhaş, üzüm pekmezi ve cevizle odun ateşinde pişirilen helva.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/8300a9f2-2f04-4665-8b5d-1b2748bfaa69.pdf"
+        },
+        {
+          "ad": "Burdur Ceviz Ezmesi",
+          "aciklama": "Ceviz ve ince irmik, koyu şeker şerbetiyle karıştırılır.",
+          "kaynak": "https://www.kulturportali.gov.tr/turkiye/burdur/neyenir/ceviz-ezmesi"
+        }
+      ]
     },
     {
       "kod": "16",
@@ -418,7 +481,23 @@
       "bolge": "akdeniz",
       "konum": [541.0, 395.0],
       "yol": "M 554.5 354 565.6 362.8 559 384.8 561.8 396 549.7 405.4 548.4 418.1 537.8 429.1 519.2 396.3 540.5 377.6 540.5 364.5 526.9 359.8 533.7 350.7 554.5 354 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Antakya Künefesi",
+          "aciklama": "Tel kadayıfın arasında eriyen tuzsuz peynirle yapılan sıcak tatlı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Antakya Kâğıt Kebabı",
+          "aciklama": "Kıymanın kâğıt üstüne yayılıp fırında piştiği kebap.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Hatay Kabak Tatlısı",
+          "aciklama": "Kireçli suda bekletildiği için dışı çıtır, içi yumuşak kabak tatlısı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "32",
@@ -426,7 +505,23 @@
       "bolge": "akdeniz",
       "konum": [257.0, 287.0],
       "yol": "M 282 323.3 260.8 326.1 248.7 306.7 229 294.9 211.9 299.6 239.3 271.6 252.7 265.8 269.6 249.8 277.8 256 297.3 277.5 288.1 284.4 288.3 299.3 281.8 308.8 282 323.3 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Isparta Kabune Pilavı",
+          "aciklama": "Et suyu, nohut ve etle, bakır kazanda harlı ateşte pişen pilav.",
+          "kaynak": "https://isparta.ktb.gov.tr/TR-322127/isparta-kabune-pilavi.html"
+        },
+        {
+          "ad": "Senirkent Banağı",
+          "aciklama": "Senirkent ilçesinin ekmek banarak yenen tescilli yemeği.",
+          "kaynak": "https://isparta.ktb.gov.tr/TR-311899/cografi-isaret.html"
+        },
+        {
+          "ad": "Yalvaç Hamursuzu",
+          "aciklama": "Mayasız hamurla yapılan Yalvaç ekmeği.",
+          "kaynak": "https://isparta.ktb.gov.tr/TR-311899/cografi-isaret.html"
+        }
+      ]
     },
     {
       "kod": "33",
@@ -434,7 +529,28 @@
       "bolge": "akdeniz",
       "konum": [414.0, 369.0],
       "yol": "M 348 411.1 352.2 388.5 373.6 386.6 379.4 376.6 369.7 364.4 390.6 352.2 417.1 347.5 431.9 341.1 451.3 328 466.1 325.6 473.8 345.8 481.6 349.6 480.8 364.9 473.7 369.4 465 363.6 453.5 366.8 428.1 390.1 428.1 395.7 399.7 407.8 367.6 410.5 360.3 415.5 348 411.1 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Mersin Tantunisi",
+          "aciklama": "İnce doğranan et sacda çevrilip lavaşa sarılır.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Mersin Kerebici",
+          "aciklama": "İçi fıstıklı kurabiye, üstünde bembeyaz çöven köpüğüyle yenir.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Tarsus Fındık Lahmacunu",
+          "aciklama": "Bir iki lokmalık, minik lahmacun.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Tarsus Kebabı",
+          "aciklama": "Tarsus ilçesinin tescilli kebabı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "34",
@@ -654,7 +770,23 @@
       "bolge": "akdeniz",
       "konum": [587.0, 277.0],
       "yol": "M 617 316.8 616.6 323.8 590.8 330.8 568.9 333.3 559.8 325.4 546.6 328.2 542.2 317.6 545.4 306.8 552.7 269.8 557.4 262.8 570.3 244.1 598.8 243.8 595.7 249 622.8 261.2 625.3 265.8 613.8 296.6 606.2 305.1 617 316.8 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Maraş Kelle Paçası",
+          "aciklama": "Kahramanmaraş'ın tescilli kelle paça çorbası.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Andırın Tirşiği",
+          "aciklama": "Andırın ilçesinde tirşik otuyla yapılan ekşi yemek.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Maraş Çöreği",
+          "aciklama": "Kahramanmaraş'ın tescilli çöreği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "47",
@@ -1028,7 +1160,29 @@
       "bolge": "akdeniz",
       "konum": [548.0, 339.0],
       "yol": "M 568.9 333.3 554.5 354 533.7 350.7 527.3 326.8 536.3 307.1 545.4 306.8 542.2 317.6 546.6 328.2 559.8 325.4 568.9 333.3 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Osmaniye Yoğurtlu Kömbesi",
+          "aciklama": "Tarçın, karanfil ve mahlep gibi baharatlarla yapılan çörek.",
+          "kaynak": "https://www.kulturportali.gov.tr/portal/osmaniye-yogurtlu-kombesi"
+        },
+        {
+          "ad": "Etli Kömbe",
+          "aciklama": "Hamurun arasına etli harç konup pişirilir.",
+          "kaynak": "https://osmaniye.ktb.gov.tr/TR-60801/yore-mutfagi-gastronomi.html"
+        },
+        {
+          "ad": "Batırık",
+          "aciklama": "Osmaniye'nin bulgurla yapılan yemeklerinden biri.",
+          "kaynak": "https://osmaniye.ktb.gov.tr/TR-60801/yore-mutfagi-gastronomi.html"
+        },
+        {
+          "ad": "Kısır",
+          "aciklama": "İnce bulgurun salça ve yeşillikle karıştığı, sofranın vazgeçilmezi.",
+          "kaynak": "https://osmaniye.ktb.gov.tr/TR-60801/yore-mutfagi-gastronomi.html",
+          "tarif": "kisir"
+        }
+      ]
     },
     {
       "kod": "81",
