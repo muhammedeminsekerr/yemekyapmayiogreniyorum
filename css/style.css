@@ -3571,6 +3571,99 @@ input[type="file"] {
   background: var(--renk-ana-acik);
 }
 
+/* ---- Haritanın altındaki liste: 81 ilin yemekleri ---- */
+.il-listesi-bolumu {
+  padding-block: 0.5rem 2.5rem;
+}
+
+.il-listesi-bolumu [hidden] {
+  display: none;
+}
+
+.il-listesi-bolumu .gezi-defteri__ust p {
+  margin: 0;
+}
+
+/* Ekranda görünmeyen grupların yerleşimi hesaplanmaz; harita yakınlaşırken telefon rahatlar */
+.il-grubu {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+.il-grubu h3 {
+  margin: 1.5rem 0 0.25rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 4px solid var(--bolge);
+  font-size: 1.25rem;
+}
+
+.il-grubu:first-child h3 {
+  margin-top: 0;
+}
+
+.il-satirlari {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.il-satiri {
+  padding: 0.6rem 0 0.8rem;
+  border-bottom: 1px solid var(--renk-cizgi);
+}
+
+.il-satiri--acik {
+  box-shadow: inset 0 3px 0 #e2a516;
+}
+
+.il-satiri__ad {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-baslik);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.il-satiri__ad:hover {
+  color: var(--renk-ana-koyu);
+  text-decoration: underline;
+}
+
+.il-satiri--gezildi .il-satiri__ad::after {
+  content: "✓ gezildi";
+  margin-left: auto;
+  color: var(--renk-ana-koyu);
+  font-family: var(--font-govde);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.il-satiri ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.il-satiri p {
+  margin: 0;
+}
+
+.plaka--kucuk {
+  font-size: 0.82rem;
+}
+
 .harita-not {
   max-width: 75ch;
   margin: 1.25rem 0 0;

@@ -104,6 +104,7 @@ async function haritayiYukle() {
     yukleme.replaceChildren();
     haritayiCiz();
     cipleriCiz();
+    listeyiCiz();
     haritaKontrolleriniDinle();
     aramayiDinle();
     ziyaretleriGoster();
@@ -314,6 +315,7 @@ function secimiGoster() {
   history.replaceState(null, '', location.pathname + adres);
   ilKaldir();
   gorunumuUygula();
+  listeyiSuz(); // ölçümden sonra: uzun listenin yerleşimi yakınlaşmayı bekletmesin
 }
 
 /** Bölgeye yaklaşır; panelde bölgenin sahnesi ve il düğmeleri çıkar. */
@@ -498,6 +500,37 @@ function ilGezintisi(il) {
     ogeOlustur('span', { sinif: 'soluk', metin: `${rota.indexOf(il.kod) + 1}. durak` }), dugme(1));
 }
 
+/* ---------- Haritanın altındaki liste: 81 ilin yemekleri ---------- */
+
+function listeyiCiz() {
+  ogeBul('il-listesi').replaceChildren(...haritaVerisi.tur.map((id) => {
+    const iller = ilVerisi.iller.filter((il) => il.bolge === id).sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+    return ogeOlustur('section', { sinif: `il-grubu harita-bolge--${id}`, veri: { grup: id } },
+      ogeOlustur('h3', { metin: bolgeBul(id).ad }),
+      ogeOlustur('ul', { sinif: 'il-satirlari' }, iller.map(ilSatiri)));
+  }));
+}
+
+function ilSatiri(il) {
+  return ogeOlustur('li', { sinif: 'il-satiri', veri: { satir: il.kod } },
+    ogeOlustur('button', { type: 'button', sinif: 'il-satiri__ad', 'aria-label': `${il.ad}, haritada aç`, veri: { il: il.kod } },
+      ogeOlustur('span', { sinif: 'plaka plaka--kucuk', 'aria-hidden': 'true' }, ogeOlustur('span', { metin: il.kod })), il.ad),
+    il.yemekler.length
+      ? ogeOlustur('ul', {}, il.yemekler.map((y) => ogeOlustur('li', {}, tarifSozlugu[y.tarif]
+        ? ogeOlustur('a', { href: `tarif.html?id=${encodeURIComponent(y.tarif)}`, metin: y.ad })
+        : y.ad)))
+      : ogeOlustur('p', { sinif: 'soluk', metin: 'Kaynaklardan doğrulanıyor.' }));
+}
+
+/** Liste haritayı izler: ülke görünümünde 81 il, bir bölgeye yaklaşınca yalnızca o bölgenin illeri */
+function listeyiSuz() {
+  const gorunen = ilVerisi.iller.filter((il) => !yakin || il.bolge === seciliBolge);
+  document.querySelectorAll('.il-grubu').forEach((grup) => { grup.hidden = yakin && grup.dataset.grup !== seciliBolge; });
+  document.querySelectorAll('.il-satiri').forEach((satir) => satir.classList.toggle('il-satiri--acik', satir.dataset.satir === seciliIl));
+  ogeBul('il-listesi-ozet').textContent = `${yakin ? `${bolgeBul(seciliBolge).ad}: ` : ''}${gorunen.length} il, ${gorunen.reduce((t, il) => t + il.yemekler.length, 0)} yemek`;
+  ogeBul('il-listesi-hepsi').hidden = !yakin;
+}
+
 /* ---------- Gezi defteri: sayaç, bölge ilerlemesi, kutlama ---------- */
 
 function ziyaretleriGoster() {
@@ -506,6 +539,7 @@ function ziyaretleriGoster() {
   ogeBul('harita-sayi').textContent = `${ozet.gezilen}/${ozet.toplam}`;
   ogeBul('harita-sayac').classList.toggle('harita-sayac--bitti', ozet.bitti);
   document.querySelectorAll('.harita-il').forEach((yol) => yol.classList.toggle('gezildi', gezilen.has(yol.dataset.il)));
+  document.querySelectorAll('.il-satiri').forEach((satir) => satir.classList.toggle('il-satiri--gezildi', gezilen.has(satir.dataset.satir)));
   document.querySelectorAll('.harita-cip').forEach((cip) => {
     const b = ozet.bolgeler.find((x) => x.id === cip.dataset.bolge);
     cip.querySelector('.harita-cip__sayi').textContent = `${b.gezilen}/${b.toplam} il`;
@@ -623,7 +657,14 @@ function haritaKontrolleriniDinle() {
     else if ('kapat' in dugme.dataset) { ulkeyeDon(); ogeBul('harita-tur').focus({ preventScroll: true }); }
   });
 
-  ogeBul('harita-geri').addEventListener('click', () => { turuBitir(); ulkeyeDon(); });
+  ogeBul('il-listesi').addEventListener('click', (olay) => {
+    const dugme = olay.target.closest('button[data-il]');
+    if (!dugme) return;
+    turuBitir();
+    ilSec(dugme.dataset.il, { odakla: 'h2' });
+  });
+
+  for (const id of ['harita-geri', 'il-listesi-hepsi']) ogeBul(id).addEventListener('click', () => { turuBitir(); ulkeyeDon(); });
   ogeBul('harita-sola').addEventListener('click', () => cevir(-DONUS.adim));
   ogeBul('harita-saga').addEventListener('click', () => cevir(DONUS.adim));
   ogeBul('harita-boyut').addEventListener('click', (olay) => {
