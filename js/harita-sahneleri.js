@@ -257,16 +257,32 @@ function kasikSahnesi() {
   });
 }
 
+/* ---------- Doğu Anadolu: bar ---------- */
+function barSahnesi() {
+  return dansSahnesi({
+    tempo: 900,
+    zemin: '#3b5564',
+    arka: [karliDag(40, 162, 36), karliDag(16, 162, 24), karliDag(244, 162, 34), karliDag(268, 162, 22),
+      ...[[60, 40], [24, 70], [222, 34], [256, 78], [140, 22]].map(([x, y]) => daire(x, y, 2.4, '#fff'))],
+    kollar: [kol('M95 78Q80 92 80 106', '#4f3f86'), el(80, 109), kol('M185 78Q200 92 200 106', '#4d5c66'), el(200, 109),
+      kol('M115 78Q128 98 137 104', '#4f3f86'), kol('M165 78Q152 98 143 104', '#4d5c66'), el(137.5, 106), el(142.5, 106)],
+    kadinCiz: kadin({ etek: '#4f3f86', onluk: ['#efe6d2', '#c8301f', '#4f3f86'], elbise: '#4f3f86', yelek: '#6b57a8', altlik: yazmaArkasi('#f6f1e6'), baslik: yazma('#f6f1e6', '#c8301f', '#e2a516') }),
+    erkekCiz: erkek({ bacak: (y) => dizlik(y, '#4d5c66', '#f4f6f5'), cizme: SIYAH, yelek: '#4d5c66', islemeli: '#e2a516', kusak: '#e2a516', serit: '#c8301f', baslik: kalpak(SIYAH) }),
+    on: [cagKebabi(140, 160)]
+  });
+}
+
 /** Oyun → sahne. İl panelinde yalnızca o ilde oynandığı kaynakta yazan oyunun sahnesi çıkar. */
 const OYUN_SAHNELERI = {
   horon: { ad: 'Horon', ciz: horonSahnesi, aciklama: 'Yöresel kıyafetli bir kadın ve bir erkek el ele horon tepiyor; çevrelerinde sıçrayan hamsiler, mısır ekmeği ve mısır koçanı var.' },
   hora: { ad: 'Hora', ciz: horaSahnesi, aciklama: 'Trakya kıyafetli bir kadın ve bir erkek mendil sallayarak hora oynuyor; çevrelerinde ayçiçekleri, önlerinde köfte tabağı var.' },
   zeybek: { ad: 'Zeybek', ciz: zeybekSahnesi, aciklama: 'Kolları iki yana açık bir efe ve bir kadın ağır ağır zeybek oynuyor; çevrelerinde zeytin dalları, önlerinde boyoz var.' },
   cukurova: { ad: 'Çukurova halayı', ciz: cukurovaSahnesi, aciklama: 'El ele tutuşan bir kadın ve bir erkek mendil sallayarak halay çekiyor; yanlarında portakal ağacı, önlerinde şiş kebap var.' },
-  kasik: { ad: 'Kaşık oyunu', ciz: kasikSahnesi, aciklama: 'Ellerinde tahta kaşıklar olan bir kadın ve bir erkek karşılıklı oynuyor; çevrelerinde buğday başakları, önlerinde mantı var.' }
+  kasik: { ad: 'Kaşık oyunu', ciz: kasikSahnesi, aciklama: 'Ellerinde tahta kaşıklar olan bir kadın ve bir erkek karşılıklı oynuyor; çevrelerinde buğday başakları, önlerinde mantı var.' },
+  bar: { ad: 'Bar', ciz: barSahnesi, aciklama: 'El ele tutuşan bir kadın ve bir erkek ağır adımlarla bar oynuyor; arkalarında karlı dağlar, önlerinde cağ kebabı var.' }
 };
 
 /** Bölge haritada canlanınca oynayan sahne */
 const BOLGE_OYUNLARI = {
-  marmara: 'hora', ege: 'zeybek', akdeniz: 'cukurova', 'ic-anadolu': 'kasik', karadeniz: 'horon'
+  marmara: 'hora', ege: 'zeybek', akdeniz: 'cukurova', 'ic-anadolu': 'kasik', karadeniz: 'horon', 'dogu-anadolu': 'bar'
 };

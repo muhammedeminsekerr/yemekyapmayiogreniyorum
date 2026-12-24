@@ -784,7 +784,12 @@
           "aciklama": "Erzurum'un tescilli mantısı.",
           "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
         }
-      ]
+      ],
+      "oyun": {
+        "ad": "Bar",
+        "sahne": "bar",
+        "kaynak": "https://gazetemerhaba.com/turkiyedeki-halk-oyun-cesitleri"
+      }
     },
     {
       "kod": "26",
@@ -1114,7 +1119,12 @@
           "aciklama": "Kavrulan una bal gezdirilerek yapılan yumuşak tatlı.",
           "kaynak": "https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/yoresel-urun-katalogu--cift-sayfa-lq.pdf"
         }
-      ]
+      ],
+      "oyun": {
+        "ad": "Bar",
+        "sahne": "bar",
+        "kaynak": "https://gazetemerhaba.com/turkiyedeki-halk-oyun-cesitleri"
+      }
     },
     {
       "kod": "37",
@@ -2122,7 +2132,12 @@
           "aciklama": "Bayburt'un tescilli ketesi.",
           "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
         }
-      ]
+      ],
+      "oyun": {
+        "ad": "Bar",
+        "sahne": "bar",
+        "kaynak": "https://gazetemerhaba.com/turkiyedeki-halk-oyun-cesitleri"
+      }
     },
     {
       "kod": "70",
@@ -2286,7 +2301,12 @@
           "aciklama": "Bal ve kavrulmuş un katlana katlana tel tel edilir.",
           "kaynak": "https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/yoresel-urun-katalogu--cift-sayfa-lq.pdf"
         }
-      ]
+      ],
+      "oyun": {
+        "ad": "Bar",
+        "sahne": "bar",
+        "kaynak": "https://gazetemerhaba.com/turkiyedeki-halk-oyun-cesitleri"
+      }
     },
     {
       "kod": "76",
@@ -2315,7 +2335,12 @@
           "aciklama": "Salmanca otunun tereyağlı hamura konup tandırda piştiği çörek.",
           "kaynak": "https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/yoresel-urun-katalogu--cift-sayfa-lq.pdf"
         }
-      ]
+      ],
+      "oyun": {
+        "ad": "Bar",
+        "sahne": "bar",
+        "kaynak": "https://gazetemerhaba.com/turkiyedeki-halk-oyun-cesitleri"
+      }
     },
     {
       "kod": "77",
