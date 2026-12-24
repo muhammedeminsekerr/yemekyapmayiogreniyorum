@@ -1259,6 +1259,7 @@ a.rozet:focus-visible {
 /* ---------- 8. Tarifler sayfası ---------- */
 .tarifler-duzeni {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* 320 px'lik telefonda uzun sıralama kutusu sayfayı taşırmasın */
   gap: 1.5rem;
   align-items: start;
   padding-bottom: 3rem;
@@ -1346,11 +1347,13 @@ a.rozet:focus-visible {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  max-width: 100%;
   font-weight: 700;
 }
 
 .sonuc-satiri select {
   width: auto;
+  min-width: 0;
 }
 
 /* Mobilde filtreler katlanır bir <details> içindedir; masaüstünde her zaman açıktır */
