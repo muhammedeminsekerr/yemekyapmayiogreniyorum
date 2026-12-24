@@ -474,10 +474,10 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 | Tek bir harici stil dosyası | `css/style.css`, ör. `index.html`, 22. satır |
 | Flexbox | Üst menü `css/style.css`, 269. satır, düğme grupları `css/style.css`, 495. satır, kart içeriği `css/style.css`, 608. satır |
 | CSS Grid | Kart ızgarası `css/style.css`, 593. satır, menü planlayıcı `css/style.css`, 1851. satır, ana sayfa girişi `css/style.css`, 748. satır ve vitrini `css/style.css`, 787. satır |
-| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 1189. satır, masaüstü `css/style.css`, 4398. satır (mobil öncelikli tasarım) |
+| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 1189. satır, masaüstü `css/style.css`, 4412. satır (mobil öncelikli tasarım) |
 | Mobilde açılıp kapanan menü | CSS `css/style.css`, 377. satır, JS `js/ortak.js`, 531. satır |
 | CSS değişkenleri (:root) | `css/style.css`, 33. satır, karanlık tema `css/style.css`, 71. satır |
-| Geçiş / animasyon | `transition` `css/style.css`, 430. satır, `@keyframes` `css/style.css`, 4255. satır ve sonrası; ana sayfa vitrininde yumuşak geçiş `css/style.css`, 806. satır |
+| Geçiş / animasyon | `transition` `css/style.css`, 430. satır, `@keyframes` `css/style.css`, 4269. satır ve sonrası; ana sayfa vitrininde yumuşak geçiş `css/style.css`, 806. satır |
 | :hover ve :focus durumları | `css/style.css`, 176. satır, `css/style.css`, 622. satır, `css/style.css`, 2388. satır |
 
 ### JavaScript: DOM ve olaylar
@@ -537,7 +537,7 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 - **Kapak çizimleri:** Fotoğrafı olmayan 35 tarif için kategori renginde, simgeli SVG kapaklar; tarif sayfasında bunun bir çizim olduğu yazar (`js/ortak.js`, 176. satır).
 - **İstek iptali ve önbellek:** Hızlı arka arkaya yapılan aramalarda eski API isteği `AbortController` ile iptal edilir (`js/kesfet.js`, 52. satır).
 - **Erişilebilirlik:** "İçeriğe geç" bağlantısı, `aria-expanded`, `aria-pressed`, `aria-live` bölgeleri, klavye ile tam kullanım, `prefers-reduced-motion` desteği.
-- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 4605. satır).
+- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 4619. satır).
 - **Adres çubuğuyla filtre paylaşımı:** `tarifler.html?kategori=Çorba` gibi adresler filtreyi açar.
 - **Türkçe karakterden bağımsız arama:** "corba" yazınca "Çorba" bulunur (`js/ortak.js`, 197. satır).
 - **Karanlık mod:** Sistem tercihine uyar, seçim kaydedilir; sayfa açılırken beyaz parlama olmaz (`js/tema.js`).
@@ -681,7 +681,7 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 - **Şekil dili:** Hap biçimli düğmeler yerine az yuvarlatılmış köşeler; yumuşak gölgeler yok; kartların ve panellerin üstünde yemek tepsisi gibi yeşil bir şerit. Kartlar fareyle üstüne gelince zıplamıyor, yalnızca çerçevesi renkleniyor.
 - **Üst şerit:** Şişe yeşili tabela; logo beyaz halkalı yeşil bir rozet; seçili sayfa masaüstünde hardal alt çizgiyle, telefonda açılan yeşil menüde hardal sol şeritle gösteriliyor. Yeşil şeritte odak çerçevesi de hardal, çünkü yeşil üstünde yeşil görünmez: `css/style.css`, 265. satır.
 - **Akılda kalan tek öğe:** Ana sayfa başlığı, esnaf lokantalarının vitrinindeki harfli menü panosu gibi: koyu keçe zemin, harflerin takıldığı ince yatay oluklar (`repeating-linear-gradient`), alüminyum çerçeve, beyaz büyük harfler. Büyük harfe çevirme `<html lang="tr">` sayesinde Türkçe kurallarla yapılıyor ("yeni" → "YENİ"): `css/style.css`, 772. satır.
-- **Alt bilgi:** Lokanta duvarındaki beyaz fayanslar gibi hafif bir kare desen: `css/style.css`, 4193. satır.
+- **Alt bilgi:** Lokanta duvarındaki beyaz fayanslar gibi hafif bir kare desen: `css/style.css`, 4207. satır.
 - **Logo ve simgeler: iki şef.** İlk logo, yemek sitelerinde çok sık görülen buharlı bir tencereydi. Onun yerine siteye kimin öğrettiğini anlatan iki şef kondu: bir kadın ve bir erkek, beyaz kep ve ceketle; erkeğin fuları hardal, kadınınki domates kırmızısı, yani sitenin kendi renkleri. Logo, üst şeritte beyaz halkalı yeşil bir rozet: `css/style.css`, 295. satır. Tarayıcı sekmesinde simge 16 piksele kadar küçüldüğü için orada halka yok ve şeflerin başları büyütüldü; telefon simgesinde de şefler bütün kareyi kaplıyor ki 48 pikselde yüzleri seçilsin. Simgeler değiştiği için service worker önbelleği `v4`'e geçti; telefona yüklenmiş site de yeni simgeleri alıyor.
 
 | Telefon simgesi | Sekme simgesi (favicon) | Üst şeritteki rozet |
@@ -723,9 +723,9 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 - **Yalnızca o ilin yemekleri:** Panel, seçilen ilin kaydındaki listeyi çizer: `js/harita.js`, 469. satır. Bir yemeğin iki ilde birden görünmediğini ve 81 ilin hepsinde 3-5 yemek olduğunu birim testleri denetler: `test/birim/iller.test.js`, 58. satır.
 - **Canlanan yöreler:** Marmara'da hora, Ege'de zeybek, Akdeniz'de Çukurova halayı, İç Anadolu'da kaşık oyunu, Karadeniz'de horon, Doğu Anadolu'da bar, Güneydoğu Anadolu'da halay sahnesi var: `js/harita-sahneleri.js`, 292. satır. Çizimler bu site için SVG ile yapıldı, hareketleri CSS `@keyframes` verir. İl panelinde oyun yalnızca kaynağı bulunan 32 ilde yazar; ör. Çorum'da horon gösterilmez.
 - **Gezi defteri:** Açılan ilin plaka kodu `mc-il-ziyaretleri` anahtarıyla saklanır: `js/iller-ziyaret.js`, 11. satır; toplam ve bölge ilerlemesi `js/iller-ziyaret.js`, 23. satır. Bozulmuş bir kayıt sayfayı bozmaz, geçersiz kodlar atlanır.
-- **Rota ve tur:** Sıra plaka koduna göre değil, haritada en yakın komşuya gidecek biçimde hesaplanır ve bölgeleri bölmez: `js/iller-ziyaret.js`, 41. satır. Tur `async/await` ile ilerler (`js/harita.js`, 807. satır); motor iki il arasında `requestAnimationFrame` ile bir Bézier eğrisi üzerinde gider: `js/harita.js`, 60. satır.
-- **Sürükleme:** Fare, parmak ve kalem tek yerden, Pointer Events ile dinlenir: `js/harita.js`, 737. satır. 6 pikselden kısa hareket tıklama sayılır. Telefonda dikey hareket sayfayı kaydırmaya devam eder (`touch-action: pan-y`).
-- **Erişilebilirlik:** Harita görsel bir kısayoldur; aynı seçim il aramasıyla (`js/harita.js`, 577. satır), bölge ve il düğmeleriyle klavyeden de yapılır. İl açılınca odak ilin adına geçer, `Esc` bir adım geri gider, seçilen il ekran okuyucuya duyurulur. Cihazda "hareketi azalt" açıksa sahneler ve motor hareketsiz kalır.
+- **Rota ve tur:** Sıra plaka koduna göre değil, haritada en yakın komşuya gidecek biçimde hesaplanır ve bölgeleri bölmez: `js/iller-ziyaret.js`, 41. satır. Tur `async/await` ile ilerler (`js/harita.js`, 809. satır); motor iki il arasında `requestAnimationFrame` ile bir Bézier eğrisi üzerinde gider: `js/harita.js`, 60. satır.
+- **Sürükleme:** Fare, parmak ve kalem tek yerden, Pointer Events ile dinlenir: `js/harita.js`, 739. satır. 6 pikselden kısa hareket tıklama sayılır. Telefonda dikey hareket sayfayı kaydırmaya devam eder (`touch-action: pan-y`).
+- **Erişilebilirlik:** Harita görsel bir kısayoldur; aynı seçim il aramasıyla (`js/harita.js`, 579. satır), bölge ve il düğmeleriyle klavyeden de yapılır. İl açılınca odak ilin adına geçer, `Esc` bir adım geri gider, seçilen il ekran okuyucuya duyurulur. Cihazda "hareketi azalt" açıksa sahneler ve motor hareketsiz kalır.
 - **Tarayıcı farkı:** Firefox, 3D sahnede kendi dönüşümü olmayan parçayı en altta çiziyor; bu yüzden seçili olmayan bölgeler koyu tabanın altında kalıyordu. Her bölgeye çok küçük bir `translateZ` verilerek düzeltildi: `css/style.css`, 2798. satır.
 - **Yemekler nereden?** Her yemeğin altında kaynağının bağlantısı var. Bilgiler Türk Patent ve Marka Kurumu'nun coğrafi işaret sicilinden, tescilli ürünleri il il listeleyen DergiPark makalelerinden, valilik, belediye ve il kültür müdürlüğü sayfalarından, Kültür Portalı'ndan ve kalkınma ajanslarının kataloglarından alındı. Yemeklerin çoğu bugün her yerde pişer; harita en çok hangi ille anıldıklarını gösterir. Sitede tarifi olan 11 yemek kendi tarifine bağlanır, diğerlerinde "Tarifi yakında" yazar.
 
@@ -738,7 +738,7 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 - **Sorular elle yazılmadı, veriden üretilir:** Terim soruları `data/sozluk.json`'dan (`js/yarisma.js`, 46. satır), fotoğraf soruları tariflerden (`js/yarisma.js`, 55. satır), yöre soruları `data/harita.json`'dan (`js/yarisma.js`, 64. satır). Karışık yarışmada 5 terim, 3 fotoğraf ve 2 yöre sorusu gelir.
 - **Adil sorular:** Açıklamasında kendi adı geçen terim sorulmaz (`js/yarisma.js`, 34. satır). Fotoğraf sorularında yalnızca yemeğin kendisini gösteren 28 fotoğraf kullanılır; temsili fotoğraflar listede yoktur.
 - **Karıştırma:** Sorular ve şıklar Fisher-Yates yöntemiyle karıştırılır: `js/yarisma.js`, 24. satır.
-- **Dönen kart:** Kartın iki yüzü aynı yerde durur, arka yüz baştan 180° çevrilidir; `backface-visibility: hidden` arkası dönük yüzü gizler. JavaScript yalnızca `dondu` sınıfını ekler: `js/yarisma.js`, 221. satır, dönüşü CSS yapar: `css/style.css`, 3921. satır.
+- **Dönen kart:** Kartın iki yüzü aynı yerde durur, arka yüz baştan 180° çevrilidir; `backface-visibility: hidden` arkası dönük yüzü gizler. JavaScript yalnızca `dondu` sınıfını ekler: `js/yarisma.js`, 221. satır, dönüşü CSS yapar: `css/style.css`, 3935. satır.
 - **Erişilebilirlik:** Görünmeyen yüz `inert` olur; ne klavyeyle gezilir ne ekran okuyucu okur. Kart dönünce odak "Sıradaki soru" düğmesine geçer.
 - En iyi sonuç `mc-yarisma-rekoru` anahtarıyla localStorage'da saklanır.
 

@@ -507,9 +507,11 @@ function ilGezintisi(il) {
 function listeyiCiz() {
   ogeBul('il-listesi').replaceChildren(...haritaVerisi.tur.map((id) => {
     const iller = ilVerisi.iller.filter((il) => il.bolge === id).sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
-    return ogeOlustur('section', { sinif: `il-grubu harita-bolge--${id}`, veri: { grup: id } },
+    const grup = ogeOlustur('section', { sinif: `il-grubu harita-bolge--${id}`, veri: { grup: id } },
       ogeOlustur('h3', { metin: bolgeBul(id).ad }),
       ogeOlustur('ul', { sinif: 'il-satirlari' }, iller.map(ilSatiri)));
+    grup.style.setProperty('--il', iller.length); // CSS görünmeyen gruba bu kadar yer ayırır
+    return grup;
   }));
 }
 

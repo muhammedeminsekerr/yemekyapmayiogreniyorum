@@ -3587,10 +3587,24 @@ input[type="file"] {
   margin: 0;
 }
 
-/* Ekranda görünmeyen grupların yerleşimi hesaplanmaz; harita yakınlaşırken telefon rahatlar */
+/* Ekranda görünmeyen grupların yerleşimi hesaplanmaz; harita yakınlaşırken telefon rahatlar.
+   Onlara il sayısı (--il) ve sütun sayısı kadar yer ayrılır; yer az gelirse grup alttakinin üstüne biner. */
 .il-grubu {
+  --sutun: 1;
   content-visibility: auto;
-  contain-intrinsic-size: auto 700px;
+  contain-intrinsic-size: auto calc((var(--il) / var(--sutun) + 1) * 215px);
+}
+
+@media (min-width: 345px) {
+  .il-grubu {
+    --sutun: 2;
+  }
+}
+
+@media (min-width: 600px) {
+  .il-grubu {
+    --sutun: 3;
+  }
 }
 
 .il-grubu h3 {
