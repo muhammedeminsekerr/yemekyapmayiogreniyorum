@@ -2,6 +2,7 @@
 // - her sayfanın scriptleri birlikte yüklendiğinde ad çakışması (aynı adla iki const/let/function) olmamalı
 // - HTML içinde onclick gibi satır içi olay ve satır içi script olmamalı
 // - JavaScript'te innerHTML'e değer atanmamalı (kullanıcı girdisi yalnızca textContent ile yazılır)
+// - projede HTML, CSS ve JavaScript dışında bir dille yazılmış dosya ve hazır kütüphane olmamalı
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -45,5 +46,23 @@ test('her sayfada meta viewport, dil bilgisi ve tek harici stil dosyası var', (
     assert.match(html, /<meta name="viewport"/, sayfa);
     assert.match(html, /<html lang="tr"/, sayfa);
     assert.equal([...html.matchAll(/<link rel="stylesheet"/g)].length, 1, sayfa);
+  }
+});
+
+test('projedeki bütün kod HTML, CSS ve JavaScript ile yazılmış', () => {
+  // Kod: html, css, js. Kalanlar kod değil: veri (json, webmanifest), görsel, README ve GitHub ayarı (yml)
+  const izinli = new Set(['.html', '.css', '.js', '.json', '.webmanifest', '.svg', '.png', '.jpg', '.webp', '.md', '.yml']);
+  const dosyalar = fs.readdirSync(KOK, { recursive: true, withFileTypes: true })
+    .filter((d) => d.isFile()).map((d) => path.relative(KOK, path.join(d.parentPath, d.name)))
+    .filter((d) => !d.startsWith(`.git${path.sep}`) && !path.basename(d).startsWith('.'));
+  assert.deepEqual(dosyalar.filter((d) => !izinli.has(path.extname(d))), []);
+});
+
+test('sayfalar hazır kütüphane yüklemiyor: her script projenin kendi js klasöründen gelir', () => {
+  for (const sayfa of sayfalar) {
+    const html = fs.readFileSync(path.join(KOK, sayfa), 'utf8');
+    for (const [, adres] of html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)) {
+      assert.match(adres, /^(\/yemekyapmayiogreniyorum\/)?js\/[a-z-]+\.js$/, `${sayfa}: ${adres}`);
+    }
   }
 });
