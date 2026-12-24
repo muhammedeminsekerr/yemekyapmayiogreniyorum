@@ -43,7 +43,34 @@
       "bolge": "guneydogu-anadolu",
       "konum": [650.0, 305.0],
       "yol": "M 700.2 281.7 693.4 285.4 683.2 307.9 664.4 317.3 639.1 321.7 628.6 315.7 617 316.8 606.2 305.1 613.8 296.6 643.7 290.9 659.9 270.1 679.7 278.5 696.3 271.6 700.2 281.7 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Adıyaman Etsiz Çiğ Köfte",
+          "aciklama": "İnce bulgur, salça ve baharat uzun uzun yoğrulur; içinde et yoktur.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Adıyaman Hıtabı",
+          "aciklama": "İçine harç konup pişirilen ince hamur işi.",
+          "kaynak": "https://adiyaman.ktb.gov.tr/TR-61386/ne-yenir.html"
+        },
+        {
+          "ad": "Mercimekli Köfte",
+          "aciklama": "Mercimek ve ince bulgurla yapılan etsiz köfte.",
+          "kaynak": "https://adiyaman.ktb.gov.tr/TR-61386/ne-yenir.html",
+          "tarif": "mercimek-koftesi"
+        },
+        {
+          "ad": "Şilki (Şillik) Tatlısı",
+          "aciklama": "Adıyaman'ın ince hamurla yapılan yöre tatlısı.",
+          "kaynak": "https://adiyaman.ktb.gov.tr/TR-61386/ne-yenir.html"
+        },
+        {
+          "ad": "Kahta Bademli İrmik Helvası",
+          "aciklama": "Kahta ilçesinin bademle zenginleşen irmik helvası.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "03",
@@ -584,7 +611,33 @@
       "bolge": "guneydogu-anadolu",
       "konum": [761.0, 278.0],
       "yol": "M 800.6 300.3 772.8 302.7 748.6 319.7 743.4 326.4 737.2 314.7 736.1 299.5 714.8 286.1 700.2 281.7 696.3 271.6 696.3 261.4 712.5 261.6 741.6 252.9 759.4 252.3 777.7 242.7 791.3 244 810.5 234.6 819 248.5 811.1 254 808.1 276.8 798.5 293.8 800.6 300.3 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Diyarbakır Kaburga Dolması",
+          "aciklama": "Kuzu kaburgasının içi baharatlı pilavla doldurulup pişirilir.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Diyarbakır Burma Kadayıfı",
+          "aciklama": "Tel kadayıfın fıstık ya da cevizle burularak piştiği tatlı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Diyarbakır Lebenisi",
+          "aciklama": "Yoğurt ve dövme buğdayla yapılan çorba.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Diyarbakır Kabak Meftunesi",
+          "aciklama": "Kabak ve etin ekşili suda piştiği yemek.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Diyarbakır İçli Köfte",
+          "aciklama": "Bulgurlu kabuğun içine kıymalı harç konan köfte.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "22",
@@ -738,7 +791,34 @@
       "bolge": "guneydogu-anadolu",
       "konum": [603.0, 345.0],
       "yol": "M 639.1 321.7 628.4 333.6 630 347 638.3 362.3 611.5 373 589.9 358 576.5 355.6 565.6 362.8 554.5 354 568.9 333.3 590.8 330.8 616.6 323.8 617 316.8 628.6 315.7 639.1 321.7 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Antep Baklavası",
+          "aciklama": "İncecik yufkalar, bol fıstık ve sade yağla yapılan baklava.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Antep Beyranı",
+          "aciklama": "Kuzu eti, pirinç ve sarımsakla yapılan acılı çorba.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Antep Katmeri",
+          "aciklama": "İncecik hamurun içine kaymak ve fıstık konan sabah tatlısı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Gaziantep Alenaziği",
+          "aciklama": "Közlenmiş patlıcanlı yoğurdun üstüne et konan yemek.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Antep Lahmacunu",
+          "aciklama": "İnce hamur, kıyma ve sarımsaklı harçla taş fırında pişer.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535",
+          "tarif": "lavas-lahmacun"
+        }
+      ]
     },
     {
       "kod": "28",
@@ -1282,7 +1362,33 @@
       "bolge": "guneydogu-anadolu",
       "konum": [783.0, 325.0],
       "yol": "M 840.1 303.8 844.1 322.4 835.1 327 844.3 341.1 822.2 346.4 781.1 344.7 757.3 356.5 744.1 334.3 743.4 326.4 748.6 319.7 772.8 302.7 800.6 300.3 810.5 313.2 824.3 315.2 840.1 303.8 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Mardin Sembusek",
+          "aciklama": "Yarım ay biçiminde kapatılan kıymalı ince pide.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Mardin İkbebet",
+          "aciklama": "Mardin'in tescilli içli köftesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Mardin İncasiyye",
+          "aciklama": "Kuzu eti, kuru erik ve pekmezle pişen tatlı ekşi yemek.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/09617e08-a28c-4265-8138-0c28c94c2195.pdf"
+        },
+        {
+          "ad": "Mardin Kaburga Dolması",
+          "aciklama": "Kuzu kaburgasının iç pilavla doldurulduğu davet yemeği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Mardin Kiliçesi",
+          "aciklama": "Mardin'in baharatlı tescilli çöreği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "48",
@@ -1520,7 +1626,28 @@
       "bolge": "guneydogu-anadolu",
       "konum": [850.0, 288.0],
       "yol": "M 904.3 302.6 900.5 309.7 862.4 304.1 858.2 308.3 840.1 303.8 819.1 288.3 832.7 269.6 853.1 269.3 885.5 288.3 891.8 272.4 904 274.3 904.3 302.6 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Siirt Büryan Kebabı",
+          "aciklama": "Etin kuyuda asılı durarak ağır ağır piştiği kebap.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/4313111"
+        },
+        {
+          "ad": "Siirt Perde Pilavı",
+          "aciklama": "İnce hamurla kaplanan kalıpta pişen, düğünlerin tavuklu pilavı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/4313111"
+        },
+        {
+          "ad": "Siirt Kiteli",
+          "aciklama": "Siirt'in tescilli içli köftesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/4313111"
+        },
+        {
+          "ad": "Tillo Heriresi",
+          "aciklama": "Tillo ilçesinin tescilli tatlısı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/4313111"
+        }
+      ]
     },
     {
       "kod": "57",
@@ -1704,7 +1831,33 @@
       "bolge": "guneydogu-anadolu",
       "konum": [695.0, 340.0],
       "yol": "M 743.4 326.4 744.1 334.3 757.3 356.5 730.9 368.5 702.9 373.8 672.3 370 665.1 362.4 647 357.6 638.3 362.3 630 347 628.4 333.6 639.1 321.7 664.4 317.3 683.2 307.9 693.4 285.4 700.2 281.7 714.8 286.1 736.1 299.5 737.2 314.7 743.4 326.4 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Şanlıurfa Çiğ Köfte",
+          "aciklama": "İsotla uzun uzun yoğrulan, etli çiğ köfte.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Urfa Şıllık Tatlısı",
+          "aciklama": "İnce krep gibi hamurun cevizle sarılıp şerbetlendiği tatlı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Urfa Patlıcan Kebabı",
+          "aciklama": "Patlıcan ve kıymanın şişe sırayla dizilip közde piştiği kebap.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Urfa Lahmacunu",
+          "aciklama": "İnce hamurlu, isotlu lahmacun.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Şanlıurfa İçli Köftesi",
+          "aciklama": "Bulgurlu kabuk etli harçla doldurulup kızartılır.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/383.pdf"
+        }
+      ]
     },
     {
       "kod": "64",
@@ -1940,7 +2093,28 @@
       "bolge": "guneydogu-anadolu",
       "konum": [820.0, 304.0],
       "yol": "M 840.1 303.8 824.3 315.2 810.5 313.2 800.6 300.3 798.5 293.8 808.1 276.8 811.1 254 819 248.5 824.9 247.1 832.7 269.6 819.1 288.3 840.1 303.8 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Batman Şam Böreği",
+          "aciklama": "Kıymalı harçla kapatılıp pişirilen Batman böreği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Batman Piçik Yemeği",
+          "aciklama": "Batman'ın tescilli yöre yemeği.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/fce92dac-5a32-4642-8244-e838dbc4ba78.pdf"
+        },
+        {
+          "ad": "Batman Perde Pilavı",
+          "aciklama": "Dışı incecik hamurla kaplanan pilav.",
+          "kaynak": "https://batman.ktb.gov.tr/TR-56586/batman-mutfagi.html"
+        },
+        {
+          "ad": "Sumaklı Kuru Dolma",
+          "aciklama": "Kurutulmuş sebzelerin sumaklı suyla piştiği dolma.",
+          "kaynak": "https://www.gap.gov.tr/Yayin/Dosya/www.gap.gov.tr_287_LK5M21TR.pdf"
+        }
+      ]
     },
     {
       "kod": "73",
@@ -1948,7 +2122,28 @@
       "bolge": "guneydogu-anadolu",
       "konum": [871.0, 319.0],
       "yol": "M 844.3 341.1 835.1 327 844.1 322.4 840.1 303.8 858.2 308.3 862.4 304.1 900.5 309.7 904.3 302.6 923.7 302.4 922.4 331.2 890.9 326.4 879.7 341.6 859.4 331 844.3 341.1 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Şımşıpe",
+          "aciklama": "Farklı dolma ve sarmaların bir arada piştiği yemek.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/301.pdf"
+        },
+        {
+          "ad": "Şırnak Soryaz",
+          "aciklama": "Baharda toplanan yabani soryaz otu, soğan ve yumurtayla pişer.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/ed7d8890-3685-4ca8-81ca-8a12f32ebbd5.pdf"
+        },
+        {
+          "ad": "Cizre Luzine Tatlısı",
+          "aciklama": "Cizre ilçesinin tescilli tatlısı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Cizre Aşuresi",
+          "aciklama": "Cizre ilçesinin 2026'da tescil alan aşuresi.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler?il=67"
+        }
+      ]
     },
     {
       "kod": "74",
@@ -2106,7 +2301,23 @@
       "bolge": "guneydogu-anadolu",
       "konum": [593.0, 368.0],
       "yol": "M 611.5 373 584.5 375.1 581.8 367.7 565.6 362.8 576.5 355.6 589.9 358 611.5 373 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Kilis Tava",
+          "aciklama": "Kıymanın tepsiye yayılıp domates ve biberle fırınlandığı yemek.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Kilis Katmeri",
+          "aciklama": "Kilis'in ince açılan tescilli katmeri.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Cennet Çamuru",
+          "aciklama": "Kadayıfın fıstık ve kaymakla karıldığı kırma künefe.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "80",
