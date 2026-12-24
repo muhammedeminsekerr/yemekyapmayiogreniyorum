@@ -4550,9 +4550,11 @@ input[type="file"] {
     animation: none;
   }
 
+  /* Açılırken görünürlük beklemez: odak, panel kaymaya başlamadan başlığa geçebilsin */
   .harita-detay.acik {
     visibility: visible;
     transform: none;
+    transition-property: transform;
   }
 
   .harita-cipleri {

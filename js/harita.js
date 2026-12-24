@@ -349,12 +349,14 @@ function ilSec(kod, { odakla = null, kaydir = true } = {}) {
 }
 
 function ulkeyeDon() {
+  const odakPaneldeydi = ogeBul('harita-detay').contains(document.activeElement);
   seciliBolge = null;
   seciliIl = null;
   yakin = false;
   ogeBul('harita-detay').classList.remove('acik');
   secimiGoster();
   duyur('Bütün Türkiye gösteriliyor.');
+  if (odakPaneldeydi) ogeBul('harita-tur').focus({ preventScroll: true }); // panel gizlendi, klavyeyle gezen yerini kaybetmesin
 }
 
 /** İl il gezme: rotadaki bir sonraki (1) ya da bir önceki (-1) ile geçer */
@@ -654,7 +656,7 @@ function haritaKontrolleriniDinle() {
     if (dugme.dataset.il) ilSec(dugme.dataset.il, { odakla: 'h2' });
     else if (dugme.dataset.git) komsuyaGit(Number(dugme.dataset.git), `[data-git="${dugme.dataset.git}"]`); // odak aynı düğmede kalır, art arda basılabilir
     else if ('geri' in dugme.dataset) geriGit('h2');
-    else if ('kapat' in dugme.dataset) { ulkeyeDon(); ogeBul('harita-tur').focus({ preventScroll: true }); }
+    else if ('kapat' in dugme.dataset) ulkeyeDon();
   });
 
   ogeBul('il-listesi').addEventListener('click', (olay) => {
