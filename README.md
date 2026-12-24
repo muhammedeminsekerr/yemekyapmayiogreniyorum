@@ -609,7 +609,7 @@ Bütün sayfalar Google Lighthouse ile canlı sitede ölçüldü (14.12.2026). �
 
 | Sayfa | Performans (mobil / masaüstü) | Erişilebilirlik | En iyi uygulamalar | SEO |
 |---|---|---|---|---|
-| Ana sayfa | 95 / 98 | 100 | 100 | 100 |
+| Ana sayfa | 92 / 98 | 100 | 100 | 100 |
 | Tarifler | 98 / 98 | 100 | 100 | 100 |
 | Tarif sayfası | 86 / 98 | 100 | 100 | 100 |
 | Haftalık menü | 97 / 98 | 100 | 100 | 100 |
@@ -617,12 +617,10 @@ Bütün sayfalar Google Lighthouse ile canlı sitede ölçüldü (14.12.2026). �
 | Mutfak rehberi | 97 / 97 | 100 | 100 | 100 |
 | İletişim | 97 / 100 | 100 | 100 | 100 |
 | Kendi tarifini ekle | 98 / 99 | 100 | 100 | 100 |
-| Yemek haritası (81 il) | 94 / 100 * | 100 | 100 | 100 |
+| Yemek haritası (81 il) | 97 / 96 | 100 | 100 | 100 |
 | Mutfak yarışması | 97 / 99 | 100 | 100 | 100 |
 
-Mobil performans ölçümü yavaş bir telefon ve ağ taklit edilerek yapılır; puan ölçümden ölçüme birkaç puan oynayabilir. Bütün sayfalar, yeni tasarım (esnaf lokantası) yayına alındıktan sonra 19.12.2026'da canlı sitede yeniden ölçüldü; ana sayfa ve yarışma ise 24.12.2026'da.
-
-\* 81 illik harita yayına alınmadan önce, dosyaları GitHub Pages gibi sıkıştırarak gönderen yerel bir sunucuda ölçüldü (üç ölçümün ortancası; mobilde 91-97 arası). Aynı koşulda önceki, bölgeli harita 98 / 100 almıştı.
+Mobil performans ölçümü yavaş bir telefon ve ağ taklit edilerek yapılır; puan ölçümden ölçüme birkaç puan oynayabilir. Bütün sayfalar, yeni tasarım (esnaf lokantası) yayına alındıktan sonra 19.12.2026'da canlı sitede yeniden ölçüldü; ana sayfa, 81 illik yemek haritası ve yarışma ise 24.12.2026'da (ana sayfa ve haritada üç ölçümün ortancası).
 
 ### 7. Ana sayfada geçişli tarif vitrini
 
