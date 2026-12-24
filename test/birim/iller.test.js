@@ -70,3 +70,87 @@ test('81 ilin hepsinde 3-5 yemek var', () => {
   const eksik = iller.filter((il) => il.yemekler.length < 3).map((il) => il.ad);
   assert.deepEqual(eksik, []);
 });
+
+test('gezi rotası: 81 ilin hepsinden bir kez geçer, bölgeleri bölmez, plaka sırasından kısadır', () => {
+  const { al, baglam } = siteyiYukle('js/ortak.js', 'js/iller-ziyaret.js');
+  baglam.iller = iller;
+  baglam.tur = harita.tur;
+  const rota = JSON.parse(JSON.stringify(al('geziRotasi(iller, tur)')));
+  assert.equal(new Set(rota).size, 81);
+  const bolgeler = rota.map((kod) => iller.find((il) => il.kod === kod).bolge);
+  assert.deepEqual(bolgeler.filter((b, i) => b !== bolgeler[i - 1]), harita.tur);
+  const uzunluk = (kodlar) => kodlar.slice(1).reduce((t, kod, i) => {
+    const [a, b] = [kodlar[i], kod].map((k) => iller.find((il) => il.kod === k).konum);
+    return t + Math.hypot(a[0] - b[0], a[1] - b[1]);
+  }, 0);
+  assert.ok(uzunluk(rota) < uzunluk(iller.map((il) => il.kod)) / 3, 'komşudan komşuya gitmeli');
+});
+
+test('sonraki ve önceki il rotada bir adım gider, uçlarda başa sarar', () => {
+  const { al } = siteyiYukle('js/ortak.js', 'js/iller-ziyaret.js');
+  assert.equal(al('komsuDurak(["01","02","03"], "01", 1)'), '02');
+  assert.equal(al('komsuDurak(["01","02","03"], "03", 1)'), '01');
+  assert.equal(al('komsuDurak(["01","02","03"], "01", -1)'), '03');
+});
+
+/* ---------- Ziyaret sayacı ---------- */
+
+const yeniSite = () => siteyiYukle('js/ortak.js', 'js/iller-ziyaret.js');
+const duz = (deger) => JSON.parse(JSON.stringify(deger)); // vm bağlamındaki dizileri karşılaştırılabilir yapar
+
+test('ziyaret: başta 0, açılan il bir kez sayılır, kayıt kalıcıdır', () => {
+  const { al, baglam } = yeniSite();
+  assert.deepEqual(duz(al('gezilenIller()')), []);
+  assert.equal(al('ziyaretEt("19")'), true, 'ilk açılışta yeni');
+  assert.equal(al('ziyaretEt("19")'), false, 'ikinci açılışta yeni değil');
+  al('ziyaretEt("61")');
+  assert.deepEqual(duz(al('gezilenIller()')), ['19', '61']);
+  assert.equal(baglam.localStorage.getItem('mc-il-ziyaretleri'), '["19","61"]');
+});
+
+test('ziyaret: bozuk ya da elle değiştirilmiş kayıt sayfayı bozmaz', () => {
+  const { al, baglam } = yeniSite();
+  for (const bozuk of ['{', '"19"', '{"a":1}', 'null', '[1,null,"00","82","abc"]']) {
+    baglam.localStorage.setItem('mc-il-ziyaretleri', bozuk);
+    assert.deepEqual(duz(al('gezilenIller()')), [], bozuk);
+  }
+  baglam.localStorage.setItem('mc-il-ziyaretleri', '["19","19","99","61"]');
+  assert.deepEqual(duz(al('gezilenIller()')), ['19', '61']);
+  assert.equal(al('ziyaretEt("99")'), false, 'olmayan plaka kaydedilmez');
+});
+
+test('ziyaret özeti: bölge bölge sayar, 81/81 olunca biter, sıfırlanınca 0 olur', () => {
+  const { al, baglam } = yeniSite();
+  baglam.iller = iller;
+  baglam.bolgeler = harita.bolgeler;
+  al('ziyaretEt("19"); ziyaretEt("61"); ziyaretEt("35")');
+  let ozet = duz(al('ziyaretOzeti(iller, bolgeler)'));
+  assert.equal(ozet.gezilen, 3);
+  assert.equal(ozet.toplam, 81);
+  assert.equal(ozet.bitti, false);
+  assert.deepEqual(ozet.bolgeler.find((b) => b.id === 'karadeniz'), { id: 'karadeniz', ad: 'Karadeniz', gezilen: 2, toplam: 18 });
+  assert.deepEqual(ozet.bolgeler.find((b) => b.id === 'ege').gezilen, 1);
+  al('iller.forEach((il) => ziyaretEt(il.kod))');
+  ozet = duz(al('ziyaretOzeti(iller, bolgeler)'));
+  assert.equal(ozet.gezilen, 81);
+  assert.equal(ozet.bitti, true);
+  assert.ok(ozet.bolgeler.every((b) => b.gezilen === b.toplam));
+  al('ziyaretleriSifirla()');
+  assert.equal(al('ziyaretOzeti(iller, bolgeler)').gezilen, 0);
+});
+
+/* ---------- İl arama ve yakınlaşma hesabı ---------- */
+
+test('il arama: Türkçe harfsiz yazınca da bulur, adı öyle başlayan il önce gelir', () => {
+  const { al, baglam } = siteyiYukle('js/ortak.js', 'js/iller-ziyaret.js');
+  baglam.iller = iller;
+  const bul = (metin) => duz(al(`ilAra(${JSON.stringify(metin)}, iller)`)).map((il) => il.ad);
+  assert.deepEqual(bul('corum'), ['Çorum']);
+  assert.equal(bul('ist')[0], 'İstanbul');
+  assert.equal(bul('elazig')[0], 'Elâzığ');
+  assert.equal(bul('yalova')[0], 'Yalova');
+  assert.deepEqual(bul('kir').slice(0, 3), ['Kırıkkale', 'Kırklareli', 'Kırşehir']);
+  assert.equal(bul('19')[0], 'Çorum', 'plaka koduyla da bulunur');
+  assert.deepEqual(bul(''), []);
+  assert.deepEqual(bul('xyz'), []);
+});

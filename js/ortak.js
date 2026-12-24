@@ -32,7 +32,8 @@ const DEPO = {
   KESFET_CEVIRILERI: 'mc-kesfet-cevirileri',
   SESLI_OKUMA: 'mc-sesli-okuma',
   KENDI_TARIFLER: 'mc-kendi-tarifler',
-  YARISMA_REKORU: 'mc-yarisma-rekoru'
+  YARISMA_REKORU: 'mc-yarisma-rekoru',
+  IL_ZIYARETLERI: 'mc-il-ziyaretleri'
 };
 
 const GUNLER = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
@@ -111,6 +112,13 @@ function sonBakilanlaraEkle(id) {
   const liste = depodanOku(DEPO.SON_BAKILANLAR, []).filter((x) => x !== id);
   liste.unshift(id);
   depoyaYaz(DEPO.SON_BAKILANLAR, liste.slice(0, 6));
+}
+
+/** Yemek haritasında gezilen illerin plaka kodları. Bozuk kayıtlar ve olmayan plakalar atılır. */
+function gezilenIller() {
+  const liste = depodanOku(DEPO.IL_ZIYARETLERI, []);
+  if (!Array.isArray(liste)) return [];
+  return [...new Set(liste)].filter((kod) => typeof kod === 'string' && /^(0[1-9]|[1-7]\d|8[01])$/.test(kod));
 }
 
 function menuyuOku() {
