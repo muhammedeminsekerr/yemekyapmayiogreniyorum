@@ -515,8 +515,9 @@ function listeyiCiz() {
 
 function ilSatiri(il) {
   return ogeOlustur('li', { sinif: 'il-satiri', veri: { satir: il.kod } },
-    ogeOlustur('button', { type: 'button', sinif: 'il-satiri__ad', 'aria-label': `${il.ad}, haritada aç`, veri: { il: il.kod } },
-      ogeOlustur('span', { sinif: 'plaka plaka--kucuk', 'aria-hidden': 'true' }, ogeOlustur('span', { metin: il.kod })), il.ad),
+    ogeOlustur('button', { type: 'button', sinif: 'il-satiri__ad', veri: { il: il.kod } },
+      ogeOlustur('span', { sinif: 'plaka plaka--kucuk', 'aria-hidden': 'true' }, ogeOlustur('span', { metin: il.kod })), il.ad,
+      ogeOlustur('span', { sinif: 'gorunmez', metin: ', haritada aç' })),
     il.yemekler.length
       ? ogeOlustur('ul', {}, il.yemekler.map((y) => ogeOlustur('li', {}, tarifSozlugu[y.tarif]
         ? ogeOlustur('a', { href: `tarif.html?id=${encodeURIComponent(y.tarif)}`, metin: y.ad })

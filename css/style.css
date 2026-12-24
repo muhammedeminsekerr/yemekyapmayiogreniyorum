@@ -3656,6 +3656,12 @@ input[type="file"] {
   list-style: none;
 }
 
+/* Alt alta gelen bağlantılar parmakla kolay ayrılsın (en az 24 px) */
+.il-satiri a {
+  display: inline-block;
+  min-height: 24px;
+}
+
 .il-satiri p {
   margin: 0;
 }
