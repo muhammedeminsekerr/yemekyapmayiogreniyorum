@@ -355,6 +355,11 @@ function ulkeyeDon() {
   duyur('Bütün Türkiye gösteriliyor.');
 }
 
+/** İl il gezme: rotadaki bir sonraki (1) ya da bir önceki (-1) ile geçer */
+function komsuyaGit(yon, odakla) {
+  ilSec(komsuDurak(rota, seciliIl, yon), { odakla });
+}
+
 /** Bir adım geri: ilden bölgeye, bölgeden ülkeye */
 function geriGit(odakla) {
   if (seciliIl) bolgeSec(seciliBolge, { odakla });
@@ -475,11 +480,22 @@ function ilDetayiniCiz(il) {
     ogeOlustur('div', { sinif: 'il-basligi' },
       ogeOlustur('h2', { metin: il.ad, tabindex: '-1' }),
       ogeOlustur('span', { sinif: 'plaka', role: 'img', 'aria-label': `Plaka kodu ${il.kod}` }, ogeOlustur('span', { metin: il.kod }))),
+    ilGezintisi(il),
     yemekler.length
       ? ogeOlustur('ul', { sinif: 'il-yemekleri' }, yemekler)
       : ogeOlustur('p', { sinif: 'il-bos', metin: 'Bu ilin yemekleri kaynaklardan doğrulanıyor, yakında burada olacak.' }),
     il.oyun ? sahnePaneli(il.oyun.sahne) : null,
     il.oyun ? ogeOlustur('p', { sinif: 'il-oyunu' }, ogeOlustur('strong', { metin: 'Yörenin halk oyunu: ' }), `${il.oyun.ad} `, kaynakBaglantisi(il.oyun.kaynak, `${il.ad} halk oyunu`)) : null);
+}
+
+/** Panelin üstündeki "önceki il / sonraki il" düğmeleri */
+function ilGezintisi(il) {
+  const dugme = (yon) => {
+    const ad = ilBul(komsuDurak(rota, il.kod, yon)).ad;
+    return ogeOlustur('button', { type: 'button', sinif: 'il-gezinti__dugme', 'aria-label': `${yon < 0 ? 'Önceki' : 'Sonraki'} il: ${ad}`, veri: { git: yon }, metin: yon < 0 ? `← ${ad}` : `${ad} →` });
+  };
+  return ogeOlustur('div', { sinif: 'il-gezinti' }, dugme(-1),
+    ogeOlustur('span', { sinif: 'soluk', metin: `${rota.indexOf(il.kod) + 1}. durak` }), dugme(1));
 }
 
 /* ---------- Gezi defteri: sayaç, bölge ilerlemesi, kutlama ---------- */
@@ -602,6 +618,7 @@ function haritaKontrolleriniDinle() {
     if (!dugme) return;
     turuBitir();
     if (dugme.dataset.il) ilSec(dugme.dataset.il, { odakla: 'h2' });
+    else if (dugme.dataset.git) komsuyaGit(Number(dugme.dataset.git), `[data-git="${dugme.dataset.git}"]`); // odak aynı düğmede kalır, art arda basılabilir
     else if ('geri' in dugme.dataset) geriGit('h2');
     else if ('kapat' in dugme.dataset) { ulkeyeDon(); ogeBul('harita-tur').focus({ preventScroll: true }); }
   });
@@ -628,6 +645,13 @@ function haritaKontrolleriniDinle() {
   });
 
   document.addEventListener('keydown', (olay) => {
+    // Bir il açıkken sağ/sol ok tuşlarıyla il il gezilir (yazı kutusundayken değil)
+    const yon = { ArrowRight: 1, ArrowLeft: -1 }[olay.key];
+    if (yon && seciliIl && !olay.target.closest('input, textarea, select') && !olay.altKey && !olay.ctrlKey && !olay.metaKey) {
+      olay.preventDefault();
+      turuBitir();
+      komsuyaGit(yon, ogeBul('harita-detay').contains(document.activeElement) ? `[data-git="${yon}"]` : null);
+    }
     if (olay.key === 'Escape' && yakin) geriGit(ogeBul('harita-detay').contains(document.activeElement) ? 'h2' : null);
   });
 

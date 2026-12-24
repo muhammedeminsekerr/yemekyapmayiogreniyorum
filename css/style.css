@@ -3538,6 +3538,39 @@ input[type="file"] {
   transition: transform 600ms ease;
 }
 
+/* ---- İl il gezme düğmeleri (panel) ---- */
+.il-gezinti {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.il-gezinti__dugme {
+  min-height: 44px;
+  padding: 0.3rem 0.6rem;
+  overflow: hidden;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: var(--yaricap);
+  background: var(--renk-yuzey);
+  color: var(--renk-ana-koyu);
+  font-weight: 700;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.il-gezinti__dugme:last-child {
+  text-align: right;
+}
+
+.il-gezinti__dugme:hover {
+  background: var(--renk-ana-acik);
+}
+
 .harita-not {
   max-width: 75ch;
   margin: 1.25rem 0 0;
