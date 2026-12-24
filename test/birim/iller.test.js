@@ -41,3 +41,32 @@ test('bölgelerdeki il sayıları doğru (toplam 81)', () => {
   const sayi = Object.fromEntries(harita.bolgeler.map((b) => [b.id, iller.filter((il) => il.bolge === b.id).length]));
   assert.deepEqual(sayi, { marmara: 11, ege: 8, akdeniz: 8, 'ic-anadolu': 13, karadeniz: 18, 'dogu-anadolu': 14, 'guneydogu-anadolu': 9 });
 });
+
+test('her yemeğin adı, bir cümlelik açıklaması ve https kaynağı var; tarif bağlantısı varsa sitede gerçekten var', () => {
+  const tarifIdleri = new Set(tarifler.map((t) => t.id));
+  assert.ok(iller.some((il) => il.yemekler.length));
+  for (const il of iller) {
+    assert.ok(il.yemekler.length <= 5, `${il.ad}: 5'ten fazla yemek`);
+    for (const y of il.yemekler) {
+      assert.ok(y.ad && y.aciklama.endsWith('.') && y.aciklama.length <= 120, `${il.ad} / ${y.ad}: açıklama`);
+      assert.equal(new URL(y.kaynak).protocol, 'https:', `${il.ad} / ${y.ad}: kaynak`);
+      if ('tarif' in y) assert.ok(tarifIdleri.has(y.tarif), `${il.ad} / ${y.ad}: ${y.tarif} tarifi sitede yok`);
+    }
+  }
+});
+
+test('hiçbir yemek iki ilde birden görünmüyor', () => {
+  const adlar = iller.flatMap((il) => il.yemekler.map((y) => y.ad));
+  assert.deepEqual(adlar.filter((ad, i) => adlar.indexOf(ad) !== i), []);
+});
+
+test('Karadeniz\'in 18 ilinin hepsinde yemek var', () => {
+  const bos = iller.filter((il) => il.bolge === 'karadeniz' && !il.yemekler.length).map((il) => il.ad);
+  assert.equal(iller.filter((il) => il.bolge === 'karadeniz').length, 18);
+  assert.deepEqual(bos, []);
+});
+
+test('81 ilin hepsinde 3-5 yemek var', () => {
+  const eksik = iller.filter((il) => il.yemekler.length < 3).map((il) => il.ad);
+  assert.deepEqual(eksik, []);
+});
