@@ -272,6 +272,22 @@ function barSahnesi() {
   });
 }
 
+/* ---------- Güneydoğu Anadolu: halay ---------- */
+function halaySahnesi() {
+  return dansSahnesi({
+    tempo: 520,
+    zemin: '#7a3a1c',
+    arka: [biberDizisi(26, 118), biberDizisi(52, 108), biberDizisi(252, 112)],
+    // Omuz omuza: içteki kollar birbirinin omzunda
+    kollar: [kol('M102 78Q86 90 88 104', '#e2a516'), el(88, 107), kol('M178 78Q204 78 208 54'), el(208, 48), mendil(208, 46, '#c8301f'),
+      kol('M120 76Q140 70 162 74', '#e2a516'), kol('M160 80Q140 74 118 80')],
+    kadinCiz: kadin({ etek: '#e2a516', biye: '#c8301f', onluk: ['#c8301f', '#e2a516', '#11603f'], elbise: '#e2a516', yelek: '#11603f', altlik: yazmaArkasi('#7a2a5a'), baslik: yazma('#7a2a5a', '#e2a516', '#e2a516') }),
+    erkekCiz: erkek({ bacak: (y) => salvar(y, '#4a4038', 28), yelek: '#8a7a5c', kusak: '#c8301f', baslik: pusi(SIYAH) }),
+    on: [baklavaTepsisi(140, 165)],
+    araliklar: [111, 169]
+  });
+}
+
 /** Oyun → sahne. İl panelinde yalnızca o ilde oynandığı kaynakta yazan oyunun sahnesi çıkar. */
 const OYUN_SAHNELERI = {
   horon: { ad: 'Horon', ciz: horonSahnesi, aciklama: 'Yöresel kıyafetli bir kadın ve bir erkek el ele horon tepiyor; çevrelerinde sıçrayan hamsiler, mısır ekmeği ve mısır koçanı var.' },
@@ -279,10 +295,11 @@ const OYUN_SAHNELERI = {
   zeybek: { ad: 'Zeybek', ciz: zeybekSahnesi, aciklama: 'Kolları iki yana açık bir efe ve bir kadın ağır ağır zeybek oynuyor; çevrelerinde zeytin dalları, önlerinde boyoz var.' },
   cukurova: { ad: 'Çukurova halayı', ciz: cukurovaSahnesi, aciklama: 'El ele tutuşan bir kadın ve bir erkek mendil sallayarak halay çekiyor; yanlarında portakal ağacı, önlerinde şiş kebap var.' },
   kasik: { ad: 'Kaşık oyunu', ciz: kasikSahnesi, aciklama: 'Ellerinde tahta kaşıklar olan bir kadın ve bir erkek karşılıklı oynuyor; çevrelerinde buğday başakları, önlerinde mantı var.' },
-  bar: { ad: 'Bar', ciz: barSahnesi, aciklama: 'El ele tutuşan bir kadın ve bir erkek ağır adımlarla bar oynuyor; arkalarında karlı dağlar, önlerinde cağ kebabı var.' }
+  bar: { ad: 'Bar', ciz: barSahnesi, aciklama: 'El ele tutuşan bir kadın ve bir erkek ağır adımlarla bar oynuyor; arkalarında karlı dağlar, önlerinde cağ kebabı var.' },
+  halay: { ad: 'Halay', ciz: halaySahnesi, aciklama: 'Omuz omuza vermiş bir kadın ve başında puşi olan bir erkek halay çekiyor; çevrelerinde kuru biber dizileri, önlerinde baklava var.' }
 };
 
 /** Bölge haritada canlanınca oynayan sahne */
 const BOLGE_OYUNLARI = {
-  marmara: 'hora', ege: 'zeybek', akdeniz: 'cukurova', 'ic-anadolu': 'kasik', karadeniz: 'horon', 'dogu-anadolu': 'bar'
+  marmara: 'hora', ege: 'zeybek', akdeniz: 'cukurova', 'ic-anadolu': 'kasik', karadeniz: 'horon', 'dogu-anadolu': 'bar', 'guneydogu-anadolu': 'halay'
 };

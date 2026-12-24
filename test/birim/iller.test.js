@@ -66,6 +66,26 @@ test('Karadeniz\'in 18 ilinin hepsinde yemek var', () => {
   assert.deepEqual(bos, []);
 });
 
+test('Çorum\'da yalnızca Çorum\'un dört yemeği var; hamsi ve horon yok', () => {
+  const corum = ilBul('Çorum');
+  assert.deepEqual(corum.yemekler.map((y) => y.ad), ['İskilip Dolması', 'Çorum Kuru Mantısı', 'Çorum Yırtma Yemeği', 'Çorum Baklavası']);
+  assert.equal(corum.oyun, undefined);
+});
+
+test('halk oyunu yalnızca kaynağı olan illerde yazıyor', () => {
+  const oyunlu = iller.filter((il) => il.oyun);
+  assert.ok(oyunlu.length >= 4);
+  const { al } = siteyiYukle('js/ortak.js', 'js/harita-sahneleri.js');
+  const sahneler = JSON.parse(JSON.stringify(al('Object.keys(OYUN_SAHNELERI)')));
+  for (const il of oyunlu) {
+    assert.equal(new URL(il.oyun.kaynak).protocol, 'https:', il.ad);
+    assert.ok(sahneler.includes(il.oyun.sahne), `${il.ad}: ${il.oyun.sahne} sahnesi yok`);
+  }
+  const bolgeSahneleri = JSON.parse(JSON.stringify(al('BOLGE_OYUNLARI')));
+  assert.deepEqual(Object.keys(bolgeSahneleri).sort(), harita.bolgeler.map((b) => b.id).sort(), 'yedi bölgenin de sahnesi olmalı');
+  assert.ok(Object.values(bolgeSahneleri).every((id) => sahneler.includes(id)));
+});
+
 test('81 ilin hepsinde 3-5 yemek var', () => {
   const eksik = iller.filter((il) => il.yemekler.length < 3).map((il) => il.ad);
   assert.deepEqual(eksik, []);
