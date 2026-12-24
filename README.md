@@ -930,6 +930,8 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 - Logonun tencere yerine, sitenin renklerinde bir kadın ve bir erkek şef olmasını ben önerdim; tencereyle yan yana gerçek boyutlarda karşılaştırıp onayladım.
 - Bütün tariflerin "çok kolay" ya da "kolay" sayılmasının gerçekçi olmadığını fark ettim (patlıcan yemekleri, mıhlama) ve zorluğun çok kolay, kolay, orta, zor olarak dört seviyede, gerçek pişirme deneyimine göre yeniden değerlendirilmesini istedim.
 - Sitenin kapsamını genişletmeyi istedim; öneri listesinden Türkiye yemek haritasını ve mutfak yarışmasını seçtim, haritanın animasyonlu olmasını ben önerdim. İkisini de yayına alınmadan önce önizleyip onayladım.
+- Haritanın 81 ile çıkarılmasını ben istedim ve nasıl çalışacağını ben belirledim: bölgenin yörenin halk oyunuyla canlanması, ile dokununca yalnızca o ilin yemeklerinin çıkması, gezilen ilin renklenmesi, sayaç ve 81/81 kutlaması, il il gezme, haritanın altında bütün illerin yemekleri, her yemeğe kaynak gösterilmesi.
+- Projenin yalnızca HTML, CSS ve JavaScript dosyalarından oluşmasını istedim.
 
 **Yapay zekânın yaptıkları**
 
@@ -945,6 +947,8 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 - İki şef çiziminin SVG olarak hazırlanması, küçük boyutlar (sekme ve telefon simgesi) için sadeleştirilmesi ve simgelerin üretilmesi.
 - Zorluk ölçütlerinin yazılması, 130 tarifin adımlarına bakılarak seviyelerinin önerilmesi, bunun koda, teste ve rehbere işlenmesi.
 - 3D yemek haritası ve mutfak yarışmasının tasarımı, kodu ve testleri; bölge sınırlarının hazırlanması; yöresel yemek bilgilerinin internetteki kaynaklardan araştırılması.
+- 81 illik haritanın kodu, SVG halk oyunu çizimleri ve testleri; 326 yemeğin kaynaklardan bulunması ve kısa açıklamalarının yazılması. Açıklamaların bir kısmı kaynaktan, bir kısmı yapay zekânın genel bilgisinden yazıldı.
+- Sitenin üç tarayıcıda ve farklı ekran genişliklerinde otomatik olarak denenmesi.
 - Ekran görüntüleri, bu README ve commit'lerin depoya yüklenmesi.
 
 ## Kaynaklar
@@ -963,5 +967,5 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 - [MDN: Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) ve [MDN: FileReader](https://developer.mozilla.org/en-US/docs/Web/API/FileReader) – fotoğrafı küçültme
 - [MDN: HTTP önbelleği](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching) ve [MDN: CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) – sunucu yanıtlarının yorumlanması
 - [Natural Earth](https://www.naturalearthdata.com/) – haritadaki il sınırları (kamu malı)
-- [Türk Patent ve Marka Kurumu, Coğrafi İşaretler](https://ci.turkpatent.gov.tr/) – yöresel yemeklerin tescil bilgileri
+- [Türk Patent ve Marka Kurumu, Coğrafi İşaretler](https://ci.turkpatent.gov.tr/), [Kültür Portalı](https://www.kulturportali.gov.tr/), [Kalkınma Kütüphanesi](https://www.kalkinmakutuphanesi.gov.tr/) ve [DergiPark](https://dergipark.org.tr/) – yöresel yemekler; her yemeğin tam kaynak adresi haritada altında ve `data/iller.json` dosyasındadır
 - [MDN: CSS transforms](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_transforms) ve [MDN: Pointer events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events) – 3D harita, dönen kart ve sürükleme
