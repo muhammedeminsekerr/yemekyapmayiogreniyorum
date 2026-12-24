@@ -20,7 +20,7 @@
 
 // Önbelleğin adı. Önbelleğe alınan dosya listesi değişince sürüm artırılır;
 // yeni service worker etkinleşince eski sürümün önbelleği silinir.
-const ONBELLEK_ADI = 'mutfak-ciragi-v5';
+const ONBELLEK_ADI = 'mutfak-ciragi-v6';
 
 // Kurulumda hemen indirilen dosyalar: bunlar sayesinde site ilk ziyaretten
 // sonra internetsiz de açılır (Dünya Mutfağı hariç; o canlı API'ye bağlı).
@@ -31,8 +31,8 @@ const TEMEL_DOSYALAR = [
   'css/style.css',
   'js/tema.js', 'js/ortak.js', 'js/anasayfa.js', 'js/tarifler.js', 'js/tarif.js',
   'js/menu.js', 'js/kesfet.js', 'js/rehber.js', 'js/iletisim.js', 'js/tarif-ekle.js',
-  'js/harita.js', 'js/yarisma.js',
-  'data/tarifler.json', 'data/sozluk.json', 'data/harita.json', 'data/yarisma.json',
+  'js/harita-sahneleri.js', 'js/iller-ziyaret.js', 'js/harita.js', 'js/yarisma.js',
+  'data/tarifler.json', 'data/sozluk.json', 'data/harita.json', 'data/iller.json', 'data/yarisma.json',
   'img/logo.svg', 'img/favicon.svg', 'img/yer-tutucu.svg', 'img/harita.svg',
   // Kullanıcının eklediği fotoğrafsız tariflerin kapakları (eklenen tarifler internetsiz de kapağıyla görünsün)
   'img/tarifler/kendi-corba.svg', 'img/tarifler/kendi-kahvalti.svg', 'img/tarifler/kendi-pilav-makarna.svg',
