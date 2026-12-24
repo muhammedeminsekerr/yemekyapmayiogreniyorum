@@ -38,9 +38,10 @@ test('bir yemek yalnızca bir bölgede geçiyor (yarışmada iki doğru cevap ol
   assert.equal(new Set(hepsi).size, hepsi.length);
 });
 
-test('ana sayfadaki "yöresel tarif" sayısı veriyle aynı', () => {
-  const sayi = harita.bolgeler.reduce((toplam, b) => toplam + b.yemekler.length, 0);
-  assert.ok(fs.readFileSync(path.join(KOK, 'index.html'), 'utf8').includes(`${sayi} yöresel tarif`));
+test('ana sayfadaki il ve yöresel yemek sayısı veriyle aynı', () => {
+  const { iller } = veriOku('data/iller.json');
+  const yemek = iller.reduce((toplam, il) => toplam + il.yemekler.length, 0);
+  assert.ok(fs.readFileSync(path.join(KOK, 'index.html'), 'utf8').includes(`${iller.length} il, ${yemek} yöresel yemek.`));
 });
 
 /* ---------- Harita hesapları ---------- */
