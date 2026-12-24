@@ -93,7 +93,33 @@
       "bolge": "karadeniz",
       "konum": [528.0, 100.0],
       "yol": "M 482 72.3 501.8 76.3 514.8 86.9 538.7 85.3 554.1 87.5 551.6 107.2 537.7 117.3 522.1 113 504.4 135 494.7 131.9 500.3 105.8 483 100.2 478.9 91.1 482 72.3 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Amasya Baklalı Dolması",
+          "aciklama": "Bakla içiyle hazırlanıp asma yaprağına sarılan dolma.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/b954e6ce-118c-4c5b-81b6-abb61e25cb6d.pdf"
+        },
+        {
+          "ad": "Amasya Toyga Çorbası",
+          "aciklama": "Buğday yarmasıyla pişen, kıvamını tutturmak ustalık isteyen çorba.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/32b8c360-2699-40fe-a331-a7a7d69f9c23.pdf"
+        },
+        {
+          "ad": "Amasya Keşkeği",
+          "aciklama": "Buğday, koyun eti ve nohut, odun ateşli taş fırında çömlekte saatlerce pişer.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/1256a22c-0463-4465-bea2-448bd628f227.pdf"
+        },
+        {
+          "ad": "Amasya Çöreği",
+          "aciklama": "Nohut mayasıyla kabartılan ve iki aşamada pişirilen çörek.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/5855fd27-8ed5-4b1e-a8bd-7e80e49acefc.pdf"
+        },
+        {
+          "ad": "Amasya Yanucu",
+          "aciklama": "Peynirli, kıymalı, patatesli ya da ıspanaklı yapılan kahvaltılık hamur işi.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/19e171fc-2491-40d2-b95a-a53a3ca55dad.pdf"
+        }
+      ]
     },
     {
       "kod": "06",
@@ -164,7 +190,28 @@
       "bolge": "karadeniz",
       "konum": [847.0, 66.0],
       "yol": "M 873.9 48 878.5 64.9 864.7 83.6 851.2 84.5 840.3 107.2 831.6 103.5 818 109.5 816.1 95.6 803.4 91.5 817.2 73.1 807.3 57.1 824.4 42.1 839.3 48.4 847.1 42.7 873.9 48 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Puçuko",
+          "aciklama": "İpe dizilip kurutulan fasulyeyle, daha çok kışın yapılan yemek.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/303.pdf"
+        },
+        {
+          "ad": "Hopa Laz Böreği",
+          "aciklama": "İnce yufkaların arasına muhallebi konup pişirilen tatlı.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/407.pdf"
+        },
+        {
+          "ad": "Hopa Hamsili Ekmeği",
+          "aciklama": "Hamsiyle yapılan, Hopa ilçesinin tescilli ekmeği.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler/201"
+        },
+        {
+          "ad": "Şavşat Ketesi",
+          "aciklama": "Şavşat ilçesinin tescilli hamur işi.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler/38656"
+        }
+      ]
     },
     {
       "kod": "09",
@@ -281,7 +328,33 @@
       "bolge": "karadeniz",
       "konum": [315.0, 103.0],
       "yol": "M 306.8 75.4 325.5 77 343.7 87.6 345.5 93.2 344.5 99 342.9 110.6 326.9 118.2 294.5 126.7 268 119.5 257 138.2 250.4 136.5 244.4 125.1 247.8 108.2 258.5 97.5 277.5 101.3 286.8 97.7 291.5 86.9 303.3 84.6 306.8 75.4 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Bolu Kızılcık Tarhanası",
+          "aciklama": "Kızılcıkla yapılıp kurutulan, kışın çorbası pişirilen tarhana.",
+          "kaynak": "https://bolu.ktb.gov.tr/TR-360595/yore-mutfagi-gastronomi.html"
+        },
+        {
+          "ad": "Mudurnu Saray Helvası",
+          "aciklama": "Mudurnu ilçesinin ünü yurda yayılmış kuru tatlısı.",
+          "kaynak": "https://bolu.ktb.gov.tr/TR-360595/yore-mutfagi-gastronomi.html"
+        },
+        {
+          "ad": "Yoğurtlu Bakla Çorbası",
+          "aciklama": "Bakla ve yoğurtla pişen, yöreye özgü çorba.",
+          "kaynak": "https://bolu.ktb.gov.tr/TR-360595/yore-mutfagi-gastronomi.html"
+        },
+        {
+          "ad": "Kabaklı Gözleme",
+          "aciklama": "İçine kabak konan, yöreye özgü gözleme.",
+          "kaynak": "https://bolu.ktb.gov.tr/TR-360595/yore-mutfagi-gastronomi.html"
+        },
+        {
+          "ad": "Bolu Keşi",
+          "aciklama": "Yoğurttan yapılan kuru peynir; böreğin içine girer, yemeklerin üstüne rendelenir.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/7f00d3f7-e3c3-4afd-91a7-e8759432b248.pdf"
+        }
+      ]
     },
     {
       "kod": "15",
@@ -400,7 +473,28 @@
       "bolge": "karadeniz",
       "konum": [461.0, 129.0],
       "yol": "M 471.3 59.4 482 72.3 478.9 91.1 483 100.2 500.3 105.8 494.7 131.9 486.7 141 466.1 148.3 448.4 148 426.8 154.5 429.2 146.4 422.1 129.7 432 118.7 425.5 88.1 449.1 56.5 468.6 64.2 471.3 59.4 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "İskilip Dolması",
+          "aciklama": "Pirinç, et, soğan ve tereyağı büyük kazanda, meşe odunu ateşinde pişer.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/8ab1e230-ac5d-4b0d-a6ef-d7365948c9ea.pdf"
+        },
+        {
+          "ad": "Çorum Kuru Mantısı",
+          "aciklama": "Kurutulup saklanan, sarımsaklı yoğurtla yenen mantı.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/6f100d0f-b0db-4cb6-b468-23fb7801f992.pdf"
+        },
+        {
+          "ad": "Çorum Yırtma Yemeği",
+          "aciklama": "Asma yaprağıyla pişirilen yöre yemeği.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/3cedee32-b202-4ac6-bc91-455b0be54928.pdf"
+        },
+        {
+          "ad": "Çorum Baklavası",
+          "aciklama": "Yörede lüle ya da sıkma diye de anılan baklava.",
+          "kaynak": "https://corum.ktb.gov.tr/EN-61539/food-and-drinks.html"
+        }
+      ]
     },
     {
       "kod": "20",
@@ -525,7 +619,28 @@
       "bolge": "karadeniz",
       "konum": [664.0, 96.0],
       "yol": "M 698.1 73.3 697.9 94.4 685.3 100.3 681.8 114.7 686.6 143.2 677.5 144.3 651.6 135.2 645.4 111.7 640.3 106 643 81.3 654.5 84.1 675.1 81.5 698.1 73.3 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Alucra Oğlak Kebabı",
+          "aciklama": "Alucra ilçesinin oğlak etiyle yapılan tescilli kebabı.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/9624a3e2-9e19-4f31-9007-a02d2e636ec5.pdf"
+        },
+        {
+          "ad": "Giresun Fındık Ezmeli Kadayıf",
+          "aciklama": "Tel kadayıfı Giresun'un fındık ezmesiyle buluşturan tatlı.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler/4422"
+        },
+        {
+          "ad": "Görele Dondurması",
+          "aciklama": "Görele ilçesinin tescilli dondurması.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler/38560"
+        },
+        {
+          "ad": "Çavuşlu Ekmeği",
+          "aciklama": "Adını Çavuşlu beldesinden alan tescilli ekmek.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler/38559"
+        }
+      ]
     },
     {
       "kod": "29",
@@ -533,7 +648,28 @@
       "bolge": "karadeniz",
       "konum": [709.0, 122.0],
       "yol": "M 697.9 94.4 721 107.2 734.6 109.1 736.4 147.1 723.3 155.4 710.7 155.5 686.6 143.2 681.8 114.7 685.3 100.3 697.9 94.4 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Gümüşhane Sironu",
+          "aciklama": "Yufkadan yapılan, yoğurt ve tereyağıyla yenen yöre yemeği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        },
+        {
+          "ad": "Gümüşhane Kömesi",
+          "aciklama": "İpe dizilen cevizlerin dut şırasına batırılıp kurutulmasıyla yapılan tatlı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        },
+        {
+          "ad": "Kürtün Araköy Ekmeği",
+          "aciklama": "Kürtün ilçesinde yüzlerce yıldır yapılan geleneksel ekmek.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/cec7a9c0-672f-4420-ab9a-f3de63e8d02f.pdf"
+        },
+        {
+          "ad": "Gümüşhane Deleme Peyniri",
+          "aciklama": "Gümüşhane'nin 2021'de tescil alan peyniri.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/f914ceac-bdcf-4c78-8169-3373ea508446.pdf"
+        }
+      ]
     },
     {
       "kod": "30",
@@ -692,7 +828,33 @@
       "bolge": "karadeniz",
       "konum": [412.0, 42.0],
       "yol": "M 435.5 10.4 431.5 24.1 452.3 28 449.1 56.5 425.5 88.1 414.5 83.6 412.9 71.8 392.5 81.2 374.5 71.8 366.5 57.6 376.9 50.5 373.9 40.8 361.1 37.7 360 17.6 388 6.2 435.5 10.4 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Devrekani Hindi Banduması",
+          "aciklama": "Hindi eti ve suyu, kuru yufka ve cevizle hazırlanan yemek.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/9f22d776-e75b-4771-9f79-4acd49f896d7.pdf"
+        },
+        {
+          "ad": "Kastamonu Simit Tiridi",
+          "aciklama": "Susamsız Kastamonu simidiyle yapılan, adına türkü yakılmış tirit.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/42ac622a-5423-4ba3-88e6-69e1fd343f93.pdf"
+        },
+        {
+          "ad": "İhsangazi Ekşili Pilavı",
+          "aciklama": "Ekşi ayran ya da yoğurt katılıp üstüne tereyağlı sos gezdirilen pilav.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/0ee62cb7-ea3e-49e1-ab00-b4870b034526.pdf"
+        },
+        {
+          "ad": "Daday Etli Ekmeği",
+          "aciklama": "Kıymalı harçla hazırlanıp odun ateşli taş fırında pişen ekmek.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/378.pdf"
+        },
+        {
+          "ad": "Kastamonu Çekme Helvası",
+          "aciklama": "Kastamonu'nun çekilerek yapılan tescilli helvası.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/0ea3f86d-fe4a-450f-bd34-5dc7e78baa79.pdf"
+        }
+      ]
     },
     {
       "kod": "38",
@@ -1023,7 +1185,33 @@
       "bolge": "karadeniz",
       "konum": [616.0, 91.0],
       "yol": "M 643 81.3 640.3 106 645.4 111.7 626.4 124.8 617.5 116.1 595.4 99.6 584.4 99.5 568 88 583.7 79.8 591.8 68 610.6 75.3 618.6 70.1 631.4 79.6 643 81.3 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Pancar (Kara Lahana) Çorbası",
+          "aciklama": "Yörede pancar denen kara lahana, fasulye ve mısır unuyla pişer.",
+          "kaynak": "https://ordu.ktb.gov.tr/Eklenti/60343,ordu-mutfak-kulturu-pdf.pdf?0="
+        },
+        {
+          "ad": "Ordu Kabak Çorbası",
+          "aciklama": "Kış kabağı ve beyaz fasulye tereyağıyla bir arada pişer.",
+          "kaynak": "https://ordu.ktb.gov.tr/Eklenti/60343,ordu-mutfak-kulturu-pdf.pdf?0="
+        },
+        {
+          "ad": "Gendeme Çorbası",
+          "aciklama": "Dövme buğday, yoğurt ve naneyle yapılan çorba.",
+          "kaynak": "https://ordu.ktb.gov.tr/Eklenti/60343,ordu-mutfak-kulturu-pdf.pdf?0="
+        },
+        {
+          "ad": "Isırgan Çorbası",
+          "aciklama": "Doğadan toplanan ısırgan otuyla yapılan çorba.",
+          "kaynak": "https://ordu.ktb.gov.tr/Eklenti/60343,ordu-mutfak-kulturu-pdf.pdf?0="
+        },
+        {
+          "ad": "Kabataş Helvası",
+          "aciklama": "Kabataş ilçesinin tescilli helvası.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        }
+      ]
     },
     {
       "kod": "53",
@@ -1031,7 +1219,30 @@
       "bolge": "karadeniz",
       "konum": [786.0, 83.0],
       "yol": "M 807.3 57.1 817.2 73.1 803.4 91.5 785.5 104.3 769.5 110.4 762.2 78.8 807.3 57.1 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Rize Muhlaması",
+          "aciklama": "Rize'de düğün sofralarına da giren muhlama.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/62913700-4139-4806-b6e5-49e69ee0d17e.pdf",
+          "tarif": "mihlama"
+        },
+        {
+          "ad": "Çayeli Kuru Fasulye Yemeği",
+          "aciklama": "Adını Çayeli ilçesinden alan tescilli kuru fasulye.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler/38273",
+          "tarif": "kuru-fasulye"
+        },
+        {
+          "ad": "Derepazarı Pidesi",
+          "aciklama": "Derepazarı ilçesinin tescilli pidesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        },
+        {
+          "ad": "Rize Simidi",
+          "aciklama": "Rize'nin 2019'da tescil alan simidi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        }
+      ]
     },
     {
       "kod": "54",
@@ -1069,7 +1280,28 @@
       "bolge": "karadeniz",
       "konum": [528.0, 69.0],
       "yol": "M 591.8 68 583.7 79.8 568 88 554.1 87.5 538.7 85.3 514.8 86.9 501.8 76.3 482 72.3 471.3 59.4 482.7 51.2 493 60.2 504.1 58.3 503.9 33.1 524.8 28.4 536.9 34 537.6 45.8 554.5 61.4 563.5 51.9 582.9 57.6 591.8 68 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Samsun Kaz Tiridi",
+          "aciklama": "Kaz eti, bulgur pilavı ve yufka ekmekle hazırlanır.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/174.pdf"
+        },
+        {
+          "ad": "Bafra Pidesi",
+          "aciklama": "Bafra ilçesinin kapalı ve ince uzun pidesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        },
+        {
+          "ad": "Çarşamba Pidesi",
+          "aciklama": "Çarşamba ilçesinin tescilli pidesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        },
+        {
+          "ad": "Yakakent Mantısı",
+          "aciklama": "Yakakent ilçesinin tescilli mantısı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        }
+      ]
     },
     {
       "kod": "56",
@@ -1085,7 +1317,28 @@
       "bolge": "karadeniz",
       "konum": [477.0, 37.0],
       "yol": "M 503.9 33.1 504.1 58.3 493 60.2 482.7 51.2 471.3 59.4 468.6 64.2 449.1 56.5 452.3 28 431.5 24.1 435.5 10.4 461 11.4 482.8 6 489.2 24.5 503.9 33.1 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Sinop Nokulu",
+          "aciklama": "İçine harç konup sarılan, Sinop'un tescilli hamur işi.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/284.pdf"
+        },
+        {
+          "ad": "Sinop Lakerdası",
+          "aciklama": "Tuzlanarak saklanan, meze olarak yenen balık.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/27ba2fdd-e208-499d-bae5-d94ee1c4459e.pdf"
+        },
+        {
+          "ad": "Sinop Mantısı",
+          "aciklama": "Sinop'un tescilli mantısı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Boyabat Sırık Kebabı",
+          "aciklama": "Kuzunun sırığa geçirilip ateşte çevrildiği kebap.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "58",
@@ -1146,7 +1399,23 @@
       "bolge": "karadeniz",
       "konum": [578.0, 116.0],
       "yol": "M 568 88 584.4 99.5 595.4 99.6 617.5 116.1 602.4 130.1 569.5 134.8 566 145.7 556.4 150.5 535.2 153.4 530.8 140.2 512.2 142.1 504.4 135 522.1 113 537.7 117.3 551.6 107.2 554.1 87.5 568 88 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Tokat Kebabı",
+          "aciklama": "Kuzu eti, patlıcan, patates ve domatesin birlikte piştiği kebap.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        },
+        {
+          "ad": "Turhal Yoğurtmacı",
+          "aciklama": "Turhal ilçesinin tescilli hamur işi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        },
+        {
+          "ad": "Zile Kömesi",
+          "aciklama": "Cevizin üzüm şırasına batırılıp kurutulmasıyla yapılan tatlı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        }
+      ]
     },
     {
       "kod": "61",
@@ -1154,7 +1423,35 @@
       "bolge": "karadeniz",
       "konum": [731.0, 94.0],
       "yol": "M 762.2 78.8 769.5 110.4 753.2 112.6 734.6 109.1 721 107.2 697.9 94.4 698.1 73.3 713.1 70.5 721.7 76.6 751 83.8 762.2 78.8 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Trabzon Kuymağı",
+          "aciklama": "Mısır unu, tereyağı ve uzayan peynirin tavada buluşması.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler/9182",
+          "tarif": "mihlama"
+        },
+        {
+          "ad": "Akçaabat Köftesi",
+          "aciklama": "Akçaabat ilçesinin ızgarada pişen tescilli köftesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        },
+        {
+          "ad": "Hamsiköy Sütlacı",
+          "aciklama": "Adını Hamsiköy'den alan, 2017'de tescillenen sütlaç.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801",
+          "tarif": "sutlac"
+        },
+        {
+          "ad": "Sürmene Pidesi",
+          "aciklama": "Sürmene ilçesinin tescilli pidesi.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler/586"
+        },
+        {
+          "ad": "Vakfıkebir Ekmeği",
+          "aciklama": "Vakfıkebir ilçesinin iri, kalın kabuklu ekmeği.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler/38438"
+        }
+      ]
     },
     {
       "kod": "62",
@@ -1245,7 +1542,28 @@
       "bolge": "karadeniz",
       "konum": [308.0, 61.0],
       "yol": "M 324.7 36 332.8 55.1 325.5 77 306.8 75.4 282.7 67.8 285.8 56.1 324.7 36 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Zonguldak Malay Yemeği",
+          "aciklama": "Katı mısır unu bulamacı; üstüne pekmez, ceviz ya da tereyağı konur.",
+          "kaynak": "https://zonguldak.ktb.gov.tr/TR-92609/zonguldak-mutfak-kulturu.html"
+        },
+        {
+          "ad": "Uğmaç Çorbası",
+          "aciklama": "Suyla ovulan un kaynar suya tel tel dökülür, süt eklenerek pişirilir.",
+          "kaynak": "https://zonguldak.ktb.gov.tr/TR-92609/zonguldak-mutfak-kulturu.html"
+        },
+        {
+          "ad": "Kızılcık (Kiren) Çorbası",
+          "aciklama": "Yörede kiren denen kızılcıkla, az un katılarak pişen ekşimsi çorba.",
+          "kaynak": "https://zonguldak.ktb.gov.tr/TR-92609/zonguldak-mutfak-kulturu.html"
+        },
+        {
+          "ad": "Cevizli Kömeç",
+          "aciklama": "Cevizli mayalı hamur sarık gibi sarılıp fırında pişirilir.",
+          "kaynak": "https://zonguldak.ktb.gov.tr/TR-92609/zonguldak-mutfak-kulturu.html"
+        }
+      ]
     },
     {
       "kod": "68",
@@ -1287,7 +1605,28 @@
       "bolge": "karadeniz",
       "konum": [756.0, 133.0],
       "yol": "M 734.6 109.1 753.2 112.6 769.5 110.4 774 128.4 783.2 137.8 769 145.6 758.4 144.8 736.4 147.1 734.6 109.1 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Bayburt Lor Dolması",
+          "aciklama": "Lor peyniriyle hazırlanan, 2017'de tescillenen dolma.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        },
+        {
+          "ad": "Bayburt Tatlı Çorba",
+          "aciklama": "Adı gibi tatlı olan, tescilli yöre çorbası.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        },
+        {
+          "ad": "Bayburt Su Böreği",
+          "aciklama": "Yufkaları haşlanarak yapılan, Bayburt'un tescilli böreği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Bayburt Ketesi",
+          "aciklama": "Bayburt'un tescilli ketesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "70",
@@ -1359,7 +1698,28 @@
       "bolge": "karadeniz",
       "konum": [342.0, 36.0],
       "yol": "M 360 17.6 361.1 37.7 344.2 53.9 332.8 55.1 324.7 36 331.6 27.5 360 17.6 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Bartın Tatlı Böreği",
+          "aciklama": "Bartın'ın 2020'de tescil alan börek tatlısı.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/2a00e08f-9224-4d48-9a1a-a925d8da0069.pdf"
+        },
+        {
+          "ad": "Amasra Salatası",
+          "aciklama": "En az 20 çeşit malzemeyle hazırlanan salata.",
+          "kaynak": "https://bartin.ktb.gov.tr/TR-68984/bartin-mutfagi.html"
+        },
+        {
+          "ad": "Bartın Pirinçli Mantısı",
+          "aciklama": "İçine pirinç konan mantı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Bartın Kabak Burması",
+          "aciklama": "Bartın'ın kabakla yapılan tescilli hamur işi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "75",
@@ -1412,7 +1772,33 @@
       "bolge": "karadeniz",
       "konum": [351.0, 70.0],
       "yol": "M 361.1 37.7 373.9 40.8 376.9 50.5 366.5 57.6 374.5 71.8 345.5 93.2 343.7 87.6 325.5 77 332.8 55.1 344.2 53.9 361.1 37.7 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Eflani Hindi Bandırması",
+          "aciklama": "Hindi suyuna bandırılan yufkayla yapılan yemek.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        },
+        {
+          "ad": "Safranbolu Bükmesi",
+          "aciklama": "Safranbolu'nun içi doldurulup katlanan hamur işi.",
+          "kaynak": "https://karabuk.ktb.gov.tr/TR-63744/yiyecek-icecek.html"
+        },
+        {
+          "ad": "Kuyu Kebabı",
+          "aciklama": "Etin kuyuda ağır ağır pişirildiği kebap.",
+          "kaynak": "https://karabuk.ktb.gov.tr/TR-63744/yiyecek-icecek.html"
+        },
+        {
+          "ad": "Safranlı Zerde",
+          "aciklama": "Rengini ve kokusunu Safranbolu safranından alan tatlı.",
+          "kaynak": "https://karabuk.ktb.gov.tr/TR-63744/yiyecek-icecek.html"
+        },
+        {
+          "ad": "Safranbolu Kıtırı",
+          "aciklama": "Safranbolu'nun 2020'de tescil alan hamur işi.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler/detay/522"
+        }
+      ]
     },
     {
       "kod": "79",
@@ -1458,7 +1844,23 @@
       "bolge": "karadeniz",
       "konum": [277.0, 80.0],
       "yol": "M 282.7 67.8 306.8 75.4 303.3 84.6 291.5 86.9 286.8 97.7 277.5 101.3 258.5 97.5 257.3 83.8 262 72.6 282.7 67.8 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Düzce Köftesi",
+          "aciklama": "Düzce'nin 2017'de tescil alan köftesi.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/18c88714-1f09-4d63-b04d-ec199b5e29b7.pdf"
+        },
+        {
+          "ad": "Akçakoca Mancarlı Pidesi",
+          "aciklama": "Yörede mancar denen otlarla yapılan pide.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        },
+        {
+          "ad": "Akçakoca Melengücceği Tatlısı",
+          "aciklama": "Akçakoca ilçesinin tescilli hamur tatlısı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/1310801"
+        }
+      ]
     }
   ]
 }
