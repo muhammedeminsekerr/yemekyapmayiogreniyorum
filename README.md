@@ -759,6 +759,8 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 
 ## Klasör yapısı
 
+> **Not:** Projedeki bütün kod HTML, CSS ve JavaScript ile yazıldı. Diğer dosyalar kod değildir: `.json` ve `.webmanifest` veri, `.svg`, `.webp`, `.jpg` ve `.png` görsel, `.yml` ise GitHub'daki testlerin ayarıdır.
+
 ```
 yemekyapmayiogreniyorum/
 ├── index.html, tarifler.html, tarif.html, menu.html,
