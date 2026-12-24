@@ -81,7 +81,34 @@
       "bolge": "marmara",
       "konum": [101.0, 173.0],
       "yol": "M 33.7 179.1 35.2 168.1 52.5 162.4 66 163.8 74.7 158.9 81.8 126.2 115.7 120.4 110.6 137.5 119.6 155.3 146.1 174.4 156.1 176.5 147.8 196.9 139.7 206.1 111.3 212.5 97.7 193.2 73.7 190.8 66.9 185 39.6 205.2 33.8 195.9 47.4 183.6 33.7 179.1 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Balıkesir Höşmerim Tatlısı",
+          "aciklama": "Tuzsuz taze peynir ve irmikle yapılan yumuşak tatlı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Susurluk Tostu",
+          "aciklama": "Ekşi mayalı tava ekmeği ve dinlendirilmiş peynirle yapılan tost.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/239.pdf"
+        },
+        {
+          "ad": "Düğün Çorbası",
+          "aciklama": "Düğünlerde ve hayırlarda konuklara sunulan çorba.",
+          "kaynak": "https://balikesir.ktb.gov.tr/tr-65896/mutfak-ve-yemek-kulturu.html",
+          "tarif": "dugun-corbasi"
+        },
+        {
+          "ad": "Saçaklı Mantı",
+          "aciklama": "Balıkesir'in davet sofralarına çıkan mantısı.",
+          "kaynak": "https://balikesir.ktb.gov.tr/tr-65896/mutfak-ve-yemek-kulturu.html"
+        },
+        {
+          "ad": "Balıkesir Kaymaklısı",
+          "aciklama": "Adını kaymağından alan Balıkesir tatlısı.",
+          "kaynak": "https://balikesir.ktb.gov.tr/tr-65896/mutfak-ve-yemek-kulturu.html"
+        }
+      ]
     },
     {
       "kod": "11",
@@ -89,7 +116,28 @@
       "bolge": "marmara",
       "konum": [220.0, 134.0],
       "yol": "M 207.9 111 215.4 120.9 233.8 120.7 244.4 125.1 250.4 136.5 240.6 140.2 234.5 152.5 224.1 158.5 218.3 173 208.2 175.2 196 168.2 193.9 154.6 196.1 135.2 207.9 111 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Bozüyük Mercimekli Mantısı",
+          "aciklama": "İçinde kıyma yerine mercimek olan mantı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Bilecik Pazaryeri Helvası",
+          "aciklama": "Yalnızca susamdan çıkarılan tahinle yapılan katkısız helva.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/2b5a23e2-040d-4b6c-9243-06ca3ad4d0c2.pdf"
+        },
+        {
+          "ad": "Bozüyük Kuzu Kokoreci",
+          "aciklama": "Bozüyük ilçesinin 2026'da tescil alan kokoreci.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler?il=03"
+        },
+        {
+          "ad": "Bilecik Fırın Kebabı",
+          "aciklama": "Etin fırında ağır ağır piştiği Bilecik kebabı.",
+          "kaynak": "https://ci.turkpatent.gov.tr/duyurular/detay/193-say%C4%B1l%C4%B1-resmi-co%C4%9Frafi-i%C5%9Faret-ve-geleneksel-%C3%BCr%C3%BCn-ad%C4%B1-b%C3%BClteni-yay%C4%B1mland%C4%B1"
+        }
+      ]
     },
     {
       "kod": "12",
@@ -129,7 +177,33 @@
       "bolge": "marmara",
       "konum": [151.0, 141.0],
       "yol": "M 207.1 108 207.9 111 196.1 135.2 193.9 154.6 179.1 155.3 170.9 177.1 156.1 176.5 146.1 174.4 119.6 155.3 110.6 137.5 115.7 120.4 145.7 120.2 156.8 115.8 180.2 109 199.8 105.4 207.1 108 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "İnegöl Köfte",
+          "aciklama": "İnegöl ilçesinin ızgarada pişen, yumuşak köftesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Bursa Pideli Köfte",
+          "aciklama": "Köfteler pide parçalarının üstünde, sosla birlikte sunulur.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Bursa Cantık",
+          "aciklama": "Bursa'nın küçük ve yuvarlak pidesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Bursa Tahinli Pide",
+          "aciklama": "İçine tahin sürülüp pişirilen tatlı pide.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Bursa Süt Helvası",
+          "aciklama": "Sütle hazırlanıp üstü fırında kızartılan helva.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "17",
@@ -137,7 +211,23 @@
       "bolge": "marmara",
       "konum": [47.0, 145.0],
       "yol": "M 39.7 102.2 40 97.6 49.4 109.1 34.5 116.5 18.1 137.5 9.8 125.1 42.3 106.2 39.7 102.2 Z M 33.7 179.1 6.3 185.4 6.3 152.1 14.7 146.8 37.3 120.1 52.1 120.9 67.5 116.3 81.8 126.2 74.7 158.9 66 163.8 52.5 162.4 35.2 168.1 33.7 179.1 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Gelibolu Peynir Helvası",
+          "aciklama": "Tuzsuz taze peynir, un ve şekerle yoğrulan, krem renkli helva.",
+          "kaynak": "https://www.canakkale.gov.tr/gelibolu-peynir-helvasi"
+        },
+        {
+          "ad": "Bayramiç Tahin Helvası",
+          "aciklama": "Bayramiç ilçesinin tescilli tahin helvası.",
+          "kaynak": "https://www.canakkale.gov.tr/cografi-isaret-tescilli-urunler-1"
+        },
+        {
+          "ad": "Biga Peynir Tatlısı",
+          "aciklama": "Biga ilçesinin peynirle yapılan tescilli tatlısı.",
+          "kaynak": "https://www.canakkale.gov.tr/cografi-isaret-tescilli-urunler-1"
+        }
+      ]
     },
     {
       "kod": "18",
@@ -177,7 +267,23 @@
       "bolge": "marmara",
       "konum": [23.0, 95.0],
       "yol": "M 42.7 9.3 46.4 31.3 41.2 55.1 42.3 66.2 36.3 82.9 40 97.6 39.7 102.2 14.2 106.3 1 102.1 17.3 80.8 15.8 60.5 32 51.7 29.9 36.2 15.9 28 31.3 9.8 42.7 9.3 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Edirne Tava Ciğeri",
+          "aciklama": "Yaprak gibi ince kesilen dana ciğeri kızgın yağda kızartılır.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Keşan Satır Et",
+          "aciklama": "Satırla kıyılan etin ızgarada pişirildiği Keşan yemeği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Uzunköprü Köftesi",
+          "aciklama": "Dana etinden yapılan, mangal kömüründe çevrile çevrile pişen köfte.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/78dce171-fe16-40f8-b823-b323fbdff304.pdf"
+        }
+      ]
     },
     {
       "kod": "23",
@@ -273,7 +379,23 @@
       "bolge": "marmara",
       "konum": [136.0, 67.0],
       "yol": "M 112.9 43.6 115.4 40.3 153 59.6 163.7 61.8 156.9 78.2 137.9 80.6 113.9 72.7 112.9 43.6 Z M 171.3 87.1 159.3 79.6 170.2 61.4 204.9 67.9 203.1 76.3 188.8 83.6 181.8 77.8 171.3 87.1 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Sultanahmet Köftesi",
+          "aciklama": "Sultanahmet'te 1920'den beri pişirilen ızgara köfte.",
+          "kaynak": "https://www.istanbul.gov.tr/istanbulun-tarihi-lezzetleri-kofte"
+        },
+        {
+          "ad": "Kanlıca Yoğurdu",
+          "aciklama": "Boğaz'ın Kanlıca semtinde pudra şekeriyle yenen yoğurt.",
+          "kaynak": "https://goturkiye.com/gastrocity/blog/quench-your-cravings-what-and-where-to-eat-in-istanbul"
+        },
+        {
+          "ad": "Boza",
+          "aciklama": "İstanbul'un kış akşamlarında içilen, koyu kıvamlı geleneksel içeceği.",
+          "kaynak": "https://goturkiye.com/gastrocity/blog/quench-your-cravings-what-and-where-to-eat-in-istanbul"
+        }
+      ]
     },
     {
       "kod": "35",
@@ -313,7 +435,28 @@
       "bolge": "marmara",
       "konum": [78.0, 32.0],
       "yol": "M 115.4 40.3 112.9 43.6 83.4 48.8 72.5 59.7 64.1 52.7 41.2 55.1 46.4 31.3 42.7 9.3 52.6 2.3 65.9 1 79.8 14.1 94.4 8 115.4 40.3 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Kırklareli Köftesi",
+          "aciklama": "Izgarada közlenmiş biber ve domates sosuyla yenen köfte.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler/detay/11611"
+        },
+        {
+          "ad": "Ahmetbey Köftesi",
+          "aciklama": "Lüleburgaz'ın Ahmetbey beldesine özgü köfte.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/36b65613-13a7-4505-b697-5ab6ee9691e3.pdf"
+        },
+        {
+          "ad": "Brakana Tatlısı",
+          "aciklama": "Un, süt ve yumurtayla yoğrulan, Büyükmandıra beldesinin tatlısı.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/b5bd4489-f3a0-49fd-b2c4-2fe1d85dc2b2.pdf"
+        },
+        {
+          "ad": "Kırklareli Hardaliyesi",
+          "aciklama": "Üzüm suyuna hardal katılarak bağbozumunda yapılan alkolsüz içecek.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/278.pdf"
+        }
+      ]
     },
     {
       "kod": "40",
@@ -329,7 +472,23 @@
       "bolge": "marmara",
       "konum": [203.0, 93.0],
       "yol": "M 171.3 87.1 181.8 77.8 188.8 83.6 203.1 76.3 204.9 67.9 233.9 66.4 235.5 82.9 225.1 88.4 220.8 103.1 207.1 108 199.8 105.4 180.2 109 180.6 100 171.3 87.1 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Pişmaniye",
+          "aciklama": "Kavrulmuş unla çekile çekile tel tel edilen, Kocaeli denince akla gelen tatlı.",
+          "kaynak": "https://ci.turkpatent.gov.tr/files/legacy/uploads/files/CO%C4%9ERAF%C4%B0%20%C4%B0%C5%9EARETLER%C4%B0N%20SOSYOEKONOM%C4%B0K%20ETK%C4%B0LER%C4%B0%20.pdf"
+        },
+        {
+          "ad": "İzmit Simidi",
+          "aciklama": "İzmit'in tescilli simidi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Gebze Bayram Çöreği",
+          "aciklama": "Gebze ilçesinde bayramlar için yapılan çörek.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "42",
@@ -433,7 +592,29 @@
       "bolge": "marmara",
       "konum": [240.0, 98.0],
       "yol": "M 262 72.6 257.3 83.8 258.5 97.5 247.8 108.2 244.4 125.1 233.8 120.7 215.4 120.9 207.9 111 207.1 108 220.8 103.1 225.1 88.4 235.5 82.9 233.9 66.4 262 72.6 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Adapazarı Islama Köftesi",
+          "aciklama": "Köftenin yanında kemik suyuyla ıslatılmış soslu ekmek verilir.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/7cb1df9b-6fae-4ba6-aab3-1c6c1f73482e.pdf"
+        },
+        {
+          "ad": "Adapazarı Dartılı Keşkeği",
+          "aciklama": "Üstüne dartı denen kaymaklı sos dökülen keşkek.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Adapazarı Kabak Tatlısı",
+          "aciklama": "Sakarya'nın bal kabağıyla yapılan tatlı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535",
+          "tarif": "kabak-tatlisi"
+        },
+        {
+          "ad": "Taraklı Uğut Tatlısı",
+          "aciklama": "Çimlendirilmiş buğdayla, şeker katmadan yapılan tatlı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "55",
@@ -473,7 +654,23 @@
       "bolge": "marmara",
       "konum": [91.0, 67.0],
       "yol": "M 41.2 55.1 64.1 52.7 72.5 59.7 83.4 48.8 112.9 43.6 113.9 72.7 101.5 80.4 79.3 79.1 60.8 104.1 49.4 109.1 40 97.6 36.3 82.9 42.3 66.2 41.2 55.1 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Tekirdağ Köftesi",
+          "aciklama": "Parmak biçimli, acı sosla yenen ızgara köfte.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Hayrabolu Tatlısı",
+          "aciklama": "Hayrabolu ilçesinin peynirli, şerbetli tatlısı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Tekirdağ Peynir Helvası",
+          "aciklama": "Taze peynirin irmik ya da unla piştiği tatlı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "60",
@@ -617,7 +814,28 @@
       "bolge": "marmara",
       "konum": [168.0, 107.0],
       "yol": "M 180.6 100 180.2 109 156.8 115.8 157.1 103.3 180.6 100 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Yalova Sütlüsü",
+          "aciklama": "Arasına fındık ve ceviz konan yufkalar şekerli sıcak sütle ıslatılır.",
+          "kaynak": "https://www.kulturportali.gov.tr/turkiye/yalova/neyenir/yalova-sutlusu"
+        },
+        {
+          "ad": "Termal Tatlısı",
+          "aciklama": "Elma marmeladı sürülen ince krep, vişne sosuyla yenir.",
+          "kaynak": "https://www.kulturportali.gov.tr/turkiye/yalova/neyenir/termal-tatlisi"
+        },
+        {
+          "ad": "Yaprak Pidesi",
+          "aciklama": "İncecik hamuru taş fırında pişen pide.",
+          "kaynak": "https://yalova.bel.tr/sayfa/yalova-gastronomisi"
+        },
+        {
+          "ad": "Yumurta Tiridi",
+          "aciklama": "Yalova'nın geleneksel yumurtalı tiridi.",
+          "kaynak": "https://yalova.bel.tr/sayfa/yalova-gastronomisi"
+        }
+      ]
     },
     {
       "kod": "78",
