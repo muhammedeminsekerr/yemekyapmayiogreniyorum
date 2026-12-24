@@ -184,3 +184,13 @@ test('il arama: Türkçe harfsiz yazınca da bulur, adı öyle başlayan il önc
   assert.deepEqual(bul(''), []);
   assert.deepEqual(bul('xyz'), []);
 });
+
+test('kadraj: seçilen bölge ekrana sığacak kadar yakınlaşır, sınırları aşmaz', () => {
+  const { al } = siteyiYukle('js/ortak.js', 'js/harita-sahneleri.js', 'js/iller-ziyaret.js', 'js/harita.js');
+  assert.deepEqual(duz(al('sekilKutusu("M 10 20 30 20 30 60 10 60 Z M 50 5 52 5 52 9 Z")')), [10, 5, 42, 55]);
+  const alan = '{ genislik: 1000, yukseklik: 600 }';
+  assert.equal(al(`yakinlik([0, 0, 1000, 430], 1, ${alan}, 0)`) < 1, true, 'bütün ülke paylı sığar');
+  const bolge = al(`yakinlik([300, 40, 500, 150], 1, ${alan}, 40)`);
+  assert.ok(bolge > 1.5 && 500 * bolge <= 1000 && 150 * bolge * Math.cos(40 * Math.PI / 180) <= 600);
+  assert.equal(al(`yakinlik([300, 40, 2, 2], 1, ${alan}, 0)`), al('EN_COK_YAKINLIK'), 'küçük il sonsuza kadar büyümez');
+});

@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.themealdb.com; connect-src 'self' https://www.themealdb.com https://api.mymemory.translated.net; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="description" content="Türkiye haritasında bir bölge seç, o yöreyle bilinen yemekleri ve tariflerini gör.">
+  <meta name="description" content="Türkiye haritasında önce bölgeyi, sonra ili seç; o ilin yöresel yemeklerini gör ve 81 ili gez.">
   <meta name="author" content="Muhammed Emin Şeker">
   <meta name="theme-color" content="#11603f">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:site_name" content="Mutfak Çırağı">
   <meta property="og:title" content="Türkiye Yemek Haritası | Mutfak Çırağı">
-  <meta property="og:description" content="Türkiye haritasında bir bölge seç, o yöreyle bilinen yemekleri ve tariflerini gör.">
+  <meta property="og:description" content="Türkiye haritasında önce bölgeyi, sonra ili seç; o ilin yöresel yemeklerini gör ve 81 ili gez.">
   <meta property="og:image" content="https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/img/ekran/masaustu-index.jpg">
   <title>Türkiye Yemek Haritası | Mutfak Çırağı</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -22,6 +22,8 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/tema.js"></script>
   <script src="js/ortak.js" defer></script>
+  <script src="js/harita-sahneleri.js" defer></script>
+  <script src="js/iller-ziyaret.js" defer></script>
   <script src="js/harita.js" defer></script>
 </head>
 <body>
@@ -55,35 +57,59 @@
   </header>
 
   <main id="ana-icerik">
-    <div class="kapsayici sayfa-ust">
-      <h1>Türkiye Yemek Haritası</h1>
-      <p>Bir bölgeye dokun, o yöreyle bilinen yemekler gelsin. Haritayı sağa sola sürükleyip çevirebilirsin.</p>
+    <div class="kapsayici sayfa-ust harita-giris">
+      <div>
+        <h1>Türkiye Yemek Haritası</h1>
+        <p>Bir bölgeye, sonra bir ile dokun; o ilin yemekleri çıksın. Gezdiğin il renklenir.</p>
+      </div>
+      <div class="il-arama">
+        <label for="il-ara">İl ara</label>
+        <input type="text" id="il-ara" placeholder="Yalova, Kilis, 19…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="il-sonuclari" aria-autocomplete="list">
+        <ul class="il-sonuclari" id="il-sonuclari" role="listbox" aria-label="Bulunan iller" hidden></ul>
+      </div>
     </div>
 
-    <div class="kapsayici harita-duzeni">
-      <section class="harita-bolumu" aria-labelledby="harita-baslik">
-        <h2 class="gorunmez" id="harita-baslik">Bölge seç</h2>
-        <!-- Harita görsel bir kısayoldur; aynı seçim aşağıdaki düğmelerle klavyeden de yapılır -->
-        <div class="harita-sahne" id="harita-sahne" aria-hidden="true">
-          <div class="harita-tabla" id="harita-tabla"></div>
+    <section class="harita-duzeni" id="harita-duzeni" aria-labelledby="harita-baslik">
+      <h2 class="gorunmez" id="harita-baslik">Harita</h2>
+      <!-- Harita görsel bir kısayoldur; aynı seçim il aramasıyla ve aşağıdaki düğmelerle klavyeden de yapılır -->
+      <div class="harita-sahne" id="harita-sahne" aria-hidden="true">
+        <div class="harita-masa"></div>
+        <div class="harita-tabla" id="harita-tabla"></div>
+        <div class="harita-konfeti" id="harita-konfeti"></div>
+      </div>
+      <div class="harita-yukleme" id="harita-yukleme"></div>
+      <div class="harita-sol-ust">
+        <p class="harita-sayac" id="harita-sayac"><strong id="harita-sayi">0/81</strong> il gezdin</p>
+        <button class="dugme dugme--sade dugme--kucuk" type="button" id="harita-geri" hidden>↩ Bütün Türkiye</button>
+      </div>
+      <section class="harita-detay" id="harita-detay" aria-label="Seçilen yer"></section>
+      <div class="harita-araclari">
+        <button class="dugme" type="button" id="harita-tur" aria-pressed="false">🛵 81 il turuna çık</button>
+        <div class="harita-araclari__cevir">
+          <button class="ikon-dugme" type="button" id="harita-sola" aria-label="Haritayı sola çevir">↺</button>
+          <button class="ikon-dugme" type="button" id="harita-saga" aria-label="Haritayı sağa çevir">↻</button>
+          <button class="dugme dugme--sade" type="button" id="harita-boyut" aria-pressed="true">3D görünüm</button>
         </div>
-        <div class="harita-araclari">
-          <button class="dugme" type="button" id="harita-tur" aria-pressed="false">🛵 Yemek turuna çık</button>
-          <div class="harita-araclari__cevir">
-            <button class="ikon-dugme" type="button" id="harita-sola" aria-label="Haritayı sola çevir">↺</button>
-            <button class="ikon-dugme" type="button" id="harita-saga" aria-label="Haritayı sağa çevir">↻</button>
-            <button class="dugme dugme--sade" type="button" id="harita-boyut" aria-pressed="true">3D görünüm</button>
+      </div>
+    </section>
+    <p class="gorunmez" id="harita-durum" role="status"></p>
+
+    <section class="kapsayici gezi-defteri" aria-labelledby="gezi-baslik">
+      <div class="gezi-defteri__ust">
+        <h2 id="gezi-baslik" tabindex="-1">Gezi defterin</h2>
+        <div class="gezi-sifirla">
+          <button class="dugme dugme--sade dugme--kucuk" type="button" id="gezi-sifirla" aria-expanded="false" aria-controls="gezi-onay">Defteri sıfırla</button>
+          <div class="gezi-onay" id="gezi-onay" hidden>
+            <span>Bütün işaretler silinsin mi?</span>
+            <button class="dugme dugme--kucuk" type="button" id="gezi-evet">Evet, sil</button>
+            <button class="dugme dugme--sade dugme--kucuk" type="button" id="gezi-vazgec">Vazgeç</button>
           </div>
         </div>
-        <ul class="cip-listesi harita-cipleri" id="harita-cipleri" aria-label="Bölgeler"></ul>
-      </section>
+      </div>
+      <ul class="harita-cipleri" id="harita-cipleri" aria-label="Bölgeler"></ul>
+    </section>
 
-      <section class="panel harita-detay" id="harita-detay" aria-live="polite" aria-label="Seçilen bölge"></section>
-    </div>
-
-    <div class="kapsayici bolum">
-      <p class="soluk harita-not" id="harita-not"></p>
-    </div>
+    <p class="kapsayici soluk harita-not" id="harita-not"></p>
   </main>
 
   <footer class="site-alt">
