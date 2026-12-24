@@ -25,7 +25,33 @@
       "bolge": "ege",
       "konum": [263.0, 229.0],
       "yol": "M 234.6 202.7 244.1 210.9 262.3 206.3 278 197.5 288.4 210.6 301.5 210.5 302.4 221.7 296 239.5 277.8 256 269.6 249.8 252.7 265.8 239.3 271.6 211.9 299.6 202.8 300.7 193.2 287.5 211.8 273.3 205.3 255.9 197.9 254.2 205.1 236.8 216.2 230.2 224.6 211.3 234.6 202.7 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Afyon Kaymaklı Ekmek Kadayıfı",
+          "aciklama": "Şerbetle yumuşayan ekmek kadayıfı, Afyon kaymağıyla yenir.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Afyon Patlıcan Böreği",
+          "aciklama": "Kızarmış patlıcan, kıyma ve yumurtayla karışıp domates ve biberle pişer.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/b32aa84a-4e7d-418f-a8bb-4c2134dfc35f.pdf"
+        },
+        {
+          "ad": "Afyon Bükmesi",
+          "aciklama": "Hamuru bükülerek hazırlanan, Afyon'un tescilli böreği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Şuhut Keşkeği",
+          "aciklama": "Şuhut ilçesinin dövme buğday ve etle yapılan keşkeği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Afyon İlibada Sarması",
+          "aciklama": "İlibada denen yabani otun yaprağına sarılan sarma.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "04",
@@ -73,7 +99,28 @@
       "bolge": "ege",
       "konum": [98.0, 301.0],
       "yol": "M 65.3 292.1 82.4 285.6 118.1 283.2 134.5 277.4 141.8 277.6 145.6 295 152.5 304 137 319.6 119 312.9 112.1 320.3 92.4 319.6 80.4 314.4 72.8 323.9 61.5 327.6 65.3 292.1 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Çine Köftesi",
+          "aciklama": "Çine ilçesinin ızgarada pişen tescilli köftesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Ortaklar Çöp Şiş",
+          "aciklama": "Küçük küçük doğranan et, ince şişlere dizilip ızgarada pişer.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Nazilli Pidesi",
+          "aciklama": "Nazilli ilçesinin tescilli pidesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Germencik Ekşili Tavuk",
+          "aciklama": "Germencik ilçesinin ekşili sosla pişen tavuk yemeği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "10",
@@ -251,7 +298,23 @@
       "bolge": "ege",
       "konum": [163.0, 322.0],
       "yol": "M 137 319.6 152.5 304 145.6 295 141.8 277.6 154.2 267.4 169.5 270.2 191.3 263.7 197.9 254.2 205.3 255.9 211.8 273.3 193.2 287.5 202.8 300.7 186.5 313 189 324.1 178.6 346.8 172.2 357.2 161.1 344.5 147.8 335.8 137 319.6 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Denizli Tandır Kebabı",
+          "aciklama": "Kuzu etinin fırında uzun süre pişip lokum gibi olduğu kebap.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Babadağ Keşkeği",
+          "aciklama": "Babadağ ilçesinin tescilli keşkeği.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler"
+        },
+        {
+          "ad": "Tavas Baklavası",
+          "aciklama": "Tavas ilçesinin tescilli baklavası.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "21",
@@ -403,7 +466,33 @@
       "bolge": "ege",
       "konum": [71.0, 268.0],
       "yol": "M 39.6 205.2 66.9 185 73.7 190.8 80 214 68.8 221.9 63.5 234.9 71.6 245.7 99.2 261.5 128.4 265 134.5 277.4 118.1 283.2 82.4 285.6 65.3 292.1 64.1 285.4 48.7 280 38.6 270 30.5 277.3 12.3 265.2 23.5 259.8 16.7 242.6 25.1 240.5 39 260 48.1 255.3 36.4 235.8 52.1 225.6 41.1 220.2 39.6 205.2 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "İzmir Boyozu",
+          "aciklama": "Kat kat, yağlı hamurdan yapılan, yumurtayla yenen kahvaltılık.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "İzmir Gevreği",
+          "aciklama": "İzmirlilerin gevrek dediği susamlı simit.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "İzmir Lokması",
+          "aciklama": "Kızgın yağda pişip şerbete atılan, hayır için dağıtılan hamur tatlısı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Tire Şiş Köfte",
+          "aciklama": "Şişte pişirilip tereyağlı domates sosuyla sunulan köfte.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "İzmir Şambalisi",
+          "aciklama": "İrmikle yapılan şerbetli sokak tatlısı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "36",
@@ -504,7 +593,23 @@
       "bolge": "ege",
       "konum": [190.0, 198.0],
       "yol": "M 156.1 176.5 170.9 177.1 179.1 155.3 193.9 154.6 196 168.2 208.2 175.2 218.3 173 226.2 181.9 234.6 202.7 224.6 211.3 216.2 230.2 205.1 236.8 202.6 226.9 186 233 159.6 235.2 153 212.7 139.7 206.1 147.8 196.9 156.1 176.5 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Kütahya Köpük Helvası",
+          "aciklama": "Kütahya'nın köpük gibi hafif helvası.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Kütahya Bitli Helva",
+          "aciklama": "Kütahya'nın adıyla merak uyandıran tescilli helvası.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Gediz Güveci",
+          "aciklama": "Gediz ilçesinin güveçte pişen yemeği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "44",
@@ -520,7 +625,28 @@
       "bolge": "ege",
       "konum": [111.0, 236.0],
       "yol": "M 73.7 190.8 97.7 193.2 111.3 212.5 139.7 206.1 153 212.7 159.6 235.2 153.5 240.4 154.2 267.4 141.8 277.6 134.5 277.4 128.4 265 99.2 261.5 71.6 245.7 63.5 234.9 68.8 221.9 80 214 73.7 190.8 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Salihli Odun Köfte",
+          "aciklama": "Salihli ilçesinin odun ateşinde pişen köftesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Akhisar Köftesi",
+          "aciklama": "Akhisar ilçesinin tescilli köftesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Manisa Mesir Macunu",
+          "aciklama": "Kırktan fazla baharatla yapılan, şenlikte halka saçılan macun.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Manisa Taban Simidi",
+          "aciklama": "Fırının tabanında pişen simit.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "46",
@@ -544,7 +670,28 @@
       "bolge": "ege",
       "konum": [119.0, 336.0],
       "yol": "M 72.8 323.9 80.4 314.4 92.4 319.6 112.1 320.3 119 312.9 137 319.6 147.8 335.8 161.1 344.5 172.2 357.2 178.6 346.8 194.5 357.1 188.5 377.9 177.1 386.9 171.7 398 164.5 389.8 163 373.5 136.7 369 127.2 362.7 110.5 377.6 103.9 349 65.4 353.8 67.5 343.4 80.9 342.7 84.2 333.1 72.8 323.9 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Bodrum Çökertme Kebabı",
+          "aciklama": "İncecik kızarmış patates ve yoğurdun üstüne et konan kebap.",
+          "kaynak": "https://ci.turkpatent.gov.tr/duyurular/detay/193-say%C4%B1l%C4%B1-resmi-co%C4%9Frafi-i%C5%9Faret-ve-geleneksel-%C3%BCr%C3%BCn-ad%C4%B1-b%C3%BClteni-yay%C4%B1mland%C4%B1"
+        },
+        {
+          "ad": "Muğla Köftesi",
+          "aciklama": "Muğla'nın tescilli köftesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Milas Tepsi Böreği",
+          "aciklama": "Milas ilçesinin tepside pişen böreği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Muğla Saraylısı",
+          "aciklama": "Yufkanın cevizle sarılıp şerbetlendiği tatlı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "49",
@@ -710,7 +857,29 @@
       "bolge": "ege",
       "konum": [178.0, 247.0],
       "yol": "M 159.6 235.2 186 233 202.6 226.9 205.1 236.8 197.9 254.2 191.3 263.7 169.5 270.2 154.2 267.4 153.5 240.4 159.6 235.2 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Uşak Tarhanası",
+          "aciklama": "Un, yoğurt, sebze ve bol biberle uzun süre mayalanan tarhana.",
+          "kaynak": "https://www.kulturportali.gov.tr/portal/usak-tarhanasi",
+          "tarif": "tarhana-corbasi"
+        },
+        {
+          "ad": "Ciğerli Bulgur",
+          "aciklama": "Bulgurun ciğerle pişirildiği Uşak yemeği.",
+          "kaynak": "https://usak.ktb.gov.tr/TR-75335/ne-yenir-nerede-yenir.html"
+        },
+        {
+          "ad": "Alaca Tene",
+          "aciklama": "Uşak'ın geleneksel yemekleri arasında sayılan yöre yemeği.",
+          "kaynak": "https://usak.ktb.gov.tr/TR-75335/ne-yenir-nerede-yenir.html"
+        },
+        {
+          "ad": "Uşak Köpük Helvası",
+          "aciklama": "Uşak'ın köpük gibi hafif helvası.",
+          "kaynak": "https://usak.ktb.gov.tr/TR-75335/ne-yenir-nerede-yenir.html"
+        }
+      ]
     },
     {
       "kod": "65",
