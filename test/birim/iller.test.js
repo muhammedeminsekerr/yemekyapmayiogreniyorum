@@ -139,6 +139,16 @@ test('ziyaret özeti: bölge bölge sayar, 81/81 olunca biter, sıfırlanınca 0
   assert.equal(al('ziyaretOzeti(iller, bolgeler)').gezilen, 0);
 });
 
+test('81 il gezilince "Türkiye gezgini" rozeti kazanılır, 80 ilde kazanılmaz', () => {
+  const { al, baglam } = yeniSite();
+  baglam.iller = iller;
+  const rozet = () => al('basarimDurumu([])').find((r) => r.id === 'turkiye-gezgini');
+  al('iller.slice(0, 80).forEach((il) => ziyaretEt(il.kod))');
+  assert.deepEqual([rozet().mevcut, rozet().kazanildi], [80, false]);
+  al('ziyaretEt(iller[80].kod)');
+  assert.equal(rozet().kazanildi, true);
+});
+
 /* ---------- İl arama ve yakınlaşma hesabı ---------- */
 
 test('il arama: Türkçe harfsiz yazınca da bulur, adı öyle başlayan il önce gelir', () => {

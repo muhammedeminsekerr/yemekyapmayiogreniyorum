@@ -469,7 +469,8 @@ const BASARIMLAR = [
   { id: 'dunya-turu', simge: '🌍', ad: 'Dünya turu', aciklama: 'Dünya mutfağından 5 farklı ülkenin yemeğini yap', hedef: 5, olc: (v) => new Set(v.yapilanlar.filter((t) => t.mutfak !== 'Türk').map((t) => t.mutfak)).size },
   { id: 'elestirmen', simge: '⭐', ad: 'Eleştirmen', aciklama: '5 tarife puan ver', hedef: 5, olc: (v) => v.puanSayisi },
   { id: 'not-defteri', simge: '📝', ad: 'Not defteri', aciklama: '3 tarife not al', hedef: 3, olc: (v) => v.notSayisi },
-  { id: 'planli-sef', simge: '📅', ad: 'Planlı şef', aciklama: 'Haftalık menüde 7 öğün planla', hedef: 7, olc: (v) => v.menudekiOgunSayisi }
+  { id: 'planli-sef', simge: '📅', ad: 'Planlı şef', aciklama: 'Haftalık menüde 7 öğün planla', hedef: 7, olc: (v) => v.menudekiOgunSayisi },
+  { id: 'turkiye-gezgini', simge: '🧭', ad: 'Türkiye gezgini', aciklama: 'Yemek haritasında 81 ili gez', hedef: 81, olc: (v) => v.gezilenIlSayisi }
 ];
 
 /** Bütün rozetlerin güncel durumu: { ...rozet, mevcut, kazanildi } */
@@ -482,7 +483,8 @@ function basarimDurumu(tarifler) {
     puanSayisi: Object.keys(depodanOku(DEPO.PUANLAR, {})).length,
     notSayisi: Object.keys(depodanOku(DEPO.NOTLAR, {})).length,
     menudekiOgunSayisi: Object.values(menuyuOku())
-      .reduce((toplam, gun) => toplam + Object.values(gun || {}).filter(Boolean).length, 0)
+      .reduce((toplam, gun) => toplam + Object.values(gun || {}).filter(Boolean).length, 0),
+    gezilenIlSayisi: gezilenIller().length
   };
   return BASARIMLAR.map((rozet) => {
     const mevcut = Math.min(rozet.olc(veri), rozet.hedef);
