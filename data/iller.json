@@ -813,7 +813,12 @@
           "aciklama": "Muska gibi üçgen katlanan cevizli baklava.",
           "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
         }
-      ]
+      ],
+      "oyun": {
+        "ad": "Kaşık oyunu",
+        "sahne": "kasik",
+        "kaynak": "https://www.folklorekibi.com/halk-oyunlari-yoreler/"
+      }
     },
     {
       "kod": "27",
@@ -1288,7 +1293,12 @@
           "aciklama": "Ekmeğin üstüne sıcak vişne dökülerek yapılan tatlı.",
           "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
         }
-      ]
+      ],
+      "oyun": {
+        "ad": "Kaşık oyunu",
+        "sahne": "kasik",
+        "kaynak": "https://www.folklorekibi.com/halk-oyunlari-yoreler/"
+      }
     },
     {
       "kod": "43",

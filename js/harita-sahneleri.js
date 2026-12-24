@@ -240,15 +240,33 @@ function cukurovaSahnesi() {
   });
 }
 
+/* ---------- İç Anadolu: kaşık oyunu ---------- */
+function kasikSahnesi() {
+  const kasik = (x, y, yon) => tasinmis(x, y, grup('sahne-kasik', ...[-16, 14].map((aci) => svgOlustur('g', { transform: `rotate(${aci * yon})` },
+    cizgi('M0 3V-14', '#b0763a', 2.4), svgOlustur('ellipse', { cx: 0, cy: -18, rx: 4, ry: 5.6, fill: '#c98f4e', stroke: '#8a5a28', 'stroke-width': 0.8 })))));
+  return dansSahnesi({
+    tempo: 380,
+    arka: [basak(20, 108, -6), basak(36, 102, 2), basak(52, 110, 9), basak(230, 110, -9), basak(246, 102, -2), basak(262, 108, 6)],
+    kollar: [kasik(74, 44, -1), kasik(127, 58, 1), kasik(153, 58, -1), kasik(206, 44, 1),
+      kol('M92 78Q74 76 74 52', '#e2a516'), el(74, 46), kol('M110 78Q126 84 127 66', '#e2a516'), el(127, 60),
+      kol('M170 78Q154 84 153 66'), el(153, 60), kol('M188 78Q206 76 206 52'), el(206, 46)],
+    kadinCiz: kadin({ salvarRengi: '#7a3f8c', onluk: ['#e2a516', '#7a3f8c', '#fff'], elbise: '#e2a516', yelek: '#7a3f8c', altlik: orguler(), baslik: pulluFes() }),
+    erkekCiz: erkek({ bacak: (y) => salvar(y, '#8a6a3c', 22), yelek: '#7a2a24', islemeli: '#e2a516', kusak: '#11603f', baslik: fesVeSarik('#fff', '#11603f') }),
+    on: [mantiTabagi(140, 164)],
+    araliklar: [101, 179]
+  });
+}
+
 /** Oyun → sahne. İl panelinde yalnızca o ilde oynandığı kaynakta yazan oyunun sahnesi çıkar. */
 const OYUN_SAHNELERI = {
   horon: { ad: 'Horon', ciz: horonSahnesi, aciklama: 'Yöresel kıyafetli bir kadın ve bir erkek el ele horon tepiyor; çevrelerinde sıçrayan hamsiler, mısır ekmeği ve mısır koçanı var.' },
   hora: { ad: 'Hora', ciz: horaSahnesi, aciklama: 'Trakya kıyafetli bir kadın ve bir erkek mendil sallayarak hora oynuyor; çevrelerinde ayçiçekleri, önlerinde köfte tabağı var.' },
   zeybek: { ad: 'Zeybek', ciz: zeybekSahnesi, aciklama: 'Kolları iki yana açık bir efe ve bir kadın ağır ağır zeybek oynuyor; çevrelerinde zeytin dalları, önlerinde boyoz var.' },
-  cukurova: { ad: 'Çukurova halayı', ciz: cukurovaSahnesi, aciklama: 'El ele tutuşan bir kadın ve bir erkek mendil sallayarak halay çekiyor; yanlarında portakal ağacı, önlerinde şiş kebap var.' }
+  cukurova: { ad: 'Çukurova halayı', ciz: cukurovaSahnesi, aciklama: 'El ele tutuşan bir kadın ve bir erkek mendil sallayarak halay çekiyor; yanlarında portakal ağacı, önlerinde şiş kebap var.' },
+  kasik: { ad: 'Kaşık oyunu', ciz: kasikSahnesi, aciklama: 'Ellerinde tahta kaşıklar olan bir kadın ve bir erkek karşılıklı oynuyor; çevrelerinde buğday başakları, önlerinde mantı var.' }
 };
 
 /** Bölge haritada canlanınca oynayan sahne */
 const BOLGE_OYUNLARI = {
-  marmara: 'hora', ege: 'zeybek', akdeniz: 'cukurova', karadeniz: 'horon'
+  marmara: 'hora', ege: 'zeybek', akdeniz: 'cukurova', 'ic-anadolu': 'kasik', karadeniz: 'horon'
 };
