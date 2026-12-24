@@ -101,7 +101,33 @@
       "bolge": "ic-anadolu",
       "konum": [348.0, 141.0],
       "yol": "M 257 138.2 268 119.5 294.5 126.7 326.9 118.2 342.9 110.6 344.5 99 368.6 106.8 385.2 125.1 402.5 124.5 400.7 147 390.6 149.4 385.3 166.9 398.7 198.6 420.3 216.7 420.4 231 395.6 241.1 390.3 230.5 387.8 208.6 374.1 201.6 353.5 214.5 343 217 324.3 214.5 310.2 205.1 319.8 198 309.3 156.7 303 146.5 277.4 144.1 260.2 146.7 257 138.2 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Ankara Tava",
+          "aciklama": "Kuzu etinin şehriye ya da pirinçle fırında piştiği yemek.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Ankara Simidi",
+          "aciklama": "Pekmeze batırıldığı için koyu renkli olan ince, çıtır simit.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Beypazarı Kurusu",
+          "aciklama": "Tereyağlı hamurun yeniden fırınlanıp kurutulmasıyla yapılan çıtır kuru.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Kızılcahamam Bazlaması",
+          "aciklama": "Kızılcahamam ilçesinin yumuşacık, yuvarlak ekmeği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Akyurt Fıtı Çorbası",
+          "aciklama": "Akyurt ilçesinin tescilli çorbası.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "07",
@@ -345,7 +371,28 @@
       "bolge": "ic-anadolu",
       "konum": [397.0, 99.0],
       "yol": "M 374.5 71.8 392.5 81.2 412.9 71.8 414.5 83.6 425.5 88.1 432 118.7 422.1 129.7 402.5 124.5 385.2 125.1 368.6 106.8 344.5 99 345.5 93.2 374.5 71.8 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Çankırı Tutmaç Çorbası",
+          "aciklama": "Küçük kesilmiş hamur parçalarıyla pişen çorba.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Çankırı Sarımsaklı Et",
+          "aciklama": "Etin bol sarımsakla piştiği Çankırı yemeği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Eldivan Yağlı Çöreği",
+          "aciklama": "Eldivan ilçesinin tescilli çöreği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Çankırı Yumurta Tatlısı",
+          "aciklama": "Çankırı'nın yumurtayla yapılan tescilli tatlısı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "19",
@@ -441,7 +488,28 @@
       "bolge": "ic-anadolu",
       "konum": [269.0, 172.0],
       "yol": "M 250.4 136.5 257 138.2 260.2 146.7 277.4 144.1 303 146.5 309.3 156.7 319.8 198 310.2 205.1 301.5 210.5 288.4 210.6 278 197.5 262.3 206.3 244.1 210.9 234.6 202.7 226.2 181.9 218.3 173 224.1 158.5 234.5 152.5 240.6 140.2 250.4 136.5 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Eskişehir Çiğböreği",
+          "aciklama": "İncecik hamurun içine çiğ kıyma konup kızgın yağda pişirilir.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Eskişehir Met Helvası",
+          "aciklama": "Çekilip tel tel edildikten sonra çubuk biçimi verilen helva.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Sivrihisar Arabaşı",
+          "aciklama": "Sivrihisar ilçesinin, yanında hamuruyla içilen çorbası.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Sivrihisar Muska Baklavası",
+          "aciklama": "Muska gibi üçgen katlanan cevizli baklava.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "27",
@@ -632,7 +700,28 @@
       "bolge": "ic-anadolu",
       "konum": [529.0, 231.0],
       "yol": "M 557.4 262.8 551.8 253.7 538.2 257.9 529.4 274.1 509.6 287.7 510.8 300 487.4 296.8 488.2 272.7 479.6 272.6 472.7 259 481 246.3 474.7 227.2 478.7 214 490.8 215.9 516.4 200.1 520.9 193.9 536.4 202.8 578.4 207.7 580.3 213.8 570.3 244.1 557.4 262.8 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Kayseri Mantısı",
+          "aciklama": "Minicik kapatılan mantılar yoğurt ve salçalı sosla yenir.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Kayseri Yağlaması",
+          "aciklama": "Yufka ekmekler kıymalı sosla kat kat dizilip yoğurtla yenir.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Develi Cıvıklısı",
+          "aciklama": "Develi ilçesinin kıymalı, ince pidesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Kayseri Nevzinesi",
+          "aciklama": "Tahin ve cevizle yapılan şerbetli tatlı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "39",
@@ -669,7 +758,23 @@
       "bolge": "ic-anadolu",
       "konum": [428.0, 198.0],
       "yol": "M 420.3 216.7 398.7 198.6 427.9 160.1 445 168.8 463.2 189.4 455.4 191.4 459.8 209.2 436.5 221.8 420.3 216.7 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Kırşehir Çullaması",
+          "aciklama": "Kırşehir'in tescilli yöre yemeği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Kırşehir Ayva Boranisi",
+          "aciklama": "Ayvanın etle pişirildiği Kırşehir yemeği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Kırşehir Höşmerim Tatlısı",
+          "aciklama": "Kırşehir'in tescilli höşmerimi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "41",
@@ -701,7 +806,33 @@
       "bolge": "ic-anadolu",
       "konum": [342.0, 294.0],
       "yol": "M 341.8 373 334.8 354.1 307.7 331.5 286.4 327.8 282 323.3 281.8 308.8 288.3 299.3 288.1 284.4 297.3 277.5 277.8 256 296 239.5 302.4 221.7 301.5 210.5 310.2 205.1 324.3 214.5 343 217 353.5 214.5 374.1 201.6 387.8 208.6 390.3 230.5 395.6 241.1 390.3 248.7 384.9 270.8 395 289 432.5 284.4 447.7 303.5 444.7 319 451.3 328 431.9 341.1 427.1 332.4 404.8 308.2 392.7 317.3 371.5 320.8 351 346.2 355.4 361 341.8 373 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Konya Etli Ekmek",
+          "aciklama": "Uzun ve incecik hamurun üstünde kıymalı harçla taş fırında pişer.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Konya Bamya Çorbası",
+          "aciklama": "Minik kuru bamyalarla yapılan ekşili düğün çorbası.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Konya Calla Yemeği",
+          "aciklama": "Kemikli kuzu eti, can eriği ve soğanla pişen ekşili yemek.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/2cc798da-cf8f-434d-a20d-d755f3bc660d.pdf"
+        },
+        {
+          "ad": "Konya Sac Arası",
+          "aciklama": "İki sacın arasında pişen şerbetli hamur tatlısı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Konya Vişne Tiridi",
+          "aciklama": "Ekmeğin üstüne sıcak vişne dökülerek yapılan tatlı.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "43",
@@ -839,7 +970,23 @@
       "bolge": "ic-anadolu",
       "konum": [457.0, 236.0],
       "yol": "M 472.7 259 450.1 258.3 444.7 245.9 435.7 240.6 436.5 221.8 459.8 209.2 455.4 191.4 463.2 189.4 475.8 204 478.7 214 474.7 227.2 481 246.3 472.7 259 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Nevşehir Testi Kebabı",
+          "aciklama": "Et ve sebze ağzı kapatılan testide pişer, testi sofrada kırılır.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Nevşehir Tavası",
+          "aciklama": "Testi kebabıyla birlikte ilin en bilinen yemeği.",
+          "kaynak": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/GASTORONOM%C4%B0%20TUR%C4%B0ZM%C4%B0%2011-12%20(Yiyecek%20%C4%B0%C3%A7ecek%20Hizmetleri).pdf"
+        },
+        {
+          "ad": "Nevşehir Simidi",
+          "aciklama": "Nevşehir'in tescilli simidi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "51",
@@ -847,7 +994,28 @@
       "bolge": "ic-anadolu",
       "konum": [459.0, 284.0],
       "yol": "M 466.1 325.6 451.3 328 444.7 319 447.7 303.5 432.5 284.4 450.1 258.3 472.7 259 479.6 272.6 488.2 272.7 487.4 296.8 469.8 303.6 466.1 325.6 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Niğde Tavası",
+          "aciklama": "Kuşbaşı kuzu eti, domates, biber ve sarımsak odun ateşli fırında pişer.",
+          "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/2ceb867a-5d61-4222-b662-bdb8c25f364d.pdf"
+        },
+        {
+          "ad": "Bor Söğürmesi",
+          "aciklama": "Kuzu budu, yeşil biber, arpacık soğanı ve kekikle çarşı fırınında pişer.",
+          "kaynak": "https://nigde.ktb.gov.tr/TR-74354/nigde-mutfagi.html"
+        },
+        {
+          "ad": "Niğde Tahinlisi",
+          "aciklama": "Ekmek hamuru tahinle kaplanır, rulo gibi sarılıp fırınlanır.",
+          "kaynak": "https://nigde.ktb.gov.tr/TR-74354/nigde-mutfagi.html"
+        },
+        {
+          "ad": "Oğma Çorbası",
+          "aciklama": "Ovularak ufalanan hamurla yapılan çorba.",
+          "kaynak": "https://nigde.ktb.gov.tr/TR-74354/nigde-mutfagi.html"
+        }
+      ]
     },
     {
       "kod": "52",
@@ -925,7 +1093,28 @@
       "bolge": "ic-anadolu",
       "konum": [598.0, 176.0],
       "yol": "M 645.4 111.7 651.6 135.2 677.5 144.3 676.2 150.5 658.6 151.5 655.9 180.8 656.2 206.6 613.1 218.9 615.5 228.1 598.8 243.8 570.3 244.1 580.3 213.8 578.4 207.7 536.4 202.8 520.9 193.9 541.8 167.1 535.2 153.4 556.4 150.5 566 145.7 569.5 134.8 602.4 130.1 617.5 116.1 626.4 124.8 645.4 111.7 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Sivas Köftesi",
+          "aciklama": "Yalnızca et ve tuzla yoğrulan ızgara köfte.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Divriği Pilavı",
+          "aciklama": "Et, nohut ve kuru üzümün üstüne pirinç konarak pişen pilav.",
+          "kaynak": "https://sivas.ktb.gov.tr/Eklenti/135210,divrigi-pilavipdf.pdf?0="
+        },
+        {
+          "ad": "Sivas Katmeri",
+          "aciklama": "Sivas'ın kat kat açılan tescilli hamur işi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Ulaş Etli Pidesi",
+          "aciklama": "Ulaş ilçesinin tescilli etli pidesi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "59",
@@ -1027,7 +1216,28 @@
       "bolge": "ic-anadolu",
       "konum": [496.0, 169.0],
       "yol": "M 504.4 135 512.2 142.1 530.8 140.2 535.2 153.4 541.8 167.1 520.9 193.9 516.4 200.1 490.8 215.9 478.7 214 475.8 204 463.2 189.4 445 168.8 427.9 160.1 426.8 154.5 448.4 148 466.1 148.3 486.7 141 494.7 131.9 504.4 135 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Yozgat Arabaşısı",
+          "aciklama": "Acılı tavuk çorbası, soğuyup donan hamuruyla birlikte içilir.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Yozgat Tandır Kebabı",
+          "aciklama": "Etin tandırda ağır ağır piştiği kebap.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Yozgat Parmak Çöreği",
+          "aciklama": "Yozgat'ın tescilli çöreği.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        },
+        {
+          "ad": "Sorgun Yağlısı",
+          "aciklama": "Sorgun ilçesinin tescilli hamur işi.",
+          "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
+        }
+      ]
     },
     {
       "kod": "67",
@@ -1043,7 +1253,33 @@
       "bolge": "ic-anadolu",
       "konum": [419.0, 260.0],
       "yol": "M 395.6 241.1 420.4 231 420.3 216.7 436.5 221.8 435.7 240.6 444.7 245.9 450.1 258.3 432.5 284.4 395 289 384.9 270.8 390.3 248.7 395.6 241.1 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Aksaray Tulum Kebabı",
+          "aciklama": "Çobanların tulum içinde, kuyuda pişirdiği kuzu kebabından bugüne gelen yemek.",
+          "kaynak": "https://www.kulturportali.gov.tr/portal/aksaray-tulum-kebabi-1"
+        },
+        {
+          "ad": "Alaca Çorbası",
+          "aciklama": "Kıyma, yeşil mercimek, nohut ve buğdayla pişen doyurucu çorba.",
+          "kaynak": "https://www.kulturportali.gov.tr/turkiye/aksaray/neyenir/alaca-corbasi"
+        },
+        {
+          "ad": "Aksaray Şerbetli Pidesi",
+          "aciklama": "Aksaray'ın coğrafi işaret tescilli, şerbetli pidesi.",
+          "kaynak": "https://aksaray.ktb.gov.tr/TR-170591/patentli-ve-tescilli-urunler.html"
+        },
+        {
+          "ad": "Aksaray İnceelek Tatlısı",
+          "aciklama": "Adını incecik açılan yufkasından alan, arasına ceviz serpilen tatlı.",
+          "kaynak": "https://www.ahika.gov.tr/assets/upload/dosyalar/tr71_bolgesi_yoresel_urunler_katalogu.pdf"
+        },
+        {
+          "ad": "Aksaray Köpük Helva",
+          "aciklama": "Yörede Aksaray bulaması da denen tescilli helva.",
+          "kaynak": "https://aksaray.ktb.gov.tr/TR-170591/patentli-ve-tescilli-urunler.html"
+        }
+      ]
     },
     {
       "kod": "69",
@@ -1059,7 +1295,23 @@
       "bolge": "ic-anadolu",
       "konum": [390.0, 335.0],
       "yol": "M 352.2 388.5 341.8 373 355.4 361 351 346.2 371.5 320.8 392.7 317.3 404.8 308.2 427.1 332.4 431.9 341.1 417.1 347.5 390.6 352.2 369.7 364.4 379.4 376.6 373.6 386.6 352.2 388.5 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Karaman İlisıra Dolması",
+          "aciklama": "Karaman'ın 2023'te tescil alan dolması.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler/detay/7842"
+        },
+        {
+          "ad": "Karaman Guymak Tatlısı",
+          "aciklama": "Karaman'ın 2023'te tescil alan tatlısı.",
+          "kaynak": "https://ci.turkpatent.gov.tr/cografi-isaretler/7584"
+        },
+        {
+          "ad": "Karaman Fırın Kebabı",
+          "aciklama": "Etin fırında uzun süre piştiği kebap.",
+          "kaynak": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/GASTORONOM%C4%B0%20TUR%C4%B0ZM%C4%B0%2011-12%20(Yiyecek%20%C4%B0%C3%A7ecek%20Hizmetleri).pdf"
+        }
+      ]
     },
     {
       "kod": "71",
@@ -1067,7 +1319,23 @@
       "bolge": "ic-anadolu",
       "konum": [407.0, 162.0],
       "yol": "M 398.7 198.6 385.3 166.9 390.6 149.4 400.7 147 402.5 124.5 422.1 129.7 429.2 146.4 426.8 154.5 427.9 160.1 398.7 198.6 Z",
-      "yemekler": []
+      "yemekler": [
+        {
+          "ad": "Keskin Tava",
+          "aciklama": "Kuzu pirzola; domates, biber ve sarımsakla fırın tepsisinde pişer.",
+          "kaynak": "https://www.kulturportali.gov.tr/turkiye/kirikkale/neyenir/keskin-tava"
+        },
+        {
+          "ad": "Omaç",
+          "aciklama": "Tereyağında kavrulan yufkaya yumurta kırılıp dürüm yapılır.",
+          "kaynak": "https://www.kulturportali.gov.tr/turkiye/kirikkale/neyenir/omac"
+        },
+        {
+          "ad": "Kırıkkale Çatal Çorbası",
+          "aciklama": "Kırıkkale'nin yöresel çorbalarından biri.",
+          "kaynak": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/GASTORONOM%C4%B0%20TUR%C4%B0ZM%C4%B0%2011-12%20(Yiyecek%20%C4%B0%C3%A7ecek%20Hizmetleri).pdf"
+        }
+      ]
     },
     {
       "kod": "72",
