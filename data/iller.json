@@ -526,7 +526,12 @@
           "aciklama": "Biga ilçesinin peynirle yapılan tescilli tatlısı.",
           "kaynak": "https://www.canakkale.gov.tr/cografi-isaret-tescilli-urunler-1"
         }
-      ]
+      ],
+      "oyun": {
+        "ad": "Hora",
+        "sahne": "hora",
+        "kaynak": "https://sehitykio.meb.k12.tr/meb_iys_dosyalar/32/02/705498/dosyalar/2021_03/04153908_HALK_OYUNLARI.pdf"
+      }
     },
     {
       "kod": "18",
@@ -666,7 +671,12 @@
           "aciklama": "Dana etinden yapılan, mangal kömüründe çevrile çevrile pişen köfte.",
           "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/78dce171-fe16-40f8-b823-b323fbdff304.pdf"
         }
-      ]
+      ],
+      "oyun": {
+        "ad": "Hora",
+        "sahne": "hora",
+        "kaynak": "https://sehitykio.meb.k12.tr/meb_iys_dosyalar/32/02/705498/dosyalar/2021_03/04153908_HALK_OYUNLARI.pdf"
+      }
     },
     {
       "kod": "23",
@@ -1171,7 +1181,12 @@
           "aciklama": "Üzüm suyuna hardal katılarak bağbozumunda yapılan alkolsüz içecek.",
           "kaynak": "https://ci.turkpatent.gov.tr/Files/GeographicalSigns/278.pdf"
         }
-      ]
+      ],
+      "oyun": {
+        "ad": "Hora",
+        "sahne": "hora",
+        "kaynak": "https://sehitykio.meb.k12.tr/meb_iys_dosyalar/32/02/705498/dosyalar/2021_03/04153908_HALK_OYUNLARI.pdf"
+      }
     },
     {
       "kod": "40",
@@ -1744,7 +1759,12 @@
           "aciklama": "Taze peynirin irmik ya da unla piştiği tatlı.",
           "kaynak": "https://dergipark.org.tr/en/download/article-file/2369535"
         }
-      ]
+      ],
+      "oyun": {
+        "ad": "Hora",
+        "sahne": "hora",
+        "kaynak": "https://sehitykio.meb.k12.tr/meb_iys_dosyalar/32/02/705498/dosyalar/2021_03/04153908_HALK_OYUNLARI.pdf"
+      }
     },
     {
       "kod": "60",

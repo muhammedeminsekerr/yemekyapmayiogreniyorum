@@ -199,12 +199,26 @@ function horonSahnesi() {
   });
 }
 
+/* ---------- Marmara (Trakya): hora ---------- */
+function horaSahnesi() {
+  return dansSahnesi({
+    tempo: 460,
+    arka: [aycicegi(28, 104), aycicegi(54, 116), aycicegi(250, 106)],
+    kollar: [kol('M95 78Q74 82 70 58'), el(70, 52), mendil(70, 50, '#c8301f'), kol('M185 78Q202 92 204 106'), el(204, 109),
+      kol('M115 78Q130 92 138 76'), kol('M165 78Q150 92 142 76'), el(137.5, 71), el(142.5, 71)],
+    kadinCiz: kadin({ salvarRengi: '#2f7396', onluk: ['#c8301f', '#e2a516', '#fff'], elbise: '#fff', yelek: '#7a2a5a', altlik: yazmaArkasi('#f5d568'), baslik: yazma('#f5d568', '#c8301f', '#fff') }),
+    erkekCiz: erkek({ bacak: (y) => salvar(y, '#5a4636', 20), yelek: '#24475e', islemeli: '#e2a516', kusak: '#c8301f', baslik: kalpak(SIYAH) }),
+    on: [kofteTabagi(140, 164)]
+  });
+}
+
 /** Oyun → sahne. İl panelinde yalnızca o ilde oynandığı kaynakta yazan oyunun sahnesi çıkar. */
 const OYUN_SAHNELERI = {
-  horon: { ad: 'Horon', ciz: horonSahnesi, aciklama: 'Yöresel kıyafetli bir kadın ve bir erkek el ele horon tepiyor; çevrelerinde sıçrayan hamsiler, mısır ekmeği ve mısır koçanı var.' }
+  horon: { ad: 'Horon', ciz: horonSahnesi, aciklama: 'Yöresel kıyafetli bir kadın ve bir erkek el ele horon tepiyor; çevrelerinde sıçrayan hamsiler, mısır ekmeği ve mısır koçanı var.' },
+  hora: { ad: 'Hora', ciz: horaSahnesi, aciklama: 'Trakya kıyafetli bir kadın ve bir erkek mendil sallayarak hora oynuyor; çevrelerinde ayçiçekleri, önlerinde köfte tabağı var.' }
 };
 
 /** Bölge haritada canlanınca oynayan sahne */
 const BOLGE_OYUNLARI = {
-  karadeniz: 'horon'
+  marmara: 'hora', karadeniz: 'horon'
 };
