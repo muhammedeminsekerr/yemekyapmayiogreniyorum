@@ -46,13 +46,13 @@ Site HTML, CSS ve JavaScript ile, hiçbir çerçeve veya kütüphane kullanılma
 - 🎓 **Öğrenme odaklı:** Her tarifte "Bu tarifte öğreneceklerin", püf noktaları ve sık yapılan hatalar; ölçü çevirici ve mutfak sözlüğü.
 - 🌙 **Karanlık mod, telefon uyumu ve erişilebilirlik:** Mobil öncelikli tasarım, klavyeyle tam kullanım, ekran okuyucu desteği.
 - 🔒 **Güvenli kod:** Projede hiç `innerHTML` yok; bütün metinler `textContent` ile yazılıyor, her sayfada içerik güvenlik politikası var.
-- ⭐ **Puan, rozet ve bildirim:** Tariflere yıldız ve not, 12 başarım rozeti, zamanlayıcı bitince bildirim, tek tıkla paylaşma.
+- ⭐ **Puan, rozet ve bildirim:** Tariflere yıldız ve not, 13 başarım rozeti, zamanlayıcı bitince bildirim, tek tıkla paylaşma.
 - 📝 **Kendi tarifini ekle:** Formla kendi tarifini (isteğe bağlı fotoğrafıyla) yazarsın; tarif listesinde, menüde ve pişirme modunda diğer tarifler gibi kullanılır, sonra düzenlenip silinebilir.
 - 🔊 **Adımları sesli okuma:** Pişirme modunda adımlar Türkçe sesle okunur; eller hamurdayken ekrana bakmak gerekmez.
 - 📲 **Telefona yüklenebilir:** Site telefonun ana ekranına uygulama gibi eklenir ve bir kez açıldıktan sonra internet yokken de çalışır (PWA).
-- 🗺️ **3D Türkiye yemek haritası:** Yedi bölgeli harita sürüklenince dönüyor, dokunulan bölge yükselip yörenin yemeklerini açıyor; "Yemek turuna çık" düğmesiyle bir motor bölgeleri sırayla geziyor. Kütüphane yok, yalnızca CSS ve JavaScript.
+- 🗺️ **81 illik 3D Türkiye yemek haritası:** Bölgeye dokununca harita yaklaşıyor ve yörenin halk oyunuyla canlanıyor; ile dokununca yalnızca o ilin yemekleri çıkıyor. 81 ilde kaynağı gösterilen 326 yemek var; gezilen il renkleniyor, sayaç 81/81'e kadar sayıyor, "81 il turu" düğmesi hepsini sırayla geziyor. Kütüphane yok, yalnızca CSS ve JavaScript.
 - 🏆 **Mutfak yarışması:** Sitenin kendi verisinden üretilen on soru, cevaptan sonra 3D dönen kartlar, sonunda yanlışların listesi ve rekor.
-- ✅ **Otomatik testler:** JavaScript ile yazılmış 45 birim testi her push'ta GitHub Actions'ta çalışır; Lighthouse erişilebilirlik puanı bütün sayfalarda 100.
+- ✅ **Otomatik testler:** JavaScript ile yazılmış 64 birim testi her push'ta GitHub Actions'ta çalışır; Lighthouse erişilebilirlik puanı bütün sayfalarda 100.
 
 ## İçindekiler
 
@@ -109,10 +109,12 @@ Site HTML, CSS ve JavaScript ile, hiçbir çerçeve veya kütüphane kullanılma
 - **Alışveriş listesi:** Menüdeki bütün tariflerin malzemeleri, seçilen kişi sayısına göre ölçeklenip toplanır (ör. iki tarifte geçen soğanlar tek satırda). Alınanlar işaretlenir; liste panoya kopyalanabilir ya da yazdırılabilir. Tuz, karabiber gibi baharatlar "evde olduğundan emin ol" satırında ayrıca yazılır.
 
 ### Yemek Haritası (`harita.html`)
-- Yedi coğrafi bölgeli 3D Türkiye haritası. Bölgeye dokununca (ya da altındaki düğmelerle) bölge yükselir, yörenin kısa tanıtımı ve o yöreyle bilinen yemeklerin tarifleri açılır; toplam 22 tarif.
-- Harita sürüklenerek ya da ↺ ↻ düğmeleriyle döndürülür, "3D görünüm" düğmesiyle düz haritaya geçilir.
-- **Yemek turu:** Motor yedi bölgeyi sırayla gezer, vardığı bölgenin yemekleri kendiliğinden açılır.
-- Sitede tarifi olmayan ünlü yöre yemekleri de adıyla yazılır (ör. Erzurum cağ kebabı). `harita.html?bolge=ege` gibi adresler doğrudan bölgeyi açar.
+- Sayfanın tam genişliğinde, 81 illik 3D Türkiye haritası. Fareyle bir bölgenin üstüne gelince bölge yükselir ve yörenin halk oyunu canlanır (ör. Karadeniz'de horon, hamsi ve mısır ekmeği).
+- **Bölge → il:** Bölgeye dokununca harita yaklaşır, bölgenin illeri seçilebilir olur. İle dokununca yalnızca o ilin 3-5 yemeği çıkar: adı, bir cümlelik açıklaması, kaynağı ve sitede tarifi varsa bağlantısı; yoksa "Tarifi yakında" yazar. Panel masaüstünde sağdan, telefonda haritanın altından açılır.
+- **İl il gezme:** Paneldeki "önceki il / sonraki il" düğmeleri ya da ← → tuşları komşudan komşuya bütün illeri gezdirir. İl arama kutusu ("corum", "19") ve haritanın altındaki "İl il yemekler" listesi de aynı ili açar.
+- **Gezi defteri:** Açılan il gezilmiş sayılır ve haritada asıl rengine kavuşur. "12/81 il gezdin" sayacı ve her bölgenin ilerlemesi bu tarayıcıda saklanır, istenirse sıfırlanır. 81 il bitince konfeti ve "Türkiye gezgini" rozeti gelir.
+- **81 il turu:** Motor bütün illeri sırayla gezer; tur duraklatılıp kaldığı ilden sürdürülebilir.
+- Harita sürüklenerek ya da ↺ ↻ düğmeleriyle döndürülür, "3D görünüm" düğmesiyle düz haritaya geçilir. `harita.html?bolge=ege` ve `harita.html?il=19` gibi adresler doğrudan orayı açar.
 
 ### Mutfak Yarışması (`yarisma.html`)
 - On soru; konu karışık, mutfak terimleri ya da yemek fotoğrafları olarak seçilir.
@@ -188,7 +190,7 @@ tarif.html?id=menemen açılır
 
 ### CSS (`css/style.css`)
 
-Bütün stil tek dosyada, başta bir içindekiler listesiyle 18 bölüm halinde (değişkenler, temel stiller, üst bölüm, düğmeler, kartlar, her sayfanın kendi bölümü, durumlar, animasyonlar, medya sorguları, yazdırma).
+Bütün stil tek dosyada, başta bir içindekiler listesiyle 20 bölüm halinde (değişkenler, temel stiller, üst bölüm, düğmeler, kartlar, her sayfanın kendi bölümü, durumlar, animasyonlar, medya sorguları, yazdırma).
 
 **Tasarım fikri: esnaf lokantası.** Sitenin görünümü Türkiye'deki esnaf lokantalarından alındı: beyaz fayans duvar (açık gri zemin ve alt bilgideki kare desen), şişe yeşili tabela (üst şerit), domates kırmızısı fiyat etiketleri (dünya mutfağı rozetleri), yemek tepsileri (kartların üstündeki yeşil şerit) ve vitrindeki harfli menü panosu (ana sayfa başlığı). Ayrıntılar: [Son eklenen özellikler → Tasarım](#11-tasarım-esnaf-lokantası).
 
@@ -278,7 +280,9 @@ Hiçbir kütüphane kullanılmadı. Her sayfa iki dosya yükler: bütün sayfala
 | `rehber.js` | Ölçü çevirici ve sözlük. |
 | `iletisim.js` | Form doğrulama, taslak kaydı, gönderim. |
 | `tarif-ekle.js` | Kendi tarifini ekleme formu: dinamik malzeme ve adım satırları, doğrulama, kaydetme, düzenleme, silme, fotoğrafı küçültme. |
-| `harita.js` | Yemek haritası: bölgelerin SVG çizimi, seçim, sürükleyerek döndürme, yemek turu. |
+| `harita.js` | Yemek haritası: illerin SVG çizimi, bölgeye ve ile yaklaşma, panel, il arama, sayaç, sürükleyerek döndürme, 81 il turu. |
+| `iller-ziyaret.js` | Gezilen iller, bölge ilerlemesi, gezi rotası ve il araması. Sayfaya dokunmayan, birim testleriyle denenen fonksiyonlar. |
+| `harita-sahneleri.js` | Yedi yörenin halk oyunu sahneleri: SVG ile çizilmiş kişiler, kıyafetler ve yemekler. |
 | `yarisma.js` | Yarışma: verilerden soru üretimi, kart döndürme, puan ve rekor. |
 | `sw.js` (kök klasörde) | Service worker: siteyi internetsiz açılabilir yapar. Service worker yalnızca kendi klasörü ve altındaki sayfaları yönetebildiği için `js/` yerine kök klasördedir. |
 
@@ -399,6 +403,7 @@ Yapılan çeviriler localStorage'da saklanır (en yeni 40 tarif). Pencere kapan�
 | `mc-kendi-tarifler` | Kullanıcının eklediği tarifler (fotoğraflar küçültülmüş JPEG verisi olarak) |
 | `mc-sesli-okuma` | Pişirme modunda sesli okumanın açık olup olmadığı |
 | `mc-yarisma-rekoru` | Mutfak yarışmasındaki en iyi sonuç |
+| `mc-il-ziyaretleri` | Yemek haritasında gezilen illerin plaka kodları |
 
 **Form doğrulama.** HTML'deki `required`, `type="email"`, `minlength` nitelikleri korundu; forma `novalidate` eklendiği için mesajları tarayıcı yerine JavaScript gösterir. `submit` olayında `preventDefault()` ile sayfa yenilenmesi durdurulur ve her alan `KURALLAR` nesnesindeki kendi fonksiyonuyla kontrol edilir. Kullanıcı bir alandan çıkınca (`focusout`) o alan doğrulanır, sonra yazdıkça (`input`) mesaj anlık güncellenir. Hata varsa ilk hatalı alana odaklanılır.
 
@@ -460,7 +465,7 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 | Anlamsal etiketler | `<header>` `index.html`, 30. satır, `<nav>` `index.html`, 41. satır, `<main>` `index.html`, 57. satır, `<section>` `index.html`, 58. satır, `<article>` `index.html`, 111. satır, `<footer>` `index.html`, 197. satır; tarif sayfasında `<article>`, `<figure>`, `<figcaption>` `tarif.html`, 69. satır |
 | meta viewport | `index.html`, 5. satır (her sayfada) |
 | Doğrulama nitelikleri olan form | `required minlength maxlength` `iletisim.html`, 76. satır, `type="email"` `iletisim.html`, 81. satır, `minlength="20"` `iletisim.html`, 108. satır; ikinci form, tarif ekleme: `required minlength` `tarif-ekle.html`, 71. satır, `type="number" min max` `tarif-ekle.html`, 119. satır, `type="file" accept="image/*"` `tarif-ekle.html`, 178. satır |
-| Görsellerde anlamlı alt metni | `index.html`, 76. satır; dinamik kartlarda `js/ortak.js`, 168. satır; Dünya Mutfağı kartlarında `js/kesfet.js`, 228. satır; tarif sayfasında `js/tarif.js`, 72. satır |
+| Görsellerde anlamlı alt metni | `index.html`, 76. satır; dinamik kartlarda `js/ortak.js`, 176. satır; Dünya Mutfağı kartlarında `js/kesfet.js`, 228. satır; tarif sayfasında `js/tarif.js`, 72. satır |
 
 ### CSS
 
@@ -468,30 +473,30 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 |---|---|
 | Tek bir harici stil dosyası | `css/style.css`, ör. `index.html`, 22. satır |
 | Flexbox | Üst menü `css/style.css`, 269. satır, düğme grupları `css/style.css`, 495. satır, kart içeriği `css/style.css`, 608. satır |
-| CSS Grid | Kart ızgarası `css/style.css`, 593. satır, menü planlayıcı `css/style.css`, 1848. satır, ana sayfa girişi `css/style.css`, 748. satır ve vitrini `css/style.css`, 787. satır |
-| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 1189. satır, masaüstü `css/style.css`, 3600. satır (mobil öncelikli tasarım) |
-| Mobilde açılıp kapanan menü | CSS `css/style.css`, 377. satır, JS `js/ortak.js`, 521. satır |
+| CSS Grid | Kart ızgarası `css/style.css`, 593. satır, menü planlayıcı `css/style.css`, 1851. satır, ana sayfa girişi `css/style.css`, 748. satır ve vitrini `css/style.css`, 787. satır |
+| En az iki kırılma noktalı medya sorgusu | Tablet `css/style.css`, 1189. satır, masaüstü `css/style.css`, 4398. satır (mobil öncelikli tasarım) |
+| Mobilde açılıp kapanan menü | CSS `css/style.css`, 377. satır, JS `js/ortak.js`, 531. satır |
 | CSS değişkenleri (:root) | `css/style.css`, 33. satır, karanlık tema `css/style.css`, 71. satır |
-| Geçiş / animasyon | `transition` `css/style.css`, 430. satır, `@keyframes` `css/style.css`, 3457. satır ve sonrası; ana sayfa vitrininde yumuşak geçiş `css/style.css`, 806. satır |
-| :hover ve :focus durumları | `css/style.css`, 176. satır, `css/style.css`, 622. satır, `css/style.css`, 2385. satır |
+| Geçiş / animasyon | `transition` `css/style.css`, 430. satır, `@keyframes` `css/style.css`, 4255. satır ve sonrası; ana sayfa vitrininde yumuşak geçiş `css/style.css`, 806. satır |
+| :hover ve :focus durumları | `css/style.css`, 176. satır, `css/style.css`, 622. satır, `css/style.css`, 2388. satır |
 
 ### JavaScript: DOM ve olaylar
 
 | Gereksinim | Nerede |
 |---|---|
 | Harici .js dosyası, satır içi olay yok | `js/` klasöründe 12 dosya ve kök klasörde service worker (`sw.js`), ör. `index.html`, 24. satır; HTML'de hiç `onclick` yoktur |
-| addEventListener ile en az 3 farklı olay | `click` `js/tarifler.js`, 219. satır, `input` `js/tarifler.js`, 182. satır, `change` `js/tarifler.js`, 195. satır, `submit` `js/iletisim.js`, 89. satır, `reset` `js/tarifler.js`, 255. satır, `keydown` `js/ortak.js`, 537. satır, `focusout` `js/iletisim.js`, 81. satır, `dragstart`/`drop` `js/menu.js`, 272. satır, `visibilitychange` `js/tarif.js`, 322. satır, `mouseenter`/`focusin` `js/anasayfa.js`, 124. satır, `beforeinstallprompt` `js/ortak.js`, 576. satır, dosya seçimi `change` `js/tarif-ekle.js`, 56. satır |
-| JSON'dan createElement ile dinamik öğe | Yardımcı fonksiyon `js/ortak.js`, 134. satır, tarif kartı `js/ortak.js`, 339. satır, malzeme listesi `js/tarif.js`, 159. satır, tarif ekleme formunun satırları `js/tarif-ekle.js`, 446. satır |
+| addEventListener ile en az 3 farklı olay | `click` `js/tarifler.js`, 219. satır, `input` `js/tarifler.js`, 182. satır, `change` `js/tarifler.js`, 195. satır, `submit` `js/iletisim.js`, 89. satır, `reset` `js/tarifler.js`, 255. satır, `keydown` `js/ortak.js`, 547. satır, `focusout` `js/iletisim.js`, 81. satır, `dragstart`/`drop` `js/menu.js`, 272. satır, `visibilitychange` `js/tarif.js`, 322. satır, `mouseenter`/`focusin` `js/anasayfa.js`, 124. satır, `beforeinstallprompt` `js/ortak.js`, 586. satır, dosya seçimi `change` `js/tarif-ekle.js`, 56. satır |
+| JSON'dan createElement ile dinamik öğe | Yardımcı fonksiyon `js/ortak.js`, 142. satır, tarif kartı `js/ortak.js`, 347. satır, malzeme listesi `js/tarif.js`, 159. satır, tarif ekleme formunun satırları `js/tarif-ekle.js`, 446. satır |
 | Arama veya filtreleme | `js/tarifler.js`, 303. satır, puanlama `js/tarifler.js`, 287. satır, mutfak filtresi `js/tarifler.js`, 80. satır; sözlük araması `js/rehber.js`, 91. satır; Dünya Mutfağı'nda Türkçe arama `js/kesfet.js`, 168. satır |
-| classList ile görünüm değiştirme | Karanlık mod `js/ortak.js`, 515. satır, mobil menü `js/ortak.js`, 527. satır, tamamlanan adım `js/tarif.js`, 535. satır, vitrinde görünen slayt `js/anasayfa.js`, 164. satır |
+| classList ile görünüm değiştirme | Karanlık mod `js/ortak.js`, 525. satır, mobil menü `js/ortak.js`, 537. satır, tamamlanan adım `js/tarif.js`, 535. satır, vitrinde görünen slayt `js/anasayfa.js`, 164. satır |
 
 ### JavaScript: veri
 
 | Gereksinim | Nerede |
 |---|---|
-| fetch ve async/await ile veri çekme | Yerel `data/tarifler.json`: `js/ortak.js`, 232. satır; yerel `data/sozluk.json`: `js/rehber.js`, 74. satır; herkese açık API: `js/kesfet.js`, 48. satır; Türkçe sözlük `data/ceviri.json`: `js/kesfet.js`, 24. satır; çeviri API'si: `js/kesfet.js`, 491. satır |
-| Yükleniyor ve hata durumlarının ekranda gösterilmesi | `js/ortak.js`, 302. satır; kullanım: `js/tarifler.js`, 33. satır, `js/tarifler.js`, 49. satır; "Tekrar dene" düğmesi vardır. Ekran görüntüsü: `img/ekran/masaustu-api-hata.jpg` |
-| localStorage ile bilgi saklama | Okuma/yazma `js/ortak.js`, 79. satır. Saklananlar: tema, favoriler, denenen tarifler, son bakılanlar, malzeme tikleri, kişisel notlar, haftalık menü, kişi sayısı, alışveriş tikleri, form taslağı, gönderilen mesajlar, Dünya Mutfağı dil seçimi, otomatik çeviriler, sesli okuma tercihi ve kullanıcının eklediği tarifler (`js/ortak.js`, 17. satır) |
+| fetch ve async/await ile veri çekme | Yerel `data/tarifler.json`: `js/ortak.js`, 240. satır; yerel `data/sozluk.json`: `js/rehber.js`, 74. satır; herkese açık API: `js/kesfet.js`, 48. satır; Türkçe sözlük `data/ceviri.json`: `js/kesfet.js`, 24. satır; çeviri API'si: `js/kesfet.js`, 491. satır |
+| Yükleniyor ve hata durumlarının ekranda gösterilmesi | `js/ortak.js`, 310. satır; kullanım: `js/tarifler.js`, 33. satır, `js/tarifler.js`, 49. satır; "Tekrar dene" düğmesi vardır. Ekran görüntüsü: `img/ekran/masaustu-api-hata.jpg` |
+| localStorage ile bilgi saklama | Okuma/yazma `js/ortak.js`, 80. satır. Saklananlar: tema, favoriler, denenen tarifler, son bakılanlar, malzeme tikleri, kişisel notlar, haftalık menü, kişi sayısı, alışveriş tikleri, form taslağı, gönderilen mesajlar, Dünya Mutfağı dil seçimi, otomatik çeviriler, sesli okuma tercihi, haritada gezilen iller ve kullanıcının eklediği tarifler (`js/ortak.js`, 17. satır) |
 
 ### JavaScript: form
 
@@ -505,9 +510,9 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 
 | Gereksinim | Nerede |
 |---|---|
-| Kullanıcı girdisi textContent ile yazılır, innerHTML kullanılmaz | Projede **hiç** `innerHTML` yoktur. Bütün metinler `js/ortak.js`, 141. satır üzerinden yazılır. Form: `js/iletisim.js`, 194. satır; adresten gelen id: `js/tarif.js`, 39. satır |
+| Kullanıcı girdisi textContent ile yazılır, innerHTML kullanılmaz | Projede **hiç** `innerHTML` yoktur. Bütün metinler `js/ortak.js`, 149. satır üzerinden yazılır. Form: `js/iletisim.js`, 194. satır; adresten gelen id: `js/tarif.js`, 39. satır |
 | API anahtarı | Anahtar gerektiren servis kullanılmadı. TheMealDB adresindeki `1`, sitenin eğitim amaçlı herkese açık yayımladığı test anahtarıdır, gizli değildir: `js/kesfet.js`, 12. satır. MyMemory çeviri servisi de anahtarsız kullanılır: `js/kesfet.js`, 395. satır |
-| Ek önlemler | İçerik Güvenlik Politikası (CSP) `index.html`, 6. satır; API'den gelen bağlantılarda yalnızca http/https kabul edilir `js/kesfet.js`, 74. satır; sürükle-bırakta yalnızca bilinen tarif kimlikleri kabul edilir `js/menu.js`, 303. satır; localStorage'daki kullanıcı tarifleri okunurken denetlenir, bozuk kayıtlar atlanır ve görsel yalnızca formda üretilen JPEG verisi olabilir `js/ortak.js`, 255. satır; dış bağlantılarda `rel="noopener noreferrer"` |
+| Ek önlemler | İçerik Güvenlik Politikası (CSP) `index.html`, 6. satır; API'den gelen bağlantılarda yalnızca http/https kabul edilir `js/kesfet.js`, 74. satır; sürükle-bırakta yalnızca bilinen tarif kimlikleri kabul edilir `js/menu.js`, 303. satır; localStorage'daki kullanıcı tarifleri okunurken denetlenir, bozuk kayıtlar atlanır ve görsel yalnızca formda üretilen JPEG verisi olabilir `js/ortak.js`, 263. satır; dış bağlantılarda `rel="noopener noreferrer"` |
 
 ### Kod yönetimi
 
@@ -517,23 +522,24 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 | Açıklayıcı değişken ve fonksiyon adları | Türkçe ve anlamlı adlar: `tarifleriGetir`, `filtreleVeSirala`, `alisverisListesiOlustur`, `zamanlayiciIslemi`… |
 | GitHub deposu ve commit geçmişi | Depo bağlantısı en üstte |
 | Otomatik testler (ekstra) | JavaScript birim testleri `test/birim/`, her push'ta çalıştıran iş akışı `.github/workflows/testler.yml` |
+| Yalnızca HTML, CSS ve JavaScript | Projede başka dilde kod ve hazır kütüphane yok; bunu bir test de denetler: `test/birim/guvenlik.test.js`, 52. satır |
 
 ## Fazladan eklenen özellikler
 
-- **Porsiyon hesaplayıcı:** Malzeme miktarları kişi sayısına göre yeniden hesaplanır ve ½, ¼ gibi kesirlerle gösterilir (`js/ortak.js`, 201. satır).
+- **Porsiyon hesaplayıcı:** Malzeme miktarları kişi sayısına göre yeniden hesaplanır ve ½, ¼ gibi kesirlerle gösterilir (`js/ortak.js`, 209. satır).
 - **Adım zamanlayıcıları:** Bitiş anı saklandığı için sekme arka plandayken de doğru sayar; süre dolunca Web Audio API ile bip sesi çalar (`js/tarif.js`, 338. satır).
 - **Pişirme modu:** Native `<dialog>` ile tam ekran adım adım görünüm; ← → tuşlarıyla gezilir, Screen Wake Lock API ile ekran kararmaz (`js/tarif.js`, 451. satır).
 - **"Elimde ne var?":** Seçilen malzemelere göre tarifler eşleşme oranıyla sıralanır, eksik malzemeler gösterilir.
 - **Haftalık menü ve alışveriş listesi:** Sürükle-bırak, rastgele doldurma, kişi sayısına göre toplanan malzemeler, panoya kopyalama (Clipboard API).
-- **Olay delegasyonu:** Kart listelerinde her karta ayrı dinleyici yerine kapsayıcıya tek dinleyici eklenir (`js/ortak.js`, 409. satır).
+- **Olay delegasyonu:** Kart listelerinde her karta ayrı dinleyici yerine kapsayıcıya tek dinleyici eklenir (`js/ortak.js`, 417. satır).
 - **İki dilli Dünya Mutfağı:** 790 yemek adı, 450 malzeme, 37 mutfak ve 14 kategoriyi kapsayan Türkçe sözlük; Türkçe arama; ölçü çevirisi; Türkçe / English sekmesi (`js/kesfet.js`, 569. satır).
 - **Otomatik çeviri zinciri:** Chrome Translator API → MyMemory → İngilizce aslı; zaman sınırları, model indirme yüzdesi ve localStorage önbelleği (`js/kesfet.js`, 507. satır).
-- **Kapak çizimleri:** Fotoğrafı olmayan 35 tarif için kategori renginde, simgeli SVG kapaklar; tarif sayfasında bunun bir çizim olduğu yazar (`js/ortak.js`, 168. satır).
+- **Kapak çizimleri:** Fotoğrafı olmayan 35 tarif için kategori renginde, simgeli SVG kapaklar; tarif sayfasında bunun bir çizim olduğu yazar (`js/ortak.js`, 176. satır).
 - **İstek iptali ve önbellek:** Hızlı arka arkaya yapılan aramalarda eski API isteği `AbortController` ile iptal edilir (`js/kesfet.js`, 52. satır).
 - **Erişilebilirlik:** "İçeriğe geç" bağlantısı, `aria-expanded`, `aria-pressed`, `aria-live` bölgeleri, klavye ile tam kullanım, `prefers-reduced-motion` desteği.
-- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 3748. satır).
+- **Yazdırma stili:** Tarif ve alışveriş listesi temiz şekilde yazdırılır (`css/style.css`, 4605. satır).
 - **Adres çubuğuyla filtre paylaşımı:** `tarifler.html?kategori=Çorba` gibi adresler filtreyi açar.
-- **Türkçe karakterden bağımsız arama:** "corba" yazınca "Çorba" bulunur (`js/ortak.js`, 189. satır).
+- **Türkçe karakterden bağımsız arama:** "corba" yazınca "Çorba" bulunur (`js/ortak.js`, 197. satır).
 - **Karanlık mod:** Sistem tercihine uyar, seçim kaydedilir; sayfa açılırken beyaz parlama olmaz (`js/tema.js`).
 
 ## Son eklenen özellikler
@@ -542,8 +548,8 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 
 ### 1. Tarife yıldız puanı ve not
 
-- Tarif sayfasındaki **Puanın ve notların** bölümünde tarife 1-5 yıldız verilir. Yıldızlar aslında gizlenmiş radyo düğmeleridir; bu sayede fareyle olduğu kadar klavyedeki ok tuşlarıyla ve ekran okuyucuyla da kullanılır. Fareyle üzerine gelince o yıldıza kadar olanlar sarı görünür (CSS `~` kardeş seçicisiyle önizleme). Puan `mc-puanlar` anahtarıyla localStorage'da saklanır: `js/tarif.js`, 485. satır, CSS `css/style.css`, 1663. satır.
-- Puan verilen ya da not alınan tariflerin kartında "★ 4/5" ve "📝 Notun var" yazar: `js/ortak.js`, 352. satır. Tarif listesinde **Puanıma göre** sıralama var: `js/tarifler.js`, 363. satır.
+- Tarif sayfasındaki **Puanın ve notların** bölümünde tarife 1-5 yıldız verilir. Yıldızlar aslında gizlenmiş radyo düğmeleridir; bu sayede fareyle olduğu kadar klavyedeki ok tuşlarıyla ve ekran okuyucuyla da kullanılır. Fareyle üzerine gelince o yıldıza kadar olanlar sarı görünür (CSS `~` kardeş seçicisiyle önizleme). Puan `mc-puanlar` anahtarıyla localStorage'da saklanır: `js/tarif.js`, 485. satır, CSS `css/style.css`, 1666. satır.
+- Puan verilen ya da not alınan tariflerin kartında "★ 4/5" ve "📝 Notun var" yazar: `js/ortak.js`, 360. satır. Tarif listesinde **Puanıma göre** sıralama var: `js/tarifler.js`, 363. satır.
 
 ### 2. Zamanlayıcı bitince bildirim
 
@@ -558,7 +564,7 @@ Satır numaraları, teslim edilen dosyalardaki ilk ilgili satırı gösterir.
 
 ### 4. Başarım rozetleri
 
-Ana sayfadaki **Rozetlerin** bölümünde 12 rozet ve her birinin ilerlemesi (ör. "2/3") görünür.
+Ana sayfadaki **Rozetlerin** bölümünde 13 rozet ve her birinin ilerlemesi (ör. "2/3") görünür.
 
 | Rozetler (örnek ilerlemeyle) | Tarif sayfasında puan ve not |
 |---|---|
@@ -573,15 +579,17 @@ Ana sayfadaki **Rozetlerin** bölümünde 12 rozet ve her birinin ilerlemesi (ö
 | 🍚 Pilav ustası | 3 pilav ya da makarna | ⭐ Eleştirmen | 5 tarife puan ver |
 | 🥗 Meze sofrası | 3 salata ya da meze | 📝 Not defteri | 3 tarife not al |
 | 🍰 Tatlı dişi | 3 tatlı | 📅 Planlı şef | Haftalık menüde 7 öğün planla |
+| 🧭 Türkiye gezgini | Yemek haritasında 81 ili gez | | |
 
-- Rozet tanımları (her rozetin hedefi ve ilerlemeyi ölçen fonksiyonu): `js/ortak.js`, 452. satır; ilerleme hesabı `js/ortak.js`, 468. satır; ana sayfada çizim `js/anasayfa.js`, 225. satır; yeni rozet bildirimi `js/ortak.js`, 489. satır. Sayfa ilk açıldığında daha önce kazanılmış rozetler sessizce kaydedilir; böylece bildirim yalnızca gerçekten yeni kazanılan rozet için çıkar.
+- Rozet tanımları (her rozetin hedefi ve ilerlemeyi ölçen fonksiyonu): `js/ortak.js`, 460. satır; ilerleme hesabı `js/ortak.js`, 477. satır; ana sayfada çizim `js/anasayfa.js`, 225. satır; yeni rozet bildirimi `js/ortak.js`, 499. satır. Sayfa ilk açıldığında daha önce kazanılmış rozetler sessizce kaydedilir; böylece bildirim yalnızca gerçekten yeni kazanılan rozet için çıkar.
 
 ### 5. Otomatik testler ve GitHub Actions
 
 Sitede de testlerde de hiçbir kütüphane yok. Testler JavaScript ile yazıldı, yalnızca geliştirme sırasında kullanılır ve ayrı `test/` klasöründe durur.
 
-- **Birim testleri (`test/birim/`, 45 test):** Node.js'in kendi test çalıştırıcısıyla (`node:test`) yazıldı. Tarayıcı için yazılmış dosyalar Node'un `vm` modülüyle, sahte bir `document` ve `localStorage` ile yüklenir: `test/birim/yardimci.js`, 21. satır. Denenenler: Türkçe karakter sadeleştirme, kesirli miktarlar, süre yazımı, seviye ve rozet hesabı, ölçü çevirisi (`2 cups` → `2 su bardağı (480 ml)`), Türkçe arama kökleri, çeviri metninin parçalara bölünmesi, veri dosyalarının bütünlüğü (130 tarif, benzersiz kimlikler, her görsel dosyası var, sözlük terimleri benzersiz ve Türk alfabesine göre sıralı), güvenlik kuralları ve tarif ekleme formu (kesirli miktar, doğrulama, tarife çevirme, bozuk kayıtların ayıklanması, silinen tarifin izlerinin temizlenmesi): `test/birim/tarif-ekle.test.js`, 48. satır.
-- **Güvenlik ve yapı kontrolleri:** Hiçbir JavaScript dosyasında `innerHTML`'e değer atanmadığı, HTML'de `onclick` gibi satır içi olay olmadığı ve her sayfanın scriptleri birlikte yüklendiğinde ad çakışması olmadığı otomatik denetlenir: `test/birim/guvenlik.test.js`, 16. satır. Bu son kontrol, geliştirme sırasında gerçekten yaşanan bir hatadan doğdu: `ortak.js`'e eklenen bir fonksiyon `kesfet.js`'teki aynı adlı bir sabitle çakışınca Dünya Mutfağı sayfası tamamen çalışmamıştı.
+- **Birim testleri (`test/birim/`, 64 test):** Node.js'in kendi test çalıştırıcısıyla (`node:test`) yazıldı. Tarayıcı için yazılmış dosyalar Node'un `vm` modülüyle, sahte bir `document` ve `localStorage` ile yüklenir: `test/birim/yardimci.js`, 21. satır. Denenenler: Türkçe karakter sadeleştirme, kesirli miktarlar, süre yazımı, seviye ve rozet hesabı, ölçü çevirisi (`2 cups` → `2 su bardağı (480 ml)`), Türkçe arama kökleri, çeviri metninin parçalara bölünmesi, veri dosyalarının bütünlüğü (130 tarif, benzersiz kimlikler, her görsel dosyası var, sözlük terimleri benzersiz ve Türk alfabesine göre sıralı), güvenlik kuralları ve tarif ekleme formu (kesirli miktar, doğrulama, tarife çevirme, bozuk kayıtların ayıklanması, silinen tarifin izlerinin temizlenmesi): `test/birim/tarif-ekle.test.js`, 48. satır.
+- **Güvenlik ve yapı kontrolleri:** Hiçbir JavaScript dosyasında `innerHTML`'e değer atanmadığı, HTML'de `onclick` gibi satır içi olay olmadığı ve her sayfanın scriptleri birlikte yüklendiğinde ad çakışması olmadığı otomatik denetlenir: `test/birim/guvenlik.test.js`, 17. satır. Bu son kontrol, geliştirme sırasında gerçekten yaşanan bir hatadan doğdu: `ortak.js`'e eklenen bir fonksiyon `kesfet.js`'teki aynı adlı bir sabitle çakışınca Dünya Mutfağı sayfası tamamen çalışmamıştı.
+- **81 il testleri:** 81 ilin hepsinin verisi var mı, her ilin 3-5 yemeği ve her yemeğin kaynağı var mı, bir yemek iki ilde birden görünüyor mu, her il kendi bölgesinin sınırları içinde mi, "81 il turu" her ilden bir kez geçiyor mu, ziyaret sayacı 0'dan 81'e doğru sayıyor mu: `test/birim/iller.test.js`, 89. satır.
 - **GitHub Actions (`.github/workflows/testler.yml`):** Her push'ta birim testleri GitHub'ın sunucusunda, hiçbir paket kurulmadan çalışır; sonuç README'nin başındaki rozette görünür.
 
 Yerelde çalıştırmak için:
@@ -595,7 +603,7 @@ node --test "test/birim/*.test.js"
 Bütün sayfalar Google Lighthouse ile canlı sitede ölçüldü (14.12.2026). Ölçümde bulunan sorunlar düzeltildi:
 
 - **Renk kontrastı:** Yeşil rozet yazısının kontrast oranı 4.2'ydi (küçük yazıda en az 4.5 gerekir); vurgu rengi koyulaştırılarak 5.4'e çıkarıldı.
-- **Liste yapısı:** Liste içinde gösterilen "yükleniyor / sonuç yok" mesajı `<li role="status">` idi; `<li>`'nin rolü değiştirilemediği için `<li><div role="status">` yapısına geçildi: `js/ortak.js`, 317. satır.
+- **Liste yapısı:** Liste içinde gösterilen "yükleniyor / sonuç yok" mesajı `<li role="status">` idi; `<li>`'nin rolü değiştirilemediği için `<li><div role="status">` yapısına geçildi: `js/ortak.js`, 325. satır.
 - **Sayfa kayması (CLS):** İçerik JavaScript ile yüklenirken alt bilgi ilk ekranda görünüp sonra aşağı kayıyordu. Tarif sayfasında kayma puanı 0.93'tü (0.1'in altı iyi sayılır). `main` öğesine en az bir ekran yüksekliği verildi ve yüklenen listeler için önceden yer ayrıldı; kayma bütün sayfalarda 0.005'in altına indi: `css/style.css`, 125. satır. Masaüstü performans puanı tarif sayfasında 74'ten 98'e, tarif listesinde 78'den 97'ye çıktı.
 - **Ana görselin önceliği:** Tarif sayfasının en büyük öğesi olan fotoğraf diğer isteklerden önce indirilir: `js/tarif.js`, 64. satır.
 
@@ -609,10 +617,12 @@ Bütün sayfalar Google Lighthouse ile canlı sitede ölçüldü (14.12.2026). �
 | Mutfak rehberi | 97 / 97 | 100 | 100 | 100 |
 | İletişim | 97 / 100 | 100 | 100 | 100 |
 | Kendi tarifini ekle | 98 / 99 | 100 | 100 | 100 |
-| Yemek haritası | 95 / 95 | 100 | 100 | 100 |
+| Yemek haritası (81 il) | 94 / 100 * | 100 | 100 | 100 |
 | Mutfak yarışması | 97 / 99 | 100 | 100 | 100 |
 
-Mobil performans ölçümü yavaş bir telefon ve ağ taklit edilerek yapılır; puan ölçümden ölçüme birkaç puan oynayabilir. Bütün sayfalar, yeni tasarım (esnaf lokantası) yayına alındıktan sonra 19.12.2026'da canlı sitede yeniden ölçüldü; ana sayfa, yemek haritası ve yarışma ise 24.12.2026'da.
+Mobil performans ölçümü yavaş bir telefon ve ağ taklit edilerek yapılır; puan ölçümden ölçüme birkaç puan oynayabilir. Bütün sayfalar, yeni tasarım (esnaf lokantası) yayına alındıktan sonra 19.12.2026'da canlı sitede yeniden ölçüldü; ana sayfa ve yarışma ise 24.12.2026'da.
+
+\* 81 illik harita yayına alınmadan önce, dosyaları GitHub Pages gibi sıkıştırarak gönderen yerel bir sunucuda ölçüldü (üç ölçümün ortancası; mobilde 91-97 arası). Aynı koşulda önceki, bölgeli harita 98 / 100 almıştı.
 
 ### 7. Ana sayfada geçişli tarif vitrini
 
@@ -640,9 +650,9 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 
 - **Web uygulaması bildirimi (`manifest.webmanifest`):** Uygulamanın adı, simgeleri, rengi, tam ekran açılması (`"display": "standalone"`) ve kısayolları (Tarifler, Haftalık Menü, Tarif ekle) bu dosyada: `manifest.webmanifest`, 10. satır. Simgeler logodaki iki şef çiziminden üretildi (`img/simge/`); Android'in kendi şekline kırptığı "maskable" simgede şeflerin başları ortadaki güvenli alanın içindedir.
 - **Service worker (`sw.js`):** İlk ziyarette sayfalar, CSS, JavaScript ve tarif verisi önbelleğe alınır: `sw.js`, 44. satır. Sayfa, CSS, JS ve JSON istekleri **önce ağdan** gelir; internet varken her zaman en güncel dosya görünür, yoksa son kaydedilen kopya açılır: `sw.js`, 74. satır. Fotoğraflar **önce önbellekten** gelir; bir kez bakılan tarifin fotoğrafı tekrar indirilmez: `sw.js`, 95. satır. Başka sitelere giden istekler (TheMealDB, Google Fonts) service worker'a uğramaz. İnternet yokken Dünya Mutfağı "İnternet bağlantın yok gibi görünüyor" der, diğer sayfalar çalışır.
-- Önbelleğin bir sürüm adı var (`mutfak-ciragi-v2`); önbelleğe alınan dosya listesi değişince sürüm artırılır ve yeni service worker etkinleşince eskisi silinir: `sw.js`, 23. satır.
-- **Kayıt:** Service worker sayfa tamamen yüklendikten sonra kaydedilir, ilk açılışı yavaşlatmaz. Adresi sayfanın değil `ortak.js`'in adresine göre çözülür; böylece alt klasörlerde açılan 404 sayfasında da doğru dosya bulunur: `js/ortak.js`, 563. satır.
-- **Yükle düğmesi:** Chrome, Edge ve Android site yüklenebilir olduğunda `beforeinstallprompt` olayını gönderir; olay saklanır ve alt bilgideki **📲 Uygulama olarak yükle** düğmesi görünür. Düğmeye basılınca tarayıcının yükleme penceresi açılır: `js/ortak.js`, 573. satır. iPhone'da Safari'nin Paylaş menüsündeki "Ana Ekrana Ekle" kullanılır.
+- Önbelleğin bir sürüm adı var (`mutfak-ciragi-v6`); önbelleğe alınan dosya listesi değişince sürüm artırılır ve yeni service worker etkinleşince eskisi silinir: `sw.js`, 23. satır.
+- **Kayıt:** Service worker sayfa tamamen yüklendikten sonra kaydedilir, ilk açılışı yavaşlatmaz. Adresi sayfanın değil `ortak.js`'in adresine göre çözülür; böylece alt klasörlerde açılan 404 sayfasında da doğru dosya bulunur: `js/ortak.js`, 573. satır.
+- **Yükle düğmesi:** Chrome, Edge ve Android site yüklenebilir olduğunda `beforeinstallprompt` olayını gönderir; olay saklanır ve alt bilgideki **📲 Uygulama olarak yükle** düğmesi görünür. Düğmeye basılınca tarayıcının yükleme penceresi açılır: `js/ortak.js`, 583. satır. iPhone'da Safari'nin Paylaş menüsündeki "Ana Ekrana Ekle" kullanılır.
 - **Deneme:** Ana sayfa bir kez açılıp internet kesildikten sonra hiç açılmamış bir tarifin, yemek haritasının ve yarışmanın da açıldığı tarayıcıda denendi.
 
 ### 10. Kendi tarifini ekleme
@@ -651,12 +661,12 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 |---|---|
 | ![](img/ekran/masaustu-tarif-ekle.jpg) | ![](img/ekran/masaustu-kendi-tarif.jpg) |
 
-- **Dinamik satırlar:** Malzeme ve adım satırları `createElement` ile oluşturulur; satır silme düğmelerinin hepsi için forma tek bir dinleyici eklenir (olay delegasyonu). Silinen satırın yerine odak komşu satıra geçer: `js/tarif-ekle.js`, 446. satır. Adım etiketleri CSS sayacıyla "1. adım", "2. adım" diye numaralanır; bir adım silinince numaralar kendiliğinden kayar: `css/style.css`, 2535. satır.
+- **Dinamik satırlar:** Malzeme ve adım satırları `createElement` ile oluşturulur; satır silme düğmelerinin hepsi için forma tek bir dinleyici eklenir (olay delegasyonu). Silinen satırın yerine odak komşu satıra geçer: `js/tarif-ekle.js`, 446. satır. Adım etiketleri CSS sayacıyla "1. adım", "2. adım" diye numaralanır; bir adım silinince numaralar kendiliğinden kayar: `css/style.css`, 2538. satır.
 - **Doğrulama:** Form `novalidate`; kurallar ekrandan bağımsız tek bir fonksiyonda toplandı, bu sayede birim testleriyle de denenir: `js/tarif-ekle.js`, 157. satır. Boş satırlar yok sayılır; en az 2 malzeme ve 2 adım gerekir; miktar "2", "1,5", "1/2" ya da "1 1/2" diye yazılabilir: `js/tarif-ekle.js`, 142. satır. Hatalar alanın, satırın ya da grubun altında yazar; ilk kaydetme denemesinden sonra yazdıkça güncellenir; odak ilk hataya gider.
-- **Kaydetme:** Form verisi sitenin tarif biçimine (`data/tarifler.json`'daki gibi) çevrilip `mc-kendi-tarifler` anahtarıyla saklanır: `js/tarif-ekle.js`, 193. satır. `ortak.js`, JSON'daki tarifleri yükledikten sonra kullanıcının tariflerini listeye katar: `js/ortak.js`, 241. satır. Bu yüzden arama, filtreler, tarif sayfası, porsiyon hesabı, zamanlayıcılar, pişirme modu, haftalık menü, alışveriş listesi ve rozetler eklenen tariflerle de hiçbir değişiklik gerektirmeden çalışır. Tarif listesinde **Kendi eklediğim tarifler** filtresi var: `js/tarifler.js`, 319. satır.
-- **Fotoğraf:** Seçilen fotoğraf `FileReader` ile okunur, **Canvas API** ile ortadan kare kırpılıp 600×600'e küçültülür ve JPEG verisine çevrilir; birkaç MB'lık bir telefon fotoğrafı böylece localStorage'a sığacak kadar küçülür: `js/tarif-ekle.js`, 376. satır. Fotoğraf eklenmezse kategorinin kapak çizimi kullanılır: `js/ortak.js`, 248. satır.
+- **Kaydetme:** Form verisi sitenin tarif biçimine (`data/tarifler.json`'daki gibi) çevrilip `mc-kendi-tarifler` anahtarıyla saklanır: `js/tarif-ekle.js`, 193. satır. `ortak.js`, JSON'daki tarifleri yükledikten sonra kullanıcının tariflerini listeye katar: `js/ortak.js`, 249. satır. Bu yüzden arama, filtreler, tarif sayfası, porsiyon hesabı, zamanlayıcılar, pişirme modu, haftalık menü, alışveriş listesi ve rozetler eklenen tariflerle de hiçbir değişiklik gerektirmeden çalışır. Tarif listesinde **Kendi eklediğim tarifler** filtresi var: `js/tarifler.js`, 319. satır.
+- **Fotoğraf:** Seçilen fotoğraf `FileReader` ile okunur, **Canvas API** ile ortadan kare kırpılıp 600×600'e küçültülür ve JPEG verisine çevrilir; birkaç MB'lık bir telefon fotoğrafı böylece localStorage'a sığacak kadar küçülür: `js/tarif-ekle.js`, 376. satır. Fotoğraf eklenmezse kategorinin kapak çizimi kullanılır: `js/ortak.js`, 256. satır.
 - **Düzenleme ve silme:** `tarif-ekle.html?duzenle=<kimlik>` formu tarifin bilgileriyle doldurur: `js/tarif-ekle.js`, 349. satır. Silme düğmesi önce "Emin misin?" diye sorar; silinen tarifin favori, menü, not ve puan kayıtları da temizlenir, böylece haftalık menü silinmiş bir tarife işaret etmez: `js/tarif-ekle.js`, 223. satır.
-- **Güvenlik:** Kullanıcının yazdığı her şey ekrana `textContent` ile yazılır. localStorage elle değiştirilmiş olsa bile sayfa çökmez: okunan her tarif denetlenir, bozuk kayıtlar atlanır, görsel olarak yalnızca formun ürettiği JPEG verisi kabul edilir: `js/ortak.js`, 255. satır.
+- **Güvenlik:** Kullanıcının yazdığı her şey ekrana `textContent` ile yazılır. localStorage elle değiştirilmiş olsa bile sayfa çökmez: okunan her tarif denetlenir, bozuk kayıtlar atlanır, görsel olarak yalnızca formun ürettiği JPEG verisi kabul edilir: `js/ortak.js`, 263. satır.
 
 ### 11. Tasarım: esnaf lokantası
 
@@ -671,7 +681,7 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 - **Şekil dili:** Hap biçimli düğmeler yerine az yuvarlatılmış köşeler; yumuşak gölgeler yok; kartların ve panellerin üstünde yemek tepsisi gibi yeşil bir şerit. Kartlar fareyle üstüne gelince zıplamıyor, yalnızca çerçevesi renkleniyor.
 - **Üst şerit:** Şişe yeşili tabela; logo beyaz halkalı yeşil bir rozet; seçili sayfa masaüstünde hardal alt çizgiyle, telefonda açılan yeşil menüde hardal sol şeritle gösteriliyor. Yeşil şeritte odak çerçevesi de hardal, çünkü yeşil üstünde yeşil görünmez: `css/style.css`, 265. satır.
 - **Akılda kalan tek öğe:** Ana sayfa başlığı, esnaf lokantalarının vitrinindeki harfli menü panosu gibi: koyu keçe zemin, harflerin takıldığı ince yatay oluklar (`repeating-linear-gradient`), alüminyum çerçeve, beyaz büyük harfler. Büyük harfe çevirme `<html lang="tr">` sayesinde Türkçe kurallarla yapılıyor ("yeni" → "YENİ"): `css/style.css`, 772. satır.
-- **Alt bilgi:** Lokanta duvarındaki beyaz fayanslar gibi hafif bir kare desen: `css/style.css`, 3395. satır.
+- **Alt bilgi:** Lokanta duvarındaki beyaz fayanslar gibi hafif bir kare desen: `css/style.css`, 4193. satır.
 - **Logo ve simgeler: iki şef.** İlk logo, yemek sitelerinde çok sık görülen buharlı bir tencereydi. Onun yerine siteye kimin öğrettiğini anlatan iki şef kondu: bir kadın ve bir erkek, beyaz kep ve ceketle; erkeğin fuları hardal, kadınınki domates kırmızısı, yani sitenin kendi renkleri. Logo, üst şeritte beyaz halkalı yeşil bir rozet: `css/style.css`, 295. satır. Tarayıcı sekmesinde simge 16 piksele kadar küçüldüğü için orada halka yok ve şeflerin başları büyütüldü; telefon simgesinde de şefler bütün kareyi kaplıyor ki 48 pikselde yüzleri seçilsin. Simgeler değiştiği için service worker önbelleği `v4`'e geçti; telefona yüklenmiş site de yeni simgeleri alıyor.
 
 | Telefon simgesi | Sekme simgesi (favicon) | Üst şeritteki rozet |
@@ -693,24 +703,31 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 | Zor | Birkaç ayrı hazırlık bir araya gelir ve el becerisi ister | Karnıyarık, hünkar beğendi, yaprak sarması | 3 |
 
 - Bir tarifin seviyesine malzeme sayısı ya da süre değil, **yanlış gitme ihtimali** karar verdi. Fırın türlüsü uzun sürer ama çok kolaydır; çılbır 10 dakikada biter ama poşe yumurta ilk denemede kolay tutmadığı için ortadır. Patlıcan yemeklerinde patlıcanı yağda kızartmak (musakka, şakşuka, karnıyarık) seviyeyi yükseltir; közlenmiş patlıcan salatası bu yüzden kolay kaldı.
-- Seviye adları tek yerde: `js/ortak.js`, 53. satır. Tarif listesinde dört seviyeyle filtrelenir ve adres çubuğuna yazılır (`tarifler.html?zorluk=4`): `js/tarifler.js`, 59. satır; "Zorluğa göre" sıralama zordan kolaya gider.
-- Kendi tarifini eklerken de dört seviye seçilebilir; tarayıcıda bozulmuş bir kayıttaki bilinmeyen değer "çok kolay" sayılır: `js/ortak.js`, 272. satır.
+- Seviye adları tek yerde: `js/ortak.js`, 54. satır. Tarif listesinde dört seviyeyle filtrelenir ve adres çubuğuna yazılır (`tarifler.html?zorluk=4`): `js/tarifler.js`, 59. satır; "Zorluğa göre" sıralama zordan kolaya gider.
+- Kendi tarifini eklerken de dört seviye seçilebilir; tarayıcıda bozulmuş bir kayıttaki bilinmeyen değer "çok kolay" sayılır: `js/ortak.js`, 280. satır.
 - Rehberde "Zorluk seviyeleri neye göre belirlendi?" sorusu ölçütleri anlatır. Birim testi dört seviyenin de kullanıldığını ve örnek tariflerin doğru seviyede olduğunu kontrol eder: `test/birim/veri.test.js`, 62. satır.
 
-### 13. Türkiye yemek haritası (3D)
+### 13. Türkiye yemek haritası (81 il, 3D)
 
-| Masaüstü | Yemek turu, harita çevrilmişken |
+| Bütün Türkiye | Bölge: Karadeniz |
 |---|---|
-| ![](img/ekran/masaustu-harita.jpg) | ![](img/ekran/masaustu-harita-tur.jpg) |
+| ![Gezilen illeri renklenmiş, 81 illik 3D Türkiye haritası](img/ekran/masaustu-harita.jpg) | ![Karadeniz'e yaklaşmış harita ve paneldeki horon sahnesi](img/ekran/masaustu-harita-bolge.jpg) |
 
-- **3D nasıl oluyor?** Three.js gibi bir kütüphane yok. Sahneye `perspective` verildi: `css/style.css`, 2678. satır; harita `rotateX` ve `rotateZ` ile masa gibi yatırılıyor. Açılar iki CSS değişkeninde (`--egim`, `--donus`); JavaScript yalnızca bu değişkenleri yazar, dönüşümü CSS yapar: `js/harita.js`, 145. satır.
-- **Bölgeler:** Sınırlar `data/harita.json`'da SVG yolu olarak durur ve sayfada `createElementNS` ile çizilir: `js/harita.js`, 81. satır. Kalınlık hissi, aynı şeklin 12 kopyasının birer birim aşağı kaydırılmasından gelir: `js/harita.js`, 89. satır. Seçilen bölge `translateZ` ile masadan yükselir: `css/style.css`, 2772. satır.
-- **Dik duran tabaklar:** Tabaklar haritanın dönüşünü ters açılarla geri alır; harita nereye dönerse dönsün izleyiciye bakarlar: `css/style.css`, 2780. satır.
-- **Sürükleme:** Fare, parmak ve kalem tek yerden, Pointer Events ile dinlenir: `js/harita.js`, 237. satır. 6 pikselden kısa hareket tıklama sayılır, bölge seçer. Telefonda dikey hareket sayfayı kaydırmaya devam eder (`touch-action: pan-y`).
-- **Yemek turu:** `async/await` ile sırayla ilerler: `js/harita.js`, 303. satır. Motor iki durak arasında `requestAnimationFrame` ile bir Bézier eğrisi üzerinde gider: `js/harita.js`, 45. satır.
-- **Erişilebilirlik:** Harita görsel bir kısayoldur; aynı seçim altındaki düğmelerle klavyeden de yapılır. Sürükleme yerine ↺ ↻ düğmeleri vardır. Cihazda "hareketi azalt" açıksa düşme ve dönme animasyonları çalışmaz, motor doğrudan durağa varır.
-- **Tarayıcı farkı:** Firefox, 3D sahnede kendi dönüşümü olmayan parçayı en altta çiziyor; bu yüzden seçili olmayan bölgeler koyu tabanın altında kalıyordu. Her bölgeye çok küçük bir `translateZ` verilerek düzeltildi: `css/style.css`, 2766. satır.
-- **Yöre bilgisi:** Yemekler bölgelere tahminle değil, kaynaklara bakılarak yerleştirildi (Türk Patent ve Marka Kurumu'nun coğrafi işaret belgeleri, Kültür ve Turizm Bakanlığı yayınları, basın): ör. Hatay humusu ve muhammarası, Trabzon kuymağı ve Rize muhlaması, Hamsiköy sütlacı, Oğuzeli'nin Ezo Gelin çorbası. Doğu Anadolu'ya özgü bir tarif sitede olmadığı için oraya en yakın iki tarif kondu ve nedeni sayfada yazıyor. Yemeklerin çoğu bugün her yerde pişer; harita en çok hangi yöreyle anıldıklarını gösterir.
+| İl: Çorum | 81 il turu |
+|---|---|
+| ![Çorum seçiliyken haritada kalkan il ve panelde yalnızca Çorum'un yemekleri](img/ekran/masaustu-harita-il.jpg) | ![Tur sırasında Edirne'de duran motor ve ilin yemekleri](img/ekran/masaustu-harita-tur.jpg) |
+
+- **3D nasıl oluyor?** Three.js gibi bir kütüphane yok. Sahneye `perspective` verildi, harita `rotateX` ve `rotateZ` ile masa gibi yatırılıyor: `css/style.css`, 2742. satır. Açılar ve yakınlık CSS değişkenlerinde (`--egim`, `--donus`, `--olcek`); JavaScript yalnızca bu değişkenleri yazar, dönüşümü CSS yapar: `js/harita.js`, 213. satır.
+- **Bölgeler ve iller:** Bölge sınırları `data/harita.json`'da, il sınırları ve yemekler `data/iller.json`'da durur; ikisi de sayfada `createElementNS` ile SVG olarak çizilir: `js/harita-sahneleri.js`, 18. satır. Kalınlık hissi, bölge şeklinin 12 kopyasının birer birim aşağı kaydırılmasından gelir: `js/harita.js`, 137. satır. İller tek katmandır; 81 ilin hepsine 12 katman çizmek telefonu yorardı.
+- **Yaklaşma:** Seçilen bölgenin çevreleyen kutusundan, ekrana sığacağı büyüklük hesaplanır: `js/harita.js`, 80. satır. `scale` ile büyütülen parçayı tarayıcı bulanık çizdiği için yaklaşma bitince aynı büyüklük gerçek genişlikle verilir, yazılar ve çizgiler netleşir: `js/harita.js`, 257. satır.
+- **Yalnızca o ilin yemekleri:** Panel, seçilen ilin kaydındaki listeyi çizer: `js/harita.js`, 469. satır. Bir yemeğin iki ilde birden görünmediğini ve 81 ilin hepsinde 3-5 yemek olduğunu birim testleri denetler: `test/birim/iller.test.js`, 58. satır.
+- **Canlanan yöreler:** Marmara'da hora, Ege'de zeybek, Akdeniz'de Çukurova halayı, İç Anadolu'da kaşık oyunu, Karadeniz'de horon, Doğu Anadolu'da bar, Güneydoğu Anadolu'da halay sahnesi var: `js/harita-sahneleri.js`, 292. satır. Çizimler bu site için SVG ile yapıldı, hareketleri CSS `@keyframes` verir. İl panelinde oyun yalnızca kaynağı bulunan 32 ilde yazar; ör. Çorum'da horon gösterilmez.
+- **Gezi defteri:** Açılan ilin plaka kodu `mc-il-ziyaretleri` anahtarıyla saklanır: `js/iller-ziyaret.js`, 11. satır; toplam ve bölge ilerlemesi `js/iller-ziyaret.js`, 23. satır. Bozulmuş bir kayıt sayfayı bozmaz, geçersiz kodlar atlanır.
+- **Rota ve tur:** Sıra plaka koduna göre değil, haritada en yakın komşuya gidecek biçimde hesaplanır ve bölgeleri bölmez: `js/iller-ziyaret.js`, 41. satır. Tur `async/await` ile ilerler (`js/harita.js`, 807. satır); motor iki il arasında `requestAnimationFrame` ile bir Bézier eğrisi üzerinde gider: `js/harita.js`, 60. satır.
+- **Sürükleme:** Fare, parmak ve kalem tek yerden, Pointer Events ile dinlenir: `js/harita.js`, 737. satır. 6 pikselden kısa hareket tıklama sayılır. Telefonda dikey hareket sayfayı kaydırmaya devam eder (`touch-action: pan-y`).
+- **Erişilebilirlik:** Harita görsel bir kısayoldur; aynı seçim il aramasıyla (`js/harita.js`, 577. satır), bölge ve il düğmeleriyle klavyeden de yapılır. İl açılınca odak ilin adına geçer, `Esc` bir adım geri gider, seçilen il ekran okuyucuya duyurulur. Cihazda "hareketi azalt" açıksa sahneler ve motor hareketsiz kalır.
+- **Tarayıcı farkı:** Firefox, 3D sahnede kendi dönüşümü olmayan parçayı en altta çiziyor; bu yüzden seçili olmayan bölgeler koyu tabanın altında kalıyordu. Her bölgeye çok küçük bir `translateZ` verilerek düzeltildi: `css/style.css`, 2798. satır.
+- **Yemekler nereden?** Her yemeğin altında kaynağının bağlantısı var. Bilgiler Türk Patent ve Marka Kurumu'nun coğrafi işaret sicilinden, tescilli ürünleri il il listeleyen DergiPark makalelerinden, valilik, belediye ve il kültür müdürlüğü sayfalarından, Kültür Portalı'ndan ve kalkınma ajanslarının kataloglarından alındı. Yemeklerin çoğu bugün her yerde pişer; harita en çok hangi ille anıldıklarını gösterir. Sitede tarifi olan 11 yemek kendi tarifine bağlanır, diğerlerinde "Tarifi yakında" yazar.
 
 ### 14. Mutfak yarışması
 
@@ -721,7 +738,7 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 - **Sorular elle yazılmadı, veriden üretilir:** Terim soruları `data/sozluk.json`'dan (`js/yarisma.js`, 46. satır), fotoğraf soruları tariflerden (`js/yarisma.js`, 55. satır), yöre soruları `data/harita.json`'dan (`js/yarisma.js`, 64. satır). Karışık yarışmada 5 terim, 3 fotoğraf ve 2 yöre sorusu gelir.
 - **Adil sorular:** Açıklamasında kendi adı geçen terim sorulmaz (`js/yarisma.js`, 34. satır). Fotoğraf sorularında yalnızca yemeğin kendisini gösteren 28 fotoğraf kullanılır; temsili fotoğraflar listede yoktur.
 - **Karıştırma:** Sorular ve şıklar Fisher-Yates yöntemiyle karıştırılır: `js/yarisma.js`, 24. satır.
-- **Dönen kart:** Kartın iki yüzü aynı yerde durur, arka yüz baştan 180° çevrilidir; `backface-visibility: hidden` arkası dönük yüzü gizler. JavaScript yalnızca `dondu` sınıfını ekler: `js/yarisma.js`, 221. satır, dönüşü CSS yapar: `css/style.css`, 3123. satır.
+- **Dönen kart:** Kartın iki yüzü aynı yerde durur, arka yüz baştan 180° çevrilidir; `backface-visibility: hidden` arkası dönük yüzü gizler. JavaScript yalnızca `dondu` sınıfını ekler: `js/yarisma.js`, 221. satır, dönüşü CSS yapar: `css/style.css`, 3921. satır.
 - **Erişilebilirlik:** Görünmeyen yüz `inert` olur; ne klavyeyle gezilir ne ekran okuyucu okur. Kart dönünce odak "Sıradaki soru" düğmesine geçer.
 - En iyi sonuç `mc-yarisma-rekoru` anahtarıyla localStorage'da saklanır.
 
@@ -732,7 +749,8 @@ Site artık telefonun ana ekranına uygulama gibi eklenebilir ve bir kez açıld
 | `data/tarifler.json` | 130 tarifin tamamı (malzemeler, adımlar, süreler, püf noktaları, mutfak bilgisi). Proje içindeki yerel veri dosyasıdır. |
 | `data/ceviri.json` | Dünya Mutfağı'nın Türkçe sözlüğü: kategori, mutfak, malzeme ve yemek adları, Türk mutfağındaki 30 tarifin Türkçe yapılışı |
 | `data/sozluk.json` | Mutfak sözlüğündeki 63 terim |
-| `data/harita.json` | Yemek haritası: yedi bölgenin sınırları, tanıtımı ve 22 yöresel yemek. Sınırlar [Natural Earth](https://www.naturalearthdata.com/)'ün kamu malı il sınırlarından birleştirilip sadeleştirildi. |
+| `data/iller.json` | Yemek haritası: 81 ilin sınırları, 326 yöresel yemek (açıklaması ve kaynak adresiyle) ve kaynağı bulunan illerin halk oyunu. Sınırlar [Natural Earth](https://www.naturalearthdata.com/)'ün kamu malı verisinden sadeleştirildi. |
+| `data/harita.json` | Yemek haritası ve yarışma: yedi bölgenin sınırları, tanıtımı ve sitede tarifi olan 22 yöresel yemek. Sınırlar [Natural Earth](https://www.naturalearthdata.com/)'ün kamu malı il sınırlarından birleştirilip sadeleştirildi. |
 | `data/yarisma.json` | Yarışmanın fotoğraf sorularında kullanılan 28 tarif |
 | [TheMealDB API](https://www.themealdb.com/api.php) | Dünya Mutfağı sayfasında canlı arama (`search.php`), filtre (`filter.php`), detay (`lookup.php`), rastgele (`random.php`), listeler (`list.php`). Anahtar gerektirmez; eğitim amaçlı test anahtarı `1` kullanılır. |
 | TheMealDB görselleri | 95 tarifin fotoğrafı TheMealDB'den alınıp `img/tarifler/` klasörüne WebP olarak küçültülmüştür. Fotoğraflar temsilidir; fotoğraf başka bir ülkenin benzer yemeğine aitse (ör. menemen için shakshuka, karnıyarık için imam bayıldı) bu durum tarif sayfasında fotoğrafın altında belirtilmiştir (37 tarif). Fotoğrafı bulunamayan 35 tarifte kapak çizimi kullanılır. |
@@ -757,7 +775,8 @@ yemekyapmayiogreniyorum/
 │   ├── tema.js            # karanlık temayı sayfa çizilmeden uygular
 │   ├── ortak.js           # bütün sayfaların ortak fonksiyonları
 │   ├── anasayfa.js, tarifler.js, tarif.js, menu.js,
-│   └── kesfet.js, rehber.js, iletisim.js, tarif-ekle.js, harita.js, yarisma.js
+│   ├── kesfet.js, rehber.js, iletisim.js, tarif-ekle.js, yarisma.js
+│   └── harita.js, iller-ziyaret.js, harita-sahneleri.js   # yemek haritası
 ├── test/
 │   └── birim/             # JavaScript birim testleri (node:test)
 ├── .github/workflows/
@@ -766,7 +785,8 @@ yemekyapmayiogreniyorum/
 │   ├── tarifler.json      # 130 tarif (100 Türk, 30 dünya)
 │   ├── ceviri.json        # Dünya Mutfağı Türkçe sözlüğü
 │   ├── sozluk.json        # mutfak sözlüğü
-│   ├── harita.json        # yemek haritası: bölge sınırları ve yöresel yemekler
+│   ├── iller.json         # yemek haritası: 81 ilin sınırları, yemekleri ve kaynakları
+│   ├── harita.json        # yemek haritası: bölge sınırları ve yöresel tarifler
 │   └── yarisma.json       # yarışmanın fotoğraf soruları
 └── img/
     ├── logo.svg, favicon.svg, yer-tutucu.svg, harita.svg
@@ -866,6 +886,7 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 | İletişim | ![](img/ekran/masaustu-iletisim.jpg) | ![](img/ekran/mobil-iletisim.jpg) |
 | Kendi tarifini ekle | ![](img/ekran/masaustu-tarif-ekle.jpg) | ![](img/ekran/mobil-tarif-ekle.jpg) |
 | Yemek Haritası | ![](img/ekran/masaustu-harita.jpg) | ![](img/ekran/mobil-harita.jpg) |
+| Yemek Haritası: bir ilin yemekleri | ![](img/ekran/masaustu-harita-il.jpg) | ![](img/ekran/mobil-harita-il.jpg) |
 | Mutfak Yarışması | ![](img/ekran/masaustu-yarisma.jpg) | ![](img/ekran/mobil-yarisma.jpg) |
 
 | Pişirme modu | Form hataları | Karanlık mod |
@@ -882,8 +903,9 @@ curl -I https://muhammedeminsekerr.github.io/yemekyapmayiogreniyorum/   # yanıt
 - W3C Nu HTML doğrulayıcısında 11 sayfanın hiçbirinde hata yok.
 - Bütün sayfalar Chrome'un yanında Firefox'ta ve Safari'nin motoru WebKit'te de açıldı; harita, yarışma, form, pişirme modu ve menü üçünde de JavaScript hatası vermeden çalışıyor. Denenen WebKit sürümü (Linux) 3D çizemediği için 3D görünüm gerçek bir iPhone'da ayrıca denenmedi.
 - Bütün sayfalar masaüstü (1366 px) ve telefon (390 px) genişliğinde konsol hatası olmadan açılıyor; 320 ve 360 piksellik dar telefonlarda da hiçbir sayfa yatay taşmıyor.
-- Arama, filtreler, "Elimde ne var?", porsiyon hesabı, zamanlayıcı, pişirme modu, favoriler, menü planlayıcı, sürükle-bırak, alışveriş listesi, form doğrulama, taslak kaydı, API araması, Türkçe arama, Türkçe / English sekmesi, mutfak filtresi, yıldız puanı, rozetler, ana sayfa vitrini, sesli okuma, kendi tarifini ekleme, düzenleme ve silme, internetsiz açılma, mutfak sözlüğü ve sık sorulanlar, karanlık mod ve mobil menü tarayıcıda otomatik denemelerle tek tek denendi. Bu tarayıcı denemeleri geliştirme sırasında yapıldı, araçları projenin parçası değildir; projede duran testler 45 JavaScript birim testidir.
+- Arama, filtreler, "Elimde ne var?", porsiyon hesabı, zamanlayıcı, pişirme modu, favoriler, menü planlayıcı, sürükle-bırak, alışveriş listesi, form doğrulama, taslak kaydı, API araması, Türkçe arama, Türkçe / English sekmesi, mutfak filtresi, yıldız puanı, rozetler, ana sayfa vitrini, sesli okuma, kendi tarifini ekleme, düzenleme ve silme, internetsiz açılma, mutfak sözlüğü ve sık sorulanlar, karanlık mod ve mobil menü tarayıcıda otomatik denemelerle tek tek denendi. Bu tarayıcı denemeleri geliştirme sırasında yapıldı, araçları projenin parçası değildir; projede duran testler 64 JavaScript birim testidir.
 - 130 tarif sayfasının her biri tek tek açılıp başlığın, görselin ve adımların geldiği kontrol edildi.
+- Yemek haritasında 81 ilin 81'i hem haritaya dokunarak hem "sonraki il" düğmesiyle Chrome, Firefox ve WebKit'te açıldı; her birinde yalnızca kendi yemekleri çıktı. Sayaç 0/81'den 81/81'e saydı, sayfa yenilenince korundu, sıfırlanınca 0/81'e döndü.
 - 404 sayfası, GitHub Pages gibi olmayan her adrese `404.html` gönderen yerel bir sunucuyla üç farklı derinlikte (`/olmayan-sayfa`, `/tarifler/corba`, `/a/b/c/d`) denendi; üçünde de stil ve script dosyaları yükleniyor. Düzeltme canlı sitede de doğrulandı.
 - Hata durumları da denendi: API'ye ulaşılamadığında, veri dosyası okunamadığında ve site dosyadan açıldığında ekranda açıklayıcı mesaj ve "Tekrar dene" düğmesi çıkıyor. API'ye ulaşılamadığında Türkçe arama sözlükteki sonuçları göstermeye devam ediyor.
 - Otomatik çeviri üç durumda denendi: gerçek MyMemory servisiyle çeviri, servis sınırı dolduğunda (HTTP 429) İngilizce aslı ve "Tekrar dene" düğmesi, sahte bir yanıtla HTML kodlarının düz metne çevrilmesi ve çevirinin localStorage'dan geri gelmesi.
